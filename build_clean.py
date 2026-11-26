@@ -3,6 +3,7 @@
 
 【自包含版】本文件不再 import merge_engine.py，四个素材也由脚本自己下载并校验。
 仓库里只要放这一个 py 文件 + 一个 workflow 就能跑，缺什么自动补什么。
+    ★ 外链会过期：素材优先读仓库内 assets/<同名文件>，找不到才走 URL 下载。
 
 素材（自动下载，逐个 dex 比 MD5，不对就失败）：
     qist_spider_v8.jar     V8 全量 (7 dex)      22,087,575 B
@@ -39,7 +40,7 @@ OUTDIR = os.path.join(BASE, "jar")
 # ---------------- 素材定义：URL + 逐 dex 指纹 ----------------
 ASSETS = {
     "qist_spider_v8.jar": (
-        "https://aka.doubaocdn.com/s/oU9Tx6Nytj",
+        "https://aka.doubaocdn.com/s/ZIZVA3J3JH",
         {
             "classes.dex":  (8328632, "f391d1cb9458385802193690adbdda37"),
             "classes2.dex": (5529248, "b256e1b6d44377a72fa6e47bc327d989"),
@@ -51,7 +52,7 @@ ASSETS = {
         },
         None),
     "qist_spider_nop.jar": (
-        "https://aka.doubaocdn.com/s/qX5YV6QqKY",
+        "https://aka.doubaocdn.com/s/i8b6vM6mUh",
         {
             "classes.dex":  (4815112, "23f09e9f6960b1539cd5fd828f9ef230"),
             "classes2.dex": (6330456, "319a6cec8216dcf8f3ad4493812d095c"),
@@ -60,8 +61,8 @@ ASSETS = {
             "classes5.dex": (8444644, "10041e55889f0fe42966ee427965680c"),
         },
         None),
-    "tools_all.jar": ("https://aka.doubaocdn.com/s/zaIORwEYQY", None, 5086583),
-    "jc-1.48.jar": ("https://aka.doubaocdn.com/s/6PniGnFxs8", None, 63504),
+    "tools_all.jar": ("https://aka.doubaocdn.com/s/TKVwsGvUUn", None, 5086583),
+    "jc-1.48.jar": ("https://aka.doubaocdn.com/s/nKRHYdHHiV", None, 63504),
 }
 
 
@@ -113,14 +114,28 @@ def ensure_assets():
             print("OK   %s %s" % (fname, msg))
             paths[fname] = p
             continue
-        print("     %s %s -> 重新下载" % (fname, msg))
+        # 先找仓库里自带的素材（assets/ 或仓库根目录）。仓库内文件永久有效，
+        # 不依赖任何外链 —— 外链会过期，本次四个 /s/ 短链就是全部 "url is expired"。
+        for cand in (os.path.join(BASE, "assets", fname), os.path.join(BASE, fname)):
+            if os.path.abspath(cand) == os.path.abspath(p):
+                continue
+            ok2, msg2 = _check(cand, dexexp, size_only)
+            if ok2:
+                print("OK   %s 用仓库内副本 %s（%s）" % (fname, os.path.relpath(cand, BASE), msg2))
+                paths[fname] = cand
+                ok = True
+                break
+        if ok:
+            continue
+        print("     %s %s -> 尝试下载 %s" % (fname, msg, url))
         if os.path.exists(p):
             try:
                 os.remove(p)
             except Exception:
                 pass
         if not _download(url, p):
-            print("FAIL %s 下载失败" % fname)
+            print("FAIL %s 下载失败（链接过期/网络不通）；"
+                  "可把素材放进仓库 assets/ 目录后重跑" % fname)
             ok_all = False
             continue
         ok, msg = _check(p, dexexp, size_only)
@@ -132,6 +147,7 @@ def ensure_assets():
             paths[fname] = p
     if not ok_all:
         print("x 素材校验未通过，停止（不会用错素材凑合编译）")
+        print("  修复：把 4 个素材放进仓库 assets/（永久有效），或更新 ASSETS 里的下载地址")
         sys.exit(2)
     return paths
 
