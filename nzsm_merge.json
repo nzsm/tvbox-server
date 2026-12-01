@@ -2391,6 +2391,16 @@
    "genre": "shortdrama"
   },
   {
+   "key": "jsdb",
+   "name": "金陵 • 影视",
+   "type": 3,
+   "api": "./py/jsdb.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1
+  },
+  {
    "key": "未来",
    "name": "未来 • APP",
    "type": 3,
