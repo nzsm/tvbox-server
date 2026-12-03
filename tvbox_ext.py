@@ -1,21 +1,83 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""TVBox 底部菜单定制 —— 按已经确认的规则一次做到位
-
-图标：takagen 那套，26dp，图形占画布 22/24，视觉等大；重播是完整圆环 + 居中三角。
-汉字：10dp 细体、不压扁、单行，和图标左右居中，图标与汉字紧贴。
-间距：每个按钮左右 6dp，相邻约半个图标宽。
-整排：去掉横向滚动，固定居中。
-底板：全部 @null（无底）。
-进度条：在按钮上方；条高 4dp、thumb 1dp、左右各收 24dp；时间紧贴条两端、上下居中。
-片头/片尾：上格 26dp 放时间（当图标位对齐），下格 10dp 放汉字。
-文字：上集 / 下集 / 旋屏；播放器名用 IJK / EXO / MX / Reex / Kodi / VLC。
-隐藏：视轨、搜弹幕（布局里压 0dp，运行时再物理摘除）。
-不动：播放内核、播放器实现、任何解码逻辑。
+"""TVBox 二次定制补丁脚本 —— 对上游客户端源码做锚点增量注入，不改上游构建流程
 
 用法：python3 tvbox_ext.py <源码目录> <默认订阅地址> <APP名称>
+
+设计原则
+  · 只做字符串锚点替换，每处替换都断言命中次数；锚点漂移就 fail 中止，绝不静默跳过。
+  · 全流程可重复执行：第二遍检测到标记就跳过，不会重复注入。
+  · 每个功能一个 apply_xxx()，由 main() 里的 _step() 顺序挂载，开关在文件上部统一控制。
+
+脚本做的事
+  一 界面：底栏 20 键（takagen 图标 26dp、汉字 10dp 细体、间距 6dp、无底板、去掉横向滚动）
+         顶部/底部半透明底板、设置页三列、片头片尾对齐、进度条、控制栏蒙版
+  二 播放：比例修复（IJK 按 SAR 折算、Exo 回上游）、起播提速（IJK 探测 1s、Exo 水位 8s/20s、死线路 15s 换线）
+         解析失败自动换解析器、Exo/IJK 空 UA 兜底
+  三 订阅：连接失败重试、文本剥 BOM；拉订阅 okhttp 优先，失败换浏览器 UA 只重试一次（不循环）
+  四 默认值：DNS 关闭、去广告关闭（只改默认值，设置页开关保留，想开随时手动开）
+  五 其他：下载（含下载目录切换）、搜索增强、内置在线更新（主备双链）
+  六 容错：切源后分类接口空/超时不再整排空白（白名单过滤空了回退全部，真没分类补一条「全部」）
+
+不动：播放内核、播放器实现、任何解码逻辑。
 """
+# ============================================================================
+# ★ 版本记录 —— 想确认脚本有没有更新，只看两处：本表最上面一行 + VER 行
+#   云端编译日志第一行会打印：脚本版本 · 总行数 · 文件指纹(前8位)
+#   同一版本号而指纹不同 = 文件被改过；指纹也不同 = 换了另一个文件
+# ============================================================================
+# U129  MPV 内核：画面比例交给 MeasureHelper（keepaspect=no，裁剪/填充/16:9/原始 全部生效）；网速读 cache-speed，不再 0bps
+# U135  直播内核也支持 MPV（解码列表第 4 项 + 低延迟直播参数）
+# U135  直播页放出 MPV 内核（候选列表 / 索引映射 / 自动换核）
+# U134  播放页控件统一：音轨/视轨/解码按钮对 MPV 一并显示，视轨菜单接 MPV，解码档位同步
+# U133  MPV 内嵌字幕接 APP 字幕层（sub-text 取文字，样式跟设置走）
+# U132  MPV 一次到位：起播15s看门(失败自动回退)、软硬解跟随设置、缓冲/网络参数、音轨菜单(track-list)、内嵌字幕关
+# U131  MPV 改由内核自排版（新增 AspectControlPlayer 接口，视图不再缩放）：修裁剪上黑边+底部被切/整体偏移
+# U130  播放视图加 layout_gravity=center（修裁剪/填充「画面整体偏移」）
+# U129  MPV：宽高/网速改主动轮询（修「比例全不生效 + 右上角恒 0bps」），cache-speed 取不到时退进程流量
+# U128  IJK 的 libplayer.so 与 mpv 同名：改名 libijk_pl.so 并等长改写 SONAME（避免链接器按 soname 复用错库）
+# U127  新增 MPV 内核（libmpv 0.5.1 / FFmpeg 7.1）：AV1 软解 + DoVi 映射，可选第三内核，失败自动回退 EXO
+# U126  proguard 清掉旧 exoplayer2 keep/dontwarn 死规则，换 media3 兜底
+# U125  解析缓存：同一线路同一地址 5 分钟内复用上次解析结果，省一次往返（只缓存成功）
+# U124  源无分类时不再伪造「全部」分类（点进去必然空，容易被当成卡死），
+#       改为弹一次「该源没返回分类，接口可能已失效」，真实分类存在时行为不变
+# U123  修 Media3 闪退：布局 player_vod_control_view.xml 里还写着旧类
+#       com.google.android.exoplayer2.ui.SubtitleView，点播放时 inflate 直接炸；
+#       包名迁移范围从 java 扩到 res/layout 的 xml，并加全量核对
+# U122  内核升级：ExoPlayer 2.19.1 → AndroidX Media3 1.8.0（换包名+改 6 处 API 形变），
+#       compileSdk 35 / minSdk 21，aapt2 用 build-tools 内新版；本机实编译 release 通过
+# U121  容错升级：配置内容体检（网页/错误页/空内容不算配置），坏了自动回退上次成功的缓存，
+#       点播与直播两条链路都覆盖，不再白屏
+# U120  运行时加固：配置解析失败带上原因；控制栏离开窗口时清空延迟任务队列
+# U119  按你的要求把下载器的 UA 加回来（下载按钮走的 TkDownloader 仍需普通 UA，否则部分 CDN 直接 403）
+# U118  下载器不再写 User-Agent（TK_UA 常量整段删除），只保留 Referer；
+#       至此脚本里没有任何一处主动改写 UA
+# U117  开关全部取消：30 个 OPT_* 一律写死，main() 只留无条件 _step(...)；
+#       日志不再打印开关快照（没有开关可打印），产物与 U116 逐字节一致
+# U116  剔掉全部关闭的开关：5 个 FEAT_* + 13 个 OPT_*（UA×3、Exo 折算、DNS、强起、看门狗、
+#       广告重解析、暂停保活、渐变背板、层级守卫、投屏改名、首启配置、Exo 水位）连同死代码整段删除
+# U115  开关审计：删掉两个死开关（06 描边撤销、21 合并源 ads，开着等于什么都不做）；
+#       超时调优把 HTTP 读超时从 15s 还原成上游 30s，只保留建连 10s（15s 会掐断慢解析站）
+# U114  彻底移除 UA 改动：Exo 空 UA 兜底关、订阅失败换浏览器 UA 关；网络层开关改名 OPT_NET_RETRY
+# U113  IJK 解码线程按 CPU 核数自适应(2~4)；起播提示显示「域名 · HLS/直链/本地代理」
+# U112  外播扩展：新增 mpv(15) + 「其他应用」系统选择(16)，共 9 个播放入口
+# U111  Exo 深缓冲 20s/50s/1.5s/5s（抗速度忽高忽低），开关 OPT_EXO_BUFFER_DEEP
+# U110  下载内核重写：ADM 式 4 段并发 + 断点续传 + 浏览器UA/Referer + 每段重试3次
+# U109  Exo 水位回上游基线（修「播 1 秒就转圈」），原文提到的 OPT_EXO_BUFFER_TUNE 开关已在 U116 彻底删除
+# U108  关闭全局 OkHttp UA 拦截器（它会把所有请求改成浏览器身份，害分类/缩略图/下载）
+# U107  首次进播放页比例不对：首帧后有限次重排 + IJK 的 SAR 晚到补报一次
+# U106  修编译错误：Fragment 里不能直接调 Activity 的 isInMultiWindowMode()
+# U105  回桌面必须停声：只有分屏才继续播，其余一律 pause()
+# U104  切源后首页分类空白兜底：白名单过滤空了回退全部 / 一条都没有补「全部」
+# U103  精修去冗余：删死函数、死常量、死字符串、未用局部变量，产物逐字节不变
+# U102  起播提速：IJK 探测 1s/1MB、换线兜底 22s→15s（Exo 水位改动 U109 已回退）
+# U101  修默认值判据：去广告/DNS 只改默认，不动设置页已有开关
+# U100  订阅拉取：默认 okhttp 身份，失败换浏览器 UA 只重试一次（不循环）
+# ----------------------------------------------------------------------------
+# 更早版本见文件内各 apply_xxx() 的 docstring 开头 U 编号注释。
+# ============================================================================
 import base64
+import hashlib
 import re
 
 HTVO_XML = ('<vector xmlns:android="http://schemas.android.com/apk/res/android"'
@@ -36,6 +98,7 @@ ICONS = {'htov': HTVO_XML, 'v_prev': '<vector android:height="26dp" android:tint
 import glob
 import os
 import re
+import shutil
 import sys
 import time
 import traceback
@@ -45,52 +108,27 @@ SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 DEF_URL = sys.argv[2] if len(sys.argv) > 2 else ''
 APP_NAME = (sys.argv[3] if len(sys.argv) > 3 else '').strip() or 'NZ'
 
-VER = 'VER-20261127-U81'   # 每改一次脚本必须同步这里（云端日志/排障只认它）
+VER = 'VER-20261203-U135'   # 每改一次脚本必须同步这里（云端日志/排障只认它）
 
-# ============ 可裁剪开关 ============
-# 2026-11-23 拆分：把"只提速、不改播放结果"和"改播放行为"分开，不再一把全关。
-#   FEAT_FAST_START   3.5 秒还没拉到 m3u8 清单就直接起播（治"播放页加载慢"）
-#   FEAT_PURIFY_CACHE 同一地址净化过就直接走代理（治"切软解/硬解/换播放器慢"）
-#   FEAT_SEQ_GUARD    切集后旧的超时回调作废（正确性，正常播放时无感）
-#   FEAT_PROXY_WATCHDOG 净化代理 12 秒没画面回落原地址（会打断，先关）
-#   FEAT_AD_REPLAY    广告段播完重解析（去广告已关，用不上）
-FEAT_FAST_START = False
-FEAT_PURIFY_CACHE = False
-FEAT_SEQ_GUARD = False
-FEAT_PROXY_WATCHDOG = False
-FEAT_AD_REPLAY = False
-
-# ============ 改动清单开关（2026-11-23）============
-# 这里每一项对应一处"我在上游基础上做的改动"，True=生效，False=不生效（等于回到 q215613905 原样）。
-# 底座三项没有开关，因为别的改动都挂在它们生成的结构上：apply_layout / apply_fast_start(空壳) / self_check。
-# 01 底栏图标替换：底座，无开关（关掉会缺 drawable，资源编译直接失败）
-OPT_BTN_TEXT = True           # 02 按钮文字：上集/下集/旋屏/EXO；播放器名缩短；线路名"直链"；投屏去门槛；摘除搜弹幕/视轨
-OPT_SINGLE_LAYOUT = True      # 03 删掉第二份播放控制布局，只留 player_vod_control_view
-OPT_APP_NAME = True           # 04 应用名改成 NZ
-OPT_APP_ICON = True           # 桌面启动图标换成 NZ（M2 + 橙红渐变）
-OPT_TOPBAR_TRANSPARENT = True # 05 顶部四块半透明底板去掉（只留白字）
-OPT_TEXT_STROKE = True        # 06 描边撤销（True=保持无描边原样，False=不做处理，结果一样）
-OPT_STATIC_UI = True          # 07 尺寸静态化（手机竖屏/横屏/电视三套 dimen，不再起播后跳变）
-OPT_SLOT_ALIGN = True         # 08 片头/片尾 00:00 两行右侧对齐
-OPT_BTN_WHITELIST = True      # 09 底栏按钮白名单（只留 20 个我方按钮）
-OPT_SPACING = True            # 行距/贴边：顶部两行 6dp、进度条→按钮 16dp、按钮行贴边 10dp
-OPT_BTN_GUARD = False         # 10 底栏层级守卫（已按要求撤回）
-OPT_PAUSE_KEEP = False        # 11 暂停保活 + 底栏直接置可见 + 清遗留消息（已按要求撤回上游）
-OPT_GRADIENT_BG = False       # 12 顶部/底部渐变背板（已按要求撤回，改用 OPT_SCRIM_BG 整块半透明）
-OPT_SCRIM_BG = True           # 12b 顶部/底部整块半透明底板（不渐变）
-OPT_SCREEN_ON = True          # 12c 屏显默认开：右上角网速/播放时间/系统时间默认显示
-OPT_DOWNLOAD = True           # 13 下载按钮 + 选集弹窗 + 串行队列
-OPT_SEARCH_BOOST = True       # 14 搜索增强（新源并入/每批 10 源）
-OPT_DANMU_ALPHA = True        # 15 弹幕透明度下限 10% → 0%
-OPT_DANMU_DOUBLE = True       # 16 弹幕按钮双击=关闭，单击=设置
-OPT_AD_SWITCH = True          # 17 去广告开关真正生效（关闭时零规则加载）
-OPT_DNS_DEFAULT = True        # 18 DNS 默认值改成腾讯 DoH
-OPT_TOP_TIME_FIX = False      # 19 右上角时间/网速显隐（已回上游，本项关闭）
-OPT_MERGE_SOURCE_ADS = True   # 21 合并源里的 ads 名单进过滤表（= 上游行为）
-OPT_PUSH_BTN = False          # 20 播放页「投屏」保持上游原样（汉字「投屏」+ DLNA 设备列表，不改「推送」）
-OPT_RENDER_FIX = True         # 22 画面比例：修「填充」档拿 MeasureSpec 原值 + 补回像素宽高比（治拉扁）
-OPT_APP_UPDATE = True         # 23 关于页「检查更新」：在线检测新版本 APK 并引导安装（手动触发，不弹窗打扰）
-UPDATE_JSON_URL = ''          # 版本信息 json 地址；留空=按钮提示「更新地址未配置」，不联网。字段：versionCode/versionName/note/apkUrl
+# ============ 固定改动清单（U117 起：不再有开关，全部写死）============
+# 下面这些改动每次都无条件执行，生成结果与 U116 全开时完全一致：
+#   界面：底栏图标/文字(上集 下集 旋屏 EXO)、单份控制布局、应用名 NZ、NZ 启动图标、
+#         顶栏去底板、顶/底半透明渐变底板、尺寸静态化、片头片尾对齐、底栏 20 格白名单、行距贴边
+#   下载：底栏下载按钮 + 选集弹窗 + 串行队列、ADM 式分段下载内核、设置页下载位置
+#   找片：搜索每批 10 源、解析失败换解析器重试
+#   播放：画面比例修复（填充档 + IJK 按 SAR 折算）、首帧比例补刷、IJK 探测 1s/1MB、
+#         IJK 线程按核数、Exo 深缓冲 20/50/1.5/5、起播显示「域名·类型」、mpv + 其他应用外播
+#   其它：弹幕透明度/双击、屏显默认关、去广告默认关、超时分层、连接重试+BOM 剥离、在线更新
+# 想撤掉某一项，直接删掉 main() 里对应的 _step(...) 那一行，或注释掉它。
+# 内置更新信息（直接打包进 APP，不再依赖外部 update.json 清单）：主链接 + 备用链接两条，主链失败自动切备用。
+# 发新版时改这几项即可：
+#   UPDATE_VERSION_CODE 必须大于手机上当前安装包的 versionCode，否则提示「已是最新版本」；
+#   UPDATE_APK_URL / UPDATE_BACKUP_URL 换成新包直链，两条文件名保持一致；备用链留空则只走主链。
+UPDATE_VERSION_CODE = 112
+UPDATE_VERSION_NAME = '1.1.2'
+UPDATE_NOTE = '起播提速：IJK 探测 1s、Exo 水位收紧、死线路 15s 换线；订阅 okhttp 优先失败换浏览器 UA 重试一次；DNS 与去广告默认关闭（设置里可手动开）。'
+UPDATE_APK_URL = 'https://raw.githubusercontent.com/nzsm/tv-build/main/apk/TVBox_release-python64_20261128-0026.apk'
+UPDATE_BACKUP_URL = 'https://nzsm.github.io/tv-build/apk/TVBox_release-python64_20261128-0026.apk'
 LAYOUT = 'app/src/main/res/layout/player_vod_control_view.xml'
 VOD = 'app/src/main/java/com/github/tvbox/osc/player/controller/VodController.java'
 PLAYER_HELPER = 'app/src/main/java/com/github/tvbox/osc/util/PlayerHelper.java'
@@ -102,7 +140,6 @@ ICON_SIZE = '23dp'      # 图标位高度（26 → 23，整体缩 3dp）
 TEXT_SIZE = '8dp'       # 汉字（10 → 8）
 PAD_LR = '6dp'          # 每个按钮左右内边距 → 相邻 12dp ≈ 半个图标
 PAD_TB = '10dp'
-SEEK_INSET = '12dp'     # 进度条整行左右各收
 
 RENAME = {'play_pre': '上集', 'play_next': '下集', 'landscape_portrait': '旋屏',
           'play_player': 'EXO'}
@@ -143,6 +180,7 @@ import com.github.tvbox.osc.bean.VodInfo;
 import com.orhanobut.hawk.Hawk;
 
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -153,6 +191,8 @@ import java.util.List;
 public class TkUrlMemo {
 
     private static final String TAG = "tkum_";
+    private static final String ORDER_KEY = "tkum_order";
+    private static final int MEMO_MAX = 200;
 
     private static String md5(String s) {
         try {
@@ -184,14 +224,24 @@ public class TkUrlMemo {
         return TAG + md5(v.id + "|" + v.playFlag + "|" + epName(v, idx));
     }
 
-    /** 播放页拿到地址时调用：按当前集写一笔。 */
+    /** 播放页拿到地址时调用：按当前集写一笔；超过上限淘汰最旧，避免 Hawk 只增不涨。 */
     public static void remember(VodInfo v, String url) {
         try {
             if (v == null || url == null || url.length() < 10) return;
             if (!url.startsWith("http")) return;
             if (url.contains("127.0.0.1") || url.contains("localhost")) return;
             String k = key(v, v.playIndex);
-            if (k != null) Hawk.put(k, url);
+            if (k == null) return;
+            Hawk.put(k, url);
+            List<String> order = Hawk.get(ORDER_KEY, new ArrayList<String>());
+            if (order == null) order = new ArrayList<String>();
+            order.remove(k);
+            order.add(k);
+            while (order.size() > MEMO_MAX) {
+                String old = order.remove(0);
+                if (old != null) Hawk.delete(old);
+            }
+            Hawk.put(ORDER_KEY, order);
         } catch (Throwable ignored) {
         }
     }
@@ -330,6 +380,7 @@ import android.widget.TextView;
 /**
  * 详情页「下载」按钮的状态显示：没任务时是「下载」，一开始下载就变成「下载 3/10」，
  * 有失败的会在后面挂「失败N」。长按按钮弹出下载列表，能看到每集的排队/百分比/完成/失败原因。
+ * 轮询回调在控件脱离窗口时移除，避免页面销毁后仍空转、持有已销毁的 View/Context。
  */
 public class TkDownloadCenter {
 
@@ -366,7 +417,18 @@ public class TkDownloadCenter {
                 }
             }
         };
-        h.post(r[0]);
+        // 控件脱离窗口（详情页关闭）时停掉轮询；重新附着再恢复
+        tv.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                h.post(r[0]);
+            }
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                h.removeCallbacks(r[0]);
+            }
+        });
+        if (tv.isAttachedToWindow()) h.post(r[0]);
     }
 }
 '''
@@ -390,8 +452,6 @@ import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
-import org.json.JSONObject;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -402,14 +462,17 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 /**
- * 在线更新：关于页手动点「检查更新」→ 拉版本 json → 对比 versionCode → 弹窗确认 →
- * 后台下载 APK 到私有 cache → FileProvider 调系统安装器。任何异常只提示不崩。
- * 版本 json 字段：versionCode(int) / versionName(String) / note(String) / apkUrl(String)
+ * 在线更新：关于页手动点「检查更新」→ 内置版本号与本机对比 → 弹窗确认 →
+ * 后台下载 APK 到私有 cache → FileProvider 调系统安装器。主链接失败自动切备用链接。
+ * 版本信息与两条链路在编译期由脚本写入，任何异常只提示不崩。
  */
 public class TkUpdater {
 
-    // 版本信息地址：编译期由脚本写入；留空则不联网，按钮提示未配置。
-    private static final String UPDATE_URL = "%UPDATE_JSON_URL%";
+    private static final int NEW_CODE = %UPDATE_VERSION_CODE%;
+    private static final String NEW_NAME = "%UPDATE_VERSION_NAME%";
+    private static final String NEW_NOTE = "%UPDATE_NOTE%";
+    private static final String URL_MAIN = "%UPDATE_APK_URL%";
+    private static final String URL_BACKUP = "%UPDATE_BACKUP_URL%";
 
     private static final OkHttpClient CLIENT = new OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
@@ -423,71 +486,15 @@ public class TkUpdater {
     public static void check(final Context ctx) {
         if (ctx == null) return;
         final Context app = ctx.getApplicationContext();
-        if (TextUtils.isEmpty(UPDATE_URL) || UPDATE_URL.contains("%UPDATE_JSON_URL%")) {
+        if (TextUtils.isEmpty(URL_MAIN)) {
             Toast.makeText(app, "更新地址未配置", Toast.LENGTH_SHORT).show();
             return;
         }
-        final AlertDialog[] loading = new AlertDialog[1];
-        UI.post(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    loading[0] = new AlertDialog.Builder(app)
-                            .setTitle("检查更新")
-                            .setMessage("正在检查新版本…")
-                            .setCancelable(false)
-                            .show();
-                } catch (Throwable ignored) {
-                }
-            }
-        });
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                String err = null;
-                int newCode = 0;
-                String newName = "";
-                String note = "";
-                String apkUrl = "";
-                try {
-                    Request req = new Request.Builder().url(UPDATE_URL.trim()).get().build();
-                    Response resp = CLIENT.newCall(req).execute();
-                    if (resp == null || !resp.isSuccessful() || resp.body() == null) {
-                        err = "检查失败：网络异常";
-                    } else {
-                        String body = resp.body().string();
-                        resp.close();
-                        JSONObject jo = new JSONObject(body);
-                        newCode = jo.optInt("versionCode", 0);
-                        newName = jo.optString("versionName", "");
-                        note = jo.optString("note", "");
-                        apkUrl = jo.optString("apkUrl", "");
-                    }
-                } catch (Throwable t) {
-                    err = "检查失败：" + (t.getMessage() == null ? "网络异常" : t.getMessage());
-                }
-                final String fErr = err;
-                final int fCode = newCode;
-                final String fName = newName;
-                final String fNote = note;
-                final String fUrl = apkUrl;
-                UI.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        dismiss(loading[0]);
-                        if (fErr != null) {
-                            Toast.makeText(app, fErr, Toast.LENGTH_LONG).show();
-                            return;
-                        }
-                        if (fCode <= currentCode(app) || TextUtils.isEmpty(fUrl)) {
-                            Toast.makeText(app, "已是最新版本", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        showUpdateConfirm(app, fName, fNote, fUrl);
-                    }
-                });
-            }
-        }, "tk-update-check").start();
+        if (NEW_CODE <= currentCode(app)) {
+            Toast.makeText(app, "已是最新版本", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        showUpdateConfirm(app, NEW_NAME, NEW_NOTE, URL_MAIN, URL_BACKUP);
     }
 
     private static int currentCode(Context c) {
@@ -499,7 +506,7 @@ public class TkUpdater {
         }
     }
 
-    private static void showUpdateConfirm(final Context app, String name, String note, final String url) {
+    private static void showUpdateConfirm(final Context app, String name, String note, final String url, final String backupUrl) {
         String msg = TextUtils.isEmpty(note) ? ("新版本 " + name) : ("版本 " + name + "\n\n" + note);
         new AlertDialog.Builder(app)
                 .setTitle("发现新版本")
@@ -507,14 +514,19 @@ public class TkUpdater {
                 .setPositiveButton("立即更新", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int w) {
-                        startDownload(app, url);
+                        startDownload(app, url, backupUrl);
                     }
                 })
                 .setNegativeButton("取消", null)
                 .show();
     }
 
-    private static void startDownload(final Context app, String url) {
+    private static void startDownload(final Context app, String url, String backupUrl) {
+        // 重入拦截：已有更新在下载时，重复点击不再起第二个线程写同一个包
+        if (dlThread != null && dlThread.isAlive()) {
+            Toast.makeText(app, "已有更新正在下载，请稍候", Toast.LENGTH_SHORT).show();
+            return;
+        }
         // Android 8+：先确认是否有「安装未知应用」权限，没有就跳设置页引导。
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !app.getPackageManager().canRequestPackageInstalls()) {
             try {
@@ -563,40 +575,67 @@ public class TkUpdater {
             @Override
             public void run() {
                 File out = new File(app.getCacheDir(), "tk_update.apk");
-                InputStream in = null;
-                FileOutputStream fos = null;
-                try {
-                    Request req = new Request.Builder().url(url).get().build();
-                    Response resp = CLIENT.newCall(req).execute();
-                    if (resp == null || !resp.isSuccessful() || resp.body() == null) {
-                        throw new Exception("下载失败：网络异常");
-                    }
-                    final long total = resp.body().contentLength();
-                    in = resp.body().byteStream();
-                    fos = new FileOutputStream(out);
-                    byte[] buf = new byte[8192];
-                    long done = 0;
-                    int n;
-                    while ((n = in.read(buf)) != -1) {
-                        if (Thread.interrupted()) throw new Exception("已取消");
-                        fos.write(buf, 0, n);
-                        done += n;
-                        if (total > 0) {
-                            final int pct = (int) (done * 100 / total);
-                            UI.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    if (pg[0] != null) {
-                                        bar.setProgress(pct);
-                                        tip.setText("下载中 " + pct + "%");
+                java.util.List<String> urls = new java.util.ArrayList<String>();
+                if (!TextUtils.isEmpty(url)) urls.add(url);
+                if (!TextUtils.isEmpty(backupUrl)) urls.add(backupUrl);
+                String lastErr = null;
+                boolean ok = false;
+                for (int slot = 0; slot < urls.size(); slot++) {
+                    String u = urls.get(slot);
+                    InputStream in = null;
+                    FileOutputStream fos = null;
+                    Response resp = null;
+                    try {
+                        if (out.exists()) out.delete();
+                        Request req = new Request.Builder().url(u).get().build();
+                        resp = CLIENT.newCall(req).execute();
+                        if (resp == null || !resp.isSuccessful() || resp.body() == null) {
+                            throw new Exception("网络异常");
+                        }
+                        final long total = resp.body().contentLength();
+                        in = resp.body().byteStream();
+                        fos = new FileOutputStream(out);
+                        byte[] buf = new byte[8192];
+                        long done = 0;
+                        int n;
+                        final int fSlot = slot;
+                        while ((n = in.read(buf)) != -1) {
+                            if (Thread.interrupted()) throw new Exception("已取消");
+                            fos.write(buf, 0, n);
+                            done += n;
+                            if (total > 0) {
+                                final int pct = (int) (done * 100 / total);
+                                UI.post(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        if (pg[0] != null) {
+                                            bar.setProgress(pct);
+                                            tip.setText((fSlot == 0 ? "下载中 " : "备用下载中 ") + pct + "%");
+                                        }
                                     }
-                                }
-                            });
+                                });
+                            }
+                        }
+                        fos.flush();
+                        if (!out.exists() || out.length() < 1024) throw new Exception("安装包不完整");
+                        ok = true;
+                        break;
+                    } catch (final Throwable t) {
+                        lastErr = t.getMessage() == null ? "网络异常" : t.getMessage();
+                        try { if (out.exists()) out.delete(); } catch (Throwable ignored) {
+                        }
+                        // 用户主动取消不再切备用链路
+                        if ("已取消".equals(lastErr)) break;
+                    } finally {
+                        try { if (fos != null) fos.close(); } catch (Throwable ignored) {
+                        }
+                        try { if (in != null) in.close(); } catch (Throwable ignored) {
+                        }
+                        try { if (resp != null) resp.close(); } catch (Throwable ignored) {
                         }
                     }
-                    fos.flush();
-                    resp.close();
-                    if (!out.exists() || out.length() < 1024) throw new Exception("安装包不完整");
+                }
+                if (ok) {
                     UI.post(new Runnable() {
                         @Override
                         public void run() {
@@ -604,18 +643,15 @@ public class TkUpdater {
                             install(app, out);
                         }
                     });
-                } catch (final Throwable t) {
+                } else {
+                    final String fErr = lastErr;
                     UI.post(new Runnable() {
                         @Override
                         public void run() {
                             dismiss(pg[0]);
-                            String m = t.getMessage();
-                            Toast.makeText(app, TextUtils.isEmpty(m) ? "下载失败" : ("下载失败：" + m), Toast.LENGTH_LONG).show();
+                            Toast.makeText(app, TextUtils.isEmpty(fErr) ? "下载失败" : ("下载失败：" + fErr), Toast.LENGTH_LONG).show();
                         }
                     });
-                } finally {
-                    try { if (fos != null) fos.close(); } catch (Throwable ignored) {}
-                    try { if (in != null) in.close(); } catch (Throwable ignored) {}
                 }
             }
         }, "tk-update-dl");
@@ -681,6 +717,8 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
+import com.orhanobut.hawk.Hawk;
+
 /**
  * 极简下载：m3u8 把分片按顺序拼成单个 ts（fMP4 则拼成 mp4），mp4 直链交给系统下载器。
  * 全部在后台线程，任何异常只提示不崩；退出 App 即停止（没有前台服务）。
@@ -695,6 +733,29 @@ public class TkDownloader {
     private static int failCount = 0;
     private static final String CHANNEL = "tk_download";
     private static final int NOTI_ID = 9527;
+
+    // 下载位置档位：0=影片/Movies，1=下载/Download；子目录统一 tvbox。设置页切换后调 refreshBucket()。
+    private static volatile int dirBucket = 0;
+
+    /** 从配置重读下载档位（主线程调用；worker 只读静态字段，不在子线程碰 Hawk）。 */
+    public static void refreshBucket() {
+        try {
+            int v = Hawk.get(HawkConfig.DOWNLOAD_DIR, 0);
+            dirBucket = (v == 1) ? 1 : 0;
+        } catch (Throwable e) {
+            dirBucket = 0;
+        }
+    }
+
+    /** 当前档位对应的公共目录名（Environment.DIRECTORY_*）。 */
+    private static String bucketEnv() {
+        return dirBucket == 1 ? Environment.DIRECTORY_DOWNLOADS : Environment.DIRECTORY_MOVIES;
+    }
+
+    /** 提示/通知里展示的相对路径。 */
+    private static String relPath() {
+        return dirBucket == 1 ? "Download/tvbox" : "Movies/tvbox";
+    }
 
     private static final OkHttpClient CLIENT = new OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
@@ -738,6 +799,7 @@ public class TkDownloader {
         try {
             if (ctx == null) return;
             final Context app = ctx.getApplicationContext();
+            refreshBucket();
             String url = urlIn == null ? "" : urlIn.trim();
             if (url.isEmpty()) url = lastUrl;
             if (url.isEmpty()) {
@@ -866,7 +928,7 @@ public class TkDownloader {
 
     private static File outDir() {
         try {
-            File base = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES);
+            File base = Environment.getExternalStoragePublicDirectory(bucketEnv());
             File d = new File(base, "tvbox");
             if (!d.exists() && !d.mkdirs() && !d.exists()) return null;
             return d;
@@ -893,7 +955,7 @@ public class TkDownloader {
         DownloadManager dm = (DownloadManager) ctx.getSystemService(Context.DOWNLOAD_SERVICE);
         if (dm == null) throw new RuntimeException("系统下载服务不可用");
         DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-        req.setDestinationInExternalPublicDir(Environment.DIRECTORY_MOVIES, "tvbox/" + name + ".mp4");
+        req.setDestinationInExternalPublicDir(bucketEnv(), "tvbox/" + name + ".mp4");
         req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
         req.setTitle(name);
         req.allowScanningByMediaScanner();
@@ -902,7 +964,7 @@ public class TkDownloader {
         } catch (Throwable ignored) {
         }
         dm.enqueue(req);
-        done(ctx, name, true, "已交给系统下载器：Movies/tvbox/" + name + ".mp4");
+        done(ctx, name, true, relPath() + "/" + name + ".mp4");
     }
 
     // ---------------------------------------------------------------- m3u8
@@ -1216,7 +1278,7 @@ public class TkDownloader {
                 NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)
                         .setSmallIcon(ok ? android.R.drawable.stat_sys_download_done : android.R.drawable.stat_notify_error)
                         .setContentTitle((ok ? "下载完成 " : "下载失败 ") + name)
-                        .setContentText(extra == null ? "Movies/tvbox" : extra)
+                        .setContentText(extra == null ? relPath() : extra)
                         .setAutoCancel(true);
                 nm.notify(NOTI_ID, b.build());
             }
@@ -1324,7 +1386,21 @@ def fail(msg, where=''):
     raise SystemExit(2)
 
 
+_BACKED = set()      # 本次运行内已备份过的文件，避免重复覆盖原始备份
+
+
 def write_text(path, text):
+    # 首次覆盖已有文件前，把原件备份到源码树外（.tk-backup），出问题可回滚；全新生成的文件不备份。
+    try:
+        if os.path.isfile(path) and path not in _BACKED:
+            rel = os.path.relpath(path, SRC)
+            bdir = os.path.join(os.path.dirname(SRC), '.tk-backup')
+            bpath = os.path.join(bdir, rel)
+            os.makedirs(os.path.dirname(bpath), exist_ok=True)
+            shutil.copy2(path, bpath)
+            _BACKED.add(path)
+    except Exception:
+        pass
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
 
@@ -1856,7 +1932,6 @@ BUILTIN_PAGE_SEL = ["iframe[src*='ads']", "iframe[src*='pop']", "script[src*='cn
 
 BUILTIN_STREAM_RE = [r'#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*adjump', r'#EXT-X-DISCONTINUITY[^#]*#EXTINF[^#]*p1ayer', r'#EXTINF:\s*([0-4]\.\d+|5\.0),.*?(\/ad\/|_ad_|preroll|midroll|postroll)']
 
-BUILTIN_HEADER_HOSTS = ['ae01.alicdn.com', 'tips.gamevvip.com']
 
 # 播放页浮层广告文案（娱乐城/博彩/体彩/真人视讯这类，正常影视站不会这么写）
 BUILTIN_PAGE_TEXT = ["娱乐城", "博彩", "时时彩", "六合彩", "百家乐", "真人荷官", "体育投注", "滚球",
@@ -1924,14 +1999,19 @@ public class AdRuleUpdater {
                         if (new Gson().fromJson(txt, JsonObject.class) == null) return;
                         File dst = cacheFile();
                         File tmp = new File(dst.getAbsolutePath() + ".tmp");
-                        FileOutputStream fos = new FileOutputStream(tmp);
-                        fos.write(txt.getBytes("UTF-8"));
-                        fos.flush();
-                        fos.close();
-                        if (dst.exists()) dst.delete();
-                        tmp.renameTo(dst);
-                        lastApply = "";
-                        apply(txt);
+                        FileOutputStream fos = null;
+                        try {
+                            fos = new FileOutputStream(tmp);
+                            fos.write(txt.getBytes("UTF-8"));
+                            fos.flush();
+                            if (dst.exists()) dst.delete();
+                            tmp.renameTo(dst);
+                            lastApply = "";
+                            apply(txt);
+                        } finally {
+                            try { if (fos != null) fos.close(); } catch (Throwable ignored) {
+                            }
+                        }
                     } catch (Throwable ignored) {
                     }
                 }
@@ -2235,8 +2315,6 @@ def apply_java():
     og = jp('app/src/main/java/com/github/tvbox/osc/util/OkGoHelper.java')
     if os.path.isfile(og):
         h = read_text(og)
-        old_dns = ('    private static final String dnsConfigJson = "["\n'
-                   + '            + "{\\\"name\\\": \\\"腾讯\\\", \\\"url\\\": \\\"https://doh.pub/dns-query\\\"}, "\n')
         i0 = h.find('    private static final String dnsConfigJson = ')
         i1 = h.find(';', h.find('";', i0)) + 1
         if i0 == -1 or i1 <= i0:
@@ -2263,7 +2341,7 @@ def apply_java():
             h = h.replace(old_lk, new_lk, 1)
         write_text(og, h)
 
-    for rel, cnt in (('ui/fragment/ModelSettingFragment.java', 2), ('ui/fragment/PlayFragment.java', 1)):
+    for rel, _ in (('ui/fragment/ModelSettingFragment.java', 2), ('ui/fragment/PlayFragment.java', 1)):
         fp = os.path.join(SRC, 'app/src/main/java/com/github/tvbox/osc', rel)
         if not os.path.isfile(fp):
             fail('缺失文件 ' + rel)
@@ -2277,10 +2355,7 @@ def apply_java():
     ac = jp('app/src/main/java/com/github/tvbox/osc/api/ApiConfig.java')
     h = read_text(ac)
 
-    # (1) 默认 ads 字面量保持上游原样（不再裁剪）
-    # 订阅 ads 不再合并（统计类噪声大，只用公网视频广告规则）
-    if not OPT_MERGE_SOURCE_ADS:
-        h = h.replace('        if(infoJson.has("ads")){', '        if(false && infoJson.has("ads")){', 1)
+    # (1) ads 名单：完全保持上游原样（订阅 ads 照常合并，不做裁剪）
 
 
     # (3) 订阅 doh（全是境外节点、且会把选择重置成"关闭"）→ 内置列表优先，不改动用户所选
@@ -2553,8 +2628,6 @@ public class AdBlocker {
     else:
         fail('锚点丢失：投屏按钮的系统版本判定')
 
-    head = ('    public void updateDanmuSearchUiBtn() {' + '\n'
-            + '        if (mDanmuSearchUiBtn == null) return;')
     # 播放器/解码切换：replay 后控件标签可能被刷回旧值 → 延迟补刷一次
     for o, n in (
         ('listener.setAllowSwitchPlayer(false);',
@@ -2698,6 +2771,17 @@ def apply_download():
             fail('WAKE_LOCK 权限没写进 manifest')
         write_text(mf, m)
 
+    # 下载位置档位常量（0=影片 1=下载）；已存在则不重复加
+    hc = jp('app/src/main/java/com/github/tvbox/osc/util/HawkConfig.java')
+    hct = read_text(hc)
+    if 'DOWNLOAD_DIR' not in hct:
+        anchor = '    public static boolean hotVodDelete;'
+        if anchor not in hct:
+            fail('HawkConfig 锚点丢失：hotVodDelete', 'apply_download')
+        hct = hct.replace(anchor,
+                          '    public static final String DOWNLOAD_DIR = "download_dir";' + L + anchor, 1)
+        write_text(hc, hct)
+
     write_text(jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloader.java'), TK_DL_JAVA)
 
     pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
@@ -2760,13 +2844,153 @@ def apply_download():
     for key in ('tkHost',):
         if key not in vcx:
             fail('VodController 缺 ' + key)
-    log('下载：点按钮弹选集框（可多选）→ 串行排队；m3u8 拼 ts / mp4 走系统下载器，存 Movies/tvbox，退出即停')
+    log('下载：点按钮弹选集框（可多选）→ 串行排队；m3u8 拼 ts / mp4 走系统下载器，目录在设置页可选（影片/下载），退出即停')
+
+
+def apply_download_dir():
+    """设置页加「下载位置」一行：预设目录切换（影片/tvbox 默认、下载/tvbox）。依附 OPT_DOWNLOAD。"""
+    L = chr(10)
+    ET.register_namespace('android', NS)
+
+    # ---- ① 布局：在「关于」所在行前面插一整行，内含一个条目 ----
+    xml = jp('app/src/main/res/layout/fragment_model.xml')
+    tree = ET.parse(xml)
+    root = tree.getroot()
+    if find_id(root, 'llDownloadDir') is None:
+        about = find_id(root, 'llAbout')
+        if about is None:
+            fail('设置页布局锚点丢失：llAbout', 'apply_download_dir')
+        pars = parents(root)
+        about_row = pars[about]          # 数据备份/关于 那个水平行
+        root_v = pars[about_row]         # 外层垂直容器
+
+        item = ET.Element('LinearLayout')
+        item.set(A + 'id', '@+id/llDownloadDir')
+        item.set(A + 'layout_width', '@dimen/vs_0')
+        item.set(A + 'layout_height', 'match_parent')
+        item.set(A + 'layout_weight', '1')
+        item.set(A + 'background', '@drawable/shape_setting_model_focus')
+        item.set(A + 'focusable', 'true')
+        item.set(A + 'gravity', 'center_vertical')
+        item.set(A + 'orientation', 'horizontal')
+        item.set(A + 'paddingLeft', '@dimen/vs_20')
+        item.set(A + 'paddingRight', '@dimen/vs_20')
+
+        title = ET.SubElement(item, 'TextView')
+        title.set(A + 'layout_width', 'wrap_content')
+        title.set(A + 'layout_height', 'wrap_content')
+        title.set(A + 'text', '下载位置')
+        title.set(A + 'textColor', '@android:color/white')
+        title.set(A + 'textSize', '@dimen/ts_24')
+
+        space = ET.SubElement(item, 'Space')
+        space.set(A + 'layout_width', '0dp')
+        space.set(A + 'layout_height', 'wrap_content')
+        space.set(A + 'layout_weight', '1')
+
+        val = ET.SubElement(item, 'TextView')
+        val.set(A + 'id', '@+id/tvDownloadDir')
+        val.set(A + 'layout_width', 'wrap_content')
+        val.set(A + 'layout_height', 'wrap_content')
+        val.set(A + 'textColor', '@android:color/white')
+        val.set(A + 'textSize', '@dimen/ts_24')
+
+        arrow = ET.SubElement(item, 'TextView')
+        arrow.set(A + 'layout_width', 'wrap_content')
+        arrow.set(A + 'layout_height', 'wrap_content')
+        arrow.set(A + 'layout_marginStart', '@dimen/vs_10')
+        arrow.set(A + 'layout_marginLeft', '@dimen/vs_10')
+        arrow.set(A + 'text', '>')
+        arrow.set(A + 'textColor', '@android:color/white')
+        arrow.set(A + 'textSize', '@dimen/ts_30')
+
+        row = ET.Element('LinearLayout')
+        row.set(A + 'layout_width', '@dimen/vs_0')
+        row.set(A + 'layout_height', '@dimen/vs_60')
+        row.set(A + 'layout_weight', '1')
+        row.set(A + 'layout_marginStart', '@dimen/vs_5')
+        row.set(A + 'layout_marginLeft', '@dimen/vs_5')
+        row.set(A + 'layout_marginBottom', '@dimen/vs_10')
+        row.set(A + 'focusable', 'false')
+        row.set(A + 'orientation', 'horizontal')
+        row.append(item)
+
+        idx = list(root_v).index(about_row)
+        root_v.insert(idx, row)
+        tree.write(xml, encoding='utf-8', xml_declaration=True)
+        log('设置页新增「下载位置」一行（影片 / 下载 预设切换）')
+
+    # ---- ② 绑定：字段、初始化文字、点击弹选择框 ----
+    mf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/ModelSettingFragment.java')
+    t = read_text(mf)
+
+    if 'tvDownloadDir' not in t:
+        a = '    private TextView tvDns;'
+        if a not in t:
+            fail('设置页 Fragment 锚点丢失：tvDns 字段', 'apply_download_dir')
+        t = t.replace(a, a + L + '    private TextView tvDownloadDir;', 1)
+
+        a = '        tvDns = findViewById(R.id.tvDns);'
+        if a not in t:
+            fail('设置页 Fragment 锚点丢失：tvDns findViewById', 'apply_download_dir')
+        t = t.replace(a, a + L
+                       + '        tvDownloadDir = findViewById(R.id.tvDownloadDir);' + L
+                       + '        tvDownloadDir.setText((Hawk.get(HawkConfig.DOWNLOAD_DIR, 0) == 1) ? "下载 / tvbox" : "影片 / tvbox");', 1)
+
+        block = (
+            '        findViewById(R.id.llDownloadDir).setOnClickListener(new View.OnClickListener() {' + L +
+            '            @Override' + L +
+            '            public void onClick(View v) {' + L +
+            '                FastClickCheckUtil.check(v);' + L +
+            '                int dir = Hawk.get(HawkConfig.DOWNLOAD_DIR, 0);' + L +
+            '                final String[] dirs = new String[]{"影片 / tvbox", "下载 / tvbox"};' + L +
+            '                SelectDialog<String> dialog = new SelectDialog<>(mActivity);' + L +
+            '                dialog.setTip("请选择下载位置");' + L +
+            '                dialog.setAdapter(new SelectDialogAdapter.SelectDialogInterface<String>() {' + L +
+            '                    @Override' + L +
+            '                    public void click(String value, int pos) {' + L +
+            '                        tvDownloadDir.setText(dirs[pos]);' + L +
+            '                        Hawk.put(HawkConfig.DOWNLOAD_DIR, pos);' + L +
+            '                        com.github.tvbox.osc.util.TkDownloader.refreshBucket();' + L +
+            '                    }' + L +
+            '                    @Override' + L +
+            '                    public String getDisplay(String val) {' + L +
+            '                        return val;' + L +
+            '                    }' + L +
+            '                }, new DiffUtil.ItemCallback<String>() {' + L +
+            '                    @Override' + L +
+            '                    public boolean areItemsTheSame(@NonNull @NotNull String oldItem, @NonNull @NotNull String newItem) {' + L +
+            '                        return oldItem.equals(newItem);' + L +
+            '                    }' + L +
+            '                    @Override' + L +
+            '                    public boolean areContentsTheSame(@NonNull @NotNull String oldItem, @NonNull @NotNull String newItem) {' + L +
+            '                        return oldItem.equals(newItem);' + L +
+            '                    }' + L +
+            '                }, java.util.Arrays.asList(dirs), dir);' + L +
+            '                dialog.show();' + L +
+            '            }' + L +
+            '        });' + L)
+
+        a = '        findViewById(R.id.llApi).setOnClickListener(new View.OnClickListener() {'
+        if a not in t:
+            fail('设置页 Fragment 锚点丢失：llApi 点击块', 'apply_download_dir')
+        t = t.replace(a, block + a, 1)
+        write_text(mf, t)
+        log('下载位置：设置项已绑定（切换后即时生效，新任务落到所选目录）')
+
+    # ---- ③ 自检关键字 ----
+    hc = read_text(jp('app/src/main/java/com/github/tvbox/osc/util/HawkConfig.java'))
+    if 'DOWNLOAD_DIR' not in hc:
+        fail('HawkConfig 缺 DOWNLOAD_DIR 常量', 'apply_download_dir')
+    dl = read_text(jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloader.java'))
+    for kw in ('refreshBucket()', 'bucketEnv()', 'relPath()', 'DIRECTORY_DOWNLOADS'):
+        if kw not in dl:
+            fail('TkDownloader 缺下载位置逻辑：' + kw, 'apply_download_dir')
 
 
 def apply_search_boost():
     """搜索结果偏少：源清单不自动增补、每批只 6 个源、单源 15s 超时、searchable=0 的源被排除、带书名号就搜不到。"""
     L = chr(10)
-    Q = '"'
 
     # ① 源池：只让真正支持搜索的源排队。searchable=0 的源搜不出结果，
     #    却会占满每批的并发名额、各自拖到 18 秒超时 —— 表现就是"全都搜不到东西"。
@@ -3030,388 +3254,6 @@ def apply_btn_whitelist():
     log('底栏白名单：只保留 %d 个我方按钮，运行时塞进来的（Zx推送等）当场删除' % len(ok))
 
 
-def apply_btn_guard():
-    """底栏任何层级被塞入非法节点 → 当场移除（层级监听，赶在绘制前），彻底杜绝 Zx推送 之类闪现。"""
-    L = chr(10)
-    ids = ['bottom_container', 'curr_time', 'seekBar', 'total_time', 'play_btn_group', 'play_label',
-           'play_pre', 'play_next', 'play_retry', 'play_refresh', 'play_scale', 'play_speed', 'play_player',
-           'play_ijk', 'play_time_start_end_text', 'play_time_start',
-           'play_time_end', 'play_time_reset', 'play_cast', 'play_download', 'zimu_select',
-           'audio_track_select', 'video_track_select', 'danmu_setting', 'danmu_search_ui',
-           'landscape_portrait', 'screen_display', 'parse_root', 'mGridParseView']
-    arr = ', '.join('"%s"' % k for k in ids)
-    body = []
-    A_ = body.append
-    A_('    private static final String[] TK_BOTTOM_OK = {%s};' % arr)
-    A_('')
-    A_('    private boolean tkBottomAllowed(android.view.View v) {')
-    A_('        try {')
-    A_('            if (v.getId() != android.view.View.NO_ID) {')
-    A_('                String n = getResources().getResourceEntryName(v.getId());')
-    A_('                for (String w : TK_BOTTOM_OK) { if (w.equals(n)) return true; }')
-    A_('                return false;')
-    A_('            }')
-    A_('            if (v instanceof android.view.ViewGroup) {')
-    A_('                android.view.ViewGroup vg = (android.view.ViewGroup) v;')
-    A_('                for (int i = 0; i < vg.getChildCount(); i++) {')
-    A_('                    if (tkBottomAllowed(vg.getChildAt(i))) return true;')
-    A_('                }')
-    A_('            }')
-    A_('        } catch (Throwable ignored) {')
-    A_('        }')
-    A_('        return false;')
-    A_('    }')
-    A_('')
-    A_('    // 底栏层级监听：任何被塞进来的非法节点，在添加瞬间就移除（不等到下一帧，所以看不到闪）')
-    A_('    private void tkWatchBottom() {')
-    A_('        try {')
-    A_('            android.view.ViewGroup root = findViewById(R.id.bottom_container);')
-    A_('            if (root == null) return;')
-    A_('            tkInstallWatch(root);')
-    A_('            tkPurgeButtons();')
-    A_('            if (myHandle != null) {')
-    A_('                myHandle.postDelayed(new Runnable() {')
-    A_('                    @Override public void run() { tkPurgeButtons(); }')
-    A_('                }, 300);')
-    A_('            }')
-    A_('        } catch (Throwable ignored) {')
-    A_('        }')
-    A_('    }')
-    A_('')
-    A_('    private boolean tkIsParse(android.view.View v) {')
-    A_('        try { return v.getId() == R.id.parse_root; } catch (Throwable t) { return false; }')
-    A_('    }')
-    A_('')
-    A_('    private void tkInstallWatch(android.view.ViewGroup g) {')
-    A_('        if (g == null || tkIsParse(g)) return;')
-    A_('        g.setOnHierarchyChangeListener(new android.view.ViewGroup.OnHierarchyChangeListener() {')
-    A_('            @Override public void onChildViewAdded(android.view.View parent, final android.view.View child) {')
-    A_('                if (tkBottomAllowed(child)) {')
-    A_('                    if (child instanceof android.view.ViewGroup && !tkIsParse(child)) tkInstallWatch((android.view.ViewGroup) child);')
-    A_('                    return;')
-    A_('                }')
-    A_('                final android.view.ViewGroup pg = (android.view.ViewGroup) parent;')
-    A_('                try { pg.removeView(child); } catch (Throwable ignored) { }')
-    A_('                try {')
-    A_('                    child.post(new Runnable() {')
-    A_('                        @Override public void run() {')
-    A_('                            try { pg.removeView(child); } catch (Throwable ignored) { }')
-    A_('                        }')
-    A_('                    });')
-    A_('                } catch (Throwable ignored) { }')
-    A_('            }')
-    A_('            @Override public void onChildViewRemoved(android.view.View parent, android.view.View child) { }')
-    A_('        });')
-    A_('        for (int i = 0; i < g.getChildCount(); i++) {')
-    A_('            android.view.View c = g.getChildAt(i);')
-    A_('            if (c instanceof android.view.ViewGroup && !tkIsParse(c)) tkInstallWatch((android.view.ViewGroup) c);')
-    A_('        }')
-    A_('    }')
-    A_('')
-    A_('    // 整棵底栏扫一遍：id 不在白名单 / 文字是搜弹幕·视轨·推送·Zx 的，一律删')
-    A_('    private void tkPurgeButtons() {')
-    A_('        try {')
-    A_('            android.view.ViewGroup root = findViewById(R.id.bottom_container);')
-    A_('            if (root == null) return;')
-    A_('            tkPurgeDeep(root);')
-    A_('        } catch (Throwable ignored) { }')
-    A_('    }')
-    A_('')
-    A_('    private void tkPurgeDeep(android.view.ViewGroup g) {')
-    A_('        if (g == null || tkIsParse(g)) return;')
-    A_('        for (int i = g.getChildCount() - 1; i >= 0; i--) {')
-    A_('            android.view.View c = g.getChildAt(i);')
-    A_('            boolean drop = false;')
-    A_('            try {')
-    A_('                // 只按 id 白名单判断：布局里本来就有的一律保留（含已隐藏的视轨/搜弹幕），')
-    A_('                // 外来塞进来的（无论带不带 id、文字是什么）一律删除')
-    A_('                drop = !tkBottomAllowed(c);')
-    A_('            } catch (Throwable ignored) { }')
-    A_('            if (drop) {')
-    A_('                try { g.removeView(c); } catch (Throwable ignored) { }')
-    A_('                continue;')
-    A_('            }')
-    A_('            if (c instanceof android.view.ViewGroup && !tkIsParse(c)) tkPurgeDeep((android.view.ViewGroup) c);')
-    A_('        }')
-    A_('    }')
-    method = L.join(body)
-
-    vp = jp(VOD)
-    vc = read_text(vp)
-
-    # 清掉上一版的白名单常量与方法，换成这一套
-    import re as _re
-    vc = _re.sub(r'    private static final String\[\] TK_BTN_OK = \{[^}]*\};\n\n', '', vc, count=1)
-    a = '    private int tkUiKey = 0;'
-    if a not in vc:
-        fail('守卫锚点丢失：tkUiKey')
-    # 删旧 tkPurgeButtons
-    k = vc.find('    private void tkPurgeButtons() {')
-    if k > 0:
-        j = vc.index('{', k)
-        dep = 0
-        e = j
-        while e < len(vc):
-            if vc[e] == '{':
-                dep += 1
-            elif vc[e] == '}':
-                dep -= 1
-                if dep == 0:
-                    break
-            e += 1
-        vc = vc[:k] + vc[e + 2:]
-    vc = vc.replace(a, a + L + method, 1)
-
-    # initView 里挂上监听
-    anchor = '        mBottomRoot = findViewById(R.id.bottom_container);'
-    if anchor not in vc:
-        fail('initView 锚点丢失：mBottomRoot')
-    if 'tkWatchBottom();' not in vc:
-        vc = vc.replace(anchor, anchor + L + '        tkWatchBottom();', 1)
-
-    write_text(vp, vc)
-    vcx = read_text(vp)
-    for must in ('TK_BOTTOM_OK', 'tkWatchBottom();', 'tkInstallWatch', 'tkPurgeDeep'):
-        if must not in vcx:
-            fail('守卫没写入：' + must)
-    if 'TK_BTN_OK' in vcx:
-        fail('旧白名单没清掉')
-    log('底栏守卫：层级监听已挂上（任何非法节点在添加瞬间被移除），并在 initView 先扫一遍')
-
-
-def apply_pause_keep():
-    """暂停状态不再被闲置计时器打掉面板；唤出底栏时先清掉待执行的隐藏消息，外层同步可见。
-    只碰显隐时序，不碰播放内核、不动任何按钮。"""
-    L = chr(10)
-    vp = jp(VOD)
-    vc = read_text(vp)
-    if 'tkPauseKeep' in vc:
-        log('  = 暂停保活已存在，跳过')
-        return
-
-    old1 = ('        myRunnable = new Runnable() {' + L +
-            '            @Override' + L +
-            '            public void run() {' + L +
-            '                hideBottom();' + L +
-            '            }' + L +
-            '        };')
-    new1 = ('        // tkPauseKeep：暂停时闲置计时器不收起底栏' + L +
-            '        myRunnable = new Runnable() {' + L +
-            '            @Override' + L +
-            '            public void run() {' + L +
-            '                if (videoPlayState == VideoView.STATE_PAUSED) return;' + L +
-            '                hideBottom();' + L +
-            '            }' + L +
-            '        };')
-    if vc.count(old1) != 1:
-        fail('暂停保活锚点丢失：myRunnable 闲置隐藏')
-    vc = vc.replace(old1, new1, 1)
-
-    # 1002 的暂停面板保持上游原样（hidePauseRoot 无条件）
-
-    old3 = ('    void showBottom() {' + L +
-            '        mHandler.removeMessages(1003);' + L +
-            '        mHandler.sendEmptyMessage(1002);')
-    new3 = ('    void showBottom() {' + L +
-            '        mHandler.removeMessages(1003);' + L +
-            '        setVisibility(VISIBLE); // tkPauseKeep：外层一并可见，避免"点了没反应"' + L +
-            '        mBottomRoot.setVisibility(VISIBLE); // tkPauseKeep：底栏直接置可见，不等消息排队' + L +
-            '        mHandler.sendEmptyMessage(1002);')
-    if vc.count(old3) != 1:
-        fail('暂停保活锚点丢失：showBottom')
-    vc = vc.replace(old3, new3, 1)
-
-    old4 = ('    public boolean onSingleTapConfirmed(MotionEvent e) {' + L +
-            '        myHandle.removeCallbacks(myRunnable);')
-    new4 = ('    public boolean onSingleTapConfirmed(MotionEvent e) {' + L +
-            '        myHandle.removeCallbacks(myRunnable);' + L +
-            '        mHandler.removeMessages(1003); // tkPauseKeep：清掉遗留的隐藏消息')
-    if vc.count(old4) != 1:
-        fail('暂停保活锚点丢失：单击')
-    vc = vc.replace(old4, new4, 1)
-
-    bc = jp('app/src/main/java/com/github/tvbox/osc/player/controller/BaseController.java')
-    b = read_text(bc)  # 暂停面板保持上游原样，不加置顶
-
-    write_text(vp, vc)
-    write_text(bc, b)
-    log('暂停保活：暂停时闲置计时器不再把底栏/时间面板收掉')
-    log('唤出底栏：底栏直接置可见，外层同步可见（不会点了没反应）')
-
-
-def apply_ad_safety():
-    """两个真实缺陷（各自独立开关，互不牵连）：
-    1) 3.5s 超时放行是"裸"排队的：切集后旧地址的超时仍会抢到起播权，
-       把播放拉回上一集（上一集往往正是那段广告）→ 表现为广告放完又回到广告、正片不出来。
-    2) 走净化代理起播后没有任何回落：代理清单一旦不可播，只会一直黑着。
-    """
-    if not FEAT_FAST_START or not (FEAT_SEQ_GUARD or FEAT_PROXY_WATCHDOG):
-        log('广告兜底：已关闭（强起关了，不再有需要作废的超时回调）')
-        return
-    L = chr(10)
-    vp = jp(VOD)
-    vc = read_text(vp)
-    if 'tkPlaySeq' in vc:
-        log('  = 起播序号防抢已存在，跳过')
-        return
-
-    # 看门狗单独开、序号关时，补一个只在形式上存在的序号字段（恒等于 0，判断永远成立）
-    if FEAT_PROXY_WATCHDOG and not FEAT_SEQ_GUARD:
-        a = '    private boolean tkTakeOver() {'
-        if vc.count(a) != 1:
-            fail('广告兜底锚点丢失：tkTakeOver')
-        vc = vc.replace(a, '    private long tkPlaySeq = 0L;' + L + L + a, 1)
-
-    if FEAT_SEQ_GUARD:
-        # 1) 序列号：切集后旧超时作废
-        a = '    private boolean tkTakeOver() {'
-        if vc.count(a) != 1:
-            fail('广告兜底锚点丢失：tkTakeOver')
-        vc = vc.replace(a, '    private long tkPlaySeq = 0L; // 每次起播递增，旧超时自动作废' + L + L + a, 1)
-
-        b = ('        tkPlayed = false;' + L +
-             '        try {' + L +
-             '            final android.os.Handler tkHandler = new android.os.Handler(android.os.Looper.getMainLooper());')
-        b2 = ('        tkPlayed = false;' + L +
-              '        final long tkSeqNow = ++tkPlaySeq;' + L +
-              '        try {' + L +
-              '            final android.os.Handler tkHandler = new android.os.Handler(android.os.Looper.getMainLooper());')
-        if vc.count(b) != 1:
-            fail('广告兜底锚点丢失：playM3u8 超时块')
-        vc = vc.replace(b, b2, 1)
-
-        c = ('                public void run() {' + L +
-             '                    if (!tkTakeOver()) return;' + L +
-             '                    LOG.i("echo-m3u8起播超时放行: " + url);')
-        c2 = ('                public void run() {' + L +
-              '                    if (tkSeqNow != tkPlaySeq) return; // 已切到别的集，这次超时作废' + L +
-              '                    if (!tkTakeOver()) return;' + L +
-              '                    LOG.i("echo-m3u8起播超时放行: " + url);')
-        if vc.count(c) != 1:
-            fail('广告兜底锚点丢失：超时 runnable')
-        vc = vc.replace(c, c2, 1)
-        log('广告兜底：切集后旧的 3.5s 超时作废（不会再被拉回上一集的广告）')
-
-    if FEAT_PROXY_WATCHDOG:
-        # 2) 代理播放看门狗：12 秒还没进播放态就回落原地址
-        d = ('            listener.onM3u8ProxyUrl(proxyUrl, url);' + L +
-             '            listener.startPlayUrl(proxyUrl, headers);')
-        d2 = ('            listener.onM3u8ProxyUrl(proxyUrl, url);' + L +
-              '            listener.startPlayUrl(proxyUrl, headers);' + L +
-              '            tkWatchProxy(url, headers); // 净化代理不认账时回落原地址')
-        if vc.count(d) != 1:
-            fail('广告兜底锚点丢失：代理起播')
-        vc = vc.replace(d, d2, 1)
-
-        e = '    private void processM3u8Content(String url, String content, HashMap<String, String> headers) {'
-        if vc.count(e) != 1:
-            fail('广告兜底锚点丢失：processM3u8Content')
-        watch = (
-            '    // 净化代理看门狗：起播后 12 秒仍未进入播放态，说明代理清单不可播，直接回落原地址' + L +
-            '    private void tkWatchProxy(final String origUrl, final HashMap<String, String> headers) {' + L +
-            '        final long seq = tkPlaySeq;' + L +
-            '        try {' + L +
-            '            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {' + L +
-            '                @Override public void run() {' + L +
-            '                    try {' + L +
-            '                        if (seq != tkPlaySeq) return;' + L +
-            '                        if (videoPlayState == VideoView.STATE_PLAYING || videoPlayState == VideoView.STATE_PAUSED) return;' + L +
-            '                        tkPlayed = false;' + L +
-            '                        LOG.e("tk净化代理无画面，回落原地址");' + L +
-            '                        listener.startPlayUrl(origUrl, headers);' + L +
-            '                    } catch (Throwable ignored) {}' + L +
-            '                }' + L +
-            '            }, 12000);' + L +
-            '        } catch (Throwable ignored) {}' + L +
-            '    }' + L + L)
-        vc = vc.replace(e, watch + e, 1)
-        log('广告兜底：净化代理 12 秒没画面自动回落原地址（不会黑在那儿不切）')
-
-    write_text(vp, vc)
-def apply_ad_replay():
-    """这个源的实际结构：先给一条"广告 m3u8"（几十秒、自带 ENDLIST），播完才该重新解析出正片。
-    上游在播完时一律走 playNext —— 而网页源通常只有一集，于是直接弹"已经是最后一集了"，
-    正片就永远出不来。改成：整段时长 <= 120 秒的播完，重新解析当前集（最多两次），
-    还不行才走原来的下一集逻辑。"""
-    if not FEAT_AD_REPLAY:
-        log('广告段播完重解析：已关闭，播完仍走上游"下一集"逻辑')
-        return
-    L = chr(10)
-    vp = jp(VOD)
-    fp = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
-    vc = read_text(vp)
-    pf = read_text(fp)
-    if 'tkReplayShort' in vc and 'tkReplayShort' in pf:
-        log('  = 广告段播完重解析已存在，跳过')
-        return
-
-    # 1) 接口加方法
-    a = ('    public interface VodControlListener {' + L +
-         '        void playNext(boolean rmProgress);')
-    a2 = ('    public interface VodControlListener {' + L +
-          '        void playNext(boolean rmProgress);' + L +
-          '        void tkReplayShort();')
-    if vc.count(a) != 1:
-        fail('广告重解析锚点丢失：VodControlListener')
-    vc = vc.replace(a, a2, 1)
-
-    # 2) 播完分支：短时长先重解析
-    b = ('            case VideoView.STATE_PLAYBACK_COMPLETED:' + L +
-         '                listener.playNext(true);' + L +
-         '                break;')
-    b2 = ('            case VideoView.STATE_PLAYBACK_COMPLETED:' + L +
-          '                int tkDur = safeTimeMs(mControlWrapper.getDuration());' + L +
-          '                if (tkDur > 0 && tkDur <= 120000) {' + L +
-          '                    // 广告段播完：重新解析当前集拿正片，而不是当成"最后一集"' + L +
-          '                    listener.tkReplayShort();' + L +
-          '                } else {' + L +
-          '                    listener.playNext(true);' + L +
-          '                }' + L +
-          '                break;')
-    if vc.count(b) != 1:
-        fail('广告重解析锚点丢失：播完分支')
-    vc = vc.replace(b, b2, 1)
-    write_text(vp, vc)
-
-    # 3) PlayFragment 实现 + 计数
-    c = ('            public void playNext(boolean rmProgress) {' + L +
-         '                String preProgressKey = progressKey;' + L +
-         '                PlayFragment.this.playNext(rmProgress);' + L +
-         '                if (rmProgress && preProgressKey != null)' + L +
-         '                    CacheManager.delete(MD5.string2MD5(preProgressKey), 0);' + L +
-         '            }')
-    c2 = (c + L + L +
-          '            @Override' + L +
-          '            public void tkReplayShort() {' + L +
-          '                if (tkShortRetry >= 2) {' + L +
-          '                    tkShortRetry = 0;' + L +
-          '                    playNext(true);' + L +
-          '                    return;' + L +
-          '                }' + L +
-          '                tkShortRetry++;' + L +
-          '                LOG.i("tk短时长播完，重新解析当前集 " + tkShortRetry + "/2");' + L +
-          '                reusePlayerOnSwitch = true;' + L +
-          '                play(false);' + L +
-          '            }')
-    if pf.count(c) != 1:
-        fail('广告重解析锚点丢失：PlayFragment 监听实现')
-    pf = pf.replace(c, c2, 1)
-
-    d = '    public void playNext(boolean isProgress) {' + L + '        triedLineFlags.clear();'
-    d2 = '    private int tkShortRetry = 0; // 广告段播完后重解析当前集的次数' + L + L + d.replace('        triedLineFlags.clear();', '        tkShortRetry = 0;' + L + '        triedLineFlags.clear();')
-    if pf.count(d) != 1:
-        fail('广告重解析锚点丢失：playNext 重置')
-    pf = pf.replace(d, d2, 1)
-
-    e = '    public void playPrevious() {' + L + '        triedLineFlags.clear();'
-    e2 = e.replace('        triedLineFlags.clear();', '        tkShortRetry = 0;' + L + '        triedLineFlags.clear();')
-    if pf.count(e) != 1:
-        fail('广告重解析锚点丢失：playPrevious 重置')
-    pf = pf.replace(e, e2, 1)
-    write_text(fp, pf)
-    log('广告段播完：整段 <=120 秒就重新解析当前集（最多 2 次），不再直接判"最后一集"')
-
-
 def apply_speed_fix():
     """1) 净化结果复用：切软解/硬解/换播放器都会重走 playM3u8，原来每次都干等 3.5 秒拉清单；
        同一地址已经净化过就直接走代理起播，秒切。
@@ -3423,40 +3265,6 @@ def apply_speed_fix():
     lay = jp(LAYOUT)
     xt = read_text(lay)
     acted = []
-
-    # ---- 1) 净化缓存 ----
-    if FEAT_PURIFY_CACHE and 'tkLastPurifyUrl' not in vc:
-        fld = '    private JSONObject mPlayerConfig = null;'
-        if vc.count(fld) != 1:
-            fail('净化缓存锚点丢失：mPlayerConfig 字段')
-        vc = vc.replace(fld, fld + L + '    private String tkLastPurifyUrl = null; // 上次净化成功的主清单地址', 1)
-
-        b = '        OkGo.getInstance().cancelTag("m3u8-2");'
-        if vc.count(b) != 1:
-            fail('净化缓存锚点丢失：cancelTag m3u8-2')
-        b2 = (b + L +
-              '        // tkPurifyCache：同一地址已净化过，直接走代理起播，不再重复拉清单' + L +
-              '        if (tkLastPurifyUrl != null && tkLastPurifyUrl.equals(url)' + L +
-              '                && RemoteServer.m3u8Content != null && M3u8.currentAdCount > 0) {' + L +
-              '            try {' + L +
-              '                String cProxy = ControlManager.get().getAddress(true) + "proxyM3u8";' + L +
-              '                listener.onM3u8ProxyUrl(cProxy, url);' + L +
-              '                listener.startPlayUrl(cProxy, headers);' + L +
-              '                return;' + L +
-              '            } catch (Throwable ignored) {}' + L +
-              '        }')
-        vc = vc.replace(b, b2, 1)
-
-        c = ('            listener.onM3u8ProxyUrl(proxyUrl, url);' + L +
-             '            listener.startPlayUrl(proxyUrl, headers);')
-        c2 = ('            listener.onM3u8ProxyUrl(proxyUrl, url);' + L +
-              '            tkLastPurifyUrl = url; // tkPurifyCache：记住这份净化结果，切解码时复用' + L +
-              '            listener.startPlayUrl(proxyUrl, headers);')
-        if vc.count(c) != 1:
-            fail('净化缓存锚点丢失：记录净化地址（找到 %d 处）' % vc.count(c))
-        vc = vc.replace(c, c2, 1)
-        write_text(vp, vc)
-        acted.append('净化缓存：同一地址切软解/硬解/换播放器不再重复拉一遍清单')
 
     # ---- 2) seekBar 高度静态化 ----
     if 'tk_seek_h' not in xt:
@@ -3503,7 +3311,6 @@ def apply_static_ui():
     if '@dimen/tk_btn_gap' in _x and 'android:layout_marginEnd="@dimen/vs_5"' not in _x:
         log('  = 底栏尺寸已静态化，跳过')
         return
-    d = os.path.join(res, 'values')
     dim = jp('app/src/main/res/values/tk_dimens.xml')
     base = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>',
             '    <dimen name="tk_seek_inset">0dp</dimen>',
@@ -3650,6 +3457,84 @@ def apply_spacing():
         log('行距收紧：已是目标值，跳过')
 
 
+def apply_sort_fallback():
+    """切源后首页「分类菜单栏」整排消失的兜底（U104）：
+    1) DefaultConfig.adjustSort：源在订阅里配了 categories 白名单、但过滤后一条不剩时，
+       退回该源返回的全部分类 —— 上游过滤完为空不回退，表现就是切到该源后分类排只剩「主页」或全空；
+    2) HomeActivity：源真的没返回任何分类时，弹一次说明（接口可能失效），不再伪造「全部」分类；
+    3) 切源时清掉 skipNextUpdate，避免新源的分类结果被上一轮空态标记吞掉。
+    只兜底「一条都没有」的情况，源正常给了分类时行为完全不变。"""
+    L = chr(10)
+    # ① DefaultConfig.adjustSort 分类白名单过滤后为空 → 回退全部
+    p1 = jp('app/src/main/java/com/github/tvbox/osc/util/DefaultConfig.java')
+    t = read_text(p1)
+    if 'tk：按 categories 白名单过滤完一条不剩' in t:
+        log('   = 分类兜底（adjustSort）已存在，跳过')
+    else:
+        a = '            ArrayList<String> categories = sb.getCategories();'
+        if t.count(a) != 1:
+            fail('分类兜底锚点丢失：categories（命中 %d 次）' % t.count(a))
+        i = t.find(a)
+        e = t.find('            } else {', i)
+        if e < 0:
+            fail('分类兜底锚点丢失：categories 分支收尾')
+        ins = ('                // tk：按 categories 白名单过滤完一条不剩 → 退回该源返回的全部分类，' + L
+               + '                //     否则首页分类排会只剩「主页」，看着就像菜单栏不见了' + L
+               + '                if (data.isEmpty()) {' + L
+               + '                    for (MovieSort.SortData sortData : list) {' + L
+               + '                        if (sortData.filters == null)' + L
+               + '                            sortData.filters = new ArrayList<>();' + L
+               + '                        data.add(sortData);' + L
+               + '                    }' + L
+               + '                }' + L)
+        t = t[:e] + ins + t[e:]
+        write_text(p1, t)
+        log('   + 分类白名单过滤完为空时，回退该源全部分类')
+
+    # ② HomeActivity：一条分类都没有时只提示原因，不伪造分类（U124 起）
+    p2 = jp('app/src/main/java/com/github/tvbox/osc/ui/activity/HomeActivity.java')
+    t = read_text(p2)
+    if 'tkEnsureSort' in t:
+        log('   = 分类兜底（tkEnsureSort）已存在，跳过')
+    else:
+        m = (
+            '    // tk：该源一条分类都没返回时，不造假分类，直接说清楚（U124）' + L
+            + '    private static boolean tkSortTipShown = false;' + L
+            + '    private void tkEnsureSort(java.util.List<com.github.tvbox.osc.bean.MovieSort.SortData> d) {' + L
+            + '        try {' + L
+            + '            if (d == null) return;' + L
+            + '            boolean tkHasReal = false;' + L
+            + '            for (com.github.tvbox.osc.bean.MovieSort.SortData s : d) {' + L
+            + '                if (s == null) continue;' + L
+            + '                if (!"my0".equals(s.id)) { tkHasReal = true; break; }' + L
+            + '            }' + L
+            + '            if (tkHasReal) { tkSortTipShown = false; return; }' + L
+            + '            if (tkSortTipShown) return;' + L
+            + '            tkSortTipShown = true;' + L
+            + '            Toast.makeText(this, "该源没返回分类，接口可能已失效，换一个源试试", Toast.LENGTH_LONG).show();' + L
+            + '        } catch (Throwable ignored) {' + L
+            + '        }' + L
+            + '    }' + L + L)
+        a = '    private boolean dataInitOk = false;'
+        if t.count(a) != 1:
+            fail('分类兜底锚点丢失：dataInitOk')
+        t = t.replace(a, m + a, 1)
+
+        a2 = '                updateSortData(newSortData);'
+        if t.count(a2) != 1:
+            fail('分类兜底锚点丢失：updateSortData（命中 %d 次）' % t.count(a2))
+        t = t.replace(a2, '                tkEnsureSort(newSortData);' + L + a2, 1)
+
+        a3 = ('        } else if (event.type == RefreshEvent.TYPE_HOME_SOURCE_CHANGE) {' + L
+              + '            refreshHome(false);')
+        if t.count(a3) != 1:
+            fail('分类兜底锚点丢失：HOME_SOURCE_CHANGE')
+        t = t.replace(a3, ('        } else if (event.type == RefreshEvent.TYPE_HOME_SOURCE_CHANGE) {' + L
+                          + '            skipNextUpdate = false; // tk：切源清掉上一轮空态标记，否则新源的分类结果会被吞一次' + L
+                          + '            refreshHome(false);'), 1)
+        write_text(p2, t)
+        log('   + 源无分类时只提示、不再造「全部」格子；切源清空态标记')
+
 def apply_search_source_fix():
     """「指定搜索源」：勾了就只搜勾的，一个都不勾就真的不搜（上游会回退成全部源）。"""
     L = chr(10)
@@ -3755,6 +3640,162 @@ def apply_full_preview_fix():
         fail('全屏预览满屏没写进去')
     write_text(da, t)
     log('详情页：全屏预览强制满屏 + 旋屏后重取预览尺寸')
+
+
+TK_MPV_PLAYER = 'package com.github.tvbox.osc.player.thirdparty;\n\nimport android.app.Activity;\nimport android.content.ActivityNotFoundException;\nimport android.content.Intent;\nimport android.content.pm.ApplicationInfo;\nimport android.content.pm.PackageManager;\nimport android.net.Uri;\nimport android.util.Log;\n\nimport com.github.tvbox.osc.base.App;\n\nimport java.util.HashMap;\n\n/**\n * mpv-android（is.xyz.mpv）：解码容错强，AV1/HEVC 支持好。\n * 另外提供 runChooser()：不指定包名，交给系统让用户自选任意能播的应用。\n */\npublic class MpvPlayer {\n    public static final String TAG = "ThirdParty.mpv";\n\n    private static final String PACKAGE_NAME = "is.xyz.mpv";\n\n    private static class MpvPackageInfo {\n        final String packageName;\n\n        MpvPackageInfo(String packageName) {\n            this.packageName = packageName;\n        }\n    }\n\n    private static final MpvPackageInfo[] PACKAGES = {\n            new MpvPackageInfo(PACKAGE_NAME),\n    };\n\n    public static MpvPackageInfo getPackageInfo() {\n        for (MpvPackageInfo pkg : PACKAGES) {\n            try {\n                ApplicationInfo info = App.getInstance().getPackageManager().getApplicationInfo(pkg.packageName, 0);\n                if (info.enabled)\n                    return pkg;\n                else\n                    Log.v(TAG, "mpv package `" + pkg.packageName + "` is disabled.");\n            } catch (PackageManager.NameNotFoundException ex) {\n                Log.v(TAG, "mpv package `" + pkg.packageName + "` does not exist.");\n            }\n        }\n        return null;\n    }\n\n    public static boolean run(Activity activity, String url, String title, String subtitle, HashMap<String, String> headers) {\n        MpvPackageInfo info = getPackageInfo();\n        if (info == null)\n            return false;\n        Intent intent = new Intent(Intent.ACTION_VIEW);\n        intent.setPackage(info.packageName);\n        intent.setDataAndTypeAndNormalize(Uri.parse(url), "video/*");\n        if (title != null && !title.isEmpty())\n            intent.putExtra("title", title);\n        if (subtitle != null && !subtitle.isEmpty())\n            intent.putExtra("subs", subtitle);\n        if (headers != null && !headers.isEmpty()) {\n            StringBuilder sb = new StringBuilder();\n            for (String k : headers.keySet()) {\n                String v = headers.get(k);\n                if (v == null)\n                    continue;\n                if (sb.length() > 0)\n                    sb.append(\'\\n\');\n                sb.append(k).append(": ").append(v);\n            }\n            if (sb.length() > 0)\n                intent.putExtra("http-header-fields", sb.toString());\n        }\n        try {\n            activity.startActivity(intent);\n            return true;\n        } catch (ActivityNotFoundException ex) {\n            Log.e(TAG, "Can\'t run mpv", ex);\n            return false;\n        } catch (Throwable ex) {\n            Log.e(TAG, "Can\'t run mpv", ex);\n            return false;\n        }\n    }\n\n    /** 不指定包名：弹系统选择框，手机里任何注册了 video/* 的应用都能接。 */\n    public static boolean runChooser(Activity activity, String url, String title) {\n        try {\n            Intent intent = new Intent(Intent.ACTION_VIEW);\n            intent.setDataAndTypeAndNormalize(Uri.parse(url), "video/*");\n            if (title != null && !title.isEmpty())\n                intent.putExtra(Intent.EXTRA_TITLE, title);\n            activity.startActivity(Intent.createChooser(intent, "用其他应用播放"));\n            return true;\n        } catch (Throwable ex) {\n            Log.e(TAG, "chooser failed", ex);\n            return false;\n        }\n    }\n}\n'
+
+TK_MP4_ENGINE = '    // ---------------------------------------------------------------- mp4（分段下载：Range 多线程 + 断点续传）\n    private static final int TK_DL_PARTS = 4;                    // 并发段数（ADM/1DM 默认 8，手机 4 更稳）\n    private static final long TK_DL_MIN_PART = 4L * 1024 * 1024; // 单段最小 4MB，太小的文件不切\n\n    static class TkProbe {\n        boolean range = false;\n        long len = -1;\n    }\n\n    /** 用 Range: bytes=0-0 探一次：是否支持分段、文件总长多少。探测失败就走单线程。 */\n    private static TkProbe tkProbe(String url) {\n        TkProbe p = new TkProbe();\n        try {\n            Request.Builder rb = new Request.Builder().url(url).get();\n            rb.header("User-Agent", TK_UA);\n            String ref = refererOf(url);\n            if (ref != null) rb.header("Referer", ref);\n            rb.header("Range", "bytes=0-0");\n            Response r = CLIENT.newCall(rb.build()).execute();\n            try {\n                String cr = r.header("Content-Range");\n                String ar = r.header("Accept-Ranges");\n                if (cr != null && cr.indexOf(\'/\') > 0) {\n                    long v = parseLong(cr.substring(cr.indexOf(\'/\') + 1));\n                    if (v > 0) { p.range = true; p.len = v; }\n                } else if (ar != null && ar.toLowerCase().contains("bytes")) {\n                    long v = r.body() == null ? -1 : r.body().contentLength();\n                    if (v > 0) { p.range = true; p.len = v; }\n                }\n            } finally {\n                try { r.close(); } catch (Throwable ignored) {}\n            }\n        } catch (Throwable ignored) {}\n        return p;\n    }\n\n    private static void downloadMp4(Context ctx, String url, File dir, String name) throws Exception {\n        File out = new File(dir, name + ".mp4");\n        File part = new File(dir, name + ".mp4.part");\n        File meta = new File(dir, name + ".mp4.tkdl");\n        TkProbe p = tkProbe(url);\n        if (p.range && p.len >= TK_DL_MIN_PART * 2L) {\n            try {\n                tkSegmented(ctx, url, part, meta, p.len, name);\n            } catch (RuntimeException e) {\n                String m = e.getMessage();\n                if (m != null && m.indexOf("不支持分段") >= 0) {\n                    try { if (meta.exists()) meta.delete(); } catch (Throwable ignored) {}\n                    try { if (part.exists()) part.delete(); } catch (Throwable ignored) {}\n                    tkSingle(ctx, url, part, name);\n                } else {\n                    throw e;\n                }\n            }\n        } else {\n            tkSingle(ctx, url, part, name);\n        }\n        try { if (out.exists()) out.delete(); } catch (Throwable ignored) {}\n        if (!part.renameTo(out)) {\n            java.io.FileInputStream in = new java.io.FileInputStream(part);\n            java.io.FileOutputStream fo = new java.io.FileOutputStream(out);\n            try {\n                byte[] bb = new byte[128 * 1024];\n                int n;\n                while ((n = in.read(bb)) > 0) fo.write(bb, 0, n);\n            } finally {\n                try { in.close(); } catch (Throwable ignored) {}\n                try { fo.close(); } catch (Throwable ignored) {}\n            }\n            try { part.delete(); } catch (Throwable ignored) {}\n        }\n        try { meta.delete(); } catch (Throwable ignored) {}\n        if (out.length() <= 0) throw new RuntimeException("没有下到任何数据（源可能需要特定请求头或已过期）");\n        scan(ctx, out);\n        done(ctx, name, true, out.getAbsolutePath());\n    }\n\n    /** 分段下载：N 段并发抢活干，各写各的偏移；进度每 2 秒落一次 .tkdl，断了再点就接着下。 */\n    private static void tkSegmented(final Context ctx, final String url, final File part,\n                                    final File meta, final long total, final String name) throws Exception {\n        long segSize = total / TK_DL_PARTS;\n        if (segSize < TK_DL_MIN_PART) segSize = TK_DL_MIN_PART;\n        int n = (int) ((total + segSize - 1) / segSize);\n        if (n < 1) n = 1;\n        if (n > 8) n = 8;\n        final long[] st = new long[n];\n        final long[] en = new long[n];\n        final long[] got = new long[n];\n        long cur = 0;\n        for (int i = 0; i < n; i++) {\n            st[i] = cur;\n            en[i] = Math.min(total, cur + segSize) - 1;\n            cur = en[i] + 1;\n        }\n        boolean resume = false;\n        if (meta.exists() && part.exists() && part.length() == total) {\n            java.io.BufferedReader br = null;\n            try {\n                br = new java.io.BufferedReader(new java.io.InputStreamReader(\n                        new java.io.FileInputStream(meta), "UTF-8"));\n                String line;\n                int idx = 0;\n                boolean okMeta = true;\n                while ((line = br.readLine()) != null) {\n                    String s = line.trim();\n                    if (s.length() == 0) continue;\n                    String[] f = s.split("\\\\s+");\n                    if (idx >= n || f.length < 4) { okMeta = false; break; }\n                    if (parseLong(f[0]) != idx || parseLong(f[1]) != st[idx] || parseLong(f[2]) != en[idx]) {\n                        okMeta = false;\n                        break;\n                    }\n                    long g = parseLong(f[3]);\n                    long need = en[idx] - st[idx] + 1;\n                    got[idx] = g < 0 ? 0 : (g > need ? need : g);\n                    idx++;\n                }\n                resume = okMeta && idx == n;\n            } catch (Throwable t) {\n                resume = false;\n            } finally {\n                try { if (br != null) br.close(); } catch (Throwable ignored) {}\n            }\n        }\n        if (!resume) {\n            for (int i = 0; i < n; i++) got[i] = 0;\n            try { if (meta.exists()) meta.delete(); } catch (Throwable ignored) {}\n            java.io.RandomAccessFile f0 = new java.io.RandomAccessFile(part, "rw");\n            try {\n                f0.setLength(total);\n            } finally {\n                try { f0.close(); } catch (Throwable ignored) {}\n            }\n        }\n        final java.util.concurrent.atomic.AtomicLong have = new java.util.concurrent.atomic.AtomicLong(0);\n        for (int i = 0; i < n; i++) have.addAndGet(got[i]);\n        final java.util.concurrent.atomic.AtomicInteger next = new java.util.concurrent.atomic.AtomicInteger(0);\n        final java.util.concurrent.atomic.AtomicInteger alive = new java.util.concurrent.atomic.AtomicInteger(n);\n        final java.util.ArrayList<Throwable> errs = new java.util.ArrayList<Throwable>();\n        for (int w = 0; w < n; w++) {\n            Thread t = new Thread(new Runnable() {\n                @Override\n                public void run() {\n                    try {\n                        java.io.RandomAccessFile f = new java.io.RandomAccessFile(part, "rw");\n                        try {\n                            byte[] buf = new byte[256 * 1024];\n                            while (true) {\n                                int i = next.getAndIncrement();\n                                if (i >= st.length) break;\n                                long need = en[i] - st[i] + 1;\n                                int attempt = 0;\n                                while (got[i] < need) {\n                                    attempt++;\n                                    try {\n                                        Request.Builder rb = new Request.Builder().url(url).get();\n                                        rb.header("User-Agent", TK_UA);\n                                        String ref = refererOf(url);\n                                        if (ref != null) rb.header("Referer", ref);\n                                        rb.header("Range", "bytes=" + (st[i] + got[i]) + "-" + en[i]);\n                                        Response r = CLIENT.newCall(rb.build()).execute();\n                                        try {\n                                            if (r.code() == 200) throw new RuntimeException("源忽略 Range（不支持分段）");\n                                            if (!r.isSuccessful()) throw new RuntimeException("HTTP " + r.code());\n                                            ResponseBody b = r.body();\n                                            if (b == null) throw new RuntimeException("空响应");\n                                            java.io.InputStream in = b.byteStream();\n                                            int rd;\n                                            while ((rd = in.read(buf)) > 0) {\n                                                long room = need - got[i];\n                                                if (room <= 0) break;\n                                                int use = (int) Math.min((long) rd, room);\n                                                f.seek(st[i] + got[i]);\n                                                f.write(buf, 0, use);\n                                                synchronized (got) {\n                                                    got[i] += use;\n                                                    have.addAndGet(use);\n                                                }\n                                            }\n                                        } finally {\n                                            try { r.close(); } catch (Throwable ignored) {}\n                                        }\n                                        attempt = 0;\n                                    } catch (Throwable e) {\n                                        if (attempt >= 3) {\n                                            synchronized (errs) { errs.add(e); }\n                                            break;\n                                        }\n                                        try {\n                                            Thread.sleep(600L * attempt);\n                                        } catch (InterruptedException ie) {\n                                            return;\n                                        }\n                                    }\n                                }\n                            }\n                        } finally {\n                            try { f.close(); } catch (Throwable ignored) {}\n                        }\n                    } catch (Throwable e) {\n                        synchronized (errs) { errs.add(e); }\n                    } finally {\n                        alive.decrementAndGet();\n                    }\n                }\n            }, "tk-dl-" + w);\n            t.setDaemon(true);\n            t.start();\n        }\n        long lastMeta = 0;\n        while (alive.get() > 0) {\n            try {\n                Thread.sleep(700);\n            } catch (InterruptedException ie) {\n                break;\n            }\n            progressBytes(ctx, name, have.get(), total);\n            long now = System.currentTimeMillis();\n            if (now - lastMeta > 2000) {\n                lastMeta = now;\n                tkSaveMeta(meta, st, en, got);\n            }\n        }\n        tkSaveMeta(meta, st, en, got);\n        progressBytes(ctx, name, have.get(), total);\n        if (!errs.isEmpty()) {\n            Throwable e = errs.get(0);\n            String m = e.getMessage();\n            throw new RuntimeException("下载中断（断点已存，再点一次会接着下）："\n                    + (m == null ? e.getClass().getSimpleName() : m));\n        }\n    }\n\n    /** 断点文件：每段一行「序号 起点 终点 已下字节」。先写 .tmp 再改名，避免半行。 */\n    private static void tkSaveMeta(File meta, long[] st, long[] en, long[] got) {\n        try {\n            java.io.File tmp = new java.io.File(meta.getAbsolutePath() + ".tmp");\n            java.io.PrintWriter w = new java.io.PrintWriter(new java.io.BufferedWriter(\n                    new java.io.OutputStreamWriter(new java.io.FileOutputStream(tmp), "UTF-8")));\n            try {\n                synchronized (got) {\n                    for (int i = 0; i < st.length; i++) {\n                        w.println(i + " " + st[i] + " " + en[i] + " " + got[i]);\n                    }\n                }\n                w.flush();\n            } finally {\n                try { w.close(); } catch (Throwable ignored) {}\n            }\n            try { if (meta.exists()) meta.delete(); } catch (Throwable ignored) {}\n            if (!tmp.renameTo(meta)) {\n                try { tmp.delete(); } catch (Throwable ignored) {}\n            }\n        } catch (Throwable ignored) {}\n    }\n\n    /** 单连接下载（源不支持 Range / 文件太小时走这里），同样支持 .part 续传与 3 次重试。 */\n    private static void tkSingle(Context ctx, String url, File part, String name) throws Exception {\n        long have = part.exists() ? part.length() : 0;\n        for (int attempt = 0; attempt < 3; attempt++) {\n            try {\n                Request.Builder rb = new Request.Builder().url(url).get();\n                rb.header("User-Agent", TK_UA);\n                String ref = refererOf(url);\n                if (ref != null) rb.header("Referer", ref);\n                if (have > 0) rb.header("Range", "bytes=" + have + "-");\n                Response r = CLIENT.newCall(rb.build()).execute();\n                try {\n                    if (!r.isSuccessful()) throw new RuntimeException("HTTP " + r.code());\n                    if (have > 0 && r.code() == 200) {\n                        have = 0;\n                        try { if (part.exists()) part.delete(); } catch (Throwable ignored) {}\n                    }\n                    ResponseBody b = r.body();\n                    if (b == null) throw new RuntimeException("空响应");\n                    long total = b.contentLength() > 0 ? have + b.contentLength() : -1;\n                    java.io.RandomAccessFile f = new java.io.RandomAccessFile(part, "rw");\n                    try {\n                        f.seek(have);\n                        java.io.InputStream in = b.byteStream();\n                        byte[] buf = new byte[128 * 1024];\n                        int rd;\n                        long last = 0;\n                        while ((rd = in.read(buf)) > 0) {\n                            f.write(buf, 0, rd);\n                            have += rd;\n                            long now = System.currentTimeMillis();\n                            if (now - last > 700) {\n                                last = now;\n                                progressBytes(ctx, name, have, total);\n                            }\n                        }\n                    } finally {\n                        try { f.close(); } catch (Throwable ignored) {}\n                    }\n                    if (total > 0 && have < total) throw new RuntimeException("数据不完整：" + have + "/" + total);\n                } finally {\n                    try { r.close(); } catch (Throwable ignored) {}\n                }\n                return;\n            } catch (Throwable e) {\n                if (attempt >= 2) {\n                    String m = e.getMessage();\n                    throw new RuntimeException(m == null ? "下载失败" : m);\n                }\n                try {\n                    Thread.sleep(600L * (attempt + 1));\n                } catch (InterruptedException ie) {\n                    return;\n                }\n                have = part.exists() ? part.length() : 0;\n            }\n        }\n    }\n\n    /** 按字节报进度：列表和通知都显示百分比。 */\n    private static void progressBytes(Context ctx, String name, long done, long total) {\n        try {\n            int pct = total > 0 ? (int) (done * 100 / total) : 0;\n            if (pct < 0) pct = 0;\n            if (pct > 100) pct = 100;\n            Job j = CUR;\n            if (j != null) {\n                j.done = pct;\n                j.total = 100;\n            }\n            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);\n            if (nm == null) return;\n            if (Build.VERSION.SDK_INT >= 26) {\n                nm.createNotificationChannel(new NotificationChannel(CHANNEL, "下载", NotificationManager.IMPORTANCE_LOW));\n            }\n            NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CHANNEL)\n                    .setSmallIcon(android.R.drawable.stat_sys_download)\n                    .setContentTitle("正在下载 " + name)\n                    .setContentText(pct + "%   " + tkSize(done) + " / " + (total > 0 ? tkSize(total) : "?"))\n                    .setProgress(100, pct, false)\n                    .setOngoing(true)\n                    .setOnlyAlertOnce(true);\n            nm.notify(NOTI_ID, b.build());\n        } catch (Throwable ignored) {}\n    }\n\n    private static String tkSize(long v) {\n        if (v <= 0) return "0MB";\n        java.util.Locale lo = java.util.Locale.US;\n        if (v < 1048576L) return String.format(lo, "%dKB", v / 1024L);\n        return String.format(lo, "%.1fMB", v / 1048576.0);\n    }\n\n'
+
+TK_HLS_ENGINE = '        int total = segs.size();\n        int doneCount = 0;\n        final byte[] fKey = key;\n        final String fIv = ivHex;\n        final Object lk = new Object();\n        final java.util.HashMap<Integer, byte[]> ahead = new java.util.HashMap<Integer, byte[]>();\n        final int[] state = new int[]{0, 0};\n        int workers = Math.min(4, Math.max(1, total));\n        final int window = 12;\n        final java.util.List<String> segList = segs;\n        final java.util.concurrent.atomic.AtomicInteger cursor = new java.util.concurrent.atomic.AtomicInteger(0);\n        for (int w = 0; w < workers; w++) {\n            Thread t = new Thread(new Runnable() {\n                @Override\n                public void run() {\n                    while (true) {\n                        int idx = cursor.getAndIncrement();\n                        if (idx >= segList.size()) return;\n                        synchronized (lk) {\n                            while (idx - state[0] >= window && state[1] == 0) {\n                                try {\n                                    lk.wait(300);\n                                } catch (InterruptedException ie) {\n                                    return;\n                                }\n                            }\n                        }\n                        if (state[1] != 0) return;\n                        byte[] data = getBytesRetry(segList.get(idx), 3);\n                        if (data != null && fKey != null) {\n                            try {\n                                data = decrypt(data, fKey, iv(fIv, idx));\n                            } catch (Throwable e) {\n                                data = null;\n                            }\n                        }\n                        if (data == null) {\n                            synchronized (lk) {\n                                state[1] = 1;\n                                lk.notifyAll();\n                            }\n                            return;\n                        }\n                        synchronized (lk) {\n                            ahead.put(Integer.valueOf(idx), data);\n                            lk.notifyAll();\n                        }\n                    }\n                }\n            }, "tk-seg-" + w);\n            t.setDaemon(true);\n            t.start();\n        }\n        try {\n            for (int i = 0; i < total; i++) {\n                byte[] data = null;\n                synchronized (lk) {\n                    while (!ahead.containsKey(Integer.valueOf(i)) && state[1] == 0) {\n                        try {\n                            lk.wait(500);\n                        } catch (InterruptedException ie) {\n                            break;\n                        }\n                    }\n                    data = ahead.remove(Integer.valueOf(i));\n                    state[0] = i + 1;\n                    lk.notifyAll();\n                }\n                if (data == null) {\n                    throw new RuntimeException("分片 " + (i + 1) + "/" + total + " 没下到（源可能限流或地址过期）");\n                }\n                if (data.length > 0) bos.write(data);\n                doneCount++;\n                if (doneCount % 5 == 0 || doneCount == total) progress(ctx, name, doneCount, total);\n            }\n        } finally {\n            try {\n                bos.flush();\n                bos.close();\n            } catch (Throwable ignored) {\n            }\n        }\n'
+
+def apply_ext_player():
+    """外播扩展：
+    1) 新增 thirdparty/MpvPlayer（is.xyz.mpv）—— 解码容错强；
+    2) 新增第 16 项「用其他应用打开」，交给系统选择框，任何能播的应用都能接；
+    3) 挂进 PlayerHelper 的名单/存在检测/分发，播放页长按「播放器」即可选到。
+    只加分支，不改原有 7 个播放器（IJK/Exo/MX/Reex/Kodi/附近TVBox/VLC）。"""
+    L = chr(10)
+    dst = jp('app/src/main/java/com/github/tvbox/osc/player/thirdparty/MpvPlayer.java')
+    write_text(dst, TK_MPV_PLAYER)
+    log('外播扩展：写入 MpvPlayer.java')
+
+    fp = jp('app/src/main/java/com/github/tvbox/osc/util/PlayerHelper.java')
+    t = read_text(fp)
+
+    if 'import com.github.tvbox.osc.player.thirdparty.MpvPlayer;' not in t:
+        a = 'import com.github.tvbox.osc.player.thirdparty.MXPlayer;'
+        if t.count(a) != 1:
+            fail('外播锚点丢失：MXPlayer import', 'apply_ext_player')
+        t = t.replace(a, a + L + 'import com.github.tvbox.osc.player.thirdparty.MpvPlayer;', 1)
+
+    if 'playersInfo.put(15' not in t:
+        # 14 那行的名字被「按钮简称」补丁改过（VLC播放器 → VLC），所以只认行首、不认名字
+        i = t.find('            playersInfo.put(14, ')
+        if i < 0:
+            fail('外播锚点丢失：playersInfo 14', 'apply_ext_player')
+        j = t.index(L, i)
+        t = t[:j] + L + '            playersInfo.put(15, "mpv");' + L + '            playersInfo.put(16, "其他");' + t[j:]
+
+    if 'playersExist.put(15' not in t:
+        i = t.find('            playersExist.put(14, ')
+        if i < 0:
+            fail('外播锚点丢失：playersExist 14', 'apply_ext_player')
+        j = t.index(L, i)
+        t = t[:j] + L + '            playersExist.put(15, MpvPlayer.getPackageInfo() != null);' + L + '            playersExist.put(16, true);' + t[j:]
+
+    if 'case 15:' not in t:
+        a = ('            case 14: {' + L
+             + '                callResult = VlcPlayer.run(activity, url, title, subtitle, progress);' + L
+             + '                break;' + L
+             + '            }')
+        if t.count(a) != 1:
+            fail('外播锚点丢失：runExternalPlayer case 14', 'apply_ext_player')
+        t = t.replace(a, a + L
+                      + '            case 15: {' + L
+                      + '                callResult = MpvPlayer.run(activity, url, title, subtitle, headers);' + L
+                      + '                break;' + L
+                      + '            }' + L
+                      + '            case 16: {' + L
+                      + '                callResult = MpvPlayer.runChooser(activity, url, title);' + L
+                      + '                break;' + L
+                      + '            }', 1)
+
+    if 'MpvPlayer.getPackageInfo' not in t or 'case 16:' not in t:
+        fail('外播扩展注入后自检失败', 'apply_ext_player')
+    write_text(fp, t)
+    log('外播扩展：PlayerHelper 已加 mpv(15) / 其他应用(16)')
+
+
+def apply_tune_play():
+    """播放微调：
+    1) IJK 点播解码线程：写死 2 → 按 CPU 核数取 min(4, max(2, 核数/2))；
+    2) 每集起播时在提示条显示「域名 · HLS/直链」——一眼分清是解析站中转限速还是源端供不上。
+    不动解码器选择、不动比例、不动缓冲。"""
+    L = chr(10)
+
+    fp = jp('app/src/main/java/com/github/tvbox/osc/player/IjkMediaPlayer.java')
+    t = read_text(fp)
+    old = '            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "threads", "2");'
+    new = '            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "threads", "" + Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)));'
+    if new in t:
+        log('播放微调：IJK 线程已是自适应，跳过')
+    elif old in t:
+        write_text(fp, t.replace(old, new, 1))
+        log('播放微调：IJK 解码线程 2 → 按核数(2~4)')
+    else:
+        fail('播放微调锚点丢失：IJK 点播 threads', 'apply_tune_play')
+
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    pt = read_text(pf)
+    if 'tkSrcOf' not in pt:
+        anc = chr(10) + '                stopParse();'
+        if pt.count(anc) != 1:
+            fail('播放微调锚点丢失：runOnUiThread 里的 stopParse', 'apply_tune_play')
+        ins = (anc
+               + '                try {' + L
+               + '                    String tkSrc = tkSrcOf(finalUrl);' + L
+               + '                    if (!tkSrc.isEmpty()) setTip("线路 " + tkSrc, false, false);' + L
+               + '                } catch (Throwable ignored) {}')
+        pt = pt.replace(anc, ins, 1)
+
+        h_anc = '    private String attachProxySiteKey(String url) {'
+        if pt.count(h_anc) != 1:
+            fail('播放微调锚点丢失：attachProxySiteKey', 'apply_tune_play')
+        helper = ('    /** tk：把播放地址折成「域名 · HLS/直链/本地代理」，用来判断是不是解析站中转限速。 */' + L
+                  + '    private String tkSrcOf(String u) {' + L
+                  + '        try {' + L
+                  + '            if (u == null || u.isEmpty()) return "";' + L
+                  + '            String low = u.toLowerCase();' + L
+                  + '            String host = android.net.Uri.parse(u).getHost();' + L
+                  + '            if (host == null || host.isEmpty()) {' + L
+                  + '                host = low.startsWith("http") ? "未知域名" : "本地代理";' + L
+                  + '            }' + L
+                  + '            String type;' + L
+                  + '            if (low.contains(".m3u8")) type = "HLS";' + L
+                  + '            else if (low.contains(".mpd")) type = "DASH";' + L
+                  + '            else if (low.contains("proxy?") || low.startsWith("http://127.0.0.1")) type = "本地代理";' + L
+                  + '            else type = "直链";' + L
+                  + '            return host + " · " + type;' + L
+                  + '        } catch (Throwable e) {' + L
+                  + '            return "";' + L
+                  + '        }' + L
+                  + '    }' + L + L)
+        pt = pt.replace(h_anc, helper + h_anc, 1)
+        write_text(pf, pt)
+        log('播放微调：起播提示已显示「域名 · 类型」')
+    else:
+        log('播放微调：地址提示已存在，跳过')
+
+
+def apply_download_engine():
+    """ADM/1DM 式下载内核：
+    1) mp4 直链：自研多线程分段（HTTP Range）+ 断点续传（.part/.tkdl）+ 每段 3 次重试，替代系统 DownloadManager；
+    2) m3u8：分片 4 线程并发 + 12 片预取窗口，主线程按序落盘（内存占用有上限，不整片驻留）。
+    只在 TkDownloader.java 里换实现，队列/UI/通知/权限逻辑一行不动。"""
+    fp = jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloader.java')
+    t = read_text(fp)
+    if 'tkSegmented' in t:
+        log('下载内核：已是分段版，跳过')
+        return
+
+    MP4 = TK_MP4_ENGINE
+    i0 = t.find('    // ---------------------------------------------------------------- mp4')
+    i1 = t.find('    // ---------------------------------------------------------------- m3u8')
+    if i0 < 0 or i1 <= i0:
+        fail('下载内核锚点丢失：mp4/m3u8 分隔注释', 'apply_download_engine')
+    t = t[:i0] + MP4 + t[i1:]
+
+    HLS = TK_HLS_ENGINE
+    j0 = t.find('        int total = segs.size();')
+    j1 = t.find('        if (out.length() <= 0) throw new RuntimeException("没有下到任何数据', j0 + 1)
+    if j0 < 0 or j1 <= j0:
+        fail('下载内核锚点丢失：m3u8 顺序下载段', 'apply_download_engine')
+    t = t[:j0] + HLS + t[j1:]
+
+    if t.count('tkSegmented') < 2 or 'tkSaveMeta' not in t:
+        fail('下载内核注入后自检失败', 'apply_download_engine')
+    write_text(fp, t)
+    log('下载内核：mp4 改 %d 段并发+断点续传；m3u8 改 4 线程预取' % 4)
 
 
 def apply_download_anywhere():
@@ -3965,7 +4006,6 @@ def apply_parse_hardening():
 def apply_slot_align():
     """收尾清理：清掉片头/片尾时间格上历史遗留的左右外边距（宽度只由「时间宽 + 2dp + 2dp」决定），
     并校验旋屏图标描边仍是 0.6。对齐本身由布局段写死，不在这里调。"""
-    L = chr(10)
     path = jp(LAYOUT)
     tree = ET.parse(path)
     root = tree.getroot()
@@ -4004,30 +4044,8 @@ def apply_slot_align():
         log('旋屏图标：描边 0.6（原 0.8）')
 
 
-def apply_text_stroke():
-    """按你的要求取消：顶部文字恢复标准 TextView，不再描边，也不再需要那个自定义类。"""
-    cls = 'com.github.tvbox.osc.ui.tv.widget.TkStrokeTextView'
-    lay = jp(LAYOUT)
-    s = read_text(lay)
-    n = 0
-    if cls in s:
-        n = s.count(cls)
-        s = s.replace('<' + cls, '<TextView').replace(cls, 'TextView')
-        write_text(lay, s)
-    if cls in read_text(lay):
-        fail('描边类未能还原')
-    fp = jp('app/src/main/java/com/github/tvbox/osc/ui/tv/widget', 'TkStrokeTextView.java')
-    if os.path.exists(fp):
-        os.remove(fp)
-    if n:
-        log('顶部文字：描边已撤销，' + str(n) + ' 处恢复标准 TextView')
-    else:
-        log('顶部文字：保持原样，不加描边')
-
-
 def apply_top_transparent():
     """左上片名/分辨率、右上时间行/网速：去掉半透明底板，只留文字。"""
-    L = chr(10)
     ids = ['tv_info_name1', 'tv_videosize', 'tv_screen_display', 'tv_play_load_net_speed_right_top']
     path = jp(LAYOUT)
     tree = ET.parse(path)
@@ -4050,30 +4068,6 @@ def apply_top_transparent():
     log('顶部透明：%d 处去掉半透明底板（片名/分辨率/时间行/网速），只剩白字' % len(ids))
 
 
-def apply_top_fix_DISABLED():
-    """只保留一处纯性能改动：自适应 UI 在尺寸没变时不再重排。
-    顶部网速/时间的显隐、屏显开关全部回到上游原样。"""
-    L = chr(10)
-    vc_path = jp(VOD)
-    vc = read_text(vc_path)
-    if 'tkUiKey' in vc:
-        log('  = 自适应 UI 节流已存在，跳过')
-        return
-    a = '    private JSONObject mPlayerConfig = null;'
-    if vc.count(a) != 1:
-        fail('顶部修复锚点丢失：mPlayerConfig 字段')
-    vc = vc.replace(a, a + L + '    private int tkUiKey = 0;', 1)
-    a2 = '            if (mActivity == null) return;'
-    if vc.count(a2) != 1:
-        fail('顶部修复锚点丢失：tkAdaptiveUi 开头')
-    b2 = ('            if (mActivity == null) return;' + L +
-          '            // tk：尺寸没变就别再重排一次，避免每次刷新配置都 requestLayout' + L +
-          '            int tkKey = getWidth() * 31 + getHeight();' + L +
-          '            if (tkKey > 0 && tkKey == tkUiKey) return;' + L +
-          '            if (tkKey > 0) tkUiKey = tkKey;')
-    vc = vc.replace(a2, b2, 1)
-    write_text(vc_path, vc)
-    log('自适应 UI：尺寸不变不再重排（减卡顿）')
 
 
 def apply_danmu_alpha():
@@ -4211,7 +4205,6 @@ def lint_java_literals():
 
 def apply_single_layout():
     """播放页只留一份控制布局：box_vod_control_view（上游死文件，全工程零引用）及其专属背景一并删除。"""
-    L = chr(10)
     root = jp('app/src/main/res')
     box = os.path.join(root, 'layout', 'box_vod_control_view.xml')
     bg = os.path.join(root, 'drawable', 'box_controller_top_bg.xml')
@@ -4266,6 +4259,185 @@ def apply_app_name():
     print('  + 应用名：%s（桌面显示 + 最近任务）' % APP_NAME)
 
 
+def apply_aspect_refresh():
+    """首次进播放页画面比例不对、退出重进才正常（U107 补刷）。
+
+    成因：起播瞬间视频宽高/SAR 还没就绪，渲染层先按默认比例量了一次；
+          第二次进入时这些值已就绪，所以「重进就好」。
+    做法：① 渲染层在拿到尺寸后做有限次补刷（4 次，约 1.3 秒内结束，绝不常驻）；
+          ② IJK 首帧回调里 SAR 常是 0，折算不出来 —— 900ms 后按真实 SAR 再报一次差量。
+    只碰「量多大、按什么比例量」，不碰解码、不碰播放内核、不改用户选择的画面比例。"""
+    L = chr(10)
+    VV = 'player/src/main/java/xyz/doikki/videoplayer/player/VideoView.java'
+    IJ = 'player/src/main/java/xyz/doikki/videoplayer/ijk/IjkPlayer.java'
+
+    # ---- ① VideoView：有限次补刷 ----
+    p = jp(VV)
+    t = read_text(p)
+    if 'tkAspectRefresh' in t:
+        log('   = 比例补刷（VideoView）已存在，跳过')
+    else:
+        a = '    protected int[] mVideoSize = {0, 0};'
+        if t.count(a) != 1:
+            fail('比例补刷锚点丢失：mVideoSize 字段')
+        fields = (
+            a + L
+            + '    // tkAspect：起播时宽高/SAR 晚到，渲染层先按默认比例量了一次，' + L
+            + '    // 表现就是首次进播放页画面被拉扁/拉伸，退出重进才正常。这里做有限次补刷（4 次约 1.3 秒）。' + L
+            + '    private int tkAspectRetry = 0;' + L
+            + '    private final Runnable tkAspectTask = new Runnable() {' + L
+            + '        @Override' + L
+            + '        public void run() {' + L
+            + '            try {' + L
+            + '                if (mRenderView != null && mVideoSize[0] > 0 && mVideoSize[1] > 0) {' + L
+            + '                    mRenderView.setScaleType(mCurrentScreenScaleType);' + L
+            + '                    mRenderView.setVideoSize(mVideoSize[0], mVideoSize[1]);' + L
+            + '                }' + L
+            + '            } catch (Throwable ignored) {' + L
+            + '            }' + L
+            + '            if (++tkAspectRetry < 4) {' + L
+            + '                try {' + L
+            + '                    mPlayerContainer.postDelayed(this, 320);' + L
+            + '                } catch (Throwable ignored) {' + L
+            + '                }' + L
+            + '            }' + L
+            + '        }' + L
+            + '    };' + L + L
+            + '    private void tkAspectRefresh() {' + L
+            + '        try {' + L
+            + '            tkAspectRetry = 0;' + L
+            + '            mPlayerContainer.removeCallbacks(tkAspectTask);' + L
+            + '            mPlayerContainer.post(tkAspectTask);' + L
+            + '        } catch (Throwable ignored) {' + L
+            + '        }' + L
+            + '    }' + L + L
+            + '    private void tkAspectStop() {' + L
+            + '        try {' + L
+            + '            mPlayerContainer.removeCallbacks(tkAspectTask);' + L
+            + '        } catch (Throwable ignored) {' + L
+            + '        }' + L
+            + '    }')
+        t = t.replace(a, fields, 1)
+
+        b = ('        if (mRenderView != null) {' + L
+             + '            mRenderView.setScaleType(mCurrentScreenScaleType);' + L
+             + '            mRenderView.setVideoSize(videoWidth, videoHeight);' + L
+             + '        }' + L
+             + '    }')
+        if t.count(b) != 1:
+            fail('比例补刷锚点丢失：onVideoSizeChanged 尾部')
+        t = t.replace(b, ('        if (mRenderView != null) {' + L
+                          + '            mRenderView.setScaleType(mCurrentScreenScaleType);' + L
+                          + '            mRenderView.setVideoSize(videoWidth, videoHeight);' + L
+                          + '        }' + L
+                          + '        tkAspectRefresh();' + L
+                          + '    }'), 1)
+
+        c = ('    public void start() {' + L
+             + '        if (isInIdleState()' + L
+             + '                || isInStartAbortState()) {' + L
+             + '            startPlay();' + L
+             + '        } else if (isInPlaybackState()) {' + L
+             + '            startInPlaybackState();' + L
+             + '        }' + L
+             + '    }')
+        if t.count(c) != 1:
+            fail('比例补刷锚点丢失：start')
+        t = t.replace(c, ('    public void start() {' + L
+                          + '        if (isInIdleState()' + L
+                          + '                || isInStartAbortState()) {' + L
+                          + '            startPlay();' + L
+                          + '        } else if (isInPlaybackState()) {' + L
+                          + '            startInPlaybackState();' + L
+                          + '        }' + L
+                          + '        tkAspectRefresh();' + L
+                          + '    }'), 1)
+
+        d = ('    public void release() {' + L
+             + '        if (!isInIdleState()) {')
+        if t.count(d) != 1:
+            fail('比例补刷锚点丢失：release')
+        t = t.replace(d, ('    public void release() {' + L
+                          + '        tkAspectStop();' + L
+                          + '        if (!isInIdleState()) {'), 1)
+        write_text(p, t)
+        log('   + VideoView：起播/尺寸变化后补刷 4 次，release 时取消')
+
+    # ---- ② IjkPlayer：SAR 晚到再报一次差量 ----
+    p = jp(IJ)
+    t = read_text(p)
+    if 'tkRecheckSize' in t:
+        log('   = SAR 复报（IjkPlayer）已存在，跳过')
+    else:
+        a = '    private int mBufferedPercent;'
+        if t.count(a) != 1:
+            fail('SAR 复报锚点丢失：mBufferedPercent 字段')
+        t = t.replace(a, a + L
+                      + '    // tkAspect：首帧回调里 getVideoSarNum() 常常还是 0，折算不出真实宽高比，' + L
+                      + '    // 900ms 后按真实 SAR 再报一次；尺寸没变化就不重复上报，避免反复重排。' + L
+                      + '    private final android.os.Handler tkSarHandler = new android.os.Handler(android.os.Looper.getMainLooper());' + L
+                      + '    private Runnable tkSarTask;' + L
+                      + '    private int tkLastW = 0;' + L
+                      + '    private int tkLastH = 0;' + L
+                      + '' + L
+                      + '    private void tkRecheckSize(final IMediaPlayer mp) {' + L
+                      + '        if (mp == null) return;' + L
+                      + '        try {' + L
+                      + '            if (tkSarTask != null) tkSarHandler.removeCallbacks(tkSarTask);' + L
+                      + '        } catch (Throwable ignored) {' + L
+                      + '        }' + L
+                      + '        tkSarTask = new Runnable() {' + L
+                      + '            @Override' + L
+                      + '            public void run() {' + L
+                      + '                try {' + L
+                      + '                    int w = mp.getVideoWidth();' + L
+                      + '                    int h = mp.getVideoHeight();' + L
+                      + '                    if (w <= 0 || h <= 0) return;' + L
+                      + '                    int sn = mp.getVideoSarNum();' + L
+                      + '                    int sd = mp.getVideoSarDen();' + L
+                      + '                    int tw = w;' + L
+                      + '                    if (sn > 0 && sd > 0 && sn != sd) {' + L
+                      + '                        int fw = (int) ((long) w * sn / sd);' + L
+                      + '                        if (fw > 0 && fw <= w * 4) tw = fw;' + L
+                      + '                    }' + L
+                      + '                    if (tw == tkLastW && h == tkLastH) return;' + L
+                      + '                    tkLastW = tw;' + L
+                      + '                    tkLastH = h;' + L
+                      + '                    if (mPlayerEventListener != null) mPlayerEventListener.onVideoSizeChanged(tw, h);' + L
+                      + '                } catch (Throwable ignored) {' + L
+                      + '                }' + L
+                      + '            }' + L
+                      + '        };' + L
+                      + '        tkSarHandler.postDelayed(tkSarTask, 900);' + L
+                      + '    }', 1)
+
+        f = ('        if (videoWidth != 0 && videoHeight != 0) {' + L
+             + '            mPlayerEventListener.onVideoSizeChanged(videoWidth, videoHeight);' + L
+             + '        }')
+        if t.count(f) != 1:
+            fail('SAR 复报锚点丢失：IjkPlayer 尺寸上报')
+        t = t.replace(f, ('        if (videoWidth != 0 && videoHeight != 0) {' + L
+                          + '            tkLastW = videoWidth;' + L
+                          + '            tkLastH = videoHeight;' + L
+                          + '            mPlayerEventListener.onVideoSizeChanged(videoWidth, videoHeight);' + L
+                          + '        }' + L
+                          + '        tkRecheckSize(mp);'), 1)
+
+        g = ('    public void release() {' + L
+             + '        mMediaPlayer.setOnErrorListener(null);')
+        if t.count(g) != 1:
+            fail('SAR 复报锚点丢失：IjkPlayer.release')
+        t = t.replace(g, ('    public void release() {' + L
+                          + '        try {' + L
+                          + '            tkSarHandler.removeCallbacksAndMessages(null);' + L
+                          + '        } catch (Throwable ignored) {' + L
+                          + '        }' + L
+                          + '        mMediaPlayer.setOnErrorListener(null);'), 1)
+        write_text(p, t)
+        log('   + IjkPlayer：900ms 后按真实 SAR 再报一次（尺寸不变则不重复）')
+
+    log('画面比例：起播补刷 + SAR 复报已就位')
+
 def apply_render_fix():
     """画面被拉扁的两处上游 bug（只改比例换算，不碰解码、不碰播放内核）。
 
@@ -4284,9 +4456,8 @@ def apply_render_fix():
     MH = 'player/src/main/java/xyz/doikki/videoplayer/render/MeasureHelper.java'
     EXO = 'player/src/main/java/xyz/doikki/videoplayer/exo/ExoMediaPlayer.java'
     IJK = 'player/src/main/java/xyz/doikki/videoplayer/ijk/IjkPlayer.java'
-    hit = 0
 
-    # ---- 22-1 「填充」档 ----
+    # ---- 22-1 「填充」档（随主开关）----
     p = jp(MH)
     t = read_text(p)
     if 'tkRenderFixFill' not in t:
@@ -4300,28 +4471,8 @@ def apply_render_fix():
         if t.count(a) != 1:
             fail('画面比例锚点丢失：MeasureHelper MATCH_PARENT')
         write_text(p, t.replace(a, b, 1))
-        hit += 1
 
-    # ---- 22-2 EXO 补像素宽高比 ----
-    p = jp(EXO)
-    t = read_text(p)
-    if 'tkRenderFixExo' not in t:
-        a = ('    public void onVideoSizeChanged(VideoSize videoSize) {' + L
-             + '        if (mPlayerEventListener != null) {' + L
-             + '            mPlayerEventListener.onVideoSizeChanged(videoSize.width, videoSize.height);')
-        b = ('    public void onVideoSizeChanged(VideoSize videoSize) {' + L
-             + '        if (mPlayerEventListener != null) {' + L
-             + '            /* tkRenderFixExo：补回像素宽高比，否则 anamorphic 片源被拉扁 */' + L
-             + '            int tkW = videoSize.width;' + L
-             + '            float tkR = videoSize.pixelWidthHeightRatio;' + L
-             + '            if (tkR > 0.5f && tkR < 3.0f && Math.abs(tkR - 1.0f) > 0.01f) tkW = (int) (tkW * tkR + 0.5f);' + L
-             + '            mPlayerEventListener.onVideoSizeChanged(tkW, videoSize.height);')
-        if t.count(a) != 1:
-            fail('画面比例锚点丢失：ExoMediaPlayer.onVideoSizeChanged')
-        write_text(p, t.replace(a, b, 1))
-        hit += 1
-
-    # ---- 22-2 IJK 按 SAR 折算 ----
+    # ---- 22-2 IJK 按 SAR 折算（子开关）----
     p = jp(IJK)
     t = read_text(p)
     if 'tkRenderFixIjk' not in t:
@@ -4341,150 +4492,111 @@ def apply_render_fix():
         if t.count(a) != 1:
             fail('画面比例锚点丢失：IjkPlayer.onVideoSizeChanged')
         write_text(p, t.replace(a, b, 1))
-        hit += 1
-
-    log('画面比例：修「填充」档 1 处、补像素宽高比 2 处（EXO 用 pixelWidthHeightRatio / IJK 用 SAR）')
-
-
-def apply_dns_default():
-    """上游 DoH 默认值是 0（=关闭）——出厂就是走系统 DNS，很多源域名解析不出来、拉不到数据。
-    这里只改"读取默认值"的那几处，把它变成 1（腾讯 DoH）；用户手动选过就尊重用户选择。"""
-    files = [
-        'app/src/main/java/com/github/tvbox/osc/util/OkGoHelper.java',
-        'app/src/main/java/com/github/tvbox/osc/ui/fragment/ModelSettingFragment.java',
-        'app/src/main/java/com/github/tvbox/osc/server/ControlManager.java',
-    ]
-    hit = 0
-    for rel in files:
-        fp = jp(rel)
-        t = read_text(fp)
-        if 'tkDnsDefault' in t:
-            continue
-        n = t.count('Hawk.get(HawkConfig.DOH_URL, 0)')
-        if n:
-            t = t.replace('Hawk.get(HawkConfig.DOH_URL, 0)', 'Hawk.get(HawkConfig.DOH_URL, 1) /* tkDnsDefault */')
-            write_text(fp, t)
-            hit += n
-    log('DNS 默认：%d 处默认值由"关闭"改为腾讯 DoH（关掉 DNS 会解析不出源）' % hit)
-
-
-def apply_push_button():
-    """底栏 play_cast 改造成「推送」入口：
-    - 汉字从「投屏」改成「推送」，图标原样保留
-    - 点击不再开 DLNA 投屏设备列表，改成显示本机局域网推送地址（手机浏览器打开、后面接视频地址即可推到电视）
-    """
-    L = chr(10)
-    lay = jp(LAYOUT)
-    xt = read_text(lay)
-    if 'android:text="推送"' in xt:
-        log('  = 推送按钮已改好，跳过')
-        return
-    if xt.count('android:text="投屏"') != 1:
-        fail('推送按钮锚点丢失：text="投屏"')
-    xt = xt.replace('android:text="投屏"', 'android:text="推送"', 1)
-    write_text(lay, xt)
-
-    vp = jp(VOD)
-    vc = read_text(vp)
-    a = '                if (listener != null) listener.clickCast();'
-    if vc.count(a) != 1:
-        fail('推送按钮锚点丢失：clickCast')
-    vc = vc.replace(a, '                tkShowPushAddr(); // tkPush：不再开投屏列表，改为显示推送地址', 1)
-
-    anchor = '    private void showScaleDialog() {'
-    if vc.count(anchor) != 1:
-        fail('推送按钮锚点丢失：showScaleDialog')
-    method = (
-        '    // tkPush：推送按钮 —— 显示本机局域网推送地址（手机浏览器打开，后面接视频地址即可推过来）' + L +
-        '    private void tkShowPushAddr() {' + L +
-        '        String a = "";' + L +
-        '        try {' + L +
-        '            a = ControlManager.get().getAddress(true);' + L +
-        '        } catch (Throwable ignored) {}' + L +
-        '        if (a == null || a.isEmpty()) {' + L +
-        '            try { android.widget.Toast.makeText(mActivity, "推送服务没起来，退出重进一次", android.widget.Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) {}' + L +
-        '            return;' + L +
-        '        }' + L +
-        '        if (!a.endsWith("/")) a = a + "/";' + L +
-        '        final String base = a + "push/";' + L +
-        '        String msg = "手机和电视连同一个 WiFi，用手机浏览器打开这个地址，后面直接接视频地址：\\n\\n" + base + "\\n\\n例：" + base + "https://xxx.com/a.m3u8";' + L +
-        '        try {' + L +
-        '            new android.app.AlertDialog.Builder(mActivity)' + L +
-        '                    .setTitle("推送到电视")' + L +
-        '                    .setMessage(msg)' + L +
-        '                    .setPositiveButton("复制地址", new android.content.DialogInterface.OnClickListener() {' + L +
-        '                        @Override public void onClick(android.content.DialogInterface d, int w) {' + L +
-        '                            try {' + L +
-        '                                android.content.ClipboardManager cm = (android.content.ClipboardManager) mActivity.getSystemService(android.content.Context.CLIPBOARD_SERVICE);' + L +
-        '                                cm.setPrimaryClip(android.content.ClipData.newPlainText("push", base));' + L +
-        '                                android.widget.Toast.makeText(mActivity, "地址已复制", android.widget.Toast.LENGTH_SHORT).show();' + L +
-        '                            } catch (Throwable ignored) {}' + L +
-        '                        }' + L +
-        '                    })' + L +
-        '                    .setNegativeButton("关闭", null)' + L +
-        '                    .show();' + L +
-        '        } catch (Throwable ignored) {}' + L +
-        '    }' + L + L)
-    vc = vc.replace(anchor, method + anchor, 1)
-    write_text(vp, vc)
-    log('推送按钮：汉字改「推送」，点击显示局域网推送地址（不再进 DLNA 投屏列表）')
+    log('画面比例：修「填充」档 1 处；IJK 按 SAR 折算已注入')
 
 
 def apply_scrim_bg():
-    """顶部/底部改成整块半透明底板（不渐变）。
-
-    渐变那版是"贴屏幕边最深、往中间渐透"，实机看着还是一层灰雾、边界也不干净，
-    而且渐变 drawable 一旦被布局引用就关不掉。这里退回最朴素的做法：
-    通宽的半透明黑板，顶底各一条，透明度均匀，一块就是一块。
-    """
+    """顶部/底部底板。
+    OPT_SCRIM_GRADIENT=True：顶栏从上往下、底栏从下往上，两段线性渐变到全透（不带中间色，避免三段渐变中间发灰）；
+    False：退回整块均匀半透明 #8C000000。
+    只换背景，高度 / padding / 点击 / 自动隐藏动画一律不动。"""
     L = chr(10)
     lay = jp(LAYOUT)
     dr = jp('app/src/main/res/drawable')
     if not os.path.isdir(dr):
         os.makedirs(dr)
     t = read_text(lay)
-    # 幂等要按"两处都指向 tk_scrim"来判断：只查"出现过 tk_scrim"是不够的，
-    # apply_layout 每趟都会把 bottom_container 的底板清成 @null，只判出现就会漏掉底部。
-    if t.count('@drawable/tk_scrim') >= 2:
-        log('  = 半透明底板已存在，跳过')
-        return
-
-    write_text(os.path.join(dr, 'tk_scrim.xml'),
-               '<?xml version="1.0" encoding="utf-8"?>' + L +
-               '<shape xmlns:android="http://schemas.android.com/apk/res/android"' + L +
-               '    android:shape="rectangle">' + L +
-               '    <solid android:color="#8C000000" />' + L +
-               '</shape>')
 
     import re
 
-    def put_bg(tag):
+    def put_bg(tag, drawable):
         if 'android:background=' in tag:
             return re.sub('android:background="[^"]*"',
-                          'android:background="@drawable/tk_scrim"', tag, count=1)
-        return tag[:-1] + L + '        android:background="@drawable/tk_scrim">'
+                          'android:background="' + drawable + '"', tag, count=1)
+        return tag[:-1] + L + '        android:background="' + drawable + '">'
 
+    def gshape(angle, stops):
+        items = ''.join(
+            '        <item android:offset="' + str(off) + '" android:color="' + col + '" />' + L
+            for off, col in stops)
+        return ('<?xml version="1.0" encoding="utf-8"?>' + L +
+                '<shape xmlns:android="http://schemas.android.com/apk/res/android"' + L +
+                '    android:shape="rectangle">' + L +
+                '    <gradient android:angle="' + str(angle) + '" android:type="linear">' + L +
+                items + '    </gradient>' + L +
+                '</shape>')
+    # 270=从上往下：顶沿起，往下早点全透（顶部通透、不压片名）；
+    # 90=从下往上：底沿起，深色段拉长到一半才变淡（压住下方字幕，按钮/字幕区分开）。
+    top_stops = [(0.0, '#8C000000'), (0.4, '#00000000')]
+    bottom_stops = [(0.0, '#B4000000'), (0.5, '#4D000000'), (1.0, '#00000000')]
+    write_text(os.path.join(dr, 'tk_scrim_top.xml'), gshape(270, top_stops))
+    write_text(os.path.join(dr, 'tk_scrim_bottom.xml'), gshape(90, bottom_stops))
+    top_bg, bot_bg = '@drawable/tk_scrim_top', '@drawable/tk_scrim_bottom'
     # 1) 底部菜单整条
     m = re.search(r'<LinearLayout[^>]*@\+id/bottom_container[^>]*>', t)
     if not m:
-        fail('半透明底板锚点丢失：bottom_container')
-    t = t[:m.start()] + put_bg(m.group(0)) + t[m.end():]
+        fail('底板锚点丢失：bottom_container')
+    t = t[:m.start()] + put_bg(m.group(0), bot_bg) + t[m.end():]
 
     # 2) 顶部整条（rootView 下第一个 LinearLayout，装片名/分辨率/时间/网速）
     i = t.find('@+id/rootView')
     if i < 0:
-        fail('半透明底板锚点丢失：rootView')
+        fail('底板锚点丢失：rootView')
     k = t.find('<LinearLayout', t.find('>', i) + 1)
     e = t.find('>', k) + 1
     if k < 0 or e <= k:
-        fail('半透明底板锚点丢失：顶部行容器')
-    nt = put_bg(t[k:e])
-    # 渐变那版为了让渐变带往下延伸加的 40dp 内边距，纯色不需要，去掉让高度回原样
-    nt = nt.replace(L + '        android:paddingBottom="40dp"', '')
+        fail('底板锚点丢失：顶部行容器')
+    nt = put_bg(t[k:e], top_bg)
+    # 给顶部外层行容器补稳定 id，供控制器随控制栏一起显隐（修隐藏后背板残留）
+    if '@+id/tk_top_bar' not in nt:
+        nt = nt[:-1] + ' android:id="@+id/tk_top_bar">'
+    # 渐变带往下补 40dp 内边距自然延伸，避免渐变太短出硬边；纯色不需要
+    if 'android:paddingBottom="40dp"' not in nt:
+        nt = nt[:-1] + L + '        android:paddingBottom="40dp">'
     t = t[:k] + nt + t[e:]
 
     write_text(lay, t)
-    log('顶部/底部底板：整块半透明 #8C000000（均匀，不渐变；顶部 40dp 延伸内边距已撤）')
+    log('顶部/底部底板：两段线性渐变（屏幕边 #B4000000 → 全透），顶部延伸 40dp')
+def apply_top_bar_visibility():
+    """顶部背板残留修复。
+
+    基线隐藏控制栏时只 GONE 左右两个内层容器，挂渐变背板的外层行容器一直 VISIBLE，
+    于是文字没了、半透明背板还留在画面上。这里给外层容器绑字段，随 1002/1003 一起显隐，
+    并补齐基线漏掉的右容器 mTopRoot2 隐藏。"""
+    vp = jp(VOD)
+    v = read_text(vp)
+    L = chr(10)
+
+    # 1) 字段声明
+    if 'LinearLayout mTopBar;' not in v:
+        fld = '    LinearLayout mTopRoot2;'
+        if fld not in v:
+            fail('VodController 锚点丢失：mTopRoot2 字段', 'apply_top_bar_visibility')
+        v = v.replace(fld, fld + L + '    LinearLayout mTopBar;', 1)
+
+    # 2) initView 绑定
+    bind = '        mTopRoot2 = findViewById(R.id.tv_top_r_container);'
+    if 'mTopBar = findViewById(R.id.tk_top_bar);' not in v:
+        if bind not in v:
+            fail('VodController 锚点丢失：mTopRoot2 绑定', 'apply_top_bar_visibility')
+        v = v.replace(bind, bind + L + '        mTopBar = findViewById(R.id.tk_top_bar);', 1)
+
+    # 3) 显示分支 1002：补外层容器 VISIBLE
+    show_anchor = '                        mTopRoot2.setVisibility(VISIBLE);'
+    if 'mTopBar.setVisibility(VISIBLE);' not in v:
+        if show_anchor not in v:
+            fail('VodController 锚点丢失：1002 显示分支', 'apply_top_bar_visibility')
+        v = v.replace(show_anchor, show_anchor + L + '                        mTopBar.setVisibility(VISIBLE);', 1)
+
+    # 4) 隐藏分支 1003：补右容器 + 外层容器 GONE
+    hide_anchor = '                        mTopRoot1.setVisibility(GONE);'
+    if 'mTopBar.setVisibility(GONE);' not in v:
+        if hide_anchor not in v:
+            fail('VodController 锚点丢失：1003 隐藏分支', 'apply_top_bar_visibility')
+        v = v.replace(hide_anchor, hide_anchor + L + '                        mTopRoot2.setVisibility(GONE);' + L + '                        mTopBar.setVisibility(GONE);', 1)
+
+    write_text(vp, v)
+    log('顶部背板残留修复：外层行容器随控制栏一起显隐，补齐右容器隐藏')
 
 
 def apply_screen_default():
@@ -4532,68 +4644,6 @@ def apply_danmu_default():
     write_text(h, t.replace(a, 'return Hawk.get(HawkConfig.DANMU_OPEN, false); /* tkDanmuOff：默认关 */', 1))
     log('弹幕：出厂默认 DANMU_OPEN true → false')
 
-def apply_gradient_bg():
-    """顶部/底部整条渐变底板：靠屏幕边不透明，往画面中间逐渐透明，正中不动。
-    原来是每个小标签挂一块 @drawable 半透明方块，边角生硬、还能看出方块边界；
-    改成整行一条线性渐变，从头到尾没有边界。"""
-    L = chr(10)
-    lay = jp('app/src/main/res/layout/player_vod_control_view.xml')
-    dr = jp('app/src/main/res/drawable')
-    if not os.path.isdir(dr):
-        os.makedirs(dr)
-    t = read_text(lay)
-    if 'tk_gradient_bottom' in t and 'tk_gradient_top' in t:
-        log('  = 渐变底板已存在，跳过')
-        return
-
-    def shape(angle, sc, cc, ec):
-        return ('<?xml version="1.0" encoding="utf-8"?>' + L +
-                '<shape xmlns:android="http://schemas.android.com/apk/res/android"' + L +
-                '    android:shape="rectangle">' + L +
-                '    <gradient' + L +
-                '        android:angle="' + str(angle) + '"' + L +
-                '        android:type="linear"' + L +
-                '        android:startColor="' + sc + '"' + L +
-                '        android:centerColor="' + cc + '"' + L +
-                '        android:endColor="' + ec + '" />' + L +
-                '</shape>')
-
-    # angle 270 = 从上往下，startColor 在顶部：屏幕最上沿最深，往下渐透
-    write_text(os.path.join(dr, 'tk_gradient_top.xml'), shape(270, '#B4000000', '#76000000', '#00000000'))
-    # angle 90 = 从下往上，startColor 在底部：底栏最下沿最深，往上渐透
-    write_text(os.path.join(dr, 'tk_gradient_bottom.xml'), shape(90, '#B8000000', '#78000000', '#00000000'))
-
-    def put_bg(tag, drawable):
-        if 'android:background=' in tag:
-            import re as _re
-            return _re.sub('android:background="[^"]*"', 'android:background="' + drawable + '"', tag, count=1)
-        return tag[:-1] + L + '        android:background="' + drawable + '">'
-
-    # 1) 底部菜单整条
-    import re
-    m = re.search(r'<LinearLayout[^>]*@\+id/bottom_container[^>]*>', t)
-    if not m:
-        fail('渐变底板锚点丢失：bottom_container')
-    nb = put_bg(m.group(0), '@drawable/tk_gradient_bottom')
-    t = t[:m.start()] + nb + t[m.end():]
-
-    # 2) 顶部整条（rootView 下第一个 LinearLayout，装片名/分辨率/时间/网速）
-    i = t.find('@+id/rootView')
-    if i < 0:
-        fail('渐变底板锚点丢失：rootView')
-    j = t.find('>', i) + 1
-    k = t.find('<LinearLayout', j)
-    e = t.find('>', k) + 1
-    if k < 0 or e <= k:
-        fail('渐变底板锚点丢失：顶部行容器')
-    nt = put_bg(t[k:e], '@drawable/tk_gradient_top')
-    # 文字位置不动，只往下补 24dp 内边距，让渐变带自然延伸，避免"渐变太短像硬边"
-    nt = nt[:-1] + L + '        android:paddingBottom="40dp">'
-    t = t[:k] + nt + t[e:]
-
-    write_text(lay, t)
-    log('顶部/底部整条渐变底板：屏幕边最深 → 往中间渐透，正中不动（方块边界取消）')
-
 
 def apply_ad_switch_final():
     """设置页「去广告」开关 = M3U8_PURIFY，是唯一总开关。
@@ -4608,7 +4658,7 @@ def apply_ad_switch_final():
     old = ('            BuiltinAdRules.apply();' + L +
            '            com.github.tvbox.osc.util.AdRuleUpdater.loadCache();')
     new = ('            // tkAdSwitchFinal：开关是唯一总开关，关掉就一条规则都不装' + L +
-           '            if (Hawk.get(HawkConfig.M3U8_PURIFY, true)) {' + L +
+           '            if (Hawk.get(HawkConfig.M3U8_PURIFY, false)) {' + L +
            '                BuiltinAdRules.apply();' + L +
            '                com.github.tvbox.osc.util.AdRuleUpdater.loadCache();' + L +
            '            }')
@@ -4617,56 +4667,6 @@ def apply_ad_switch_final():
     s = s.replace(old, new, 1)
     write_text(ap, s)
     log('广告开关：订阅规则分支也受 M3U8_PURIFY 控制，关闭时零规则加载')
-
-
-def apply_top_time_fix():
-    """右上角"7.93KB 压在 02:28 上"的根因：上一版只把 XML 里 net_play_speed 设了 gone，
-    但 VodController 里 1003（隐藏底栏）那段还留着一句 net_play_speed.setVisibility(VISIBLE)，
-    只要设置里"屏幕显示"不是关，每次底栏自动隐藏它就会冒出来，和 tv_seek_time 挤在一行。
-    同时 1003 只隐藏了左边片名块（mTopRoot1），漏了右边时间块（mTopRoot2），
-    所以底栏都收了、右上角时间还挂在画面上。
-    这里统一成：右上角 = 当前播放时间 + 系统时间，网速控件一律不显示；显隐跟随底栏。"""
-    L = chr(10)
-    vp = jp(VOD)
-    s = read_text(vp)
-    if 'tkTopTimeFix' in s:
-        log('  = 右上角时间行已修，跳过')
-        return
-    Q = ' ' * 24
-    # 1) 1002 显示：不再放网速出来
-    a = (Q + 'mPlayLoadNetSpeedRightTop.setVisibility(VISIBLE);' + L +
-         Q + 'if(Hawk.get(HawkConfig.SCREEN_DISPLAY,GONE)==GONE){' + L +
-         Q + '    mPlayPauseTime.setVisibility(VISIBLE);' + L +
-         Q + '}else {' + L +
-         Q + '    net_play_speed.setVisibility(GONE);' + L +
-         Q + '}')
-    a2 = (Q + '// tkTopTimeFix：右上角只留播放时间与系统时间，网速控件不显示' + L +
-          Q + 'mPlayPauseTime.setVisibility(VISIBLE);' + L +
-          Q + 'net_play_speed.setVisibility(GONE);')
-    if s.count(a) != 1:
-        fail('右上角锚点丢失：1002 网速分支')
-    s = s.replace(a, a2, 1)
-
-    # 2) 1003 隐藏：补上右边整块，并且不再把网速放出来
-    b = Q + 'mPlayLoadNetSpeedRightTop.setVisibility(GONE);' + L
-    b2 = Q + 'mTopRoot2.setVisibility(GONE);' + L
-    if s.count(b) != 1:
-        fail('右上角锚点丢失：1003 网速 GONE')
-    s = s.replace(b, b2, 1)
-
-    c = (Q + 'if(Hawk.get(HawkConfig.SCREEN_DISPLAY,GONE)==GONE){' + L +
-         Q + '    mPlayPauseTime.setVisibility(GONE);' + L +
-         Q + '}else {' + L +
-         Q + '    net_play_speed.setVisibility(VISIBLE);' + L +
-         Q + '}')
-    c2 = (Q + 'mPlayPauseTime.setVisibility(GONE);' + L +
-          Q + 'net_play_speed.setVisibility(GONE);')
-    if s.count(c) != 1:
-        fail('右上角锚点丢失：1003 时间分支')
-    s = s.replace(c, c2, 1)
-    write_text(vp, s)
-    log('右上角：网速控件不再冒出来，时间块随底栏一起收（原来只收了左边片名块）')
-
 
 
 def audit_cross_ref():
@@ -4720,7 +4720,7 @@ def audit_cross_ref():
     have = set()
     for f in _glob.glob(res + '/drawable*/*'):
         have.add(os.path.basename(f).split('.')[0])
-    for i, w, h in kids:
+    for i, w, _h in kids:
         n = find_id(root, i)
         for k in ('drawableTop', 'drawableBottom', 'drawableLeft', 'drawableRight'):
             v = n.get(A + k) if n is not None else None
@@ -4809,23 +4809,21 @@ def self_check():
     # ---- 产物体检：把"该开的功能是否真的写进了树"逐条验一遍，杜绝静默失效 ----
     fails = []
     man = read_text(jp('app/src/main/AndroidManifest.xml'))
-    if OPT_APP_ICON:
-        if '@mipmap/ic_launcher"' not in man:
-            fails.append('manifest 的 android:icon 没指向 @mipmap/ic_launcher')
-        if '@mipmap/ic_launcher_round' not in man:
-            fails.append('manifest 缺 android:roundIcon')
-        if not os.path.isfile(jp('app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')):
-            fails.append('缺 mipmap-anydpi-v26/ic_launcher.xml（加减速机图标）')
-        fg = read_text(jp('app/src/main/res/drawable/ic_launcher_foreground.xml'))
-        if 'android:scaleX="3.32"' not in fg:
-            fails.append('启动图标前景 scale 不是 3.32（三角形尺寸被改回去了）')
-        for q in ('mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'):
-            if not os.path.isfile(jp('app/src/main/res/mipmap-%s/ic_launcher.png' % q)):
-                fails.append('缺 mipmap-%s/ic_launcher.png' % q)
-    if OPT_APP_NAME:
-        st = read_text(jp('app/src/main/res/values/strings.xml'))
-        if ('<string name="app_name">%s</string>' % APP_NAME) not in st:
-            fails.append('app_name 不是 %s' % APP_NAME)
+    if '@mipmap/ic_launcher"' not in man:
+        fails.append('manifest 的 android:icon 没指向 @mipmap/ic_launcher')
+    if '@mipmap/ic_launcher_round' not in man:
+        fails.append('manifest 缺 android:roundIcon')
+    if not os.path.isfile(jp('app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')):
+        fails.append('缺 mipmap-anydpi-v26/ic_launcher.xml（加减速机图标）')
+    fg = read_text(jp('app/src/main/res/drawable/ic_launcher_foreground.xml'))
+    if 'android:scaleX="3.32"' not in fg:
+        fails.append('启动图标前景 scale 不是 3.32（三角形尺寸被改回去了）')
+    for q in ('mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'):
+        if not os.path.isfile(jp('app/src/main/res/mipmap-%s/ic_launcher.png' % q)):
+            fails.append('缺 mipmap-%s/ic_launcher.png' % q)
+    st = read_text(jp('app/src/main/res/values/strings.xml'))
+    if ('<string name="app_name">%s</string>' % APP_NAME) not in st:
+        fails.append('app_name 不是 %s' % APP_NAME)
     lay = read_text(jp(LAYOUT))
     for rid in ('play_pre', 'play_next', 'play_retry', 'play_refresh', 'play_scale', 'play_speed',
                 'play_player', 'play_time_start', 'play_time_end', 'play_time_reset', 'play_cast',
@@ -4851,37 +4849,59 @@ def self_check():
     for kw in ('tkSelfHeal();', 'tkStopHeal();'):
         if kw not in vc:
             fails.append('VodController 缺 %s（自愈兜底失效或未清理）' % kw)
-    if OPT_DOWNLOAD:
-        if 'android.permission.WAKE_LOCK' not in man:
-            fails.append('manifest 缺 WAKE_LOCK（下载会因息屏断流）')
-        pf = read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java'))
-        if 'tkShowDownloadDialog()' not in pf:
-            fails.append('PlayFragment 缺 tkShowDownloadDialog()（下载入口没了）')
-        dlp = jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloader.java')
-        if not os.path.isfile(dlp):
-            fails.append('TkDownloader.java 未生成')
-        else:
-            t = read_text(dlp)
-            for kw in ('public static void enqueue', 'downloadM3u8', 'AES/CBC', 'getBytesRetry', 'wlOn'):
-                if kw not in t:
-                    fails.append('TkDownloader 缺 %s' % kw)
-    if OPT_APP_UPDATE:
-        if 'android.permission.REQUEST_INSTALL_PACKAGES' not in man:
-            fails.append('manifest 缺 REQUEST_INSTALL_PACKAGES（无法安装更新包）')
-        up = jp('app/src/main/java/com/github/tvbox/osc/util/TkUpdater.java')
-        if not os.path.isfile(up):
-            fails.append('TkUpdater.java 未生成')
-        else:
-            t = read_text(up)
-            for kw in ('public static void check', 'startDownload', 'install(', 'FileProvider', 'ACTION_VIEW'):
-                if kw not in t:
-                    fails.append('TkUpdater 缺 %s' % kw)
-        ab = read_text(jp('app/src/main/res/layout/dialog_about.xml'))
-        if 'tkAboutUpdate' not in ab:
-            fails.append('关于布局缺 tkAboutUpdate（检查更新入口没了）')
-        ad = read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/dialog/AboutDialog.java'))
-        if 'tkBindUpdate' not in ad:
-            fails.append('AboutDialog 缺 tkBindUpdate（更新点击没绑定）')
+    if 'android.permission.WAKE_LOCK' not in man:
+        fails.append('manifest 缺 WAKE_LOCK（下载会因息屏断流）')
+    pf = read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java'))
+    if 'tkShowDownloadDialog()' not in pf:
+        fails.append('PlayFragment 缺 tkShowDownloadDialog()（下载入口没了）')
+    dlp = jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloader.java')
+    if not os.path.isfile(dlp):
+        fails.append('TkDownloader.java 未生成')
+    else:
+        t = read_text(dlp)
+        for kw in ('public static void enqueue', 'downloadM3u8', 'AES/CBC', 'getBytesRetry', 'wlOn', 'refreshBucket()'):
+            if kw not in t:
+                fails.append('TkDownloader 缺 %s' % kw)
+    dc = jp('app/src/main/java/com/github/tvbox/osc/util/TkDownloadCenter.java')
+    if os.path.isfile(dc):
+        t2 = read_text(dc)
+        for kw in ('onViewDetachedFromWindow', 'removeCallbacks'):
+            if kw not in t2:
+                fails.append('TkDownloadCenter 缺 %s（轮询未在页面关闭时停止，存在泄漏）' % kw)
+    memo = jp('app/src/main/java/com/github/tvbox/osc/util/TkUrlMemo.java')
+    if os.path.isfile(memo):
+        t3 = read_text(memo)
+        for kw in ('MEMO_MAX', 'Hawk.delete'):
+            if kw not in t3:
+                fails.append('TkUrlMemo 缺 %s（记录只增不删，Hawk 会膨胀）' % kw)
+    msf = read_text(jp('app/src/main/res/layout/fragment_model.xml'))
+    for rid in ('llDownloadDir', 'tvDownloadDir'):
+        if ('@+id/%s"' % rid) not in msf:
+            fails.append('设置页缺下载位置条目 %s' % rid)
+    mfj = read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/ModelSettingFragment.java'))
+    for kw in ('R.id.llDownloadDir', 'HawkConfig.DOWNLOAD_DIR', 'TkDownloader.refreshBucket()'):
+        if kw not in mfj:
+            fails.append('设置页 Fragment 缺下载位置绑定：%s' % kw)
+    if 'android.permission.REQUEST_INSTALL_PACKAGES' not in man:
+        fails.append('manifest 缺 REQUEST_INSTALL_PACKAGES（无法安装更新包）')
+    up = jp('app/src/main/java/com/github/tvbox/osc/util/TkUpdater.java')
+    if not os.path.isfile(up):
+        fails.append('TkUpdater.java 未生成')
+    else:
+        t = read_text(up)
+        for kw in ('public static void check', 'startDownload', 'install(', 'FileProvider', 'ACTION_VIEW', 'isAlive', 'URL_MAIN', 'URL_BACKUP', 'NEW_CODE'):
+            if kw not in t:
+                fails.append('TkUpdater 缺 %s' % kw)
+    ab = read_text(jp('app/src/main/res/layout/dialog_about.xml'))
+    if 'tkAboutUpdate' not in ab:
+        fails.append('关于布局缺 tkAboutUpdate（检查更新入口没了）')
+    ad = read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/dialog/AboutDialog.java'))
+    if 'tkBindUpdate' not in ad:
+        fails.append('AboutDialog 缺 tkBindUpdate（更新点击没绑定）')
+    if 'tkFastStartIjk' not in read_text(jp('app/src/main/java/com/github/tvbox/osc/player/IjkMediaPlayer.java')):
+        fails.append('IJK 缺起播探测收紧（tkFastStartIjk）')
+    if 'SWITCH_LINE_PLAY_TIMEOUT_MS = 15 * 1000L' not in read_text(jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')):
+        fails.append('起播兜底仍是 22s（未改 15s）')
     if fails:
         print('  !! 产物体检不通过 %d 项：' % len(fails))
         for f in fails[:20]:
@@ -4909,7 +4929,7 @@ def _snap():
             except OSError:
                 pass
             continue
-        for dp, dns, fs in os.walk(p):
+        for dp, _dns, fs in os.walk(p):
             for f in fs:
                 fp = os.path.join(dp, f)
                 try:
@@ -5061,6 +5081,1737 @@ public class TkCrash implements Thread.UncaughtExceptionHandler {
 '''
 
 
+MEDIA3_VER = '1.8.0'
+MEDIA3_FFMPEG = '1.8.0+1'
+
+_M3_DEPS_OLD = (
+    '    api "com.google.android.exoplayer:exoplayer-core:2.19.1"\n'
+    '    api "org.jellyfin.exoplayer:exoplayer-ffmpeg-extension:2.19.1+1"\n'
+    '    api "com.google.android.exoplayer:exoplayer-ui:2.19.1"\n'
+    '    api "com.google.android.exoplayer:exoplayer-dash:2.19.1"\n'
+    '    api "com.google.android.exoplayer:exoplayer-hls:2.19.1"\n'
+    '    api "com.google.android.exoplayer:exoplayer-rtsp:2.19.1"\n'
+    '    api "com.google.android.exoplayer:exoplayer-datasource:2.19.1"\n'
+    '    api "com.google.android.exoplayer:extension-rtmp:2.19.1"'
+)
+
+_M3_DEPS_NEW = (
+    '    api "androidx.media3:media3-exoplayer:%s"\n'
+    '    api "org.jellyfin.media3:media3-ffmpeg-decoder:%s"\n'
+    '    api "androidx.media3:media3-ui:%s"\n'
+    '    api "androidx.media3:media3-exoplayer-dash:%s"\n'
+    '    api "androidx.media3:media3-exoplayer-hls:%s"\n'
+    '    api "androidx.media3:media3-exoplayer-rtsp:%s"\n'
+    '    api "androidx.media3:media3-datasource:%s"\n'
+    '    api "androidx.media3:media3-datasource-rtmp:%s"'
+) % ((MEDIA3_VER, MEDIA3_FFMPEG) + (MEDIA3_VER,) * 6)
+
+# 旧包名后缀 → 新全限定名。顺序在运行期按长度倒序，避免 source.* 抢先命中 source.hls.*
+_M3_PKG_MAP = [
+    ('C', 'androidx.media3.common.C'),
+    ('PlaybackException', 'androidx.media3.common.PlaybackException'),
+    ('PlaybackParameters', 'androidx.media3.common.PlaybackParameters'),
+    ('Format', 'androidx.media3.common.Format'),
+    ('ParserException', 'androidx.media3.common.ParserException'),
+    ('MediaItem', 'androidx.media3.common.MediaItem'),
+    ('Player', 'androidx.media3.common.Player'),
+    ('Tracks', 'androidx.media3.common.Tracks'),
+    ('RenderersFactory', 'androidx.media3.exoplayer.RenderersFactory'),
+    ('Renderer', 'androidx.media3.exoplayer.Renderer'),
+    ('LoadControl', 'androidx.media3.exoplayer.LoadControl'),
+    ('DefaultLoadControl', 'androidx.media3.exoplayer.DefaultLoadControl'),
+    ('DefaultRenderersFactory', 'androidx.media3.exoplayer.DefaultRenderersFactory'),
+    ('SimpleExoPlayer', 'androidx.media3.exoplayer.ExoPlayer'),
+    ('video.VideoSize', 'androidx.media3.common.VideoSize'),
+    ('text.CueGroup', 'androidx.media3.common.text.CueGroup'),
+    ('text.Cue', 'androidx.media3.common.text.Cue'),
+    ('text.TextOutput', 'androidx.media3.exoplayer.text.TextOutput'),
+    ('util.UriUtil', 'androidx.media3.common.util.UriUtil'),
+    ('util.Util', 'androidx.media3.common.util.Util'),
+    ('util.TimestampAdjuster', 'androidx.media3.common.util.TimestampAdjuster'),
+    ('util.MimeTypes', 'androidx.media3.common.util.MimeTypes'),
+    ('util.Assertions', 'androidx.media3.common.util.Assertions'),
+    ('util.Clock', 'androidx.media3.common.util.Clock'),
+    ('util.EventLogger', 'androidx.media3.exoplayer.util.EventLogger'),
+    ('extractor.ExtractorOutput', 'androidx.media3.extractor.ExtractorOutput'),
+    ('extractor.ExtractorInput', 'androidx.media3.extractor.ExtractorInput'),
+    ('decoder.DecoderCounters', 'androidx.media3.exoplayer.DecoderCounters'),
+    ('database.ExoDatabaseProvider', 'androidx.media3.database.StandaloneDatabaseProvider'),
+    ('analytics.DefaultAnalyticsCollector', 'androidx.media3.exoplayer.analytics.DefaultAnalyticsCollector'),
+    ('analytics.PlayerId', 'androidx.media3.exoplayer.analytics.PlayerId'),
+    ('trackselection.MappingTrackSelector', 'androidx.media3.exoplayer.trackselection.MappingTrackSelector'),
+    ('trackselection.DefaultTrackSelector', 'androidx.media3.exoplayer.trackselection.DefaultTrackSelector'),
+    ('trackselection.TrackSelector', 'androidx.media3.exoplayer.trackselection.TrackSelector'),
+    ('source.MediaSource', 'androidx.media3.exoplayer.source.MediaSource'),
+    ('source.TrackGroupArray', 'androidx.media3.exoplayer.source.TrackGroupArray'),
+    ('source.TrackGroup', 'androidx.media3.common.TrackGroup'),
+    ('source.ProgressiveMediaSource', 'androidx.media3.exoplayer.source.ProgressiveMediaSource'),
+    ('source.DefaultMediaSourceFactory', 'androidx.media3.exoplayer.source.DefaultMediaSourceFactory'),
+    ('source.rtsp.RtspMediaSource', 'androidx.media3.exoplayer.rtsp.RtspMediaSource'),
+    ('source.dash.DashMediaSource', 'androidx.media3.exoplayer.dash.DashMediaSource'),
+    ('source.hls.HlsMediaSource', 'androidx.media3.exoplayer.hls.HlsMediaSource'),
+    ('source.hls.HlsMediaChunkExtractor', 'androidx.media3.exoplayer.hls.HlsMediaChunkExtractor'),
+    ('source.hls.HlsExtractorFactory', 'androidx.media3.exoplayer.hls.HlsExtractorFactory'),
+    ('upstream.HttpDataSource', 'androidx.media3.datasource.HttpDataSource'),
+    ('upstream.HttpUtil', 'androidx.media3.datasource.HttpUtil'),
+    ('upstream.TransferListener', 'androidx.media3.datasource.TransferListener'),
+    ('upstream.DefaultBandwidthMeter', 'androidx.media3.exoplayer.upstream.DefaultBandwidthMeter'),
+    ('upstream.DataSourceException', 'androidx.media3.datasource.DataSourceException'),
+    ('upstream.DataSource', 'androidx.media3.datasource.DataSource'),
+    ('upstream.DataSpec', 'androidx.media3.datasource.DataSpec'),
+    ('upstream.BaseDataSource', 'androidx.media3.datasource.BaseDataSource'),
+    ('upstream.DefaultDataSourceFactory', 'androidx.media3.datasource.DefaultDataSourceFactory'),
+    ('upstream.LoadErrorHandlingPolicy', 'androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy'),
+    ('upstream.DefaultLoadErrorHandlingPolicy', 'androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy'),
+    ('upstream.cache.SimpleCache', 'androidx.media3.datasource.cache.SimpleCache'),
+    ('upstream.cache.LeastRecentlyUsedCacheEvictor', 'androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor'),
+    ('upstream.cache.CacheDataSource', 'androidx.media3.datasource.cache.CacheDataSource'),
+    ('upstream.cache.Cache', 'androidx.media3.datasource.cache.Cache'),
+    ('ui.SubtitleView', 'androidx.media3.ui.SubtitleView'),
+    ('ext.rtmp.RtmpDataSourceFactory', 'androidx.media3.datasource.rtmp.RtmpDataSourceFactory'),
+]
+
+
+def _m3_aapt2():
+    """找一个新版 aapt2：Media3 要 compileSdk 35，AGP 自带的老 aapt2 读不了 35 的资源表。
+    优先 ANDROID_HOME/build-tools 下版本号最大的那个。找不到返回空串（交给 AGP 自己处理）。"""
+    sdk_list = [os.environ.get('ANDROID_HOME') or '', os.environ.get('ANDROID_SDK_ROOT') or '',
+                '/usr/local/lib/android/sdk', os.path.expanduser('~/Android/Sdk'),
+                os.path.expanduser('~/android-sdk')]
+    cands = []
+    for sdk in sdk_list:
+        bt = os.path.join(sdk, 'build-tools') if sdk else ''
+        if not bt or not os.path.isdir(bt):
+            continue
+        for d in os.listdir(bt):
+            exe = os.path.join(bt, d, 'aapt2')
+            if os.path.isfile(exe):
+                key = [int(x) for x in re.findall(r'\d+', d)[:3]] or [0]
+                cands.append((key, exe))
+    if not cands:
+        return ''
+    cands.sort()
+    return cands[-1][1]
+
+
+def apply_media3_upgrade():
+    """U122 内核升级：ExoPlayer 2.19.1 → AndroidX Media3 1.8.0。
+
+    为什么升：com.google.android.exoplayer2 的 2.19.1 是 2.x 末版，官方已停更；
+    Media3 是同一套播放器的继任包（换包名 + 持续修 bug），HLS 切片容错、字幕、
+    解码、缓冲策略都还在维护。本步做四件事：
+      1) 换依赖坐标 + compileSdk 33→35（Media3 1.8 的硬要求）
+      2) 全量改包名 com.google.android.exoplayer2.* → androidx.media3.*（不改业务逻辑）
+      3) 修 6 处 API 形变：Builder 参数顺序、Rtmp/DefaultDataSource 工厂写法、
+         DecoderCounters/MimeTypes 位置、ExoDatabaseProvider 改名
+      4) 指定新版 aapt2，避免 AGP 7.2 自带的老 aapt2 读不了 SDK 35 资源表
+    代价：Media3 最低 Android 5.0，minSdk 19→21（4.4 老盒子不再支持）。
+    """
+    # 1) 依赖坐标
+    p = jp('player/build.gradle')
+    t = read_text(p)
+    if 'androidx.media3:media3-exoplayer' in t:
+        log('Media3：依赖已是 media3，跳过')
+    else:
+        if _M3_DEPS_OLD not in t:
+            fail('Media3 依赖锚点丢失：player/build.gradle 的 exoplayer 八行', 'apply_media3_upgrade')
+        write_text(p, t.replace(_M3_DEPS_OLD, _M3_DEPS_NEW, 1))
+        log('Media3：依赖 → media3 %s / jellyfin ffmpeg %s' % (MEDIA3_VER, MEDIA3_FFMPEG))
+
+    # 2) compileSdk 35（app 与 player 必须；pyramid/quickjs 不碰）
+    for f in ('app/build.gradle', 'player/build.gradle'):
+        fp = jp(f)
+        t = read_text(fp)
+        if 'compileSdkVersion 35' in t:
+            continue
+        if 'compileSdkVersion 33' not in t:
+            fail('Media3 锚点丢失：%s 里没有 compileSdkVersion 33' % f, 'apply_media3_upgrade')
+        write_text(fp, t.replace('compileSdkVersion 33', 'compileSdkVersion 35', 1))
+        log('Media3：%s compileSdk 33 → 35' % f)
+
+    # 3) minSdk 19 → 21（Media3 1.8 声明 minSdk 21，19 会在清单合并处直接失败）
+    bumped = 0
+    for f in ('app/build.gradle', 'player/build.gradle'):
+        fp = jp(f)
+        t = read_text(fp)
+        n = t.count('minSdkVersion 19')
+        if n:
+            write_text(fp, t.replace('minSdkVersion 19', 'minSdkVersion 21'))
+            bumped += n
+    log('Media3：minSdk 19 → 21 共 %d 处（4.4 老盒子不再支持）' % bumped)
+
+    # 4) 包名全量迁移
+    pkg = sorted([('com.google.android.exoplayer2.' + k, v) for k, v in _M3_PKG_MAP], key=lambda x: -len(x[0]))
+    files = 0
+    for dp, dns, fns in os.walk(SRC):
+        if os.sep + 'build' + os.sep in dp + os.sep:
+            continue
+        for fn in fns:
+            if not (fn.endswith('.java') or fn.endswith('.xml')):
+                continue
+            fp = os.path.join(dp, fn)
+            s = read_text(fp)
+            if 'com.google.android.exoplayer2.' not in s:
+                continue
+            for old, new in pkg:
+                s = s.replace(old, new)
+            write_text(fp, s)
+            files += 1
+    log('Media3：包名迁移 %d 个文件（java + 布局 xml）' % files)
+
+    def sub1(rel, old, new, tag):
+        fp = jp(rel)
+        t = read_text(fp)
+        if old not in t:
+            if new in t:
+                return False
+            fail('Media3 形变锚点丢失：%s' % tag, 'apply_media3_upgrade')
+        write_text(fp, t.replace(old, new, 1))
+        return True
+
+    EMP = 'player/src/main/java/xyz/doikki/videoplayer/exo/ExoMediaPlayer.java'
+    EMS = 'player/src/main/java/xyz/doikki/videoplayer/exo/ExoMediaSourceHelper.java'
+    APP = 'app/src/main/java/com/github/tvbox/osc/player/ExoPlayer.java'
+
+    # 5-1 SimpleExoPlayer 类型名并入 ExoPlayer
+    t = read_text(jp(EMP))
+    if 'SimpleExoPlayer' in t:
+        write_text(jp(EMP), t.replace('SimpleExoPlayer', 'ExoPlayer'))
+        log('Media3：SimpleExoPlayer → ExoPlayer（player 侧）')
+
+    # 5-2 BandwidthMeter 在 media3 挪到了 exoplayer.upstream
+    sub1(EMP, 'import androidx.media3.datasource.DefaultBandwidthMeter;',
+         'import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;', 'BandwidthMeter 包名')
+
+    # 5-3 Builder 参数顺序：2.x 是 (…, TrackSelector, MediaSource.Factory, …)，media3 反过来了
+    sub1(EMP,
+         '                mTrackSelector == null ? mTrackSelector = new DefaultTrackSelector(mAppContext) : mTrackSelector,\n'
+         '                new DefaultMediaSourceFactory(mAppContext),',
+         '                new DefaultMediaSourceFactory(mAppContext),\n'
+         '                mTrackSelector == null ? mTrackSelector = new DefaultTrackSelector(mAppContext) : mTrackSelector,',
+         'Builder 参数顺序')
+
+    # 5-4 RTMP 工厂：RtmpDataSourceFactory → RtmpDataSource.Factory
+    sub1(EMS, 'import androidx.media3.datasource.rtmp.RtmpDataSourceFactory;',
+         'import androidx.media3.datasource.rtmp.RtmpDataSource;', 'Rtmp 导入')
+    sub1(EMS, 'new RtmpDataSourceFactory(null)', 'new RtmpDataSource.Factory()', 'Rtmp 构造')
+
+    # 5-5 DefaultDataSourceFactory 在 media3 里改成了 DefaultDataSource.Factory
+    sub1(EMS, 'new androidx.media3.datasource.DefaultDataSourceFactory(mAppContext, getHttpDataSourceFactory())',
+         'new androidx.media3.datasource.DefaultDataSource.Factory(mAppContext, getHttpDataSourceFactory())',
+         'DefaultDataSource 工厂')
+    t = read_text(jp(EMS))
+    if 'import androidx.media3.datasource.DefaultDataSourceFactory;' in t:
+        write_text(jp(EMS), t.replace('import androidx.media3.datasource.DefaultDataSourceFactory;',
+                                      'import androidx.media3.datasource.DefaultDataSource;'))
+
+    # 5-6 缓存库 ExoDatabaseProvider → StandaloneDatabaseProvider
+    sub1(EMS, 'new ExoDatabaseProvider(', 'new StandaloneDatabaseProvider(', '数据库提供者')
+
+    # 5-7 主工程侧两处类位置变化
+    sub1(APP, 'import androidx.media3.decoder.DecoderCounters;',
+         'import androidx.media3.exoplayer.DecoderCounters;', 'DecoderCounters 包名')
+    sub1(APP, 'import androidx.media3.common.util.MimeTypes;',
+         'import androidx.media3.common.MimeTypes;', 'MimeTypes 包名')
+
+    # 6) aapt2 覆盖（SDK 35 资源表必需，否则报 RES_TABLE_TYPE_TYPE entry offsets overlap）
+    aapt2 = _m3_aapt2()
+    gp = jp('gradle.properties')
+    t = read_text(gp) if os.path.isfile(gp) else ''
+    keep = [ln for ln in t.splitlines() if not ln.startswith('android.aapt2FromMavenOverride')]
+    if aapt2:
+        keep.append('android.aapt2FromMavenOverride=' + aapt2)
+        log('Media3：aapt2 用 %s' % aapt2)
+    else:
+        log('Media3：!! 没找到 build-tools 里的 aapt2，SDK 35 资源编译可能失败')
+    write_text(gp, '\n'.join(keep).rstrip('\n') + '\n')
+
+    # 7) 收尾：不该再有任何旧包名
+    left = []
+    for dp, dns, fns in os.walk(SRC):
+        if os.sep + 'build' + os.sep in dp + os.sep:
+            continue
+        for fn in fns:
+            if fn.endswith('.java') or fn.endswith('.xml'):
+                fp = os.path.join(dp, fn)
+                if 'com.google.android.exoplayer2.' in read_text(fp):
+                    left.append(fp)
+    if left:
+        fail('Media3 迁移不干净，仍有旧包名：%s' % '、'.join(os.path.basename(x) for x in left[:5]),
+             'apply_media3_upgrade')
+    log('Media3：旧包名已清零，内核 = Media3 %s（+ jellyfin ffmpeg %s）' % (MEDIA3_VER, MEDIA3_FFMPEG))
+
+
+def apply_parse_cache():
+    """U125 解析缓存：同一条线路、同一个页面地址，5 分钟内再次解析直接复用上次拿到的播放地址。
+    只缓存 type=1（json 解析接口）的成功结果，失败不缓存；超时自动失效。
+    省掉的是一次解析请求往返（通常 1~3 秒），换线路/换源时 key 不同，不会串台。"""
+    L = chr(10)
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    t = read_text(pf)
+    if 'tkParsePut' in t:
+        log('解析缓存：已存在，跳过')
+        return
+
+    fields = (
+        '    // tkParseCache：解析结果短期缓存（同一片源同一集 5 分钟内不重复请求解析接口）' + L
+        + '    private static final long TK_PARSE_TTL = 5 * 60 * 1000L;' + L
+        + '    private static final java.util.HashMap<String, String> tkParseCache = new java.util.HashMap<String, String>();' + L
+        + '    private static final java.util.HashMap<String, Long> tkParseCacheTs = new java.util.HashMap<String, Long>();' + L + L
+        + '    private static String tkParseKey(String pbUrl, String pageUrl) {' + L
+        + '        return (pbUrl == null ? "" : pbUrl) + "|" + (pageUrl == null ? "" : pageUrl);' + L
+        + '    }' + L + L
+        + '    private static String tkParseGet(String key) {' + L
+        + '        try {' + L
+        + '            Long ts = tkParseCacheTs.get(key);' + L
+        + '            if (ts == null) return null;' + L
+        + '            if (System.currentTimeMillis() - ts > TK_PARSE_TTL) {' + L
+        + '                tkParseCache.remove(key);' + L
+        + '                tkParseCacheTs.remove(key);' + L
+        + '                return null;' + L
+        + '            }' + L
+        + '            return tkParseCache.get(key);' + L
+        + '        } catch (Throwable e) {' + L
+        + '            return null;' + L
+        + '        }' + L
+        + '    }' + L + L
+        + '    private void tkParsePut(ParseBean pb, String pageUrl, String playUrl, HashMap<String, String> headers) {' + L
+        + '        try {' + L
+        + '            if (pb == null || playUrl == null || playUrl.isEmpty()) return;' + L
+        + '            if (!playUrl.startsWith("http")) return; // 相对地址/空壳不入缓存' + L
+        + '            org.json.JSONObject h = new org.json.JSONObject();' + L
+        + '            if (headers != null) {' + L
+        + '                for (String k : headers.keySet()) h.put(k, headers.get(k));' + L
+        + '            }' + L
+        + '            org.json.JSONObject v = new org.json.JSONObject();' + L
+        + '            v.put("u", playUrl);' + L
+        + '            v.put("h", h.toString());' + L
+        + '            if (tkParseCache.size() > 40) { tkParseCache.clear(); tkParseCacheTs.clear(); }' + L
+        + '            String key = tkParseKey(pb.getUrl(), pageUrl);' + L
+        + '            tkParseCache.put(key, v.toString());' + L
+        + '            tkParseCacheTs.put(key, System.currentTimeMillis());' + L
+        + '        } catch (Throwable ignored) {' + L
+        + '        }' + L
+        + '    }' + L + L
+        + '    private HashMap<String, String> tkParseHeaders(String v) {' + L
+        + '        try {' + L
+        + '            org.json.JSONObject o = new org.json.JSONObject(v);' + L
+        + '            return getHeaders(new org.json.JSONObject(o.optString("h", "{}")));' + L
+        + '        } catch (Throwable e) {' + L
+        + '            return null;' + L
+        + '        }' + L
+        + '    }' + L + L)
+    a = '    private HashMap<String, String> getHeaders(JSONObject object) {'
+    if t.count(a) != 1:
+        fail('解析缓存锚点丢失：getHeaders', 'apply_parse_cache')
+    t = t.replace(a, fields + a, 1)
+
+    hit = (
+        '        // tkParseCache：5 分钟内解析过同一个地址 → 直接播，省一次解析请求' + L
+        + '        if (pb != null && pb.getType() == 1) {' + L
+        + '            String tkKey = tkParseKey(pb.getUrl(), webUrl);' + L
+        + '            String tkV = tkParseGet(tkKey);' + L
+        + '            if (tkV != null) {' + L
+        + '                try {' + L
+        + '                    String tkU = new org.json.JSONObject(tkV).optString("u");' + L
+        + '                    if (tkU != null && !tkU.isEmpty()) {' + L
+        + '                        Toast.makeText(mContext, "解析缓存命中，免等待", Toast.LENGTH_SHORT).show();' + L
+        + '                        playUrl(tkU, tkParseHeaders(tkV));' + L
+        + '                        return;' + L
+        + '                    }' + L
+        + '                } catch (Throwable ignored) {' + L
+        + '                }' + L
+        + '            }' + L
+        + '        }' + L)
+    a2 = '        stopParse();' + L + '        initParseLoadFound();'
+    if t.count(a2) != 1:
+        fail('解析缓存锚点丢失：doParse 头部（命中 %d）' % t.count(a2), 'apply_parse_cache')
+    t = t.replace(a2, '        stopParse();' + L + hit + '        initParseLoadFound();', 1)
+
+    a3 = ('                                } else {' + L
+          + '                                    playUrl(rs.getString("url"), headers);' + L
+          + '                                }')
+    if t.count(a3) != 1:
+        fail('解析缓存锚点丢失：type1 解析成功分支（命中 %d）' % t.count(a3), 'apply_parse_cache')
+    n3 = ('                                } else {' + L
+          + '                                    tkParsePut(pb, webUrl, rs.getString("url"), headers);' + L
+          + '                                    playUrl(rs.getString("url"), headers);' + L
+          + '                                }')
+    t = t.replace(a3, n3, 1)
+    write_text(pf, t)
+    log('解析缓存：同地址 5 分钟内直接复用解析结果（只缓存成功、失败不缓存）')
+
+def apply_proguard_cleanup():
+    """U126 清 proguard 死规则：内核已迁到 androidx.media3，旧的 com.google.android.exoplayer2
+    两条 keep/dontwarn 已无任何类引用（dex 里 0 残留），留着只会误导排障。
+    media3 各 aar 自带 consumer 混淆规则（含反射构造的 FfmpegAudioRenderer），这里只留一行 dontwarn 兜底。"""
+    L = chr(10)
+    pf = jp('app/proguard-rules.pro')
+    t = read_text(pf)
+    if 'androidx.media3' in t:
+        log('proguard 死规则：已处理，跳过')
+        return
+    old = ('# ExoPlayer' + L
+           + '-keep class com.google.android.exoplayer2.** { *; }' + L
+           + '-dontwarn com.google.android.exoplayer2.**')
+    if t.count(old) != 1:
+        fail('proguard 锚点丢失：旧 ExoPlayer keep 规则（命中 %d）' % t.count(old), 'apply_proguard_cleanup')
+    new = ('# Media3（内核已升 androidx.media3；media3 各 aar 自带 consumer 混淆规则，' + L
+           + '# 反射构造的 FfmpegAudioRenderer 等已由其 proguard.txt 用 keepclassmembers 保住，' + L
+           + '# 这里只做警告兜底，不再整包 keep，避免包体变大）' + L
+           + '-dontwarn androidx.media3.**')
+    t = t.replace(old, new, 1)
+    if 'com.google.android.exoplayer2' in t:
+        fail('proguard 仍残留旧 exoplayer2 规则', 'apply_proguard_cleanup')
+    write_text(pf, t)
+    log('proguard 死规则：旧 exoplayer2 keep/dontwarn 已替换为 media3 兜底规则')
+
+TK_ASPECT_CONTROL_PLAYER = r'''package xyz.doikki.videoplayer.player;
+
+/**
+ * 自己负责画面比例的内核（MPV 这类在 surface 内部做 letterbox / 拉伸 / 裁剪的）实现该接口。
+ * VideoView 检测到它之后就不再按视频宽高缩放视图，而是把宽高和比例档位下发给内核，
+ * 由内核在整屏 surface 里自己排版 —— 避免「视图缩放 + 内核缩放」双重作用造成画面偏移、底部被切。
+ */
+public interface AspectControlPlayer {
+
+    /** 视频真实宽高（解码器报上来的）。 */
+    void onAspectSource(int videoWidth, int videoHeight);
+
+    /** 比例档位，取值同 VideoView.SCREEN_SCALE_*。 */
+    void onScreenScale(int screenScaleType);
+}'''
+
+TK_MPV_KERNEL_PLAYER = r'''package com.github.tvbox.osc.player;
+
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+
+import java.util.Locale;
+import java.util.Map;
+
+import dev.jdtech.mpv.MPVLib;
+import xyz.doikki.videoplayer.player.AbstractPlayer;
+import xyz.doikki.videoplayer.player.AspectControlPlayer;
+
+import com.github.tvbox.osc.util.HawkConfig;
+import com.orhanobut.hawk.Hawk;
+import xyz.doikki.videoplayer.util.PlayerUtils;
+
+/**
+ * MPV（libmpv）播放内核适配层。
+ * 用途：补 AV1 软解、DoVi 映射这类 Exo/IJK 覆盖不到的片源，作为第三个可选内核。
+ * libmpv 0.5.1 内含 FFmpeg 7.1（dav1d / vvc / libplacebo gpu-next）。
+ * 只在 Android 8.0（API 26）以上可用，低版本或库缺失时自动回退 EXO。
+ */
+public class MpvKernelPlayer extends AbstractPlayer implements MPVLib.EventObserver, AspectControlPlayer {
+
+    private final Context mAppContext;
+    private final boolean mLive;          // live mode: minimal cache, avoid 20s delay
+    private final Handler mMain = new Handler(Looper.getMainLooper());
+
+    private boolean mInited = false;
+    private volatile boolean mReleased = false;
+    private volatile boolean mPrepared = false;
+    private volatile boolean mPaused = true;
+    private volatile boolean mBuffering = false;
+    private volatile boolean mCompleted = false;
+
+    private volatile long mDurationMs = 0L;
+    private volatile long mPositionMs = 0L;
+    private volatile long mCacheMs = 0L;
+    private volatile long mSpeedBps = 0L;
+    private volatile int mVideoW = 0;
+    private volatile int mVideoH = 0;
+
+    private float mSpeed = 1f;
+    private boolean mLooping = false;
+
+    private int mScaleType = 0;
+    private int mSrcW = 0;
+    private int mSrcH = 0;
+
+    /** MPV 内嵌字幕：只取文字交给 APP 字幕层，画面上的字幕由 mpv 关掉。 */
+    public interface SubtitleTextListener {
+        void onSubtitleText(String text);
+    }
+
+    private volatile String mSubText = "";
+    private volatile boolean mEmbeddedSub = false;
+    private SubtitleTextListener mSubTextListener;
+
+    /** mpv 加载失败时不会给 FILE_LOADED 事件，只靠事件会一直转圈，所以自己看门。 */
+    private static final int START_TIMEOUT_MS = 15000;
+    private final Runnable mStartTimeout = new Runnable() {
+        @Override
+        public void run() {
+            if (mReleased || !mInited) return;
+            if (!mPrepared) postError();
+        }
+    };
+
+    public MpvKernelPlayer(Context context) {
+        this(context, false);
+    }
+
+    public MpvKernelPlayer(Context context, boolean live) {
+        mAppContext = context.getApplicationContext();
+        mLive = live;
+    }
+
+    /** 设备是否支持 MPV：API>=26，并且 libmpv.so 真能加载（不靠目录判断，兼容 extractNativeLibs=false 的包）。 */
+    private static int sSupported = -1;
+
+    public static boolean isSupported(Context context) {
+        if (sSupported >= 0) return sSupported == 1;
+        boolean ok = false;
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                System.loadLibrary("mpv");
+                ok = true;
+            } catch (Throwable t) {
+                ok = false;
+            }
+        }
+        sSupported = ok ? 1 : 0;
+        return ok;
+    }
+
+    private void opt(String key, String value) {
+        try {
+            MPVLib.setOptionString(key, value);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void obs(String name, int format) {
+        try {
+            MPVLib.observeProperty(name, format);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ---------------- 生命周期 ----------------
+
+    @Override
+    public void initPlayer() {
+        if (mInited) return;
+        if (!isSupported(mAppContext)) {
+            postError();
+            return;
+        }
+        try {
+            MPVLib.create(mAppContext);
+            opt("vo", "gpu-next");
+            opt("gpu-context", "android");
+            String tkCodec = "硬解码";
+            try {
+                tkCodec = Hawk.get(HawkConfig.IJK_CODEC, "硬解码");
+            } catch (Throwable ignored) {
+            }
+            boolean tkSoft = tkCodec != null && tkCodec.contains("软");
+            opt("hwdec", tkSoft ? "no" : "mediacodec");
+            opt("hwdec-codecs", "h264,hevc,mpeg4,vp9,av1");
+            opt("ao", "audiotrack");
+            opt("config", "no");
+            opt("terminal", "no");
+            opt("idle", "yes");
+            opt("keep-open", "no");
+            opt("input-default-bindings", "no");
+            opt("osc", "no");
+            opt("keepaspect", "yes");  // 画面比例由 mpv 自己排版（letterbox/拉伸/裁剪），视图不再缩放
+            opt("user-agent", "okhttp/3.15");
+            if (mLive) {
+                opt("cache", "no");
+                opt("demuxer-readahead-secs", "1");
+                opt("network-timeout", "10");
+            } else {
+                opt("cache", "yes");
+                opt("cache-secs", "20");
+                opt("demuxer-max-bytes", "67108864");
+                opt("demuxer-max-back-bytes", "33554432");
+                opt("network-timeout", "15");
+            }
+            opt("audio-pitch-correction", "yes");
+            opt("sid", "no");          // 内嵌字幕默认关：外挂字幕由 SubtitleView 单独画，避免两层字幕
+            opt("sub-auto", "no");
+            opt("volume-max", "100");
+            MPVLib.init();
+            mInited = true;
+            applyScale();
+
+            obs("time-pos", MPVLib.MPV_FORMAT_DOUBLE);
+            obs("duration", MPVLib.MPV_FORMAT_DOUBLE);
+            obs("demuxer-cache-time", MPVLib.MPV_FORMAT_DOUBLE);
+            obs("pause", MPVLib.MPV_FORMAT_FLAG);
+            obs("paused-for-cache", MPVLib.MPV_FORMAT_FLAG);
+            obs("eof-reached", MPVLib.MPV_FORMAT_FLAG);
+            obs("dwidth", MPVLib.MPV_FORMAT_INT64);
+            obs("dheight", MPVLib.MPV_FORMAT_INT64);
+            obs("cache-speed", MPVLib.MPV_FORMAT_DOUBLE);
+            MPVLib.addObserver(this);
+            startTick();
+        } catch (Throwable t) {
+            t.printStackTrace();
+            mInited = false;
+            postError();
+        }
+    }
+
+    @Override
+    public void setDataSource(String path, Map<String, String> headers) {
+        try {
+            if (!mInited) return;
+            StringBuilder sb = new StringBuilder();
+            if (headers != null) {
+                for (Map.Entry<String, String> e : headers.entrySet()) {
+                    if (e.getKey() == null || e.getValue() == null) continue;
+                    if (sb.length() > 0) sb.append(",");
+                    sb.append(e.getKey()).append(": ").append(e.getValue());
+                }
+            }
+            if (sb.length() > 0) MPVLib.setPropertyString("http-header-fields", sb.toString());
+            mPrepared = false;
+            mCompleted = false;
+            mPositionMs = 0L;
+            mDurationMs = 0L;
+            MPVLib.command(new String[]{"loadfile", path, "replace"});
+            mMain.removeCallbacks(mStartTimeout);
+            mMain.postDelayed(mStartTimeout, START_TIMEOUT_MS);
+        } catch (Throwable t) {
+            t.printStackTrace();
+            postError();
+        }
+    }
+
+    @Override
+    public void setDataSource(AssetFileDescriptor fd) {
+        try {
+            if (fd == null) return;
+            setDataSource("fd://" + fd.getFileDescriptor().toString(), null);
+        } catch (Throwable t) {
+            postError();
+        }
+    }
+
+    @Override
+    public void prepareAsync() {
+        // mpv 的 loadfile 本身就是异步加载，这里无需额外动作
+    }
+
+    @Override
+    public void start() {
+        try {
+            if (mInited) MPVLib.setPropertyBoolean("pause", Boolean.FALSE);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void pause() {
+        try {
+            if (mInited) MPVLib.setPropertyBoolean("pause", Boolean.TRUE);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void stop() {
+        try {
+            if (mInited) MPVLib.command(new String[]{"stop"});
+        } catch (Throwable ignored) {
+        }
+        mPrepared = false;
+        mSpeedBps = 0L;
+        mMain.removeCallbacks(mStartTimeout);
+        stopTick();
+    }
+
+    @Override
+    public void reset() {
+        stop();
+    }
+
+    @Override
+    public boolean isPlaying() {
+        return mPrepared && !mPaused && !mCompleted;
+    }
+
+    @Override
+    public void seekTo(long time) {
+        try {
+            if (mInited) {
+                MPVLib.command(new String[]{"seek", String.format(Locale.US, "%.3f", time / 1000f), "absolute+exact"});
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void release() {
+        mReleased = true;
+        mMain.removeCallbacks(mStartTimeout);
+        stopTick();
+        try {
+            if (mInited) {
+                MPVLib.removeObserver(this);
+                try {
+                    MPVLib.detachSurface();
+                } catch (Throwable ignored) {
+                }
+                MPVLib.destroy();
+            }
+        } catch (Throwable ignored) {
+        }
+        mInited = false;
+    }
+
+    @Override
+    public long getCurrentPosition() {
+        return mPositionMs;
+    }
+
+    @Override
+    public long getDuration() {
+        return mDurationMs;
+    }
+
+    @Override
+    public int getBufferedPercentage() {
+        try {
+            if (mDurationMs <= 0) return 0;
+            long p = mCacheMs * 100 / mDurationMs;
+            if (p < 0) p = 0;
+            if (p > 100) p = 100;
+            return (int) p;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    @Override
+    public void setSurface(Surface surface) {
+        try {
+            if (!mInited) return;
+            if (surface != null && surface.isValid()) MPVLib.attachSurface(surface);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void setDisplay(SurfaceHolder holder) {
+        setSurface(holder == null ? null : holder.getSurface());
+    }
+
+    @Override
+    public void setVolume(float v1, float v2) {
+        try {
+            if (mInited) MPVLib.setPropertyDouble("volume", Double.valueOf(Math.max(v1, v2) * 100.0));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void setLooping(boolean isLooping) {
+        mLooping = isLooping;
+        try {
+            if (mInited) MPVLib.setPropertyString("loop-file", isLooping ? "inf" : "no");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void setOptions() {
+    }
+
+    @Override
+    public void setSpeed(float speed) {
+        mSpeed = speed;
+        try {
+            if (mInited) MPVLib.setPropertyDouble("speed", Double.valueOf(speed));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public float getSpeed() {
+        return mSpeed;
+    }
+
+    @Override
+    public long getTcpSpeed() {
+        return mSpeedBps;
+    }
+
+    /**
+     * 统一轮询（500ms 一次）。
+     * mpv 的 observe 在某些机型/某些属性上会丢事件（dwidth、cache-speed 尤其明显），
+     * 只靠回调会出现「画面比例全都不生效、右上角永远 0bps」。这里改成主动轮询兜底，
+     * 事件只做快速通道，两条腿走路。
+     */
+    private final Runnable mTick = new Runnable() {
+        @Override
+        public void run() {
+            if (mReleased) return;
+            if (mInited && mPrepared) {
+                try {
+                    Double tp = MPVLib.getPropertyDouble("time-pos");
+                    if (tp != null && tp >= 0) mPositionMs = (long) (tp * 1000);
+                    Double du = MPVLib.getPropertyDouble("duration");
+                    if (du != null && du > 0) mDurationMs = (long) (du * 1000);
+                    Double ct = MPVLib.getPropertyDouble("demuxer-cache-time");
+                    if (ct != null && ct >= 0) mCacheMs = (long) (ct * 1000);
+                    long bps = 0L;
+                    Double cs = MPVLib.getPropertyDouble("cache-speed");
+                    if (cs != null) bps = (long) (double) cs;
+                    if (bps <= 0) {
+                        // cache-speed 在本版 libmpv 上取不到时，退回按进程流量估算（与 EXO 口径一致）
+                        try {
+                            bps = PlayerUtils.getNetSpeed(mAppContext);
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (bps > 0) mSpeedBps = bps;
+                    String st = getStrProp("sub-text");
+                    if (st == null) st = "";
+                    if (!st.equals(mSubText)) {
+                        mSubText = st;
+                        final String fst = st;
+                        mMain.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (mSubTextListener != null) mSubTextListener.onSubtitleText(fst);
+                            }
+                        });
+                    }
+                } catch (Throwable ignored) {
+                }
+                pollVideoSize();
+            }
+            mMain.postDelayed(this, 500);
+        }
+    };
+
+    private void startTick() {
+        mMain.removeCallbacks(mTick);
+        mMain.postDelayed(mTick, 300);
+    }
+
+    private void stopTick() {
+        mMain.removeCallbacks(mTick);
+    }
+
+    private int getIntProp(String key) {
+        try {
+            Integer v = MPVLib.getPropertyInt(key);
+            return v == null ? 0 : v;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /** 主动取视频宽高：先 dwidth/dheight（已按旋转/像素比修正），退回 width/height。 */
+    private void pollVideoSize() {
+        int w = getIntProp("dwidth");
+        int h = getIntProp("dheight");
+        if (w <= 0 || h <= 0) {
+            w = getIntProp("width");
+            h = getIntProp("height");
+        }
+        if (w > 0 && h > 0 && (w != mVideoW || h != mVideoH)) {
+            mVideoW = w;
+            mVideoH = h;
+            postVideoSize();
+        }
+    }
+
+    private void readVideoSize() {
+        pollVideoSize();
+    }
+
+    // ---------------- mpv 事件 ----------------
+
+    @Override
+    public void event(int eventId) {
+        try {
+            if (mReleased || !mInited) return;
+            if (eventId == MPVLib.MPV_EVENT_VIDEO_RECONFIG) {
+                readVideoSize();
+            }
+            if (eventId == MPVLib.MPV_EVENT_FILE_LOADED) {
+                mMain.removeCallbacks(mStartTimeout);
+                mPrepared = true;
+                if (mEmbeddedSub) {
+                    try {
+                        MPVLib.setPropertyString("sid", "auto");
+                        MPVLib.setPropertyBoolean("sub-visibility", Boolean.FALSE);
+                    } catch (Throwable ignored) {
+                    }
+                }
+                mSpeedBps = 0L;
+                applyScale();
+                startTick();   // stop() 会停掉轮询，这里必须重启
+                readVideoSize();
+                // VO 配置完成通常比 FILE_LOADED 晚一点，补两次取尺寸，避免比例一直按父容器铺满
+                mMain.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (mPrepared && !mReleased) readVideoSize();
+                    }
+                }, 600);
+                mMain.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (mPrepared && !mReleased) readVideoSize();
+                    }
+                }, 1500);
+                final long startPos = getStartPosition();
+                if (startPos > 0) {
+                    seekTo(startPos);
+                    markStartPositionApplied();
+                }
+                mMain.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (mPlayerEventListener != null) mPlayerEventListener.onPrepared();
+                    }
+                });
+                start();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void eventProperty(String name) {
+    }
+
+    @Override
+    public void eventProperty(String name, long value) {
+        try {
+            if ("dwidth".equals(name)) {
+                mVideoW = (int) value;
+                postVideoSize();
+            } else if ("dheight".equals(name)) {
+                mVideoH = (int) value;
+                postVideoSize();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void eventProperty(String name, double value) {
+        try {
+            if ("time-pos".equals(name)) {
+                mPositionMs = (long) (value * 1000);
+            } else if ("duration".equals(name)) {
+                mDurationMs = (long) (value * 1000);
+            } else if ("demuxer-cache-time".equals(name)) {
+                mCacheMs = (long) (value * 1000);
+            } else if ("cache-speed".equals(name)) {
+                mSpeedBps = (long) value;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void eventProperty(String name, boolean value) {
+        try {
+            if ("pause".equals(name)) {
+                mPaused = value;
+            } else if ("paused-for-cache".equals(name)) {
+                if (value && !mBuffering) {
+                    mBuffering = true;
+                    postInfo(MEDIA_INFO_BUFFERING_START);
+                } else if (!value && mBuffering) {
+                    mBuffering = false;
+                    postInfo(MEDIA_INFO_BUFFERING_END);
+                }
+            } else if ("eof-reached".equals(name)) {
+                if (value && !mLooping && !mCompleted) {
+                    mCompleted = true;
+                    mMain.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (mPlayerEventListener != null) mPlayerEventListener.onCompletion();
+                        }
+                    });
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void eventProperty(String name, String value) {
+    }
+
+    // ---------------- 画面比例（MPV 自己排版） ----------------
+
+    @Override
+    public void onAspectSource(int videoWidth, int videoHeight) {
+        mSrcW = videoWidth;
+        mSrcH = videoHeight;
+        applyScale();
+    }
+
+    @Override
+    public void onScreenScale(int screenScaleType) {
+        mScaleType = screenScaleType;
+        applyScale();
+    }
+
+    /** 把 VideoView 的比例档位翻成 mpv 的排版参数。 */
+    private void applyScale() {
+        if (!mInited) return;
+        try {
+            boolean keepAspect = true;
+            String aspect = "no";
+            double panscan = 0;
+            switch (mScaleType) {
+                case 1: aspect = "16:9"; break;
+                case 2: aspect = "4:3"; break;
+                case 3: keepAspect = false; break;   // 填充：拉伸铺满
+                case 5: panscan = 1; break;          // 裁剪：铺满并居中裁边
+                case 4: break;                       // 原始：按 1:1 像素
+                default: break;                      // 默认：等比 + 黑边
+            }
+            MPVLib.setPropertyString("video-aspect-override", aspect);
+            MPVLib.setPropertyBoolean("keepaspect", keepAspect);
+            MPVLib.setPropertyDouble("panscan", panscan);
+            MPVLib.setPropertyString("video-unscaled", mScaleType == 4 ? "yes" : "no");
+            MPVLib.setPropertyDouble("video-align-x", Double.valueOf(0));
+            MPVLib.setPropertyDouble("video-align-y", Double.valueOf(0));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ---------------- 音轨 / 字幕轨 ----------------
+
+    /** 解析 mpv 的 track-list，供播放页「音轨」菜单使用。 */
+    public TrackInfo getTrackInfo() {
+        TrackInfo info = new TrackInfo();
+        try {
+            int count = getIntProp("track-list/count");
+            int aid = getIntProp("aid");
+            int sid = getIntProp("sid");
+            for (int i = 0; i < count; i++) {
+                String type = getStrProp("track-list/" + i + "/type");
+                if (type == null || type.length() == 0) continue;
+                int id = getIntProp("track-list/" + i + "/id");
+                String title = getStrProp("track-list/" + i + "/title");
+                String lang = getStrProp("track-list/" + i + "/lang");
+                String name;
+                if (title != null && title.length() > 0) {
+                    name = title;
+                } else if (lang != null && lang.length() > 0) {
+                    name = lang;
+                } else {
+                    name = "轨道 " + id;
+                }
+                TrackInfoBean b = new TrackInfoBean();
+                b.trackId = id;
+                b.index = i;
+                b.groupIndex = i;
+                b.renderId = 0;
+                b.trackGroupId = 0;
+                b.language = lang == null ? "" : lang;
+                b.name = name;
+                if ("audio".equals(type)) {
+                    b.selected = (aid == id);
+                    info.addAudio(b);
+                } else if ("sub".equals(type)) {
+                    b.selected = (sid == id);
+                    info.addSubtitle(b);
+                } else if ("video".equals(type)) {
+                    b.selected = true;
+                    info.addVideo(b);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return info;
+    }
+
+    /** 切音轨（播放页弹窗回调）。 */
+    public void setTrack(TrackInfoBean bean) {
+        if (bean == null) return;
+        try {
+            if (mInited) MPVLib.setPropertyInt("aid", Integer.valueOf(bean.trackId));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private String getStrProp(String key) {
+        try {
+            return MPVLib.getPropertyString(key);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    // ---------------- 内嵌字幕（文字走 APP 字幕层） ----------------
+
+    public void setSubtitleTextListener(SubtitleTextListener listener) {
+        mSubTextListener = listener;
+    }
+
+    /** 有没有内嵌字幕轨（给播放页「内嵌字幕」菜单判断）。 */
+    public boolean hasInternalSubtitle() {
+        try {
+            int count = getIntProp("track-list/count");
+            for (int i = 0; i < count; i++) {
+                if ("sub".equals(getStrProp("track-list/" + i + "/type"))) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    /** 选内嵌字幕轨（id 来自 track-list）。 */
+    public void setSubtitleTrack(int id) {
+        try {
+            if (!mInited) return;
+            MPVLib.setPropertyInt("sid", Integer.valueOf(id));
+            mEmbeddedSub = true;
+            MPVLib.setPropertyBoolean("sub-visibility", Boolean.FALSE);   // 不让 mpv 画，只解码取文字
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 关掉内嵌字幕（选了外挂字幕时调用），并把 APP 字幕层清空。 */
+    public void setEmbeddedSubtitle(boolean on) {
+        mEmbeddedSub = on;
+        try {
+            if (mInited) {
+                MPVLib.setPropertyString("sid", on ? "auto" : "no");
+                MPVLib.setPropertyBoolean("sub-visibility", Boolean.FALSE);
+            }
+        } catch (Throwable ignored) {
+        }
+        if (!on) {
+            mSubText = "";
+            mMain.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (mSubTextListener != null) mSubTextListener.onSubtitleText("");
+                }
+            });
+        }
+    }
+
+    private void postVideoSize() {
+        final int w = mVideoW;
+        final int h = mVideoH;
+        if (w <= 0 || h <= 0) return;
+        mMain.post(new Runnable() {
+            @Override
+            public void run() {
+                if (mPlayerEventListener != null) mPlayerEventListener.onVideoSizeChanged(w, h);
+            }
+        });
+    }
+
+    private void postInfo(final int what) {
+        mMain.post(new Runnable() {
+            @Override
+            public void run() {
+                if (mPlayerEventListener != null) mPlayerEventListener.onInfo(what, 0);
+            }
+        });
+    }
+
+    private void postError() {
+        mMain.post(new Runnable() {
+            @Override
+            public void run() {
+                if (mPlayerEventListener != null) mPlayerEventListener.onError();
+            }
+        });
+    }
+}'''
+
+TK_MPV_KERNEL_FACTORY = r'''package com.github.tvbox.osc.player;
+
+import android.content.Context;
+
+import xyz.doikki.videoplayer.player.PlayerFactory;
+
+/** MPV 内核工厂：注册给 dkplayer 的 VideoView 使用。 */
+public class MpvKernelPlayerFactory extends PlayerFactory<MpvKernelPlayer> {
+
+    private final boolean mLive;
+
+    private MpvKernelPlayerFactory(boolean live) {
+        mLive = live;
+    }
+
+    public static MpvKernelPlayerFactory create() {
+        return new MpvKernelPlayerFactory(false);
+    }
+
+    public static MpvKernelPlayerFactory create(boolean live) {
+        return new MpvKernelPlayerFactory(live);
+    }
+
+    @Override
+    public MpvKernelPlayer createPlayer(Context context) {
+        return new MpvKernelPlayer(context, mLive);
+    }
+}'''
+
+
+def apply_mpv_kernel():
+    """U127 MPV 内核（第三个点播内核，最小可用版）：
+    1) app 依赖 libmpv 0.5.1（内含 FFmpeg 7.1：dav1d 解 AV1、vvc 解码器、libplacebo gpu-next 做 HDR/DoVi 映射）；
+    2) 新增 MpvKernelPlayer（实现 dkplayer 的 AbstractPlayer），播放/暂停/seek/缓冲/时长/倍速/音量/起播位置全接；
+    3) PlayerHelper 增加第 3 项「MPV内核」，只在 API>=26 且包内确有 libmpv.so 时出现，其余情况自动回退 EXO；
+    4) 播放失败自动换内核：MPV 失败 -> EXO（原逻辑只认 1<->2）；
+    5) IJK 的 libplayer.so 与 mpv 的同名，改名 libijkplayer.so 并同步改加载名，否则打包直接冲突。
+    只加不删：EXO/IJK 两条原路径行为不变。"""
+    L = chr(10)
+    # 1) 依赖
+    g = jp('app/build.gradle')
+    t = read_text(g)
+    if 'dev.jdtech.mpv:libmpv' not in t:
+        a = "    implementation 'org.nanohttpd:nanohttpd:2.3.1'"
+        if t.count(a) != 1:
+            fail('MPV 锚点丢失：app/build.gradle 依赖块', 'apply_mpv_kernel')
+        t = t.replace(a, a + L + "    implementation 'dev.jdtech.mpv:libmpv:0.5.1'", 1)
+        write_text(g, t)
+        log('MPV 内核：已加 libmpv 0.5.1 依赖（FFmpeg 7.1 / dav1d / gpu-next）')
+    else:
+        log('MPV 内核：依赖已存在，跳过')
+
+    # 2) 清单：库要求 minSdk 26，用 overrideLibrary 放行，运行时再按 API 判断
+    m = jp('app/src/main/AndroidManifest.xml')
+    t = read_text(m)
+    if 'tools:overrideLibrary="dev.jdtech.mpv"' not in t:
+        if 'xmlns:tools=' not in t:
+            a = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+            if t.count(a) != 1:
+                fail('MPV 锚点丢失：manifest xmlns', 'apply_mpv_kernel')
+            t = t.replace(a, a + L + '    xmlns:tools="http://schemas.android.com/tools"', 1)
+        i = t.find('    <uses-feature')
+        if i < 0:
+            fail('MPV 锚点丢失：manifest uses-feature', 'apply_mpv_kernel')
+        t = t[:i] + '    <uses-sdk tools:overrideLibrary="dev.jdtech.mpv" />' + L + L + t[i:]
+        write_text(m, t)
+        log('MPV 内核：manifest 放行 dev.jdtech.mpv（minSdk 26，运行时判断）')
+
+    # 3) 播放器适配层
+    write_text(jp('player/src/main/java/xyz/doikki/videoplayer/player/AspectControlPlayer.java'), TK_ASPECT_CONTROL_PLAYER)
+    write_text(jp('app/src/main/java/com/github/tvbox/osc/player/MpvKernelPlayer.java'), TK_MPV_KERNEL_PLAYER)
+    write_text(jp('app/src/main/java/com/github/tvbox/osc/player/MpvKernelPlayerFactory.java'), TK_MPV_KERNEL_FACTORY)
+
+    # 4) PlayerHelper：名单 / 存在检测 / 分发
+    fp = jp(PLAYER_HELPER)
+    t = read_text(fp)
+    if 'MpvKernelPlayerFactory' not in t:
+        a = 'import com.github.tvbox.osc.player.IjkMediaPlayer;'
+        if t.count(a) != 1:
+            fail('MPV 锚点丢失：PlayerHelper import', 'apply_mpv_kernel')
+        t = t.replace(a, a + L
+                      + 'import com.github.tvbox.osc.player.MpvKernelPlayer;' + L
+                      + 'import com.github.tvbox.osc.player.MpvKernelPlayerFactory;', 1)
+
+        a1 = ('        } else if (playerType == 2) {' + L
+              + '            playerFactory = ExoMediaPlayerFactory.create();' + L
+              + '        } else {')
+        b1 = ('        } else if (playerType == 2) {' + L
+              + '            playerFactory = ExoMediaPlayerFactory.create();' + L
+              + '        } else if (playerType == 3 && MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance())) {' + L
+              + '            playerFactory = MpvKernelPlayerFactory.create();' + L
+              + '        } else {')
+        if t.count(a1) != 1:
+            fail('MPV 锚点丢失：updateCfg(playerType) 分支', 'apply_mpv_kernel')
+        t = t.replace(a1, b1, 1)
+
+        a2 = ('        } else if (playType == 2) {' + L
+              + '            playerFactory = ExoMediaPlayerFactory.create();' + L
+              + '        } else {')
+        b2 = ('        } else if (playType == 2) {' + L
+              + '            playerFactory = ExoMediaPlayerFactory.create();' + L
+              + '        } else if (playType == 3 && MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance())) {' + L
+              + '            playerFactory = MpvKernelPlayerFactory.create();' + L
+              + '        } else {')
+        if t.count(a2) != 1:
+            fail('MPV 锚点丢失：updateCfg(playType) 分支', 'apply_mpv_kernel')
+        t = t.replace(a2, b2, 1)
+
+        i = t.find('            playersInfo.put(2, ')
+        if i < 0:
+            fail('MPV 锚点丢失：playersInfo 2', 'apply_mpv_kernel')
+        j = t.index(L, i)
+        t = t[:j] + L + '            playersInfo.put(3, "MPV内核");' + t[j:]
+
+        i = t.find('            playersExist.put(2, ')
+        if i < 0:
+            fail('MPV 锚点丢失：playersExist 2', 'apply_mpv_kernel')
+        j = t.index(L, i)
+        t = t[:j] + L + '            playersExist.put(3, MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance()));' + t[j:]
+        write_text(fp, t)
+        log('MPV 内核：PlayerHelper 已加第 3 项（API<26 自动回退 EXO）')
+
+    # 5) 播放失败换内核：3 -> 2
+    vc = jp('app/src/main/java/com/github/tvbox/osc/player/controller/VodController.java')
+    t = read_text(vc)
+    if 'playerType == 3 ? 2' not in t:
+        a = 'int p_type = (playerType == 1) ? playerType + 1 : (playerType == 2) ? playerType - 1 : playerType;'
+        if t.count(a) != 1:
+            fail('MPV 锚点丢失：switchPlayer 类型映射', 'apply_mpv_kernel')
+        t = t.replace(a, 'int p_type = (playerType == 1) ? playerType + 1 : (playerType == 2) ? playerType - 1 : (playerType == 3 ? 2 : playerType);', 1)
+        write_text(vc, t)
+        log('MPV 内核：MPV 播放失败自动回退 EXO')
+
+    # 6) libplayer.so 同名冲突：IJK 侧改名 + 就地改 SONAME
+    #    Android 链接器按 ELF 的 SONAME 记账：两个 so 都叫 libplayer.so 时，后加载的那个会
+    #    直接复用已加载的，导致 JNI 符号对不上。所以文件名和 SONAME 必须一起换。
+    #    SONAME 只能等长改写（不改文件结构）：libplayer.so -> libijk_pl.so，都是 12 字节。
+    renamed = 0
+    for abi in ('arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'):
+        src = jp('player/src/main/jniLibs/' + abi + '/libplayer.so')
+        dst = jp('player/src/main/jniLibs/' + abi + '/libijk_pl.so')
+        if os.path.exists(src):
+            data = open(src, 'rb').read()
+            if b'libplayer.so\x00' in data:
+                data = data.replace(b'libplayer.so\x00', b'libijk_pl.so\x00')
+                if b'libplayer.so\x00' in data:
+                    fail('MPV 内核：SONAME 改写不干净（' + abi + '）', 'apply_mpv_kernel')
+            with open(src, 'wb') as f:
+                f.write(data)
+            if os.path.exists(dst):
+                os.remove(dst)
+            shutil.move(src, dst)
+            renamed += 1
+    ip = jp('player/src/main/java/tv/danmaku/ijk/media/player/IjkMediaPlayer.java')
+    t = read_text(ip)
+    a = '                    libLoader.loadLibrary("player");'
+    if a in t:
+        if t.count(a) != 1:
+            fail('MPV 锚点丢失：IJK loadLibrary(player) 不唯一', 'apply_mpv_kernel')
+        t = t.replace(a, '                    libLoader.loadLibrary("ijk_pl"); // 与 MPV 的 libplayer.so 同名，IJK 侧改名并改 SONAME', 1)
+        write_text(ip, t)
+    if renamed == 0 and 'loadLibrary("ijk_pl")' not in read_text(ip):
+        fail('MPV 内核：libplayer.so 改名与加载名都没生效', 'apply_mpv_kernel')
+    if renamed > 0:
+        log('MPV 内核：IJK 的 libplayer.so -> libijk_pl.so（%d 个 ABI，SONAME 同步改写）' % renamed)
+    else:
+        log('MPV 内核：libplayer.so 已改过名，跳过')
+
+    # 7) 自检
+    if not os.path.exists(jp('app/src/main/java/com/github/tvbox/osc/player/MpvKernelPlayer.java')):
+        fail('MPV 内核：MpvKernelPlayer.java 未写出', 'apply_mpv_kernel')
+    if 'libmpv' not in read_text(jp('app/build.gradle')):
+        fail('MPV 内核：依赖未写入', 'apply_mpv_kernel')
+    log('MPV 内核：接入完成（第 3 个点播内核，EXO/IJK 路径不变）')
+
+
+def apply_video_center():
+    """画面比例切换后播放器视图会变大/变小，FrameLayout 默认把子视图摆在左上角，
+    于是「画面整体偏移、一边黑边一条」；裁剪模式还会变成只裁右下。给播放器视图加
+    layout_gravity=center，小尺寸时居中留黑边、大尺寸时四边均分裁剪。"""
+    targets = [
+        'app/src/main/res/layout/activity_play.xml',
+        'app/src/main/res/layout/activity_live_play.xml',
+    ]
+    changed = 0
+    for rel in targets:
+        fp = jp(rel)
+        if not os.path.exists(fp):
+            fail('播放器布局不存在：' + rel, 'apply_video_center')
+        t = read_text(fp)
+        if 'android:id="@+id/mVideoView"\n        android:layout_gravity="center"' in t:
+            continue
+        pat = re.compile(r'(android:id="@\+id/mVideoView"\r?\n)(\s*)')
+        m = pat.search(t)
+        if not m:
+            fail('播放器布局锚点丢失：' + rel, 'apply_video_center')
+        if pat.search(t, m.end()):
+            fail('播放器布局锚点不唯一：' + rel, 'apply_video_center')
+        indent = m.group(2) or '        '
+        t = t[:m.end()] + 'android:layout_gravity="center"\n' + indent + t[m.end():]
+        write_text(fp, t)
+        changed += 1
+    if changed:
+        log('播放视图已居中（裁剪不再偏左上，%d 个布局）' % changed)
+    else:
+        log('播放视图已居中，跳过')
+
+
+def apply_mpv_scale_owner():
+    """让 MPV 内核自己排版画面，VideoView 不再缩放视图。
+
+    原来比例是靠「按视频宽高改视图尺寸」实现的，MPV 又把画面拉伸铺满 surface，
+    两层缩放叠加：切裁剪时视图比父容器高，出现上黑边 + 底部被切、整体偏移。
+    这里加一个 AspectControlPlayer 接口：实现它的内核，VideoView 只把宽高和比例档位
+    下发过去，视图保持铺满，由内核在整屏 surface 里做 letterbox / 拉伸 / panscan 裁剪。
+    对 EXO / IJK 完全无影响（它们不实现这个接口，走的还是原来的视图缩放）。"""
+    L = chr(10)
+    p = jp('player/src/main/java/xyz/doikki/videoplayer/player/VideoView.java')
+    t = read_text(p)
+    if 'AspectControlPlayer' in t:
+        log('   = 比例归属（MPV 自排版）已存在，跳过')
+        return
+
+    a = ('        mVideoSize[0] = videoWidth;' + L
+         + '        mVideoSize[1] = videoHeight;' + L)
+    if t.count(a) != 1:
+        fail('比例归属锚点丢失：onVideoSizeChanged 头部', 'apply_mpv_scale_owner')
+    t = t.replace(a, a
+        + '        if (mMediaPlayer instanceof AspectControlPlayer) {' + L
+        + '            // 这类内核在 surface 内部自己排版，视图保持铺满，避免双重缩放' + L
+        + '            ((AspectControlPlayer) mMediaPlayer).onScreenScale(mCurrentScreenScaleType);' + L
+        + '            ((AspectControlPlayer) mMediaPlayer).onAspectSource(videoWidth, videoHeight);' + L
+        + '            return;' + L
+        + '        }' + L, 1)
+
+    b = ('    public void setScreenScaleType(int screenScaleType) {' + L
+         + '        mCurrentScreenScaleType = screenScaleType;' + L)
+    if t.count(b) != 1:
+        fail('比例归属锚点丢失：setScreenScaleType', 'apply_mpv_scale_owner')
+    t = t.replace(b, b
+        + '        if (mMediaPlayer instanceof AspectControlPlayer) {' + L
+        + '            ((AspectControlPlayer) mMediaPlayer).onScreenScale(screenScaleType);' + L
+        + '        }' + L, 1)
+    write_text(p, t)
+    log('   + 比例归属：MPV 自排版，VideoView 不再缩放视图')
+
+
+def apply_mpv_track_bridge():
+    """播放页「音轨」菜单接上 MPV：原来只认 IJK/EXO，MPV 下点音轨直接弹「没有音轨」。"""
+    L = chr(10)
+    p = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    t = read_text(p)
+    if 'import com.github.tvbox.osc.player.MpvKernelPlayer;' not in t:
+        a = 'import com.github.tvbox.osc.player.IjkMediaPlayer;'
+        if t.count(a) != 1:
+            fail('音轨菜单锚点丢失：PlayFragment import', 'apply_mpv_track_bridge')
+        t = t.replace(a, a + L + 'import com.github.tvbox.osc.player.MpvKernelPlayer;', 1)
+        write_text(p, t)
+    if '((MpvKernelPlayer)mediaPlayer).getTrackInfo()' in t:
+        log('   = 音轨菜单（MPV）已接，跳过')
+        return
+
+    b = ('        if (mediaPlayer instanceof ExoPlayer) {' + L
+         + '            trackInfo = ((ExoPlayer)mediaPlayer).getTrackInfo();' + L
+         + '        }')
+    if t.count(b) != 1:
+        fail('音轨菜单锚点丢失：getTrackInfo 分支', 'apply_mpv_track_bridge')
+    t = t.replace(b, b + L
+        + '        if (mediaPlayer instanceof MpvKernelPlayer) {' + L
+        + '            trackInfo = ((MpvKernelPlayer)mediaPlayer).getTrackInfo();' + L
+        + '        }', 1)
+
+    c = '                    if (mediaPlayer instanceof ExoPlayer)((ExoPlayer)mediaPlayer).setTrack(value,progressKey);'
+    if t.count(c) != 1:
+        fail('音轨菜单锚点丢失：setTrack 调用', 'apply_mpv_track_bridge')
+    t = t.replace(c, c + L
+        + '                    if (mediaPlayer instanceof MpvKernelPlayer)((MpvKernelPlayer)mediaPlayer).setTrack(value);', 1)
+
+    d = '                    if(mediaPlayer instanceof IjkMediaPlayer)mediaPlayer.seekTo(progress);'
+    if t.count(d) != 1:
+        fail('音轨菜单锚点丢失：切轨后 seekTo', 'apply_mpv_track_bridge')
+    t = t.replace(d, '                    mediaPlayer.seekTo(progress);   // 切轨后回到原进度（MPV 也走这里）', 1)
+
+    write_text(p, t)
+    log('   + 音轨菜单：MPV 的 track-list 已接进播放页弹窗')
+
+
+def apply_mpv_subtitle_bridge():
+    """MPV 内嵌字幕接到 APP 字幕层：mpv 只取字幕文字（sub-text），画面上不画，
+    文字交给 SimpleSubtitleView —— 字号、颜色、描边全按 APP 的字幕设置走。
+    ASS 特效字幕 / 蓝光图片字幕拿不到文字，这类仍只有 mpv 自己能画（此时保留 mpv 渲染）。"""
+    L = chr(10)
+
+    # ---- ① 字幕视图：开放一个「内核给文字」的入口 ----
+    pv = jp('app/src/main/java/com/github/tvbox/osc/subtitle/widget/SimpleSubtitleView.java')
+    tv = read_text(pv)
+    if 'showKernelSubtitleText' in tv:
+        log('   = 字幕层内核入口已存在，跳过')
+    else:
+        a = '    private String formatText(String text) {'
+        if tv.count(a) != 1:
+            fail('字幕层锚点丢失：formatText', 'apply_mpv_subtitle_bridge')
+        tv = tv.replace(a,
+            '    /** 内核（MPV）内嵌字幕：只给文字，样式仍由本视图（字号/颜色/描边）决定。 */' + L
+            + '    public void showKernelSubtitleText(String text) {' + L
+            + '        if (text == null || text.length() == 0) {' + L
+            + '            setText(EMPTY_TEXT);' + L
+            + '        } else {' + L
+            + '            setText(Html.fromHtml(formatText(text)));' + L
+            + '        }' + L
+            + '    }' + L + L
+            + a, 1)
+        write_text(pv, tv)
+        log('   + 字幕层：已开 showKernelSubtitleText 入口')
+
+    # ---- ② 播放页：内嵌字幕菜单接 MPV ----
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    t = read_text(pf)
+    if 'import com.github.tvbox.osc.player.MpvKernelPlayer;' not in t:
+        a0 = 'import com.github.tvbox.osc.player.IjkMediaPlayer;'
+        if t.count(a0) != 1:
+            fail('播放页锚点丢失：MpvKernelPlayer import', 'apply_mpv_subtitle_bridge')
+        t = t.replace(a0, a0 + L + 'import com.github.tvbox.osc.player.MpvKernelPlayer;', 1)
+        write_text(pf, t)
+    if 'showKernelSubtitleText' in t:
+        log('   = 播放页内嵌字幕（MPV）已接，跳过')
+        return
+
+    # 2.1 「有没有内嵌字幕」
+    a = '        boolean hasInternal = mController.mSubtitleView.hasInternal || hasExoInternalSubtitle(mediaPlayer);'
+    if t.count(a) != 1:
+        fail('播放页锚点丢失：hasInternal', 'apply_mpv_subtitle_bridge')
+    t = t.replace(a,
+        '        boolean hasInternal = mController.mSubtitleView.hasInternal || hasExoInternalSubtitle(mediaPlayer)' + L
+        + '                || (mediaPlayer instanceof MpvKernelPlayer && ((MpvKernelPlayer) mediaPlayer).hasInternalSubtitle());', 1)
+
+    # 2.2 取轨道
+    a = ('        } else if (mediaPlayer instanceof ExoPlayer) {' + L
+         + '            trackInfo = ((ExoPlayer) mediaPlayer).getTrackInfo();' + L
+         + '        }' + L
+         + '        if (trackInfo == null) {' + L
+         + '            Toast.makeText(mContext, "没有内置字幕", Toast.LENGTH_SHORT).show();')
+    if t.count(a) != 1:
+        fail('播放页锚点丢失：内嵌字幕 getTrackInfo', 'apply_mpv_subtitle_bridge')
+    t = t.replace(a, ('        } else if (mediaPlayer instanceof ExoPlayer) {' + L
+         + '            trackInfo = ((ExoPlayer) mediaPlayer).getTrackInfo();' + L
+         + '        } else if (mediaPlayer instanceof MpvKernelPlayer) {' + L
+         + '            trackInfo = ((MpvKernelPlayer) mediaPlayer).getTrackInfo();' + L
+         + '        }' + L
+         + '        if (trackInfo == null) {' + L
+         + '            Toast.makeText(mContext, "没有内置字幕", Toast.LENGTH_SHORT).show();'), 1)
+
+    # 2.3 点击切换
+    a = ('                    } else if (mediaPlayer instanceof ExoPlayer) {' + L
+         + '                        mController.mSubtitleView.setVisibility(View.GONE);')
+    if t.count(a) != 1:
+        fail('播放页锚点丢失：内嵌字幕分支', 'apply_mpv_subtitle_bridge')
+    t = t.replace(a, ('                    } else if (mediaPlayer instanceof MpvKernelPlayer) {' + L
+         + '                        // MPV：画面上的字幕关掉，只取文字交给 APP 字幕层' + L
+         + '                        final MpvKernelPlayer mpv = (MpvKernelPlayer) mediaPlayer;' + L
+         + '                        mController.mSubtitleView.setVisibility(View.VISIBLE);' + L
+         + '                        mController.mSubtitleView.isInternal = true;' + L
+         + '                        mController.mSubtitleView.showKernelSubtitleText("");' + L
+         + '                        mpv.setSubtitleTextListener(new MpvKernelPlayer.SubtitleTextListener() {' + L
+         + '                            @Override' + L
+         + '                            public void onSubtitleText(final String text) {' + L
+         + '                                if (mController == null || mController.mSubtitleView == null) return;' + L
+         + '                                mController.mSubtitleView.showKernelSubtitleText(text);' + L
+         + '                            }' + L
+         + '                        });' + L
+         + '                        mpv.setSubtitleTrack(value.trackId);' + L
+         + '                    } else if (mediaPlayer instanceof ExoPlayer) {' + L
+         + '                        mController.mSubtitleView.setVisibility(View.GONE);'), 1)
+
+    # 2.4 选外挂字幕时关掉 MPV 内嵌
+    a = ('    void setSubtitle(String path) {' + L
+         + '        if (path != null && path .length() > 0) {' + L)
+    if t.count(a) != 1:
+        fail('播放页锚点丢失：setSubtitle', 'apply_mpv_subtitle_bridge')
+    t = t.replace(a, ('    void setSubtitle(String path) {' + L
+         + '        if (path != null && path .length() > 0) {' + L
+         + '            try {' + L
+         + '                if (mVideoView.getMediaPlayer() instanceof MpvKernelPlayer) {' + L
+         + '                    ((MpvKernelPlayer) mVideoView.getMediaPlayer()).setEmbeddedSubtitle(false);' + L
+         + '                }' + L
+         + '            } catch (Throwable ignored) {' + L
+         + '            }' + L), 1)
+
+    write_text(pf, t)
+    log('   + 内嵌字幕：MPV 文字已接进 APP 字幕层（字号/颜色/描边跟着设置走）')
+
+
+def apply_live_mpv():
+    """直播也支持 MPV 内核：原来直播的「播放解码」只有 ijk硬解 / ijk软解 / exo 三项。
+
+    1) 直播解码列表追加 mpv（仅当设备支持 libmpv 才追加，老机器不会多出点不动的项）；
+    2) LivePlayerManager 加第 4 档（索引 3 = mpv），选中/记忆/失败回退走同一条路；
+    3) 直播配置带 live=true，MPV 拿到后把 20s 缓冲压到最低（直播要低延迟，不要抗抖动）。"""
+    L = chr(10)
+
+    ac = jp('app/src/main/java/com/github/tvbox/osc/api/ApiConfig.java')
+    t = read_text(ac)
+    if 'playerDecoderItems.add("mpv")' in t:
+        log('   = live decoder list already has mpv, skip')
+    else:
+        a = '        ArrayList<String> playerDecoderItems = new ArrayList<>(Arrays.asList("ijk硬解", "ijk软解", "exo"));'
+        if t.count(a) != 1:
+            fail('live mpv anchor lost: decoder list', 'apply_live_mpv')
+        t = t.replace(a, a + L
+                      + '        try {' + L
+                      + '            if (com.github.tvbox.osc.player.MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance())) {' + L
+                      + '                playerDecoderItems.add("mpv");' + L
+                      + '            }' + L
+                      + '        } catch (Throwable ignored) {' + L
+                      + '        }', 1)
+        write_text(ac, t)
+        log('   + live: decoder list got 4th item mpv')
+
+    lm = jp('app/src/main/java/com/github/tvbox/osc/bean/LivePlayerManager.java')
+    t = read_text(lm)
+    if 'case 3:' in t:
+        log('   = LivePlayerManager already has mpv, skip')
+    else:
+        a = '            defaultPlayerConfig.put("sc", Hawk.get(HawkConfig.LIVE_PLAY_SCALE, 0));'
+        if t.count(a) != 1:
+            fail('live mpv anchor lost: init cfg', 'apply_live_mpv')
+        t = t.replace(a, a + L + '            defaultPlayerConfig.put("live", true);' + L
+                      + '            if (defaultPlayerConfig.optInt("pl", 2) == 3 && !tvboxMpvOk()) {' + L
+                      + '                defaultPlayerConfig.put("pl", 2);' + L
+                      + '            }', 1)
+
+        a2 = '                case 2:\n                    playerTypeIndex = 2;\n                    break;'
+        if t.count(a2) != 1:
+            fail('live mpv anchor lost: getLivePlayerType', 'apply_live_mpv')
+        t = t.replace(a2, a2 + '\n                case 3:\n                    playerTypeIndex = 3;\n                    break;', 1)
+
+        a3 = '                case 2:\n                    playerConfig.put("pl", 2);\n                    playerConfig.put("ijk", "软解码");\n                    break;'
+        if t.count(a3) != 1:
+            fail('live mpv anchor lost: changeLivePlayerType', 'apply_live_mpv')
+        t = t.replace(a3, a3 + '\n                case 3:\n                    playerConfig.put("pl", 3);\n                    playerConfig.put("ijk", "硬解码");\n                    break;', 1)
+
+        a4 = 'int switchPlayerType = (playerType == 1) ? 2 : (playerType == 2) ? 1 : playerType;'
+        if t.count(a4) != 1:
+            fail('live mpv anchor lost: switchLivePlayer', 'apply_live_mpv')
+        t = t.replace(a4, 'int switchPlayerType = tvboxNextPlayerType(playerType);', 1)
+        helper = ('' + L
+                  + '    private static boolean tvboxMpvOk() {' + L
+                  + '        try {' + L
+                  + '            return com.github.tvbox.osc.player.MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance());' + L
+                  + '        } catch (Throwable t) {' + L
+                  + '            return false;' + L
+                  + '        }' + L
+                  + '    }' + L + L
+                  + '    private static int tvboxNextPlayerType(int playerType) {' + L
+                  + '        if (tvboxMpvOk()) return (playerType == 1) ? 2 : (playerType == 2) ? 3 : 1;' + L
+                  + '        return (playerType == 1) ? 2 : (playerType == 2) ? 1 : playerType;' + L
+                  + '    }' + L)
+        k = t.rfind('}')
+        t = t[:k] + helper + t[k:]
+        write_text(lm, t)
+        log('   + live: LivePlayerManager supports 4th slot mpv (remember/switch/fallback)')
+
+    ph = jp('app/src/main/java/com/github/tvbox/osc/util/PlayerHelper.java')
+    t = read_text(ph)
+    if 'MpvKernelPlayerFactory.create(playerCfg' in t:
+        log('   = live flag already wired, skip')
+    else:
+        a = ('            Hawk.put(HawkConfig.IJK_CODEC, ijkCode);   // MPV 初始化时读全局设置，这里同步一下' + L
+             + '            playerFactory = MpvKernelPlayerFactory.create();')
+        if t.count(a) != 1:
+            fail('live mpv anchor lost: PlayerHelper live flag', 'apply_live_mpv')
+        t = t.replace(a, ('            Hawk.put(HawkConfig.IJK_CODEC, ijkCode);   // MPV 初始化时读全局设置，这里同步一下' + L
+             + '            playerFactory = MpvKernelPlayerFactory.create(playerCfg != null && playerCfg.optBoolean("live", false));'), 1)
+        write_text(ph, t)
+        log('   + live: live flag passed to mpv factory')
+
+
+def apply_ui_unify():
+    """播放页控件在所有内核下统一：同样的按钮、同样的入口，内核没有的能力才隐藏。
+
+    改三处：
+      ① 音轨/视轨按钮原来只对 IJK(1)/EXO(2) 显示，MPV(3) 下直接没了 → 现在也显示；
+      ② 「硬解/软解」按钮原来只在 IJK 下出现，MPV 也能软硬解 → 现在也出现，
+         并且切档时把选择同步进全局设置，MPV 重新初始化直接读得到；
+      ③ 视轨切换菜单补 MPV 分支（原来点开只会弹「没有视轨」）。"""
+    L = chr(10)
+
+    # ① VodController 按钮显隐
+    vc = jp('app/src/main/java/com/github/tvbox/osc/player/controller/VodController.java')
+    t = read_text(vc)
+    if 'mPlayerIJKBtn.setVisibility((playerType == 1 || playerType == 3)' in t:
+        log('   = 播放页控件（按钮显隐）已统一，跳过')
+    else:
+        a = '            mPlayerIJKBtn.setVisibility(playerType == 1 ? VISIBLE : GONE);'
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：解码按钮', 'apply_ui_unify')
+        t = t.replace(a, '            mPlayerIJKBtn.setVisibility((playerType == 1 || playerType == 3) ? VISIBLE : GONE);', 1)
+
+        a = '            mAudioTrackBtn.setVisibility((playerType == 1 || playerType == 2) ? VISIBLE : GONE);'
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：音轨按钮', 'apply_ui_unify')
+        t = t.replace(a, '            mAudioTrackBtn.setVisibility((playerType == 1 || playerType == 2 || playerType == 3) ? VISIBLE : GONE);', 1)
+
+        a = '            mVideoTrackBtn.setVisibility((playerType == 1 || playerType == 2) ? VISIBLE : GONE);'
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：视轨按钮', 'apply_ui_unify')
+        t = t.replace(a, '            mVideoTrackBtn.setVisibility((playerType == 1 || playerType == 2 || playerType == 3) ? VISIBLE : GONE);', 1)
+        write_text(vc, t)
+        log('   + 播放页控件：音轨/视轨/解码按钮对 MPV 一并显示')
+
+    # ② MPV 支持切视轨
+    mp = jp('app/src/main/java/com/github/tvbox/osc/player/MpvKernelPlayer.java')
+    t = read_text(mp)
+    if 'setVideoTrack' not in t:
+        a = '    /** 关掉内嵌字幕'
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：MpvKernelPlayer', 'apply_ui_unify')
+        t = t.replace(a,
+            '    /** 切视轨（id 来自 track-list）。 */' + L
+            + '    public void setVideoTrack(int id) {' + L
+            + '        try {' + L
+            + '            if (mInited) MPVLib.setPropertyInt("vid", Integer.valueOf(id));' + L
+            + '        } catch (Throwable ignored) {' + L
+            + '        }' + L
+            + '    }' + L + L
+            + a, 1)
+        write_text(mp, t)
+        log('   + MPV 内核：已支持切视轨（vid）')
+
+    # ③ 视轨菜单接 MPV
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    t = read_text(pf)
+    if 'setVideoTrack' in t:
+        log('   = 视轨菜单（MPV）已接，跳过')
+    else:
+        a = ('        } else if (mediaPlayer instanceof ExoPlayer) {' + L
+             + '            trackInfo = ((ExoPlayer) mediaPlayer).getTrackInfo();' + L
+             + '        }' + L
+             + '        if (trackInfo == null || trackInfo.getVideo().isEmpty()) {')
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：视轨 getTrackInfo', 'apply_ui_unify')
+        t = t.replace(a, ('        } else if (mediaPlayer instanceof ExoPlayer) {' + L
+             + '            trackInfo = ((ExoPlayer) mediaPlayer).getTrackInfo();' + L
+             + '        } else if (mediaPlayer instanceof MpvKernelPlayer) {' + L
+             + '            trackInfo = ((MpvKernelPlayer) mediaPlayer).getTrackInfo();' + L
+             + '        }' + L
+             + '        if (trackInfo == null || trackInfo.getVideo().isEmpty()) {'), 1)
+
+        a = ('                    } else if (mediaPlayer instanceof ExoPlayer) {' + L
+             + '                        ((ExoPlayer) mediaPlayer).setTrack(value, "");' + L
+             + '                    }')
+        if t.count(a) != 1:
+            fail('控件统一锚点丢失：视轨切换', 'apply_ui_unify')
+        t = t.replace(a, ('                    } else if (mediaPlayer instanceof ExoPlayer) {' + L
+             + '                        ((ExoPlayer) mediaPlayer).setTrack(value, "");' + L
+             + '                    } else if (mediaPlayer instanceof MpvKernelPlayer) {' + L
+             + '                        ((MpvKernelPlayer) mediaPlayer).setVideoTrack(value.trackId);' + L
+             + '                    }'), 1)
+        write_text(pf, t)
+        log('   + 视轨菜单：MPV 的 track-list 已接进播放页弹窗')
+
+    # ④ 解码档位同步给 MPV（MPV 初始化读全局设置）
+    ph = jp('app/src/main/java/com/github/tvbox/osc/util/PlayerHelper.java')
+    t = read_text(ph)
+    if 'HawkConfig.IJK_CODEC, ijkCode' not in t:
+        a = '        } else if (playerType == 3 && MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance())) {' + L
+        if t.count(a) < 1:
+            fail('控件统一锚点丢失：PlayerHelper MPV 分支', 'apply_ui_unify')
+        t = t.replace(a, '        } else if (playerType == 3 && MpvKernelPlayer.isSupported(com.github.tvbox.osc.base.App.getInstance())) {' + L
+                      + '            Hawk.put(HawkConfig.IJK_CODEC, ijkCode);   // MPV 初始化时读全局设置，这里同步一下' + L, 1)
+        write_text(ph, t)
+        log('   + 解码档位：切硬解/软解时同步给 MPV')
+
+
 def apply_version_code():
     """versionCode 改成 UTC 日期数字（YYYYMMDD）。同日重复跑幂等。"""
     g = jp('app/build.gradle')
@@ -5160,11 +6911,21 @@ def apply_about_version():
 
 
 def apply_update():
-    """23 在线更新：关于页加「检查更新」入口，生成 TkUpdater（检查→确认→下载→安装）。
-    手动触发，不做启动自动弹窗；版本地址留空时按钮只提示未配置，不联网。"""
+    """23 在线更新：关于页加「检查更新」入口，生成 TkUpdater（对比版本→确认→主备链路下载→安装）。
+    版本号与主/备两条 APK 链接在脚本头部内置，直接打包进 APP，不依赖外部清单。手动触发，不弹窗打扰。"""
     L = chr(10)
-    # 1) 版本地址写入 Java 常量（留空则占位符原样保留，运行时判空）
-    updater = TK_UPDATER_JAVA.replace('%UPDATE_JSON_URL%', UPDATE_JSON_URL.strip())
+
+    def _js(s):
+        # 注入 Java 字符串字面量：转义反斜杠、双引号、换行，避免链接/说明里的特殊字符破坏代码
+        return str(s).replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
+
+    code = str(UPDATE_VERSION_CODE).strip() or '0'
+    updater = (TK_UPDATER_JAVA
+               .replace('%UPDATE_VERSION_CODE%', code)
+               .replace('%UPDATE_VERSION_NAME%', _js(UPDATE_VERSION_NAME))
+               .replace('%UPDATE_NOTE%', _js(UPDATE_NOTE))
+               .replace('%UPDATE_APK_URL%', _js(UPDATE_APK_URL.strip()))
+               .replace('%UPDATE_BACKUP_URL%', _js(UPDATE_BACKUP_URL.strip())))
     write_text(jp('app/src/main/java/com/github/tvbox/osc/util/TkUpdater.java'), updater)
 
     # 2) 关于布局加一个入口 TextView
@@ -5228,6 +6989,302 @@ def apply_update():
         if key not in up:
             fail('TkUpdater 生成异常：缺 ' + key, 'apply_update')
     log('在线更新：关于页手动检查 → 对比版本号 → 确认后后台下载 APK → 调系统安装')
+
+
+def apply_network_ua():
+    """网络层加固（U116 起只做两件事，UA 相关一律不碰）：
+    1) 两条 client 分支显式连接失败重试；
+    2) 订阅/集合文本剥 UTF-8 BOM。
+    不动 UA（上游 ApiConfig 自带 okhttp/3.15、IJK 自带 Chrome 串、影视源 header 原样透传）。"""
+    L = chr(10)
+
+    # ---- 1) OkHttp.java：连接失败重试（始终保留）----
+    oh = jp('app/src/main/java/com/github/catvod/net/OkHttp.java')
+    t = read_text(oh)
+    if 'retryOnConnectionFailure(true)' not in t:
+        b1 = 'return client = base.newBuilder().dns(dns()).build();'
+        if b1 not in t:
+            fail('OkHttp 锚点丢失：base client 分支', 'apply_network_ua')
+        t = t.replace(b1, 'return client = base.newBuilder().dns(dns()).retryOnConnectionFailure(true).build();', 1)
+
+        b2 = '        setOkHttpSsl(builder);'
+        if b2 not in t:
+            fail('OkHttp 锚点丢失：裸 builder SSL', 'apply_network_ua')
+        t = t.replace(b2, '        builder.retryOnConnectionFailure(true);' + L + b2, 1)
+        write_text(oh, t)
+        log('OkHttp 已加连接失败重试')
+    else:
+        log('OkHttp 连接重试已存在，跳过')
+
+    ac = jp('app/src/main/java/com/github/tvbox/osc/api/ApiConfig.java')
+
+    # ---- 2) 订阅文本剥 UTF-8 BOM（﻿），防带 BOM 的源解析卡壳 ----
+    b = read_text(ac)
+    changed_bom = False
+    f1 = '    public static String FindResult(String json, String configKey) {' + L + '        String content = json;'
+    f1n = ('    public static String FindResult(String json, String configKey) {' + L
+           + '        String content = json == null ? "" : json.replace("\\ufeff", "");')
+    if f1 in b:
+        b = b.replace(f1, f1n, 1)
+        changed_bom = True
+    elif 'json.replace("\\ufeff"' not in b:
+        fail('ApiConfig 锚点丢失：FindResult 入口', 'apply_network_ua')
+
+    f2 = '        String trimContent = content.trim();'
+    f2n = '        String trimContent = content.replace("\\ufeff", "").trim();'
+    if f2 in b:
+        b = b.replace(f2, f2n, 1)
+        changed_bom = True
+    elif 'content.replace("\\ufeff", "").trim()' not in b:
+        fail('ApiConfig 锚点丢失：trimJsonObject', 'apply_network_ua')
+
+    if changed_bom:
+        write_text(ac, b)
+        log('订阅文本已加 BOM 剥离（FindResult + trimJsonObject）')
+    else:
+        log('BOM 剥离已存在，跳过')
+
+
+def apply_timeout_tune():
+    """超时均衡调优（只调壳层 HTTP / 起播兜底，不动播放器内部分片重试与下载链路）：
+    - 解析取播放地址 15s -> 18s，慢源多给一点空间；
+    - 起播兜底 20s -> 15s（死线路更快换线）；
+    - catvod OkHttp：只把建连压到 10s（域名不通就快点判死）；读/写保持上游 30s 不动
+      （U115：之前把读超时压到 15s，慢解析站回包过慢会被提前掐断，表现就是"解析失败"）。"""
+    L = chr(10)
+
+    # 1) PlayFragment 两个起播/解析超时常量
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    p = read_text(pf)
+    ch = False
+    old_r = 'private static final long RESOLVE_PLAY_URL_TIMEOUT_MS = 15 * 1000L;'
+    new_r = 'private static final long RESOLVE_PLAY_URL_TIMEOUT_MS = 18 * 1000L;'
+    if old_r in p:
+        p = p.replace(old_r, new_r, 1); ch = True
+    elif new_r not in p:
+        fail('超时锚点丢失：RESOLVE_PLAY_URL_TIMEOUT_MS', 'apply_timeout_tune')
+    old_s = 'private static final long SWITCH_LINE_PLAY_TIMEOUT_MS = 20 * 1000L;'
+    new_s = 'private static final long SWITCH_LINE_PLAY_TIMEOUT_MS = 15 * 1000L;'
+    if old_s in p:
+        p = p.replace(old_s, new_s, 1); ch = True
+    elif new_s not in p and 'SWITCH_LINE_PLAY_TIMEOUT_MS = 22 * 1000L' not in p:
+        fail('超时锚点丢失：SWITCH_LINE_PLAY_TIMEOUT_MS', 'apply_timeout_tune')
+    if ch:
+        write_text(pf, p)
+
+    # 2) catvod OkHttp 全局超时：拆建连 / 读写
+    oh = jp('app/src/main/java/com/github/catvod/net/OkHttp.java')
+    o = read_text(oh)
+    if 'CONNECT_TIMEOUT' not in o:
+        old_c = '    private static final long TIMEOUT = TimeUnit.SECONDS.toMillis(30);'
+        new_c = ('    private static final long CONNECT_TIMEOUT = TimeUnit.SECONDS.toMillis(10);' + L
+                 + '    private static final long READ_TIMEOUT = TimeUnit.SECONDS.toMillis(30);' + L
+                 + '    private static final long WRITE_TIMEOUT = TimeUnit.SECONDS.toMillis(30);')
+        if old_c not in o:
+            fail('OkHttp 锚点丢失：TIMEOUT 常量', 'apply_timeout_tune')
+        o = o.replace(old_c, new_c, 1)
+
+        old_b = '.connectTimeout(TIMEOUT, TimeUnit.MILLISECONDS).readTimeout(TIMEOUT, TimeUnit.MILLISECONDS).writeTimeout(TIMEOUT, TimeUnit.MILLISECONDS)'
+        new_b = '.connectTimeout(CONNECT_TIMEOUT, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)'
+        if old_b not in o:
+            fail('OkHttp 锚点丢失：裸 builder 超时', 'apply_timeout_tune')
+        o = o.replace(old_b, new_b, 1)
+
+        old_n = '        return noRedirect(TIMEOUT);'
+        new_n = '        return noRedirect(READ_TIMEOUT);'
+        if old_n in o:
+            o = o.replace(old_n, new_n, 1)
+        write_text(oh, o)
+    log('超时均衡：解析 18s / 起播兜底 15s；HTTP 建连 10s、读写 30s（上游值）')
+
+
+def apply_fast_start_play():
+    """起播提速（只动「首帧等待」和「死线路切换」，不碰解码、比例、线路顺序）：
+    1) IJK 点播分支：analyzeduration 1s、probesize 1MB —— 上游没设，ffmpeg 默认要探 5s/5MB，
+       这一段纯粹是开播前干等，收紧后首帧更快；解码路径完全不变。
+    2) Exo 缓冲水位：10s/25s/1s/1.5s -> 8s/20s/0.5s/1s —— 起播只需攒 0.5s 数据就出画面。
+    3) 起播兜底 22s -> 15s —— 线路已经死了(不等报错、一直转圈)时，快 7s 换下一条。"""
+    L = chr(10)
+
+    # ---- 1) IJK 点播分支起播探测 ----
+    ip = jp('app/src/main/java/com/github/tvbox/osc/player/IjkMediaPlayer.java')
+    it = read_text(ip)
+    if 'tkFastStartIjk' not in it:
+        a = '            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_CODEC, "threads", "2");'
+        if it.count(a) != 1:
+            fail('IJK 起播锚点丢失（点播 threads=2）', 'apply_fast_start_play')
+        it = it.replace(a, a + L +
+            '            // tkFastStartIjk：起播只探测 1s / 1MB（默认 5s/5MB），首帧更快（解码路径不变）' + L +
+            '            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_FORMAT, "analyzeduration", 1000 * 1000);' + L +
+            '            mMediaPlayer.setOption(tv.danmaku.ijk.media.player.IjkMediaPlayer.OPT_CATEGORY_FORMAT, "probesize", 1024 * 1000);', 1)
+        write_text(ip, it)
+        log('起播提速：IJK 点播探测 1s / 1MB')
+    else:
+        log('起播提速：IJK 已注入，跳过')
+
+    # ---- 2) 起播兜底超时 ----
+    pf = jp('app/src/main/java/com/github/tvbox/osc/ui/fragment/PlayFragment.java')
+    pt = read_text(pf)
+    o22 = 'private static final long SWITCH_LINE_PLAY_TIMEOUT_MS = 22 * 1000L;'
+    n15 = 'private static final long SWITCH_LINE_PLAY_TIMEOUT_MS = 15 * 1000L;'
+    if o22 in pt:
+        write_text(pf, pt.replace(o22, n15, 1))
+        log('起播提速：起播兜底 22s -> 15s（解析超时仍 18s 不动）')
+    elif n15 in pt:
+        log('起播提速：起播兜底已是 15s，跳过')
+    else:
+        fail('起播兜底锚点丢失（既不是 22s 也不是 15s）', 'apply_fast_start_play')
+
+
+def apply_runtime_hardening():
+    """两处运行时加固（U120）：
+    1) 订阅/直播配置解析失败时带上真实原因（异常类型 + 前 60 字），
+       不再只给一句「配置解析失败」，方便一眼判断是返回了网页、空内容还是 JSON 坏了；
+    2) 播放控制栏离开窗口时清空延迟任务队列（自动隐藏/长按/双击共 20 余处 postDelayed），
+       避免退出播放页后回调打到已销毁的视图。"""
+    L = chr(10)
+
+    # ---- 1) 配置解析失败：把原因带进提示 ----
+    ac = jp('app/src/main/java/com/github/tvbox/osc/api/ApiConfig.java')
+    a = read_text(ac)
+    if 'tkCfgWhy' not in a:
+        old = '                    callback.error("配置解析失败");'
+        if a.count(old) != 1:
+            fail('配置失败提示锚点丢失（找到 %d 处）' % a.count(old), 'apply_runtime_hardening')
+        new = ('                    /* tkCfgWhy：带上真实原因，别再只报「配置解析失败」 */' + L +
+               '                    String tkWhy = th.getMessage();' + L +
+               '                    callback.error("配置解析失败：" + th.getClass().getSimpleName()' + L +
+               '                            + (tkWhy == null ? "" : (" " + (tkWhy.length() > 60 ? tkWhy.substring(0, 60) : tkWhy))));')
+        write_text(ac, a.replace(old, new, 1))
+        log('配置解析失败：提示里带上了异常类型与原因')
+    else:
+        log('  = 配置失败原因提示已存在，跳过')
+
+    # ---- 3) 配置内容体检：源返回网页/错误页/空内容时，自动回退上次成功的缓存 ----
+    a2 = read_text(ac)
+    if 'tkConfigOk' not in a2:
+        helper = ('    /** tkConfigOk：拿回来的东西是不是一份配置。网页、错误页、空内容、被截断的 JSON 都不算。 */' + L +
+                  '    private static boolean tkConfigOk(String body) {' + L +
+                  '        if (body == null) return false;' + L +
+                  '        String s = body.trim();' + L +
+                  '        if (s.length() < 2) return false;' + L +
+                  "        return s.charAt(0) == '{' && s.charAt(s.length() - 1) == '}';" + L +
+                  '    }' + L + L)
+        anchor_h = '    private interface ConfigFetchCallback {'
+        if a2.count(anchor_h) != 1:
+            fail('配置体检 helper 锚点丢失', 'apply_runtime_hardening')
+        a2 = a2.replace(anchor_h, helper + anchor_h, 1)
+
+        # 点播配置
+        old1 = ('            public void success(String json) {' + L +
+                '                try {' + L +
+                '//                            LOG.longI("echo-ConfigJson", json);')
+        if a2.count(old1) != 1:
+            fail('点播配置 success 锚点丢失', 'apply_runtime_hardening')
+        new1 = ('            public void success(String json) {' + L +
+                '                try {' + L +
+                '                    // tkBadConfig：源返回的不是配置（网页/错误页/空内容）→ 优先用上次成功的缓存，不白屏' + L +
+                '                    if (!tkConfigOk(json)) {' + L +
+                '                        if (cache.exists()) {' + L +
+                '                            try {' + L +
+                '                                String tkCached = readConfigFile(cache);' + L +
+                '                                clearApiLinesIfUnmatched(apiUrl);' + L +
+                '                                parseJson(apiUrl, tkCached);' + L +
+                '                                callback.success();' + L +
+                '                                return;' + L +
+                '                            } catch (Throwable ignored) {}' + L +
+                '                        }' + L +
+                '                        callback.error("源返回的不是配置（网页/错误页/空内容），订阅地址可能失效");' + L +
+                '                        return;' + L +
+                '                    }' + L +
+                '//                            LOG.longI("echo-ConfigJson", json);')
+        a2 = a2.replace(old1, new1, 1)
+
+        # 直播配置
+        old2 = ('            public void success(String json) {' + L +
+                '                try {' + L +
+                '                    parseLiveConfigContent(liveApiUrl, json);')
+        if a2.count(old2) != 1:
+            fail('直播配置 success 锚点丢失', 'apply_runtime_hardening')
+        new2 = ('            public void success(String json) {' + L +
+                '                try {' + L +
+                '                    // tkBadLive：直播配置同样先体检，坏了就用上次缓存' + L +
+                '                    if (!tkConfigOk(json)) {' + L +
+                '                        if (live_cache.exists()) {' + L +
+                '                            try {' + L +
+                '                                parseLiveConfigContent(liveApiUrl, live_cache);' + L +
+                '                                if (hasLiveConfigResult()) {' + L +
+                '                                    loadedLiveConfigUrl = liveApiUrl;' + L +
+                '                                    callback.success();' + L +
+                '                                    return;' + L +
+                '                                }' + L +
+                '                            } catch (Throwable ignored) {}' + L +
+                '                        }' + L +
+                '                        callback.error("直播源返回的不是配置（网页/错误页/空内容）");' + L +
+                '                        return;' + L +
+                '                    }' + L +
+                '                    parseLiveConfigContent(liveApiUrl, json);')
+        a2 = a2.replace(old2, new2, 1)
+        write_text(ac, a2)
+        log('配置体检：内容不是 JSON 时自动回退上次缓存（点播 + 直播）')
+    else:
+        log('  = 配置体检已存在，跳过')
+
+    # ---- 2) 控制栏退出时清空延迟任务 ----
+    vc = jp(VOD)
+    v = read_text(vc)
+    if 'tkDetachClear' not in v:
+        oldw = ('        super.onDetachedFromWindow();' + L +
+                '        mHandler.removeCallbacks(myRunnable2);')
+        if v.count(oldw) != 1:
+            fail('控制栏 onDetachedFromWindow 锚点丢失（找到 %d 处）' % v.count(oldw), 'apply_runtime_hardening')
+        neww = (oldw + L +
+                '        // tkDetachClear：离开播放页时清掉全部延迟回调（自动隐藏/长按/双击/弹幕），' + L +
+                '        // 否则回调会在视图销毁后继续执行，表现为偶发闪退或黑屏一瞬间。' + L +
+                '        mHandler.removeCallbacksAndMessages(null);' + L +
+                '        mmHandler.removeCallbacksAndMessages(null);')
+        write_text(vc, v.replace(oldw, neww, 1))
+        log('控制栏：退出时清空延迟任务队列（两个 Handler 都清）')
+    else:
+        log('  = 控制栏延迟任务清理已存在，跳过')
+
+
+def apply_ad_default_off():
+    """去广告（M3U8_PURIFY）出厂默认 = 关闭。
+    脚本早前的「去广告默认开启」补丁、以及新注入的规则加载门，默认值都写成 true；
+    这里在所有补丁落地之后统一翻成 false。设置页开关本身保留，用户想开随时手动开。"""
+    root = jp('app/src/main/java')
+    hit = 0
+    for dirpath, _, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.java'):
+                continue
+            fp = os.path.join(dirpath, fn)
+            with open(fp, encoding='utf-8') as f:
+                t = f.read()
+            if 'HawkConfig.M3U8_PURIFY, true' not in t:
+                continue
+            t = t.replace('HawkConfig.M3U8_PURIFY, true', 'HawkConfig.M3U8_PURIFY, false')
+            with open(fp, 'w', encoding='utf-8') as f:
+                f.write(t)
+            hit += 1
+    log('去广告默认值：%d 个文件由「默认开」改为「默认关」（设置页开关保留）' % hit)
+
+    # AdBlocker 取配置异常时的兜底也要跟着关，否则异常态仍按开启处理
+    ab = jp('app/src/main/java/com/github/tvbox/osc/util/AdBlocker.java')
+    if os.path.isfile(ab):
+        with open(ab, encoding='utf-8') as f:
+            t = f.read()
+        old = ('            return Hawk.get(HawkConfig.M3U8_PURIFY, false);\n'
+               '        } catch (Throwable ignored) {\n'
+               '            return true;')
+        new = ('            return Hawk.get(HawkConfig.M3U8_PURIFY, false);\n'
+               '        } catch (Throwable ignored) {\n'
+               '            return false;')
+        if old in t:
+            with open(ab, 'w', encoding='utf-8') as f:
+                f.write(t.replace(old, new, 1))
+            log('去广告：AdBlocker 异常兜底同步改为「关」')
 
 
 def apply_crash_guard():
@@ -5362,20 +7419,66 @@ def apply_split_keepalive():
            + '            mVideoView.pause();' + L
            + '        }' + L
            + '    }')
-    if 'tkSplitKeepPlaying' in pf:
-        log('PlayFragment 已改失焦不暂停，跳过')
-    elif old not in pf:
-        fail('PlayFragment.onPause 锚点丢失', 'apply_split_keepalive')
-    else:
-        new = ('    @Override' + L
-               + '    public void onPause() {' + L
-               + '        super.onPause();' + L
-               + '        // tkSplitKeepPlaying：分屏 / 来短信自动分屏 / 切到别的应用时不再暂停，' + L
-               + '        // 画面和声音继续。从播放页真正退出仍走 onDestroyView 释放，不影响「退出即停」。' + L
-               + '    }')
+    # 上一版是「整段删掉暂停」，结果是按 Home 回桌面后没画面却一直响（退后台不销毁、onDestroyView 不触发）。
+    # 现在只保留分屏保活，其余（回桌面/锁屏/切应用）一律暂停。
+    prev = ('    @Override' + L
+            + '    public void onPause() {' + L
+            + '        super.onPause();' + L
+            + '        // tkSplitKeepPlaying：分屏 / 来短信自动分屏 / 切到别的应用时不再暂停，' + L
+            + '        // 画面和声音继续。从播放页真正退出仍走 onDestroyView 释放，不影响「退出即停」。' + L
+            + '    }')
+    new = ('    @Override' + L
+           + '    public void onPause() {' + L
+           + '        super.onPause();' + L
+           + '        // tkBgPause：只有「分屏 / 多窗口」才继续播（来短信自动分屏、手动分屏都算）；' + L
+           + '        // 按 Home 回桌面、锁屏、切到别的应用一律暂停 —— 这几种情况 Activity 只退后台、' + L
+           + '        // 不销毁，onDestroyView 不会触发，不在这里暂停就是「桌面没画面却一直响」。' + L
+           + '        if (mVideoView == null) return;' + L
+           + '        boolean tkMulti = false;' + L
+           + '        try {' + L
+           + '            // 注意：isInMultiWindowMode() 是 Activity 的方法，Fragment 里没有，' + L
+           + '            // 必须经 getActivity() 调，直接写会编译报 cannot find symbol。' + L
+           + '            android.app.Activity tkAct = getActivity();' + L
+           + '            tkMulti = tkAct != null' + L
+           + '                    && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N' + L
+           + '                    && tkAct.isInMultiWindowMode();' + L
+           + '        } catch (Throwable ignored) {' + L
+           + '        }' + L
+           + '        if (tkMulti) return;' + L
+           + '        // 上游原本对「纯音频内容（只有音轨没有视频轨）」放过不暂停，' + L
+           + '        // 有些源只解析出音轨时会被误判成这类，表现同样是「没画面一直响」，这里一律暂停。' + L
+           + '        try {' + L
+           + '            mVideoView.pause();' + L
+           + '        } catch (Throwable ignored) {' + L
+           + '        }' + L
+           + '    }')
+    bad = ('    @Override' + L
+           + '    public void onPause() {' + L
+           + '        super.onPause();' + L
+           + '        // tkBgPause：只有「分屏 / 多窗口」才继续播（来短信自动分屏、手动分屏都算）；' + L)
+    if 'tkBgPause' in pf and 'tkAct.isInMultiWindowMode()' not in pf:
+        i = pf.find('    @Override' + L + '    public void onPause() {')
+        k = pf.find('    }', pf.find('tkMulti = android.os.Build.VERSION', i))
+        k = pf.find(L + '    }', k) + len(L + '    }')
+        if i < 0 or k < len(L + '    }'):
+            fail('PlayFragment.onPause 旧块定位失败', 'apply_split_keepalive')
+        pf = pf[:i] + new + pf[k:]
+        write_text(pf_path, pf)
+        log('PlayFragment：修掉 isInMultiWindowMode 编译错误（Fragment 需经 getActivity 调用）')
+    elif 'tkBgPause' in pf:
+        log('PlayFragment 已按「分屏保活、后台暂停」处理，跳过')
+    elif 'tkSplitKeepPlaying' in pf:
+        if prev not in pf:
+            fail('PlayFragment.onPause 旧注入块未命中', 'apply_split_keepalive')
+        pf = pf.replace(prev, new, 1)
+        write_text(pf_path, pf)
+        log('PlayFragment：旧版「无条件不暂停」→ 改为分屏保活、回桌面暂停')
+    elif old in pf:
         pf = pf.replace(old, new, 1)
         write_text(pf_path, pf)
-        log('PlayFragment：失焦不再暂停，视频继续播')
+        log('PlayFragment：分屏保活 + 回桌面暂停')
+    else:
+        fail('PlayFragment.onPause 锚点丢失', 'apply_split_keepalive')
 
 
 PORTRAIT_METHOD = '''    private void updatePortraitMenu(boolean isPortrait) {
@@ -5543,32 +7646,50 @@ def apply_more_dialog():
     log('更多弹窗：竖屏入口，弹窗收纳 重播/默认播放器/硬解/重置/音轨/视轨')
 
 
-def apply_buffer_fix():
-    """EXO 缓冲微调：seek/卡顿恢复后更快出画面（after-rebuffer 3000→1500），水位取中间值。IJK 不动。"""
-    exo1 = jp('player/src/main/java/xyz/doikki/videoplayer/exo/ExoMediaPlayer.java')
-    t = read_text(exo1)
-    old1 = '.setBufferDurationsMs(15_000, 30_000, 1_000, 3_000)'
-    new1 = '.setBufferDurationsMs(10_000, 25_000, 1_000, 1_500)'
-    if new1 in t:
-        log('EXO(player) 缓冲已是新值，跳过')
-    elif old1 in t:
-        t = t.replace(old1, new1, 1); write_text(exo1, t)
-        log('EXO(player) 缓冲 15/30/1/3 → 10/25/1/1.5')
+def apply_buffer_deep():
+    """Exo 深缓冲档：20s/50s/1.5s/5s。
+    只放宽存量与卡顿恢复门槛，不动解码、不动比例、不动 IJK。用于速度波动大的源。"""
+    DEEP = '.setBufferDurationsMs(20_000, 50_000, 1_500, 5_000)'
+    BASE = '.setBufferDurationsMs(15_000, 30_000, 1_000, 3_000)'
+    olds = (BASE,
+            '.setBufferDurationsMs(8_000, 20_000, 500, 1_000)',
+            '.setBufferDurationsMs(10_000, 25_000, 1_000, 1_500)')
+    hit = 0
+    f1 = jp('player/src/main/java/xyz/doikki/videoplayer/exo/ExoMediaPlayer.java')
+    t1 = read_text(f1)
+    if DEEP in t1:
+        log('Exo 深缓冲：播放器侧已是深档，跳过')
     else:
-        fail('EXO(player) 缓冲锚点丢失', 'apply_buffer_fix')
+        for o in olds:
+            if o in t1:
+                t1 = t1.replace(o, DEEP)
+                write_text(f1, t1)
+                hit += 1
+                break
+        else:
+            fail('Exo 深缓冲锚点丢失：ExoMediaPlayer 缓冲行', 'apply_buffer_deep')
 
-    exo2 = jp('app/src/main/java/com/github/tvbox/osc/player/ExoPlayer.java')
-    t2 = read_text(exo2)
-    new2 = '.setBufferDurationsMs(10_000, 25_000, 1_000, 1_500)'
-    if new2 in t2:
-        log('EXO(app) 缓冲已是新值，跳过')
-    elif 'DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS' in t2:
-        t2 = re.sub(r'\.setBufferDurationsMs\(\s*DefaultLoadControl\.DEFAULT_MIN_BUFFER_MS,\s*DefaultLoadControl\.DEFAULT_MAX_BUFFER_MS,\s*DefaultLoadControl\.DEFAULT_BUFFER_FOR_PLAYBACK_MS,\s*DefaultLoadControl\.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS\)',
-                    new2, t2)
-        write_text(exo2, t2)
-        log('EXO(app) 缓冲 DEFAULT 常量 → 10/25/1/1.5')
+    f2 = jp('app/src/main/java/com/github/tvbox/osc/player/ExoPlayer.java')
+    t2 = read_text(f2)
+    if DEEP in t2:
+        log('Exo 深缓冲：主工程侧已是深档，跳过')
     else:
-        fail('EXO(app) 缓冲锚点丢失', 'apply_buffer_fix')
+        replaced = False
+        for o in olds:
+            if o in t2:
+                t2 = t2.replace(o, DEEP)
+                replaced = True
+                break
+        if not replaced:
+            pat = re.compile(r'\.setBufferDurationsMs\(\s*DefaultLoadControl\.DEFAULT_MIN_BUFFER_MS,\s*DefaultLoadControl\.DEFAULT_MAX_BUFFER_MS,\s*DefaultLoadControl\.DEFAULT_BUFFER_FOR_PLAYBACK_MS,\s*DefaultLoadControl\.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS\)')
+            t2, k = pat.subn(DEEP, t2)
+            replaced = k > 0
+        if not replaced:
+            fail('Exo 深缓冲锚点丢失：ExoPlayer 缓冲行', 'apply_buffer_deep')
+        write_text(f2, t2)
+        hit += 1
+    log('Exo 深缓冲：%d 处改为 20s/50s/1.5s/5s' % hit)
+
 
 def _step(name, fn):
     """包一层：打印每步真实改动文件数/耗时；崩溃时把步名和堆栈写进 tk-step-fail.txt。"""
@@ -5601,57 +7722,86 @@ def _step(name, fn):
     log('  · 改 %d / 增 %d / 删 %d · %.2fs' % (mod, new, dl, dt))
 
 
+def _self_fingerprint():
+    """版本指纹：版本号 + 总行数 + md5 前 8 位。云端日志第一行就能对上文件。"""
+    try:
+        with open(__file__, 'rb') as f:
+            data = f.read()
+        return '%s · %d 行 · 指纹 %s' % (VER, data.count(b'\n') + 1, hashlib.md5(data).hexdigest()[:8])
+    except Exception:
+        return VER
+
+
 def main():
     t_all = time.time()
-    print('*** 脚本版本 %s ***' % VER)
-    print('=== 底部菜单：图标 %s / 汉字 %s / 结构对齐 / 不动内核 ===' % (ICON_SIZE, TEXT_SIZE))
+    print('=' * 78)
+    print('*** 脚本版本 %s ***' % _self_fingerprint())
+    print('=' * 78)
+    print('=== 底部菜单：图标 %s / 汉字 %s / 结构对齐 / 内核 Media3 ===' % (ICON_SIZE, TEXT_SIZE))
     print('源码：', SRC)
+    if not os.path.isdir(SRC):
+        fail('源码目录不存在或不是目录：%s' % SRC)
+    if not os.path.isfile(jp('app/src/main/AndroidManifest.xml')):
+        fail('没找到 app/src/main/AndroidManifest.xml，源码目录可能选错了：%s' % SRC)
     _step('write_icons', write_icons)
     _step('apply_layout', apply_layout)          # 底座：布局骨架，其余界面改动都挂在它生成的结构上
     _step('apply_top_width', apply_top_width)    # 顶部右栏加宽：修上游 1/4 宽导致的叠字
     _step('apply_fast_start', apply_fast_start)  # 底座：即便强起关闭，也只插入空壳方法供下游作锚点
-    if OPT_BTN_TEXT: _step('apply_java', apply_java)
-    if OPT_PUSH_BTN: _step('apply_push_button', apply_push_button)
-    if OPT_SINGLE_LAYOUT: _step('apply_single_layout', apply_single_layout)
-    if OPT_APP_NAME: _step('apply_app_name', apply_app_name)
-    if OPT_APP_ICON: _step('apply_app_icon', apply_app_icon)
+    _step('apply_java', apply_java)
+    _step('apply_single_layout', apply_single_layout)
+    _step('apply_app_name', apply_app_name)
+    _step('apply_app_icon', apply_app_icon)
     # apply_top_fix() 已撤：尺寸节流不在保留清单内，全部回上游
-    if OPT_TOPBAR_TRANSPARENT: _step('apply_top_transparent', apply_top_transparent)
-    if OPT_TEXT_STROKE: _step('apply_text_stroke', apply_text_stroke)
-    if OPT_STATIC_UI: _step('apply_static_ui', apply_static_ui)
-    if OPT_SLOT_ALIGN: _step('apply_slot_align', apply_slot_align)
-    if OPT_BTN_WHITELIST: _step('apply_btn_whitelist', apply_btn_whitelist)
-    if OPT_BTN_GUARD: _step('apply_btn_guard', apply_btn_guard)
-    if OPT_PAUSE_KEEP: _step('apply_pause_keep', apply_pause_keep)
-    _step('apply_ad_safety', apply_ad_safety)
+    _step('apply_top_transparent', apply_top_transparent)
+    _step('apply_static_ui', apply_static_ui)
+    _step('apply_slot_align', apply_slot_align)
+    _step('apply_btn_whitelist', apply_btn_whitelist)
     _step('apply_speed_fix', apply_speed_fix)
-    if FEAT_AD_REPLAY: _step('apply_ad_replay', apply_ad_replay)
-    if OPT_DANMU_ALPHA: _step('apply_danmu_alpha', apply_danmu_alpha)
-    if OPT_DANMU_DOUBLE: _step('apply_danmu_doubletap', apply_danmu_doubletap)
-    if OPT_GRADIENT_BG: _step('apply_gradient_bg', apply_gradient_bg)
-    if OPT_SCRIM_BG: _step('apply_scrim_bg', apply_scrim_bg)
-    if OPT_SCREEN_ON: _step('apply_screen_default', apply_screen_default)
+    _step('apply_danmu_alpha', apply_danmu_alpha)
+    _step('apply_danmu_doubletap', apply_danmu_doubletap)
+    _step('apply_scrim_bg', apply_scrim_bg)
+    _step('apply_top_bar_visibility', apply_top_bar_visibility)
+    _step('apply_screen_default', apply_screen_default)
     _step('apply_danmu_default', apply_danmu_default)
-    if OPT_AD_SWITCH: _step('apply_ad_switch_final', apply_ad_switch_final)
-    if OPT_RENDER_FIX: _step('apply_render_fix', apply_render_fix)
-    if OPT_DNS_DEFAULT: _step('apply_dns_default', apply_dns_default)
-    if OPT_TOP_TIME_FIX: _step('apply_top_time_fix', apply_top_time_fix)
-    if OPT_DOWNLOAD: _step('apply_download', apply_download)
-    if OPT_SEARCH_BOOST: _step('apply_search_boost', apply_search_boost)
-    if OPT_SPACING: _step('apply_spacing', apply_spacing)
+    _step('apply_ad_switch_final', apply_ad_switch_final)
+    _step('apply_render_fix', apply_render_fix)
+    _step('apply_aspect_refresh', apply_aspect_refresh)
+    _step('apply_download', apply_download)
+    _step('apply_download_dir', apply_download_dir)
+    _step('apply_download_engine', apply_download_engine)  # 13b：ADM 式分段下载内核
+    _step('apply_ext_player', apply_ext_player)  # 13c：mpv + 其他应用
+    _step('apply_search_boost', apply_search_boost)
+    _step('apply_spacing', apply_spacing)
     _step('apply_download_anywhere', apply_download_anywhere)
     _step('apply_detail_btn_row', apply_detail_btn_row)   # 详情页按钮行等分，修下载粉底被裁
     _step('apply_version_code', apply_version_code)       # versionCode 日期化
+    _step('apply_network_ua', apply_network_ua)          # 连接重试 + BOM 剥离；UA 身份由 25a/25b 独立开关控制
+    _step('apply_timeout_tune', apply_timeout_tune)      # 超时均衡：解析/起播/HTTP 分层超时
     _step('apply_crash_guard', apply_crash_guard)         # 闪退留痕
     _step('apply_about_version', apply_about_version)     # 关于页显示版本 + 崩溃记录
-    if OPT_APP_UPDATE: _step('apply_update', apply_update)   # 关于页「检查更新」在线升级
+    _step('apply_update', apply_update)   # 关于页「检查更新」在线升级
     _step('apply_split_keepalive', apply_split_keepalive)  # 分屏不重建 + 失焦继续播
     _step('apply_portrait_bar', apply_portrait_bar)        # 竖屏 9 格 + 片头尾汉字修复
     _step('apply_more_dialog', apply_more_dialog)            # 竖屏更多弹窗（重播/默认/硬解/重置/音轨/视轨）
-    _step('apply_buffer_fix', apply_buffer_fix)              # EXO 缓冲微调，seek 后更快出画面
     _step('apply_full_preview_fix', apply_full_preview_fix)
+    _step('apply_sort_fallback', apply_sort_fallback)
     _step('apply_search_source_fix', apply_search_source_fix)
     _step('apply_parse_hardening', apply_parse_hardening)
+    _step('apply_fast_start_play', apply_fast_start_play)  # U102：起播提速
+    _step('apply_buffer_deep', apply_buffer_deep)          # U111：Exo 深缓冲（抗速度波动）
+    _step('apply_tune_play', apply_tune_play)  # 30：IJK 线程 + 地址来源提示
+    _step('apply_ad_default_off', apply_ad_default_off)
+    _step('apply_runtime_hardening', apply_runtime_hardening)  # U120：失败原因提示 + 控制栏延迟任务清理
+    _step('apply_media3_upgrade', apply_media3_upgrade)  # U122：内核 Exo 2.19.1 → Media3 1.8.0
+    _step('apply_parse_cache', apply_parse_cache)  # U125：解析结果 5 分钟缓存
+    _step('apply_proguard_cleanup', apply_proguard_cleanup)  # U126：清 exoplayer2 死规则
+    _step('apply_mpv_kernel', apply_mpv_kernel)  # U127：MPV 内核（第三内核，可选）
+    _step('ui_unify', apply_ui_unify)
+    _step('live_mpv', apply_live_mpv)
+    _step('mpv_subtitle_bridge', apply_mpv_subtitle_bridge)
+    _step('mpv_track_bridge', apply_mpv_track_bridge)
+    _step('mpv_scale_owner', apply_mpv_scale_owner)
+    _step('play_view_center', apply_video_center)
     _step('self_check', self_check)
     _step('audit_cross_ref', audit_cross_ref)
     print('-' * 46)
@@ -5667,6 +7817,8 @@ def main():
               (len(REPLACE_MISS), len(REPLACE_SUSPECT)))
         for x in REPLACE_SUSPECT[:12]:
             print('      ! 结构锚点没找到：' + x)
+        for x in REPLACE_MISS[:12]:
+            print('      · 普通锚点未命中：' + x)
         if REPLACE_SUSPECT:
             print('      ↑ 这些说明对应补丁这一次没生效（增量重跑时属正常，全新树出现即为异常）')
     print('=' * 46)
