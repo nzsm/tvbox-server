@@ -10,6 +10,7 @@ on:
   push:
     paths:
       - 'build_clean.py'
+      - '.github/workflows/build-spider.yml'
 
 permissions:
   contents: write
@@ -34,6 +35,105 @@ jobs:
         env:
           UPSTREAM: ${{ github.event.inputs.upstream || 'on' }}
         run: python3 build_clean.py all
+
+      - name: 给主jar打作者补丁(930类)
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, os, sys, zipfile, urllib.request
+
+          AUTHOR = "http://124.71.19.220/jar/1/spider.jar?v=57&j=b22256afc51ac"
+          TARGET = "jar/qist_spider.jar"
+          MARKER = "META-INF/author_dex.manifest"
+          WANT = ["com/github/catvod/spider/Bi",
+                  "com/github/catvod/spider/Dubk",
+                  "com/github/catvod/spider/DyXia",
+                  "com/github/catvod/spider/JinPai"]
+
+          if not os.path.exists(TARGET):
+              print("[skip] 未找到 " + TARGET + "，跳过")
+              sys.exit(0)
+
+
+          def read_manifest(z):
+              if MARKER not in z.namelist():
+                  return {}
+              try:
+                  txt = z.read(MARKER).decode("utf-8", "replace")
+                  return dict(l.split("=", 1) for l in txt.splitlines() if "=" in l)
+              except Exception:
+                  return {}
+
+
+          try:
+              req = urllib.request.Request(AUTHOR, headers={"User-Agent": "okhttp/3.15"})
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  aj = r.read()
+              az = zipfile.ZipFile(io.BytesIO(aj))
+              dexnames = [n for n in az.namelist() if n.endswith(".dex")]
+              if len(dexnames) != 1:
+                  print("[skip] 作者包 dex 数异常: %s" % dexnames)
+                  sys.exit(0)
+              dex = az.read(dexnames[0])
+          except Exception as e:
+              print("[warn] 作者服务不可用，跳过补丁: %s" % e)
+              sys.exit(0)
+
+          md5 = hashlib.md5(dex).hexdigest()
+          classes = int.from_bytes(dex[0x60:0x64], "little")
+          zin = zipfile.ZipFile(TARGET)
+          existing = zin.namelist()
+
+          man = read_manifest(zin)
+          if man.get("md5") == md5 and man.get("dex") in existing:
+              print("[ok] 已打过补丁 dex=%s md5=%s 类数=%s，跳过" % (man.get("dex"), md5, man.get("classes")))
+              sys.exit(0)
+
+          same = [n for n in existing if n.endswith(".dex") and hashlib.md5(zin.read(n)).hexdigest() == md5]
+          if same:
+              print("[ok] jar 内已含同内容 dex=%s md5=%s，跳过" % (same[0], md5))
+              sys.exit(0)
+
+          nums = [0]
+          for n in existing:
+              if n.startswith("classes") and n.endswith(".dex"):
+                  s = n[7:-4]
+                  nums.append(int(s) if s.isdigit() else 1)
+          newname = "classes%d.dex" % (max(nums) + 1)
+
+          drop = set()
+          if MARKER in existing:
+              old = man.get("dex")
+              if old:
+                  drop.add(old)
+              drop.add(MARKER)
+
+          tmp = TARGET + ".tmp"
+          with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zo:
+              for n in existing:
+                  if n in drop:
+                      continue
+                  zo.writestr(n, zin.read(n))
+              zo.writestr(newname, dex)
+              zo.writestr(MARKER, "md5=%s\ndex=%s\nclasses=%d\nsrc=%s\n" % (md5, newname, classes, AUTHOR))
+          zin.close()
+          os.replace(tmp, TARGET)
+
+          with zipfile.ZipFile(TARGET) as zz:
+              if zz.testzip() is not None:
+                  print("[fail] jar 校验失败")
+                  sys.exit(1)
+              hook = zz.read(newname)
+              dexs = [n for n in zz.namelist() if n.endswith(".dex")]
+          print("[ok] 追加 %s: %dB, %d 类, md5=%s, jar=%dB, dex总数=%d"
+                % (newname, len(dex), classes, md5, os.path.getsize(TARGET), len(dexs)))
+
+          miss = [c for c in WANT if c.encode() not in hook]
+          if miss:
+              print("[warn] 补丁内缺类: %s" % miss)
+              sys.exit(1)
+          print("[ok] 四个目标类全部就位: " + ", ".join(c.split("/")[-1] for c in WANT))
+          PY
 
       - name: 提交产物
         run: |
