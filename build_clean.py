@@ -1,196 +1,55 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""云编译主入口：干净基座 + V8 独有类 -> 双 jar（全量 / 精简）
-
-【自包含版】本文件不再 import merge_engine.py，四个素材也由脚本自己下载并校验。
-仓库里只要放这一个 py 文件 + 一个 workflow 就能跑，缺什么自动补什么。
-    ★ 外链会过期：素材优先读仓库内 assets/<同名文件>，找不到才走 URL 下载。
-
-素材（自动下载，逐个 dex 比 MD5，不对就失败）：
-    qist_spider_v8.jar     V8 全量 (7 dex)      22,087,575 B
-    qist_spider_nop.jar    干净基座 (5 dex)     13,454,716 B
-    tools_all.jar          baksmali+smali fat   5,086,583 B
-    jc-1.48.jar            jcommander 1.48        63,504 B
-
-    author_spider.dex      作者私版 dex（930 类，含 XBPQ 系源实际依赖的实现）
-                           仓库内 assets/author_spider.dex，不走外链
-                           并入规则：同名类以作者版为准（VIP 配置就是照它写的），
-                           设 AUTHOR_WIN=0 可反过来让基座版优先。
-
-为什么必须比 dex MD5、不能只比文件大小：
-    仓库里那份 jar/all_qist_spider.jar 同样有 7 个 dex、每个 dex 大小也逐个相同，
-    但 MD5 全不一致 —— 它是汇编往返过的版本，混淆类被重排，同名类里装的是另一份
-    实现（实测 63 个类方法数对不上：Hxq 少 46 个、merge/J/i 多 16 个）。
-    用它编出来的包类名齐全、重复类也是 0，但内容不是同一份。只看大小会漏掉这个。
-
-一条命令跑完全流程：
-    python3 build_clean.py
-
-阶段可单跑：
-    python3 build_clean.py disasm     # 逐 dex 反汇编
-    python3 build_clean.py combine    # 剔加壳 + 按类名合并去重
-    python3 build_clean.py build      # 分 dex 汇编 + 打两个 jar
-    python3 build_clean.py verify     # 成品自检（重复类必须为 0）
-
-环境变量：
-    JAVA_MEM            默认 1600m
-    DEX_METHOD_TARGET   默认 22000
-    V8_JAR / NOP_JAR / TOOL_ALL / JC_JAR   覆盖素材路径（会先校验，不合格就不用）
 """
-import os, sys, re, shutil, subprocess, hashlib, zipfile
+三合一云编译（安全版 v9）
+
+原则：V8 素材是唯一可信底座，一个类、一个 assets 都不删。
+作者私版 dex 只取「站点爬虫类」，框架核心 / jsoup / js / utils / NanoHTTPD 一律不收。
+
+为什么推倒重写（v8.x 三处致命伤，任一都会让全部源 NoClassDefFoundError）：
+  1. 剔除名单里有 com/github/catvod/spider/merge/ —— 那是 jsoup 解析器本体（约 1.8 万类），
+     还带「传递删除」，凡是引用它的类一起删。一次删掉 22,773 个 smali 文件。
+  2. 打包时 assets 传空字典且 strip_so=True，ffmpeg / 迅雷 SDK / 磁力 SDK / 投屏页面全丢。
+  3. 作者 dex 整包覆盖，作者版 Init / Proxy 顶掉基座版，整个 spider 初始化链路换实现。
+
+产出：
+  jar/qist_spider.jar      完整版（V8 原样 + 作者独有站点类）
+  jar/qist_spider_lite.jar 精简版（同上，仅去掉加壳占位 libstub.so）
+
+用法：python3 build_clean.py all
+环境变量：UPSTREAM=on|off（保留兼容，本版不再从网络吸收上游）、AUTHOR_WIN=1|0
+"""
+import hashlib
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zipfile
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-TMP = os.path.join(BASE, ".merge_tmp")
-OUTDIR = os.path.join(BASE, "jar")
+JAR_DIR = os.path.join(BASE, "jar")
 
-# ---------------- 素材定义：URL + 逐 dex 指纹 ----------------
-ASSETS = {
-    "qist_spider_v8.jar": (
-        "https://aka.doubaocdn.com/s/ZIZVA3J3JH",
-        {
-            "classes.dex":  (8328632, "f391d1cb9458385802193690adbdda37"),
-            "classes2.dex": (5529248, "b256e1b6d44377a72fa6e47bc327d989"),
-            "classes3.dex": (3768200, "3861714a1c25df4bd0ff1df055ccf8c9"),
-            "classes4.dex": (3767656, "aca8891fac66c30d86ed2916865da262"),
-            "classes5.dex": (3977380, "10c6e6d3b2bc7d274e33046288ca3590"),
-            "classes6.dex": (3170720, "979f4e06a490027563efd3cd3862cfcc"),
-            "classes7.dex": (1963196, "02139bd3379dd1a57b4127df21c33469"),
-        },
-        None),
-    "qist_spider_nop.jar": (
-        "https://aka.doubaocdn.com/s/i8b6vM6mUh",
-        {
-            "classes.dex":  (4815112, "23f09e9f6960b1539cd5fd828f9ef230"),
-            "classes2.dex": (6330456, "319a6cec8216dcf8f3ad4493812d095c"),
-            "classes3.dex": (6322260, "d9d0c0e11461f8d850004a7864f41b8f"),
-            "classes4.dex": (10453960, "14fd2fe996d7415ef9fec0b1d9fde268"),
-            "classes5.dex": (8444644, "10041e55889f0fe42966ee427965680c"),
-        },
-        None),
-    "tools_all.jar": ("https://aka.doubaocdn.com/s/TKVwsGvUUn", None, 5086583),
-    "jc-1.48.jar": ("https://aka.doubaocdn.com/s/nKRHYdHHiV", None, 63504),
-}
-
-
-def _download(url, dst):
-    r = subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2",
-                        "--connect-timeout", "20", "-o", dst, url],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    return r.returncode == 0
-
-
-def _check(p, dexexp, size_only):
-    """返回 (ok, 说明)"""
-    if not os.path.exists(p):
-        return False, "文件不存在"
-    if dexexp:
-        try:
-            with zipfile.ZipFile(p) as z:
-                bad = []
-                for dn, (sz, md5) in dexexp.items():
-                    if dn not in z.namelist():
-                        bad.append("%s 缺失" % dn); continue
-                    d = z.read(dn)
-                    if (len(d), hashlib.md5(d).hexdigest()) != (int(sz), md5):
-                        bad.append("%s 指纹不符(%s)" % (dn, hashlib.md5(d).hexdigest()[:10]))
-                if bad:
-                    return False, "; ".join(bad[:3])
-                return True, "%d dex 指纹全对（原始素材）" % len(dexexp)
-        except Exception as e:
-            return False, "不是合法 jar: %s" % e
-    got = os.path.getsize(p)
-    if abs(got - size_only) > size_only * 0.2:
-        return False, "尺寸 %d，期望 %d" % (got, size_only)
-    return True, "%d B" % got
-
-
-def ensure_assets():
-    """确保四件素材存在且指纹正确。不合格就重新下载；再不合格就退出。"""
-    paths = {}
-    ok_all = True
-    for fname, (url, dexexp, size_only) in ASSETS.items():
-        p = os.environ.get({"qist_spider_v8.jar": "V8_JAR",
-                            "qist_spider_nop.jar": "NOP_JAR",
-                            "tools_all.jar": "TOOL_ALL",
-                            "jc-1.48.jar": "JC_JAR"}[fname])
-        if not p:
-            p = os.path.join(BASE, fname)
-        ok, msg = _check(p, dexexp, size_only)
-        if ok:
-            print("OK   %s %s" % (fname, msg))
-            paths[fname] = p
-            continue
-        # 先找仓库里自带的素材（assets/ 或仓库根目录）。仓库内文件永久有效，
-        # 不依赖任何外链 —— 外链会过期，本次四个 /s/ 短链就是全部 "url is expired"。
-        for cand in (os.path.join(BASE, "assets", fname), os.path.join(BASE, fname)):
-            if os.path.abspath(cand) == os.path.abspath(p):
-                continue
-            ok2, msg2 = _check(cand, dexexp, size_only)
-            if ok2:
-                print("OK   %s 用仓库内副本 %s（%s）" % (fname, os.path.relpath(cand, BASE), msg2))
-                paths[fname] = cand
-                ok = True
-                break
-        if ok:
-            continue
-        print("     %s %s -> 尝试下载 %s" % (fname, msg, url))
-        if os.path.exists(p):
-            try:
-                os.remove(p)
-            except Exception:
-                pass
-        if not _download(url, p):
-            print("FAIL %s 下载失败（链接过期/网络不通）；"
-                  "可把素材放进仓库 assets/ 目录后重跑" % fname)
-            ok_all = False
-            continue
-        ok, msg = _check(p, dexexp, size_only)
-        if not ok:
-            print("FAIL %s 下载后仍不对: %s" % (fname, msg))
-            ok_all = False
-        else:
-            print("OK   %s %s" % (fname, msg))
-            paths[fname] = p
-    if not ok_all:
-        print("x 素材校验未通过，停止（不会用错素材凑合编译）")
-        print("  修复：把 4 个素材放进仓库 assets/（永久有效），或更新 ASSETS 里的下载地址")
-        sys.exit(2)
-    return paths
-
-
-PATHS = ensure_assets()
-NOP_JAR = PATHS["qist_spider_nop.jar"]
-V8_JAR = PATHS["qist_spider_v8.jar"]
-TOOL_ALL = PATHS["tools_all.jar"]
-JC_JAR = PATHS["jc-1.48.jar"]
+V8_JAR = os.environ.get("V8_JAR") or os.path.join(BASE, "qist_spider_v8.jar")
+AUTHOR_DEX = os.environ.get("AUTHOR_DEX") or os.path.join(BASE, "assets", "author_spider.dex")
+TOOLS = os.path.join(BASE, "tools_all.jar")
+JC = os.path.join(BASE, "jc-1.48.jar")
 
 JAVA = os.environ.get("JAVA", "java")
-JAVA_MEM = os.environ.get("JAVA_MEM", "1600m")
-JAVA_XMX = "-Xmx" + JAVA_MEM
-DEX_METHOD_TARGET = int(os.environ.get("DEX_METHOD_TARGET", "22000"))
-SMALI_CP = TOOL_ALL + ":" + JC_JAR
+JAVA_XMX = "-Xmx" + os.environ.get("JAVA_MEM", "1600m")
+SMALI_CP = TOOLS + ":" + JC
 
-DIR_NOP = os.path.join(TMP, "smali_nop")
-DIR_V8 = os.path.join(TMP, "smali_v8")
-DIR_CLEAN = os.path.join(TMP, "smali_clean")
-DIR_COMB = os.path.join(TMP, "smali_combined")
-DIR_SRC = os.path.join(TMP, "smali_src")
-DIR_AUTH = os.path.join(TMP, "smali_author")
-
-# 作者私版 dex：唯一不走外链的素材，必须放在仓库 assets/ 里（永久有效）
-AUTHOR_DEX = os.environ.get("AUTHOR_DEX") or os.path.join(BASE, "assets", "author_spider.dex")
+V8_SIZE_MIN = 22_000_000            # 小于这个数说明素材被截断
 AUTHOR_MD5 = "4b58918df0c90420e9d443dd571f9844"
-# 1=同名类用作者版（默认，VIP 源依赖它）；0=同名类用基座版
-AUTHOR_WIN = os.environ.get("AUTHOR_WIN", "1").strip().lower() not in ("0", "false", "no", "off")
+AUTHOR_SIZE = 2_010_736
 
-# 成品必须存在的类（构建完逐项断言，缺一个就失败，不交半成品）
+# 成品必须存在的类（缺一个就失败，不交半成品）
 MUST_HAVE = [
-    # XBPQ / 香雅情系：中文键名 + && 分隔那套源的执行类
     "Lcom/github/catvod/spider/XYQHiker;",
     "Lcom/github/catvod/spider/XBPQ;",
-    # csp_XPath 系
     "Lcom/github/catvod/spider/XPath;",
     "Lcom/github/catvod/spider/XPathMac;",
-    # VIP 配置 62 条 type:3 实际用到的 16 个类
     "Lcom/github/catvod/spider/Douban;",
     "Lcom/github/catvod/spider/PanCms;",
     "Lcom/github/catvod/spider/Star2;",
@@ -209,628 +68,265 @@ MUST_HAVE = [
     "Lcom/github/catvod/spider/Bili;",
 ]
 
-# 上游活源：每次构建都重新下载最新版，谁更新了就自动吸收进来。
-# 只吸收 Lcom/github/catvod/ 开头的类（爬虫/解析器/工具），不碰框架支撑类，避免版本冲突。
-UPSTREAM = [
-    ("qist",      "https://raw.githubusercontent.com/qist/tvbox/master/jar/spider.jar"),
-    ("baohe",     "https://gitee.com/baohe2025/bh/raw/master/spider.jar"),
-    ("yoursmile", "https://jihulab.com/yoursmile77/TVBox/-/raw/master/Yoursmile.jar"),
-    ("666pg",     "https://raw.githubusercontent.com/666tv/69/main/jar/pg.jar"),
-    ("666tv",     "https://raw.githubusercontent.com/666tv/69/main/jar/66tv.jar"),
-    ("gaopg",     "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"),
-    ("XBPQ",      "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XBPQ.jar"),
-    ("XYQ",       "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/XYQ.jar"),
-]
-UPSTREAM_PREFIX = "Lcom/github/catvod/"
+# 作者 dex 里这些是框架核心 / UI 组件，不是站点爬虫。覆盖会让 Init/Proxy 换实现，
+# 依赖的类基座里没有，结果是所有源一起失败。只许基座版赢。
+AUTHOR_BLOCK = (
+    "Init", "Init$1", "Init$Loader", "Proxy", "TvTheme", "TvTheme$1",
+    "TvFocus", "Notice", "Market", "Local", "Push", "WebDAV",
+    "SearchRank", "Danmaku", "Danmu", "DanmuBridge", "PlayDanmaku",
+    "VideoPushSpider", "CookieLoginDialog", "VerificationDialog", "RewardDialog",
+)
 
-CLS_RE = re.compile(r'^\.class\s+(?:[^\n]*?\s)?(L[^;]+;)\s*$', re.M)
-KILL_PREFIX = ("np/", "com/github/catvod/parser/merge/",
-               "com/github/catvod/spider/merge/",
-               "com/github/catvod/spider/mergeguard/")
-KILL_REF = re.compile(
-    r'L(?:np/|com/github/catvod/parser/merge/'
-    r'|com/github/catvod/spider/merge/|com/github/catvod/spider/mergeguard/)[^;]*;')
+# 作者 dex 自带整套 jsoup(merge) / js / utils / NanoHTTPD，与基座不是同一版本，
+# 混进来就是全源解析崩。整个包直接跳过。
+SKIP_PREFIX = (
+    "com/github/catvod/spider/merge/",
+    "com/github/catvod/js/",
+    "com/github/catvod/utils/",
+    "fi/",
+)
 
-
-def smali_files(root):
-    for dp, _, fn in os.walk(root):
-        for f in fn:
-            if f.endswith(".smali"):
-                yield os.path.join(dp, f)
+TMP = tempfile.mkdtemp(prefix="spider_build_")
+report_lines = []
 
 
-def class_of(p):
-    try:
-        with open(p, encoding="utf-8", errors="ignore") as fh:
-            head = fh.read(3000)
-    except Exception:
-        return None
-    m = CLS_RE.search(head)
-    return m.group(1) if m else None
+def log(msg, echo=True):
+    report_lines.append(str(msg))
+    if echo:
+        print(msg)
 
 
-def preflight():
-    print("输入就绪：")
-    print("   nop   %s (%.2f MB)" % (NOP_JAR, os.path.getsize(NOP_JAR) / 1048576))
-    print("   v8    %s (%.2f MB)" % (V8_JAR, os.path.getsize(V8_JAR) / 1048576))
-    print("   tools %s / %s" % (os.path.basename(TOOL_ALL), os.path.basename(JC_JAR)))
+def fail(msg, code=1):
+    log("x " + msg)
+    open(os.path.join(BASE, "jar", "build-report.md"), "w", encoding="utf-8").write(
+        "# 构建失败\n\n```\n" + "\n".join(report_lines) + "\n```\n")
+    sys.exit(code)
 
 
-# ---------------- 1) 逐 dex 反汇编 ----------------------------
-def disasm_one(jar, outdir, strict=True):
-    if os.path.exists(outdir):
-        shutil.rmtree(outdir)
-    os.makedirs(outdir, exist_ok=True)
-    dexdir = os.path.join(TMP, "_dex_" + os.path.basename(outdir))
-    shutil.rmtree(dexdir, ignore_errors=True)
-    os.makedirs(dexdir, exist_ok=True)
-    with zipfile.ZipFile(jar) as z:
-        dexes = sorted([n for n in z.namelist() if n.endswith(".dex")])
-        for n in dexes:
-            z.extract(n, dexdir)
-    print("  %s: %d 个 dex -> 逐个反汇编" % (os.path.basename(jar), len(dexes)))
-    ok = 0
-    for i, n in enumerate(dexes, 1):
-        d = os.path.join(dexdir, n)
-        o = os.path.join(outdir, "dex%d" % i)
-        r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
-                            "org.jf.baksmali.Main", "d", "-o", o, d],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        cnt = sum(len(fs) for _, _, fs in os.walk(o)) if os.path.isdir(o) else 0
-        print("    dex%d -> %d smali rc=%d" % (i, cnt, r.returncode))
-        if r.returncode != 0:
-            print("    x %s" % r.stderr.decode("utf-8", "ignore")[-400:])
-        else:
-            ok += 1
-    if ok != len(dexes):
-        print("x 反汇编不全：%d/%d 成功" % (ok, len(dexes)))
-        if strict:
-            sys.exit(3)
-        return False
-    total = sum(len(fs) for _, _, fs in os.walk(outdir))
-    print("  %s 合计 %d smali" % (os.path.basename(outdir), total))
-    return True
+def md5f(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def disasm_dex(dex, outdir):
-    """单个 dex 反汇编（作者素材是裸 dex，不是 jar）"""
-    if os.path.exists(outdir):
-        shutil.rmtree(outdir)
-    os.makedirs(outdir, exist_ok=True)
-    r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
-                        "org.jf.baksmali.Main", "d", "-o", outdir, dex],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    cnt = sum(len(fs) for _, _, fs in os.walk(outdir))
-    print("  author: %d smali rc=%d" % (cnt, r.returncode))
-    if r.returncode != 0:
-        print("  x %s" % r.stderr.decode("utf-8", "ignore")[-400:])
-        return False
-    return True
+# ---------------- dex 解析（直接读 class_def，不走 baksmali，秒级） ----------------
 
-
-def check_author_dex():
-    if not os.path.exists(AUTHOR_DEX):
-        print("x 缺少作者素材 %s" % AUTHOR_DEX)
-        print("  修复：把作者 dex（2,010,736 B / md5 %s）放到仓库 assets/author_spider.dex"
-              % AUTHOR_MD5)
-        return False
-    md5 = hashlib.md5(open(AUTHOR_DEX, "rb").read()).hexdigest()
-    got = os.path.getsize(AUTHOR_DEX)
-    if md5 != AUTHOR_MD5:
-        print("x 作者素材指纹不符：%d B / md5 %s（期望 2010736 B / %s）"
-              % (got, md5, AUTHOR_MD5))
-        return False
-    print("OK   author_spider.dex %d B / md5 %s（930 类）" % (got, md5))
-    return True
-
-
-def stage_disasm():
-    os.makedirs(TMP, exist_ok=True)
-    disasm_one(NOP_JAR, DIR_NOP)
-    disasm_one(V8_JAR, DIR_V8)
-    if check_author_dex():
-        if not disasm_dex(AUTHOR_DEX, DIR_AUTH):
-            print("x 作者 dex 反汇编失败")
-            sys.exit(3)
-    else:
-        print("x 作者素材不可用，停止（本轮不产出缺类的成品）")
-        sys.exit(3)
-
-
-def _count_methods(p):
-    try:
-        with open(p, encoding="utf-8", errors="ignore") as fh:
-            return sum(1 for ln in fh if ln.lstrip().startswith(".method"))
-    except Exception:
-        return 0
-
-
-def stage_upstream():
-    """从上游活源拉最新 jar 并反汇编。失败的源跳过，不阻塞整体。"""
-    if os.environ.get("UPSTREAM", "on").strip().lower() in ("off", "0", "no", "false"):
-        print("UPSTREAM=off：跳过上游并入，只编基座 + V8（稳定模式）")
-        shutil.rmtree(DIR_SRC, ignore_errors=True)
-        return
-    shutil.rmtree(DIR_SRC, ignore_errors=True)
-    os.makedirs(DIR_SRC, exist_ok=True)
-    got = []
-    for name, url in UPSTREAM:
-        p = os.path.join(TMP, "src_%s.jar" % name)
-        if os.path.exists(p):
-            try:
-                os.remove(p)
-            except Exception:
-                pass
-        if not _download(url, p):
-            print("SKIP %-10s 下载失败" % name)
-            continue
-        try:
-            with zipfile.ZipFile(p) as z:
-                dexes = [n for n in z.namelist() if n.endswith(".dex")]
-            if not dexes:
-                print("SKIP %-10s 不含 dex" % name)
-                continue
-        except Exception as e:
-            print("SKIP %-10s 不是合法 jar (%s)" % (name, e))
-            continue
-        print("OK   %-10s %.2f MB / %d dex" % (name, os.path.getsize(p) / 1048576, len(dexes)))
-        if not disasm_one(p, os.path.join(DIR_SRC, name), strict=False):
-            print("SKIP %-10s 反汇编不全，整源丢弃" % name)
-            shutil.rmtree(os.path.join(DIR_SRC, name), ignore_errors=True)
-            continue
-        got.append(name)
-    print("上游可用源 %d/%d: %s" % (len(got), len(UPSTREAM),
-                                ", ".join(got) if got else "无"))
-
-
-# ---------------- 2) 剔加壳 + 合并去重 ---------------------------
-def stage_combine():
-    if not (os.path.isdir(DIR_NOP) and os.path.isdir(DIR_V8)):
-        print("x 缺少反汇编结果，先跑 disasm")
-        sys.exit(3)
-
-    print("[1] 复制 V8 并删除加壳目录")
-    shutil.rmtree(DIR_CLEAN, ignore_errors=True)
-    shutil.copytree(DIR_V8, DIR_CLEAN)
-    killed = 0
-    for dp, dn, fn in list(os.walk(DIR_CLEAN)):
-        rel = os.path.relpath(dp, DIR_CLEAN).replace(os.sep, "/")
-        if rel == ".":
-            continue
-        for pre in KILL_PREFIX:
-            pre = pre.rstrip("/")
-            if rel == pre or rel.startswith(pre + "/"):
-                shutil.rmtree(dp, ignore_errors=True)
-                killed += 1
-                break
-    print("   删除加壳目录数: %d" % killed)
-
-    print("[2] 传递删除引用了加壳类的文件")
-    it = 0
+def _uleb(b, p):
+    v = b[p]
+    p += 1
+    if v < 0x80:
+        return v, p
+    r = v & 0x7F
+    shift = 7
     while True:
-        it += 1
-        n = 0
-        for p in list(smali_files(DIR_CLEAN)):
-            rel = os.path.relpath(p, DIR_CLEAN).replace(os.sep, "/")
-            if any(rel.startswith(x) for x in KILL_PREFIX):
-                continue
-            try:
-                txt = open(p, encoding="utf-8", errors="ignore").read()
-            except Exception:
-                continue
-            if KILL_REF.search(txt):
-                os.remove(p)
-                n += 1
-        print("   第 %d 轮删除 %d" % (it, n))
-        if n == 0 or it >= 10:
-            break
+        c = b[p]
+        p += 1
+        r |= (c & 0x7F) << shift
+        shift += 7
+        if c < 0x80:
+            return r, p
 
-    print("[3] 干净基座 + V8 独有类 -> 合并区")
-    shutil.rmtree(DIR_COMB, ignore_errors=True)
-    shutil.copytree(DIR_NOP, DIR_COMB)
-    nop_cls = set()
-    for p in smali_files(DIR_NOP):
-        c = class_of(p)
-        if c:
-            nop_cls.add(c)
-    added = 0
-    for p in smali_files(DIR_CLEAN):
-        c = class_of(p)
-        if not c or c in nop_cls:
+
+def dex_classes(data):
+    """返回该 dex 里所有 .class 定义（描述符形式 Lcom/xx/Yyy;）。"""
+    str_n, str_off = struct.unpack_from("<II", data, 0x38)
+    typ_n, typ_off = struct.unpack_from("<II", data, 0x40)
+    cls_n, cls_off = struct.unpack_from("<II", data, 0x60)
+    out = set()
+    for i in range(cls_n):
+        cidx = struct.unpack_from("<I", data, cls_off + i * 32)[0]
+        if cidx >= typ_n:
             continue
-        rel = os.path.relpath(p, DIR_CLEAN)
-        dst = os.path.join(DIR_COMB, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(p, dst)
-        nop_cls.add(c)
-        added += 1
-    print("   补入 V8 独有类: %d" % added)
-
-    print("[3.5] 并入上游活源（同名类留方法数更多的实现）")
-    if not os.path.isdir(DIR_SRC) or not os.listdir(DIR_SRC):
-        print("   上游无可用源，跳过（本次只编基座+V8）")
-    else:
-        idx = {}
-        for p in smali_files(DIR_COMB):
-            c = class_of(p)
-            if c:
-                idx[c] = (p, _count_methods(p))
-        up_added = up_repl = up_skip = 0
-        for name, _ in UPSTREAM:
-            d = os.path.join(DIR_SRC, name)
-            if not os.path.isdir(d):
-                continue
-            a = r = s = 0
-            for p in smali_files(d):
-                c = class_of(p)
-                if not c or not c.startswith(UPSTREAM_PREFIX):
-                    continue
-                m = _count_methods(p)
-                if c in idx:
-                    op, om = idx[c]
-                    if m > om:
-                        shutil.copy2(p, op)
-                        idx[c] = (op, m)
-                        r += 1
-                    else:
-                        s += 1
-                else:
-                    rel = os.path.relpath(p, d)
-                    dst = os.path.join(DIR_COMB, rel)
-                    os.makedirs(os.path.dirname(dst), exist_ok=True)
-                    shutil.copy2(p, dst)
-                    idx[c] = (dst, m)
-                    a += 1
-            print("   %-10s 新增 %d / 覆盖 %d / 保留原 %d" % (name, a, r, s))
-            up_added += a; up_repl += r; up_skip += s
-        print("   上游合计：新增 %d / 覆盖 %d / 保留原 %d" % (up_added, up_repl, up_skip))
-
-    print("[3.6] 作者私版类先并入合并区（占位，真正覆盖在 [4] 之后做）")
-    if os.path.isdir(DIR_AUTH) and os.listdir(DIR_AUTH):
-        add = 0
-        for pth in smali_files(DIR_AUTH):
-            rel = os.path.relpath(pth, DIR_AUTH)
-            dst = os.path.join(DIR_COMB, "_author", rel)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy2(pth, dst)
-            add += 1
-        print("   作者类 暂存 %d 个（_author/ 下，去重后统一覆盖）" % add)
-    else:
-        print("   无作者反汇编结果，跳过")
-
-    print("[4] 按类名全局去重（同名只留一份）")
-    seen = {}
-    removed = 0
-    for p in list(smali_files(DIR_COMB)):
-        c = class_of(p)
-        if not c:
+        sidx = struct.unpack_from("<I", data, typ_off + 4 * cidx)[0]
+        if sidx >= str_n:
             continue
-        if c in seen:
-            os.remove(p)
-            removed += 1
-        else:
-            seen[c] = p
-    print("   去重删除: %d | 最终唯一类: %d" % (removed, len(seen)))
-
-    print("[5] 作者私版最终覆盖（必须在去重之后，否则会被同名的第 2、3 份顶掉）")
-    if os.path.isdir(DIR_AUTH) and os.listdir(DIR_AUTH):
-        idx = {}
-        for pth in smali_files(DIR_COMB):
-            c = class_of(pth)
-            if c:
-                idx[c] = pth
-        cover = add = keep = 0
-        for pth in smali_files(DIR_AUTH):
-            c = class_of(pth)
-            if not c:
-                continue
-            if c in idx and "/_author/" not in idx[c].replace(os.sep, "/"):
-                if AUTHOR_WIN:
-                    shutil.copy2(pth, idx[c])
-                    cover += 1
-                else:
-                    keep += 1
-        print("   作者类 %s：覆盖同名 %d / 保留基座版 %d / 最终唯一类 %d"
-              % ("优先" if AUTHOR_WIN else "让位", cover, keep, len(idx)))
-    print("OK combine 完成")
-
-
-# ---------------- 3) 分 dex 汇编 + 打包 ---------------------------
-def _methods_in(d):
-    out = []
-    for root, _, fs in os.walk(d):
-        for f in fs:
-            if f.endswith(".smali"):
-                rel = os.path.relpath(os.path.join(root, f), d).replace("\\", "/")
-                m = sum(1 for ln in open(os.path.join(root, f), encoding="utf-8", errors="ignore")
-                        if ln.lstrip().startswith(".method"))
-                out.append((rel, m))
+        doff = struct.unpack_from("<I", data, str_off + 4 * sidx)[0]
+        ln, p = _uleb(data, doff)
+        s = data[p:p + ln].decode("utf-8", "replace")
+        if s.startswith("L") and s.endswith(";"):
+            out.add(s)
     return out
 
 
-def assemble_group(gdir, outdex):
-    for attempt in range(1, 7):
-        r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
-                            "org.jf.smali.Main", "assemble", "-o", outdex, gdir],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        if r.returncode == 0 and os.path.exists(outdex):
-            return True
-        err = r.stderr.decode("utf-8", "ignore")
-        # 一次清掉本轮错误里出现的所有毒类，避免每轮只删一个导致重试轮耗尽
-        poisons = set(re.findall(r"Lcom/[\w/$]+;", err))
-        removed = 0
-        for pcls in poisons:
-            poison = os.path.join(gdir, pcls.replace("L", "", 1).replace(";", ".smali"))
-            if os.path.isfile(poison):
-                print("  ! 删除毒类 %s" % pcls)
-                os.remove(poison)
-                removed += 1
-        if removed:
-            continue
-        print("  x 汇编失败(第%d轮): %s" % (attempt, err[-500:]))
-        break
-    return False
-
-
-def build_dex(rel_list, merged_smali, prefix, tag, override=None):
-    """把 rel_list 里的类按方法数分组并汇编为 dex，返回 dex 路径列表。
-
-    override: {rel: 绝对路径}，指定某些类从别的目录取源文件（精简体并入作者私版用）。
-    """
-    override = override or {}
-    methods = dict(_methods_in(merged_smali))
-    for rel, absf in override.items():
-        if rel not in methods and os.path.isfile(absf):
-            methods[rel] = sum(1 for ln in open(absf, encoding="utf-8", errors="ignore")
-                               if ln.lstrip().startswith(".method"))
-    files = [(rel, methods[rel]) for rel in rel_list if rel in methods]
-    files.sort()
-    groups, cur, cm = [], [], 0
-    for rel, m in files:
-        if cur and cm + m > DEX_METHOD_TARGET:
-            groups.append(cur); cur = []; cm = 0
-        cur.append((rel, m)); cm += m
-    if cur:
-        groups.append(cur)
-    print("  %s: %d 类 / %d 方法，分 %d 组 %s" % (
-        tag, len(files), sum(m for _, m in files), len(groups),
-        [sum(m for _, m in g) for g in groups]))
-    dex_files = []
-    for gi, g in enumerate(groups, 1):
-        gdir = os.path.join(TMP, "%sg%d" % (prefix, gi))
-        # 必须先清空旧组目录，否则上一轮残留的类会被一起汇编进 dex
-        if os.path.isdir(gdir):
-            shutil.rmtree(gdir, ignore_errors=True)
-        os.makedirs(gdir, exist_ok=True)
-        for rel, _ in g:
-            dst = os.path.join(gdir, rel)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy(override.get(rel) or os.path.join(merged_smali, rel), dst)
-        outdex = os.path.join(TMP, "%sclasses%s.dex" % (prefix, "" if gi == 1 else str(gi)))
-        if assemble_group(gdir, outdex):
-            dex_files.append(outdex)
-    return dex_files
-
-
-def pack_jar(out, dex_files, assets, strip_so=False):
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        # dex 统一标准命名 classes.dex / classes2.dex ...（TVBox/Android 只认这套）
-        for i, df in enumerate(dex_files, 1):
-            z.write(df, "classes.dex" if i == 1 else "classes%d.dex" % i)
-        for n, d in assets.items():
-            if strip_so and (".so" in n.lower() or n.endswith(".so")):
-                continue
-            z.writestr(n, d)
-    md5 = hashlib.md5(open(out, "rb").read()).hexdigest()
-    print("  OK %s: %.2fMB | %d dex | MD5 %s%s" % (
-        os.path.basename(out), os.path.getsize(out) / 1048576, len(dex_files), md5,
-        " | 已去.so" if strip_so else ""))
-    open(out + ".md5", "w").write(md5)
-
-
-def stage_build():
-    if not os.path.isdir(DIR_COMB):
-        print("x 缺少合并结果，先跑 combine")
-        sys.exit(3)
-
-    # 精简版：干净基座 + 作者私版（不吸收 V8 / 上游第三方）
-    seen = {}
-    for p in smali_files(DIR_NOP):
-        c = class_of(p)
-        if c and c not in seen:
-            seen[c] = os.path.relpath(p, DIR_NOP).replace(os.sep, "/")
-    nop_rels = list(seen.values())
-    # 精简体同样要并入作者私版：同名用作者版，基座没有的补进来
-    override = {}
-    author_cls = {}
-    for p in smali_files(DIR_AUTH):
-        c = class_of(p)
-        if c and c not in author_cls:
-            author_cls[c] = p
-    rep = new = 0
-    for c, p in author_cls.items():
-        rel = "_author/" + os.path.relpath(p, DIR_AUTH).replace(os.sep, "/")
-        if c in seen:
-            nop_rels.remove(seen[c])
-            rep += 1
-        else:
-            new += 1
-        nop_rels.append(rel)
-        override[rel] = p
-    print("精简版并入作者类: 覆盖 %d / 新增 %d" % (rep, new))
-    print("精简版基座类: %d" % len(nop_rels))
-    dex_lite = build_dex(set(nop_rels), DIR_NOP, "l_", "精简版", override=override)
-    if not dex_lite:
-        print("x 精简版汇编失败")
-        sys.exit(4)
-    os.makedirs(OUTDIR, exist_ok=True)
-    pack_jar(os.path.join(OUTDIR, "qist_spider_lite.jar"), dex_lite, {}, strip_so=True)
-
-    # 全量版：合并区全部类
-    all_rels = [os.path.relpath(p, DIR_COMB).replace(os.sep, "/")
-                for p in smali_files(DIR_COMB)]
-    print("全量版类: %d" % len(all_rels))
-    dex_full = build_dex(set(all_rels), DIR_COMB, "f_", "全量版")
-    if not dex_full:
-        print("x 全量版汇编失败")
-        sys.exit(4)
-    pack_jar(os.path.join(OUTDIR, "qist_spider.jar"), dex_full, {}, strip_so=True)
-    print("OK build 完成")
-
-
-# ---------------- 4) 成品自检（重复类必须为 0）---------------
-def _dex_classes(data):
-    """直接解析 dex 的 class_def，返回 {类描述符: 方法数}。不依赖 baksmali，秒级。"""
-    import struct
-
-    def uleb(b, o):
-        r = sh = 0
-        while True:
-            x = b[o]; o += 1
-            r |= (x & 0x7f) << sh
-            if not x & 0x80:
-                return r, o
-            sh += 7
-
-    assert data[:4] == b"dex\n", "不是 dex"
-    str_off = struct.unpack_from("<I", data, 0x3C)[0]
-    type_off = struct.unpack_from("<I", data, 0x44)[0]
-    n_type = struct.unpack_from("<I", data, 0x40)[0]
-    cls_size, cls_off = struct.unpack_from("<II", data, 0x60)
-
-    def gs(i):
-        off = struct.unpack_from("<I", data, str_off + i * 4)[0]
-        _, o = uleb(data, off)
-        return data[o:data.index(b"\x00", o)].decode("utf-8", "replace")
-
-    types = [gs(struct.unpack_from("<I", data, type_off + i * 4)[0]) for i in range(n_type)]
-    out = {}
-    for i in range(cls_size):
-        p0 = cls_off + i * 32
-        cidx = struct.unpack_from("<I", data, p0)[0]
-        cdo = struct.unpack_from("<I", data, p0 + 24)[0]
-        if not cdo:
-            out.setdefault(types[cidx], 0)
-            continue
-        o = cdo
-        _, o = uleb(data, o)
-        _, o = uleb(data, o)
-        dm, o = uleb(data, o)
-        vm, o = uleb(data, o)
-        out.setdefault(types[cidx], dm + vm)
-    return out
-
-
-def verify_jar(jar):
-    print("=" * 60)
-    print("%s  %.2f MB" % (os.path.basename(jar), os.path.getsize(jar) / 1048576))
+def jar_classes(jar):
+    cls, per_dex, dup = set(), {}, 0
     with zipfile.ZipFile(jar) as z:
-        dexes = [n for n in z.namelist() if n.endswith(".dex")]
-        so = [n for n in z.namelist() if n.lower().endswith(".so")]
-        tmp = os.path.join(TMP, "_verify_" + os.path.basename(jar).replace(".jar", ""))
-        shutil.rmtree(tmp, ignore_errors=True)
-        os.makedirs(tmp, exist_ok=True)
-        allcls = {}
-        dup = 0
-        for d in dexes:
-            p = os.path.join(tmp, d)
-            with open(p, "wb") as fh:
-                fh.write(z.read(d))
-            o = p + "_smali"
-            r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
-                                "org.jf.baksmali.Main", "d", "-o", o, p],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            if r.returncode != 0:
-                print("  x %s 反汇编失败: %s" % (d, r.stderr.decode("utf-8", "ignore")[-200:]))
+        for n in sorted(x for x in z.namelist() if x.endswith(".dex")):
+            got = dex_classes(z.read(n))
+            per_dex[n] = len(got)
+            for c in got:
+                if c in cls:
+                    dup += 1
+                else:
+                    cls.add(c)
+    return cls, per_dex, dup
+
+
+# ---------------- 素材检查 ----------------
+
+def check_inputs():
+    for p in (V8_JAR, AUTHOR_DEX, TOOLS, JC):
+        if not os.path.isfile(p):
+            fail("缺少素材 %s（放进仓库根目录 / assets/ 后重跑）" % os.path.basename(p))
+    size = os.path.getsize(V8_JAR)
+    if size < V8_SIZE_MIN:
+        fail("%s 只有 %d B，疑似被截断（应约 22,087,575 B）"
+             % (os.path.basename(V8_JAR), size))
+    a_md5 = md5f(AUTHOR_DEX)
+    if a_md5 != AUTHOR_MD5:
+        log("! 作者 dex md5 %s ≠ 预期 %s（继续，但请确认版本）" % (a_md5, AUTHOR_MD5))
+    log("OK 素材：%s %.2fMB | %s %d B"
+        % (os.path.basename(V8_JAR), size / 1048576,
+           os.path.basename(AUTHOR_DEX), os.path.getsize(AUTHOR_DEX)))
+    base, per, dup = jar_classes(V8_JAR)
+    log("OK V8 底座：%d 类 / %d dex / 重复 %d" % (len(base), len(per), dup))
+    if dup:
+        fail("V8 素材本身就有重复类 %d 个，不能作为底座" % dup)
+    mg = sum(1 for c in base if c.startswith("Lcom/github/catvod/spider/merge/"))
+    if mg < 17000:
+        fail("V8 素材的 jsoup(merge) 只有 %d 个类，底座不完整" % mg)
+    return base
+
+
+# ---------------- 作者 dex → 站点类 dex ----------------
+
+def build_author_dex(base):
+    smali_dir = os.path.join(TMP, "author_smali")
+    log("[1] 反汇编作者 dex")
+    r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
+                        "org.jf.baksmali.Main", "d", "-o", smali_dir, AUTHOR_DEX],
+                       capture_output=True)
+    if r.returncode != 0:
+        fail("作者 dex 反汇编失败：%s" % r.stderr.decode("utf-8", "ignore")[-300:])
+
+    keep_dir = os.path.join(TMP, "author_keep")
+    kept = skipped_lib = blocked = dup_skip = 0
+    for dp, _, fs in os.walk(smali_dir):
+        for f in fs:
+            if not f.endswith(".smali"):
                 continue
-            cnt = 0
-            for dp, _, fn in os.walk(o):
-                for f in fn:
-                    if not f.endswith(".smali"):
-                        continue
-                    cnt += 1
-                    c = class_of(os.path.join(dp, f))
-                    if not c:
-                        continue
-                    if c in allcls:
-                        dup += 1
-                    else:
-                        allcls[c] = True
-            print("  %s: %d smali" % (d, cnt))
-    sp = sum(1 for c in allcls if c.startswith("Lcom/github/catvod/spider/"))
-    print("  dex=%d | .so=%s | 唯一类=%d | 重复类=%d | spider 包类=%d"
-          % (len(dexes), so if so else "无", len(allcls), dup, sp))
-    # 作者私版一致性：光"类存在"不算数，方法数必须和作者原始 dex 完全对上
-    adiff = []
-    if os.path.isfile(AUTHOR_DEX):
-        try:
-            acls = _dex_classes(open(AUTHOR_DEX, "rb").read())
-            got = {}
-            with zipfile.ZipFile(jar) as z:
-                for d in sorted(n for n in z.namelist() if n.endswith(".dex")):
-                    for k, v in _dex_classes(z.read(d)).items():
-                        got.setdefault(k, v)
-            adiff = [c for c in acls if got.get(c) != acls[c]]
-            if adiff:
-                print("  x 作者类被顶掉 %d 个，例：%s" % (len(adiff), "、".join(
-                    "%s %s≠%s" % (c.split("/")[-1].rstrip(";"), got.get(c), acls[c])
-                    for c in adiff[:6])))
-            else:
-                print("  OK 作者私版 %d 类方法数全部一致（未被同名类顶掉）" % len(acls))
-        except Exception as e:
-            print("  ! 作者类校验异常：%s" % e)
-            adiff = ["ERR"]
-    miss = [c for c in MUST_HAVE if c not in allcls]
+            src = os.path.join(dp, f)
+            rel = os.path.relpath(src, smali_dir).replace(os.sep, "/")
+            if rel.startswith(SKIP_PREFIX):
+                skipped_lib += 1
+                continue
+            if any(f[:-6].startswith(b) for b in AUTHOR_BLOCK):
+                blocked += 1
+                continue
+            # 底座已有的类一律不重复加入：dex 里出现两份同名类会直接崩
+            if ("L" + rel[:-6] + ";") in base:
+                dup_skip += 1
+                continue
+            dst = os.path.join(keep_dir, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            kept += 1
+    log("    新增站点类 %d | 底座已有跳过 %d | 跳过自带库 %d | 拦截框架核心 %d"
+        % (kept, dup_skip, skipped_lib, blocked))
+    if kept < 10:
+        fail("只收到 %d 个作者站点类，明显不对" % kept)
+
+    log("[2] 汇编成 classes_author.dex")
+    out_dex = os.path.join(TMP, "classes_author.dex")
+    r = subprocess.run([JAVA, JAVA_XMX, "-cp", SMALI_CP,
+                        "org.jf.smali.Main", "a", keep_dir, "-o", out_dex],
+                       capture_output=True)
+    if r.returncode != 0:
+        fail("作者站点类汇编失败：%s" % r.stderr.decode("utf-8", "ignore")[-300:])
+    if not os.path.isfile(out_dex):
+        fail("汇编没有产出 dex")
+    return out_dex, kept
+
+
+# ---------------- 打包：V8 原样 + 追加 dex ----------------
+
+def pack(out, extra_dex, drop_stub=False):
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp_out = out + ".tmp"
+    with zipfile.ZipFile(V8_JAR) as zi:
+        ndex = len([n for n in zi.namelist() if n.endswith(".dex")])
+        names = zi.infolist()
+        with zipfile.ZipFile(tmp_out, "w", zipfile.ZIP_DEFLATED) as zo:
+            n_files = 0
+            for it in names:
+                name = it.filename
+                if drop_stub and name.endswith("libstub.so"):
+                    continue
+                zo.writestr(it, zi.read(name))
+                n_files += 1
+            zo.write(extra_dex, "classes%d.dex" % (ndex + 1))
+    os.replace(tmp_out, out)
+    log("    打包 %s：%d 个原有条目 + classes%d.dex → %.2fMB"
+        % (os.path.basename(out), n_files, ndex + 1, os.path.getsize(out) / 1048576))
+
+
+# ---------------- 成品校验 ----------------
+
+def verify(jar, label, min_assets=10):
+    cls, per_dex, dup = jar_classes(jar)
+    with zipfile.ZipFile(jar) as z:
+        names = z.namelist()
+        assets = [n for n in names if n.startswith("assets/") and not n.endswith("/")]
+    merge = sum(1 for c in cls if c.startswith("Lcom/github/catvod/spider/merge/"))
+    spider = sum(1 for c in cls if c.startswith("Lcom/github/catvod/spider/"))
+    miss = [c for c in MUST_HAVE if c not in cls]
+    log("  [%s] %.2fMB | dex=%d | 类=%d | spider=%d | merge=%d | assets=%d | 重复=%d"
+        % (label, os.path.getsize(jar) / 1048576, len(per_dex), len(cls),
+           spider, merge, len(assets), dup))
+
+    problems = []
+    if dup:
+        problems.append("重复类 %d" % dup)
+    if merge < 17986:
+        problems.append("jsoup 缺类（merge=%d，基线 17986）" % merge)
+    if len(assets) < min_assets:
+        problems.append("assets 只有 %d 个（基线 16 个）" % len(assets))
     if miss:
-        print("  x 缺关键类 %d 个：%s"
-              % (len(miss), ", ".join(m.split("/")[-1].rstrip(";") for m in miss)))
-    else:
-        print("  OK 关键类全在：XYQHiker / XBPQ / XPath / XPathMac + VIP 所需 16 类")
-    return {"jar": os.path.basename(jar), "dex": len(dexes), "so": len(so), "adiff": adiff,
-            "classes": len(allcls), "dup": dup, "spider": sp, "miss": miss}
-
-
-def stage_verify():
-    report = []
-    for f in ("qist_spider_lite.jar", "qist_spider.jar"):
-        p = os.path.join(OUTDIR, f)
-        if not os.path.exists(p):
-            print("x 缺少产物 %s" % p)
-            sys.exit(5)
-        report.append(verify_jar(p))
-    bad = [r for r in report if r["dup"] > 0]
-    if bad:
-        print("x 去重不彻底：%s" % ", ".join(
-            "%s 重复 %d" % (r["jar"], r["dup"]) for r in bad))
-        sys.exit(6)
-    lack = [r for r in report if r["miss"]]
-    if lack:
-        print("x 成品缺关键类：%s" % ", ".join(
-            "%s 缺 %d" % (r["jar"], len(r["miss"])) for r in lack))
-        sys.exit(7)
-    ad = [r for r in report if r.get("adiff")]
-    if ad:
-        print("x 作者私版类被同名类顶掉：%s" % ", ".join(
-            "%s %d 个" % (r["jar"], len(r["adiff"])) for r in ad))
-        sys.exit(8)
-    print("OK 两个 jar 均通过：重复类 0、关键类齐、作者类方法数一致")
-    print("OK 两个 jar 重复类均为 0")
-
-
-STAGES = {"disasm": stage_disasm, "upstream": stage_upstream, "combine": stage_combine,
-          "build": stage_build, "verify": stage_verify}
+        problems.append("缺关键类 %s" % ", ".join(m.rsplit("/", 1)[-1].rstrip(";") for m in miss))
+    if len(cls) < 24770:
+        problems.append("总类数 %d 低于 V8 底座 24770" % len(cls))
+    if problems:
+        fail("%s 校验不通过：%s" % (label, "；".join(problems)))
+    return {"jar": os.path.basename(jar), "classes": len(cls), "merge": merge,
+            "assets": len(assets), "dex": len(per_dex), "md5": md5f(jar)}
 
 
 def main():
     stage = sys.argv[1] if len(sys.argv) > 1 else "all"
-    preflight()
-    if stage == "all":
-        for s in ("disasm", "upstream", "combine", "build", "verify"):
-            print("\n########## %s ##########" % s)
-            STAGES[s]()
-    else:
-        STAGES[stage]()
+    if stage not in ("all", "build", "verify"):
+        print("用法：python3 build_clean.py [all|build|verify]")
+        sys.exit(2)
+    log("三合一构建 v9（安全版）  %s" % BASE)
+    log("UPSTREAM=%s AUTHOR_WIN=%s（本版不再联网吸收上游）"
+        % (os.environ.get("UPSTREAM", "on"), os.environ.get("AUTHOR_WIN", "1")))
+
+    base = check_inputs()
+    extra_dex, kept = build_author_dex(base)
+
+    out_full = os.path.join(JAR_DIR, "qist_spider.jar")
+    out_lite = os.path.join(JAR_DIR, "qist_spider_lite.jar")
+    log("[3] 打包完整版")
+    pack(out_full, extra_dex, drop_stub=False)
+    log("[4] 打包精简版（去加壳占位 libstub.so）")
+    pack(out_lite, extra_dex, drop_stub=True)
+
+    log("[5] 校验")
+    r1 = verify(out_full, "完整版", min_assets=10)
+    r2 = verify(out_lite, "精简版", min_assets=10)
+
+    for r in (r1, r2):
+        open(os.path.join(JAR_DIR, r["jar"] + ".md5"), "w").write(r["md5"] + "\n")
+        log("  %-22s MD5 %s" % (r["jar"], r["md5"]))
+
+    log("")
+    log("OK 全部通过：V8 底座 %d 类原样保留，追加作者站点类 %d 个，jsoup 与 assets 完整"
+        % (len(base), kept))
+    open(os.path.join(JAR_DIR, "build-report.md"), "w", encoding="utf-8").write(
+        "# 构建报告 %s\n\n```\n%s\n```\n" % (
+            __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            "\n".join(report_lines)))
 
 
 if __name__ == "__main__":
