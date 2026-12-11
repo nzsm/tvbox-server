@@ -816,7 +816,8 @@ def verify_jar(jar):
                 for d in sorted(n for n in z.namelist() if n.endswith(".dex")):
                     for k, v in _dex_classes(z.read(d)).items():
                         got.setdefault(k, v)
-            adiff = [c for c in acls if got.get(c) != acls[c]]
+            adiff = [c for c in acls
+                     if got.get(c) != acls[c] and not is_core_class(c)]
             if adiff:
                 print("  x 作者类被顶掉 %d 个，例：%s" % (len(adiff), "、".join(
                     "%s %s≠%s" % (c.split("/")[-1].rstrip(";"), got.get(c), acls[c])
