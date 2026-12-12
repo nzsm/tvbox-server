@@ -1,14 +1,17 @@
-name: 云编译（固定基座 + 依赖闭包）
+name: 云仓双jar编译（V8+nop 基座 · 13 源闭包）
 
-# 与旧流程的区别：
-#   旧：整个包拆成 smali 全量重编 + 同名类覆盖 + 跨版本塞 Init  -> 混装，容易整体崩
-#   新：基座 6 个 dex 原样复制，只把缺的类编成 classes7.dex 追加   -> 结构可控
+# 由两份 workflow 合并而来：
+#   A「云编译（固定基座 + 依赖闭包）」的素材自检思路 —— 但要查真正用到的 5 个文件
+#   B「干净双jar云编译」的产物上传 + push 兜底 —— 手机上可直接在 Actions 里下载
 #
-# 需要的素材（都放仓库里）：
-#   assets/base11.jar        固定基座 10,502,518 B / md5 b99fcf9c931d89c808f57ee28430f675
-#   assets/author_spider.dex 作者 dex
-#   tools_all.jar            baksmali+smali
-#   jc-1.48.jar              jcommander
+# 素材（都在仓库根目录 / assets 里，缺一个就早退，不硬编）：
+#   qist_spider_v8.jar       V8 全量 7 dex        约 21.06 MB
+#   qist_spider_nop.jar      干净基座 5 dex       约 12.83 MB
+#   tools_all.jar            baksmali + smali     5,086,583 B
+#   jc-1.48.jar              jcommander           63,504 B
+#   assets/author_spider.dex 13 个第三方源的实现  约 2.01 MB
+#
+# 产物：jar/qist_spider.jar（全量）+ jar/qist_spider_lite.jar（精简），均含 13 源
 
 on:
   workflow_dispatch:
@@ -16,7 +19,6 @@ on:
     paths:
       - 'build_clean.py'
       - '.github/workflows/build-spider.yml'
-      - 'assets/base11.jar'
 
 permissions:
   contents: write
@@ -28,33 +30,75 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '11'
 
-      - name: 检查素材
+      - name: 素材自检
         run: |
-          for f in assets/base11.jar assets/author_spider.dex tools_all.jar jc-1.48.jar; do
-            if [ ! -f "$f" ]; then echo "FAIL: 缺 $f"; exit 1; fi
-            echo "OK $f $(stat -c%s "$f") B"
+          fail=0
+          check() {
+            f="$1"; min="$2"
+            if [ ! -f "$f" ]; then echo "FAIL 缺 $f"; fail=1; return 0; fi
+            sz=$(stat -c%s "$f")
+            if [ "$sz" -lt "$min" ]; then
+              echo "FAIL $f 只有 $sz B（应不少于 $min）"; fail=1; return 0
+            fi
+            echo "OK $f  $sz B"
+          }
+          check tools_all.jar           5000000
+          check jc-1.48.jar                60000
+          check qist_spider_v8.jar      20000000
+          check qist_spider_nop.jar     12000000
+          check assets/author_spider.dex 2000000
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::素材不全，检查仓库根目录的四个 jar 和 assets/author_spider.dex"
+            exit 1
+          fi
+
+      - name: 编译（disasm → combine → sources → build → verify）
+        run: python3 build_clean.py all
+
+      - name: 产物摘要
+        if: always()
+        run: |
+          for f in jar/qist_spider.jar jar/qist_spider_lite.jar; do
+            if [ -f "$f" ]; then
+              echo "$f  $(stat -c%s "$f") B  md5=$(md5sum "$f" | cut -d' ' -f1)"
+            else
+              echo "缺 $f"
+            fi
           done
 
-      - name: 编译
-        run: python3 build_clean.py
-
       - name: 提交产物
+        if: success()
         run: |
           git config user.name nzsm-bot
           git config user.email nzsm@users.noreply.github.com
           git add jar/
           if git diff --cached --quiet; then
-            echo "产物无变化"
-          else
-            git commit -m "云编译 $(date -u +%Y-%m-%dT%H:%M:%SZ) 基座零改动+依赖闭包"
-            git push
+            echo "jar 无变化，跳过提交"
+            exit 0
           fi
+          git commit -m "auto: 双jar 13源 $(date -u +%F_%H%M)"
+          git pull --rebase origin main || true
+          if git push; then
+            echo "已推送回 main"
+          else
+            echo "::warning::推送失败，产物从本次运行的 Artifacts 下载"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qist_spider-双jar
+          path: jar/
+          if-no-files-found: warn
+          retention-days: 90
