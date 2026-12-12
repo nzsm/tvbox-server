@@ -165,9 +165,11 @@ CLS_RE = re.compile(r'^\.class\s+(?:[^\n]*?\s)?(L[^;]+;)\s*$', re.M)
 KILL_PREFIX = ("np/", "com/github/catvod/parser/merge/",
                "com/github/catvod/spider/merge/",
                "com/github/catvod/spider/mergeguard/")
+# 只把真正的加固壳（np/、mergeguard/）当壳剔掉。
+# com/github/catvod/*/merge/ 是正常的 HTML 解析库，基座里有 20,465 个类，
+# 引用它是正常的，绝不能连带删除引用方（旧脚本删了 22,773 个文件，是转圈的根因）。
 KILL_REF = re.compile(
-    r'L(?:np/|com/github/catvod/parser/merge/'
-    r'|com/github/catvod/spider/merge/|com/github/catvod/spider/mergeguard/)[^;]*;')
+    r'L(?:np/|com/github/catvod/spider/mergeguard/)[^;]*;')
 
 
 def smali_files(root):
