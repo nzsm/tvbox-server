@@ -85,11 +85,22 @@ def index_smali(root):
 
 def check_assets():
     if not os.path.isfile(BASE_JAR):
-        fail("缺少基座 assets/base11.jar（10,502,518 B / md5 %s）" % BASE_MD5)
+        fail("缺少基座 assets/base11.jar（应为 11 月原版 10,502,518 B）")
     data = open(BASE_JAR, "rb").read()
-    if len(data) != BASE_SIZE or hashlib.md5(data).hexdigest() != BASE_MD5:
-        fail("基座指纹不符：%d B / md5 %s" % (len(data), hashlib.md5(data).hexdigest()))
-    print("OK 基座 %d B md5 %s" % (len(data), BASE_MD5))
+    size, md5 = len(data), hashlib.md5(data).hexdigest()
+    with zipfile.ZipFile(BASE_JAR) as z:
+        dexes = [n for n in z.namelist() if n.endswith(".dex")]
+    if size == BASE_SIZE and md5 == BASE_MD5:
+        print("OK 基座 %d B md5 %s（11 月原版，6 dex）" % (size, BASE_MD5))
+    elif "classes7.dex" in dexes:
+        # 幂等：传上来的是已经追加过的成品，直接走直通，不再重复追加
+        print("OK 基座 %d B md5 %s" % (size, md5))
+        print("   注意：该文件已是 %d dex 成品，本次走直通模式（只校验、不再追加）" % len(dexes))
+        return dexes, "final"
+    else:
+        fail("基座不合法：%d B / md5 %s / %d dex\n"
+             "  期望：11 月原版 10,502,518 B md5 %s（6 dex），"
+             "或已追加的成品（7 dex，含 classes7.dex）" % (size, md5, len(dexes), BASE_MD5))
 
     if not os.path.isfile(AUTHOR_DEX):
         fail("缺少 assets/author_spider.dex")
@@ -101,10 +112,8 @@ def check_assets():
         fail("缺少 jc-1.48.jar（jcommander）")
     print("OK 工具 %d B" % os.path.getsize(TOOLS))
 
-    with zipfile.ZipFile(BASE_JAR) as z:
-        dexes = [n for n in z.namelist() if n.endswith(".dex")]
     print("OK 基座含 %d 个 dex: %s" % (len(dexes), dexes))
-    return dexes
+    return dexes, "base"
 
 
 def disasm(dex_path, outdir):
@@ -130,7 +139,16 @@ def assemble(srcdir, outdex):
 def main_build():
     print("=" * 60)
     print("[1] 素材校验")
-    base_dexes = check_assets()
+    base_dexes, mode = check_assets()
+
+    if mode == "final":
+        print("[直通] 基座已是成品，直接产出并校验")
+        os.makedirs(OUTDIR, exist_ok=True)
+        shutil.copy2(BASE_JAR, OUT_JAR)
+        print("OK %s  %.2f MB" % (os.path.basename(OUT_JAR),
+                                  os.path.getsize(OUT_JAR) / 1048576))
+        verify()
+        return
 
     shutil.rmtree(TMP, ignore_errors=True)
     os.makedirs(TMP, exist_ok=True)
