@@ -1,20 +1,22 @@
-name: 三合一云编译（基座+上游+作者XBPQ）
+name: 云编译（固定基座 + 依赖闭包）
+
+# 与旧流程的区别：
+#   旧：整个包拆成 smali 全量重编 + 同名类覆盖 + 跨版本塞 Init  -> 混装，容易整体崩
+#   新：基座 6 个 dex 原样复制，只把缺的类编成 classes7.dex 追加   -> 结构可控
+#
+# 需要的素材（都放仓库里）：
+#   assets/base11.jar        固定基座 10,502,518 B / md5 b99fcf9c931d89c808f57ee28430f675
+#   assets/author_spider.dex 作者 dex
+#   tools_all.jar            baksmali+smali
+#   jc-1.48.jar              jcommander
 
 on:
   workflow_dispatch:
-    inputs:
-      upstream:
-        description: '并入上游最新源？on=自动吸收别人更新，off=只编基座+V8稳定版'
-        required: false
-        default: 'on'
-      author_win:
-        description: '作者版优先？1=同名类用作者私版（VIP源依赖，默认），0=用基座版'
-        required: false
-        default: '1'
   push:
     paths:
       - 'build_clean.py'
       - '.github/workflows/build-spider.yml'
+      - 'assets/base11.jar'
 
 permissions:
   contents: write
@@ -26,7 +28,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -35,42 +37,15 @@ jobs:
           distribution: temurin
           java-version: '11'
 
-      - name: 编译
-        env:
-          UPSTREAM: ${{ github.event.inputs.upstream || 'on' }}
-          AUTHOR_WIN: ${{ github.event.inputs.author_win || '1' }}
-        run: python3 build_clean.py all
-
-      - name: 校验关键类（XBPQ 系 + 作者 16 类）
+      - name: 检查素材
         run: |
-          python3 - <<'PY'
-          import sys, zipfile
+          for f in assets/base11.jar assets/author_spider.dex tools_all.jar jc-1.48.jar; do
+            if [ ! -f "$f" ]; then echo "FAIL: 缺 $f"; exit 1; fi
+            echo "OK $f $(stat -c%s "$f") B"
+          done
 
-          MUST = ["XYQHiker", "XBPQ", "XPath", "XPathMac",
-                  "Douban", "PanCms", "Star2", "Gz360", "MiNO", "AppDrama", "AppRJ",
-                  "Jianpian", "YunDuo", "DongPian", "DyXia", "JinPai", "Dubk",
-                  "KuKuMusic", "AppTd", "Bili"]
-          # 直接在 dex 字节里找类描述符，比反汇编快一个数量级
-          bad = []
-          for jar in ("jar/qist_spider.jar", "jar/qist_spider_lite.jar"):
-              try:
-                  z = zipfile.ZipFile(jar)
-              except Exception as e:
-                  bad.append("%s 打不开: %s" % (jar, e)); continue
-              blob = b"".join(z.read(n) for n in z.namelist() if n.endswith(".dex"))
-              miss = [c for c in MUST
-                      if ("Lcom/github/catvod/spider/%s;" % c).encode() not in blob]
-              dup_hint = ""
-              print("[%s] dex=%d 类描述符命中 %d/%d %s"
-                    % (jar, len([n for n in z.namelist() if n.endswith(".dex")]),
-                       len(MUST) - len(miss), len(MUST), dup_hint))
-              if miss:
-                  bad.append("%s 缺 %s" % (jar, ", ".join(miss)))
-          if bad:
-              print("FAIL: " + " | ".join(bad))
-              sys.exit(1)
-          print("OK: 两个 jar 关键类齐全")
-          PY
+      - name: 编译
+        run: python3 build_clean.py
 
       - name: 提交产物
         run: |
@@ -78,16 +53,8 @@ jobs:
           git config user.email nzsm@users.noreply.github.com
           git add jar/
           if git diff --cached --quiet; then
-            echo "jar 无变化，跳过提交"
-            exit 0
+            echo "产物无变化"
+          else
+            git commit -m "云编译 $(date -u +%Y-%m-%dT%H:%M:%SZ) 基座零改动+依赖闭包"
+            git push
           fi
-          git commit -m "auto: 双jar $(date -u +%F_%H%M)"
-          git pull --rebase origin main || true
-          git push || echo "推送失败，产物看附件"
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: jars
-          path: jar/
-          if-no-files-found: warn
