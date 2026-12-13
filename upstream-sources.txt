@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────
+# 缺失资源自动提取 · 上游清单
+# 一行一个，脚本挨个试，谁有就用谁的。实测命中率见下方标注。
+# ─────────────────────────────────────────────
+
+# ★ 主力上游（实测补到 43 个文件 / 1.89 MB）
+https://raw.githubusercontent.com/666tv/xs/main/
+https://raw.githubusercontent.com/666tv/69/main/
+https://raw.githubusercontent.com/666tv/66/main/
+https://raw.githubusercontent.com/666tv/v3/main/
+https://raw.githubusercontent.com/666tv/Tomorrow/master/
+
+# 备用
+https://raw.githubusercontent.com/yoursmile66/TVBox/main/
+https://raw.githubusercontent.com/qirenzhidao/tvbox18/main/XYQTVBox/
