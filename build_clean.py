@@ -278,6 +278,12 @@ def stage_closure():
 
 # ---------------- 4) 追加类 dex（优先用已固定的 classes7.dex） ----------------
 FIXED_DEX = os.path.join(BASE_DIR, "assets", "classes7.dex")
+# 外部源补类 dex（小米 29 主类 + 香雅情 DyGod/Duanjuw + 小米 merge 引擎 515 类）
+# 只追加，不改基座；与基座 20,015 类零重名
+FIXED_DEX8 = os.path.join(BASE_DIR, "assets", "classes8.dex")
+DEX8_MIN_CLASSES = 600   # 低于这个数说明文件被截断/传错
+# 云编译同时产出的第二个文件名（线上配置 nzsm.json 引用的就是这个名字）
+ALIAS_JAR = os.path.join(BASE_DIR, "jar", "spider_all_final.jar")
 
 
 def dex_classes(path):
@@ -363,12 +369,23 @@ def pack(base_state):
             nxt.external_attr = 0o644 << 16
             with open(DEX7, "rb") as f:
                 zo.writestr(nxt, f.read())
+        if os.path.exists(FIXED_DEX8):
+            nxt = zipfile.ZipInfo("classes%d.dex" % (n_dex + 2), date_time=(2026, 11, 26, 10, 26, 0))
+            nxt.compress_type = zipfile.ZIP_DEFLATED
+            nxt.external_attr = 0o644 << 16
+            with open(FIXED_DEX8, "rb") as f:
+                zo.writestr(nxt, f.read())
+            print("    + assets/classes8.dex  %d B（外部源补类，%d 类）"
+                  % (os.path.getsize(FIXED_DEX8), DEX8_MIN_CLASSES))
     size = os.path.getsize(OUT_JAR)
     md5 = md5_of(OUT_JAR)
     rel = os.path.relpath(OUT_JAR, BASE_DIR)
     print("    OK  %s  %d B / %.2f MB / md5 %s" % (rel, size, size / 1048576, md5))
     with open(OUT_JAR + ".md5", "w") as f:
         f.write(md5)
+    # 同名副本：线上 nzsm.json 的 spider 指向 spider_all_final.jar
+    shutil.copy2(OUT_JAR, ALIAS_JAR)
+    print("    OK  %s（同字节副本，配置无需改动）" % os.path.relpath(ALIAS_JAR, BASE_DIR))
 
 
 # ---------------- 6) 校验 ----------------
@@ -395,7 +412,7 @@ def stage_verify(base_state):
                     fails.append("%s 字节不一致（基座 %s / 产物 %s）" % (n, a[:8], b[:8]))
             print("    基座 %d 个 dex 字节一致：%s" % (len(base_dexes), "是" if same else "否"))
             new_names = [n for n in out_dexes if n not in base_dexes]
-            if len(new_names) > 1:
+            if len(new_names) > 2:
                 fails.append("新增 dex 数量异常：%s" % new_names)
         else:
             new_names = []
@@ -404,22 +421,38 @@ def stage_verify(base_state):
     basecls = {class_of(p) for p in smali_files(DIR_BASE)}
     basecls.discard(None)
 
-    # 新增 dex 类数 + 与基座零交集
+    # 新增 dex 类数 + 与基座零交集（classes7 = 13 源闭包，classes8 = 外部源补类）
+    newcls = set()
     if new_names:
-        dn = new_names[0]
-        with zipfile.ZipFile(OUT_JAR) as zo:
-            tmpd = os.path.join(TMP, "_new.dex")
-            with open(tmpd, "wb") as f:
-                f.write(zo.read(dn))
-        rc, cnt, err = disasm_dex(tmpd, os.path.join(TMP, "sm_new"))
-        newcls = {class_of(p) for p in smali_files(os.path.join(TMP, "sm_new"))}
-        newcls.discard(None)
-        overlap = newcls & basecls
-        print("    新增 %s：%d 类，与基座重叠 %d" % (dn, len(newcls), len(overlap)))
-        if overlap:
-            fails.append("新增 dex 与基座有 %d 个同名类" % len(overlap))
+        for dn in new_names:
+            with zipfile.ZipFile(OUT_JAR) as zo:
+                tmpd = os.path.join(TMP, "_new_%s.dex" % dn.replace(".dex", ""))
+                with open(tmpd, "wb") as f:
+                    f.write(zo.read(dn))
+            outdir = os.path.join(TMP, "sm_" + dn.replace(".dex", ""))
+            rc, cnt, err = disasm_dex(tmpd, outdir)
+            part = {class_of(p) for p in smali_files(outdir)}
+            part.discard(None)
+            overlap = part & basecls
+            print("    新增 %s：%d 类，与基座重叠 %d" % (dn, len(part), len(overlap)))
+            if overlap:
+                fails.append("%s 与基座有 %d 个同名类" % (dn, len(overlap)))
+            # classes8 不能空、不能太小
+            if dn != "classes%d.dex" % (len(base_dexes) + 1) and len(part) < DEX8_MIN_CLASSES:
+                fails.append("%s 只有 %d 类，低于预期 %d（文件可能截断）"
+                             % (dn, len(part), DEX8_MIN_CLASSES))
+            newcls |= part
+        # 两个新增 dex 之间也不能重名
+        if len(new_names) == 2:
+            a = os.path.join(TMP, "sm_" + new_names[0].replace(".dex", ""))
+            b = os.path.join(TMP, "sm_" + new_names[1].replace(".dex", ""))
+            ca = {class_of(p) for p in smali_files(a)}; ca.discard(None)
+            cb = {class_of(p) for p in smali_files(b)}; cb.discard(None)
+            inter = ca & cb
+            if inter:
+                fails.append("两个新增 dex 之间有 %d 个重名类" % len(inter))
+            print("    新增 dex 互相重叠：%d" % len(inter))
     else:
-        newcls = set()
         print("    本次无新增 dex（基座已含全部源）")
 
     allcls = newcls | basecls
