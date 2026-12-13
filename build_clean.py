@@ -24,11 +24,15 @@ import os, sys, re, shutil, subprocess, hashlib, zipfile
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TMP = os.path.join(BASE_DIR, ".build_tmp")
 OUTDIR = os.path.join(BASE_DIR, "jar")
-OUT_JAR = os.path.join(OUTDIR, "qist_spider.jar")
 
 BASE_JAR = os.path.join(BASE_DIR, "assets", "base11.jar")
+OUT_JAR = os.path.join(BASE_DIR, "jar", "qist_spider.jar")
 BASE_SIZE = 10502518
 BASE_MD5 = "b99fcf9c931d89c808f57ee28430f675"
+# 外部基座模式（跟随上游用）：跳过 md5 锁定，改用结构校验
+EXTERNAL_BASE = False
+# 外部源类包（.jar/.dex）：替代 assets/author_spider.dex 当 13 源的类来源
+AUTHOR_SRC = None
 AUTHOR_DEX = os.path.join(BASE_DIR, "assets", "author_spider.dex")
 TOOLS = os.path.join(BASE_DIR, "tools_all.jar")
 JC = os.path.join(BASE_DIR, "jc-1.48.jar")
@@ -89,22 +93,39 @@ def stage_check():
     print("[1] 素材校验（不合格直接退出，不带病编译）")
     problems = []
 
-    for p, label in ((TOOLS, "tools_all.jar"), (JC, "jc-1.48.jar"), (AUTHOR_DEX, "assets/author_spider.dex")):
+    src_path = AUTHOR_SRC or AUTHOR_DEX
+    src_label = "外部源类包" if AUTHOR_SRC else "assets/author_spider.dex"
+    for p, label in ((TOOLS, "tools_all.jar"), (JC, "jc-1.48.jar"), (src_path, src_label)):
         if not os.path.isfile(p):
             problems.append("缺少 %s" % label)
         else:
             print("    OK  %-26s %d B" % (label, os.path.getsize(p)))
 
     if not os.path.isfile(BASE_JAR):
-        problems.append("缺少 assets/base11.jar（应为 11-26 原版 10,502,518 B）")
+        problems.append("缺少基座文件 %s" % BASE_JAR)
         base_state = "missing"
     else:
         size = os.path.getsize(BASE_JAR)
         md5 = md5_of(BASE_JAR)
         with zipfile.ZipFile(BASE_JAR) as z:
-            dexes = [n for n in z.namelist() if n.endswith(".dex")]
-        if size == BASE_SIZE and md5 == BASE_MD5:
-            base_state = "base"
+            names = z.namelist()
+            dexes = [n for n in names if n.endswith(".dex")]
+            others = [n for n in names if not n.endswith(".dex")]
+        base_state = "external" if EXTERNAL_BASE else "base"
+        if EXTERNAL_BASE:
+            # 跟随上游：不锁 md5，只做结构校验
+            print("    OK  外部基座 %s" % BASE_JAR)
+            print("        %d B / md5 %s / %d dex / 其它条目 %d"
+                  % (size, md5[:12], len(dexes), len(others)))
+            if not dexes:
+                problems.append("外部基座里没有 dex")
+            if others:
+                print("        注意：外部包含 %d 个非 dex 条目，打包时只取 dex" % len(others))
+            if not (8 * 1048576 < size < 40 * 1048576):
+                problems.append("外部基座体积异常：%.2f MB" % (size / 1048576))
+            if len(dexes) > 12:
+                problems.append("外部基座 dex 数异常：%d" % len(dexes))
+        elif size == BASE_SIZE and md5 == BASE_MD5:
             print("    OK  assets/base11.jar       %d B / md5 %s（11-26 原版）" % (size, BASE_MD5))
         else:
             base_state = "bad"
@@ -135,7 +156,7 @@ def disasm_dex(dex, out):
 
 def stage_disasm():
     print("=" * 64)
-    print("[2] 反汇编基座 6 个 dex + 作者 dex（只建索引，产物不受影响）")
+    print("[2] 反汇编基座全部 dex + 作者 dex（只建索引，产物不受影响）")
     os.makedirs(TMP, exist_ok=True)
     work = os.path.join(TMP, "_base_dex")
     shutil.rmtree(work, ignore_errors=True)
@@ -156,10 +177,34 @@ def stage_disasm():
         total += cnt
     print("    基座合计 %d smali" % total)
 
-    rc, cnt, err = disasm_dex(AUTHOR_DEX, DIR_AUTH)
-    print("    author_spider.dex  %6d smali  rc=%d" % (cnt, rc))
-    if rc != 0 or cnt == 0:
-        fail("作者 dex 反汇编失败：%s" % err)
+    src = AUTHOR_SRC or AUTHOR_DEX
+    shutil.rmtree(DIR_AUTH, ignore_errors=True)
+    os.makedirs(DIR_AUTH, exist_ok=True)
+    if src.lower().endswith((".jar", ".zip")):
+        work = os.path.join(TMP, "_auth_dex")
+        shutil.rmtree(work, ignore_errors=True)
+        os.makedirs(work, exist_ok=True)
+        with zipfile.ZipFile(src) as z:
+            for n in z.namelist():
+                if n.endswith(".dex"):
+                    with open(os.path.join(work, os.path.basename(n)), "wb") as f:
+                        f.write(z.read(n))
+        jobs = sorted(os.listdir(work))
+        total = 0
+        for i, nm in enumerate(jobs):
+            rc, cnt, err = disasm_dex(os.path.join(work, nm), os.path.join(DIR_AUTH, "d%d" % i))
+            print("    源包 %-14s %6d smali  rc=%d" % (nm, cnt, rc))
+            if rc != 0:
+                fail("源包 %s 反汇编失败：%s" % (nm, err))
+            total += cnt
+        print("    源包合计 %d smali" % total)
+        if total == 0:
+            fail("源包里没有可用类")
+    else:
+        rc, cnt, err = disasm_dex(src, DIR_AUTH)
+        print("    作者 dex  %6d smali  rc=%d" % (cnt, rc))
+        if rc != 0 or cnt == 0:
+            fail("作者 dex 反汇编失败：%s" % err)
 
 
 # ---------------- 3) 13 源闭包 ----------------
@@ -211,6 +256,10 @@ def stage_closure():
                 queue.append(m)
     print("    闭包 %d 类（全部是基座没有的）" % len(need))
     if not need:
+        if len(premade) + len(added) >= len(SRCS):
+            print("    基座已含全部 %d 个源，无需追加 dex（只做 dex 提取）" % len(SRCS))
+            open(NEED_FILE, "w").close()
+            return set()
         fail("闭包为空，作者 dex 可能不匹配")
     with open(NEED_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(sorted(need)))
@@ -236,6 +285,11 @@ def stage_assemble(force=False):
     print("[4] 追加类 dex")
     need = [x.strip() for x in open(NEED_FILE, encoding="utf-8") if x.strip()]
     need_set = set(need)
+    if not need_set:
+        print("    无需追加（基座已含全部源）")
+        if os.path.exists(DEX7):
+            os.remove(DEX7)
+        return
 
     if os.path.exists(FIXED_DEX) and not force:
         got = dex_classes(FIXED_DEX)
@@ -278,7 +332,7 @@ def stage_assemble(force=False):
 def pack(base_state):
     print("=" * 64)
     print("[5] 打包（基座 dex 原样复制，只追加 classes7.dex）")
-    os.makedirs(OUTDIR, exist_ok=True)
+    os.makedirs(os.path.dirname(OUT_JAR) or OUTDIR, exist_ok=True)
     with zipfile.ZipFile(BASE_JAR) as zi, zipfile.ZipFile(OUT_JAR, "w", zipfile.ZIP_DEFLATED) as zo:
         n_dex = 0
         for info in zi.infolist():
@@ -293,14 +347,16 @@ def pack(base_state):
             fixed.compress_type = zipfile.ZIP_DEFLATED
             fixed.external_attr = 0o644 << 16
             zo.writestr(fixed, data)
-        nxt = zipfile.ZipInfo("classes%d.dex" % (n_dex + 1), date_time=(2026, 11, 26, 10, 26, 0))
-        nxt.compress_type = zipfile.ZIP_DEFLATED
-        nxt.external_attr = 0o644 << 16
-        with open(DEX7, "rb") as f:
-            zo.writestr(nxt, f.read())
+        if os.path.exists(DEX7):
+            nxt = zipfile.ZipInfo("classes%d.dex" % (n_dex + 1), date_time=(2026, 11, 26, 10, 26, 0))
+            nxt.compress_type = zipfile.ZIP_DEFLATED
+            nxt.external_attr = 0o644 << 16
+            with open(DEX7, "rb") as f:
+                zo.writestr(nxt, f.read())
     size = os.path.getsize(OUT_JAR)
     md5 = md5_of(OUT_JAR)
-    print("    OK  jar/qist_spider.jar  %d B / %.2f MB / md5 %s" % (size, size / 1048576, md5))
+    rel = os.path.relpath(OUT_JAR, BASE_DIR)
+    print("    OK  %s  %d B / %.2f MB / md5 %s" % (rel, size, size / 1048576, md5))
     with open(OUT_JAR + ".md5", "w") as f:
         f.write(md5)
 
@@ -329,10 +385,14 @@ def stage_verify(base_state):
                     fails.append("%s 字节不一致（基座 %s / 产物 %s）" % (n, a[:8], b[:8]))
             print("    基座 %d 个 dex 字节一致：%s" % (len(base_dexes), "是" if same else "否"))
             new_names = [n for n in out_dexes if n not in base_dexes]
-            if len(new_names) != 1:
+            if len(new_names) > 1:
                 fails.append("新增 dex 数量异常：%s" % new_names)
         else:
             new_names = []
+
+    # 基座类名索引（13 源校验用）
+    basecls = {class_of(p) for p in smali_files(DIR_BASE)}
+    basecls.discard(None)
 
     # 新增 dex 类数 + 与基座零交集
     if new_names:
@@ -344,36 +404,62 @@ def stage_verify(base_state):
         rc, cnt, err = disasm_dex(tmpd, os.path.join(TMP, "sm_new"))
         newcls = {class_of(p) for p in smali_files(os.path.join(TMP, "sm_new"))}
         newcls.discard(None)
-        basecls = {class_of(p) for p in smali_files(DIR_BASE)}
-        basecls.discard(None)
         overlap = newcls & basecls
         print("    新增 %s：%d 类，与基座重叠 %d" % (dn, len(newcls), len(overlap)))
         if overlap:
             fails.append("新增 dex 与基座有 %d 个同名类" % len(overlap))
-        hit = [n for n, tok in SRCS if any(tok in c.lower() for c in (newcls | basecls))]
-        print("    13 源命中：%d/13" % len(hit))
-        miss = [n for n, _ in SRCS if n not in hit]
-        if miss:
-            fails.append("缺源：%s" % ",".join(miss))
+    else:
+        newcls = set()
+        print("    本次无新增 dex（基座已含全部源）")
+
+    hit = [n for n, tok in SRCS if any(tok in c.lower() for c in (newcls | basecls))]
+    print("    13 源命中：%d/13" % len(hit))
+    miss = [n for n, _ in SRCS if n not in hit]
+    if miss:
+        fails.append("缺源：%s" % ",".join(miss))
 
     size = os.path.getsize(OUT_JAR)
     print("    体积 %.2f MB" % (size / 1048576))
-    if size > 13 * 1048576:
-        fails.append("体积 %.2f MB 超出 13 MB（可能又灌了 V8 大批类）" % (size / 1048576))
-    if size < 9 * 1048576:
-        fails.append("体积 %.2f MB 小于 9 MB（基座可能不完整）" % (size / 1048576))
+    hi = 32 if EXTERNAL_BASE else 13
+    lo = 8 if EXTERNAL_BASE else 9
+    if size > hi * 1048576:
+        fails.append("体积 %.2f MB 超出 %d MB" % (size / 1048576, hi))
+    if size < lo * 1048576:
+        fails.append("体积 %.2f MB 小于 %d MB（基座可能不完整）" % (size / 1048576, lo))
 
     if fails:
         print()
         for x in fails:
             print("  x " + x)
         fail("产物校验未通过", 5)
-    print("\nPASS  产物可用：jar/qist_spider.jar")
+    print("\nPASS  产物可用：%s" % OUT_JAR)
+
+
+def parse_args():
+    global BASE_JAR, OUT_JAR, EXTERNAL_BASE
+    argv = sys.argv[1:]
+    stage = "all"
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--base" and i + 1 < len(argv):
+            BASE_JAR = os.path.abspath(argv[i + 1]); EXTERNAL_BASE = True; i += 2; continue
+        if a == "--src" and i + 1 < len(argv):
+            global AUTHOR_SRC
+            AUTHOR_SRC = os.path.abspath(argv[i + 1]); i += 2; continue
+        if a == "--out" and i + 1 < len(argv):
+            OUT_JAR = os.path.abspath(argv[i + 1]); i += 2; continue
+        stage = a
+        i += 1
+    return stage
 
 
 def main():
-    stage = sys.argv[1] if len(sys.argv) > 1 else "all"
-    print("云编译：11-26 基座（6 dex 零改动）+ 13 源闭包")
+    stage = parse_args()
+    if EXTERNAL_BASE:
+        print("云编译：外部基座（跟随上游）+ 13 源闭包")
+    else:
+        print("云编译：11-26 基座（6 dex 零改动）+ 13 源闭包")
     print("工作目录：%s" % BASE_DIR)
     base_state = stage_check()
     if stage == "check":
