@@ -1,0 +1,180 @@
+name: 影视源包跟随（新包自动编译+校验）
+
+# 逻辑：基座永远是仓库里验证过的 assets/base11.jar，绝不替换。
+# 这个流程只负责：发现你有新的「源包」（多源合集 jar / author_spider.dex），
+# 拿它当 13 源的类来源，重新算闭包、编出一版候选包，校验通过才产出。
+#
+# 需要你填一个地址（仓库 Settings → Variables → New variable）：
+#   UPSTREAM_JAR = 新源包的直链（每次有新包，改这个变量就行）
+#   AUTO_PROMOTE = true 时自动替换正式包；默认 false，只出 candidate。
+# 没填 UPSTREAM_JAR 时，这个流程每天空转，什么都不做。
+
+on:
+  schedule:
+    - cron: '23 3 * * *'      # 每天 03:23 UTC = 北京时间 11:23
+  workflow_dispatch:
+    inputs:
+      src_url:
+        description: 新源包直链（留空则用仓库变量 UPSTREAM_JAR）
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-upstream
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      SRC_URL: ${{ inputs.src_url || vars.UPSTREAM_JAR }}
+      AUTO_PROMOTE: ${{ vars.AUTO_PROMOTE || 'false' }}
+
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置 JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: 检查是否配置了源包地址
+        run: |
+          if [ -z "$SRC_URL" ]; then
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            echo "::notice::没配 UPSTREAM_JAR，今天不做事（基座和正式包都没动）"
+          else
+            echo "SKIP=0" >> "$GITHUB_ENV"
+            echo "源包地址：$SRC_URL"
+          fi
+
+      - name: 下载源包并算指纹
+        if: env.SKIP == '0'
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 5 "$SRC_URL" -o /tmp/newsrc.jar
+          sz=$(stat -c%s /tmp/newsrc.jar)
+          md=$(md5sum /tmp/newsrc.jar | cut -d' ' -f1)
+          echo "下载完成：$sz B / md5 $md"
+          echo "SRC_SIZE=$sz" >> "$GITHUB_ENV"
+          echo "SRC_MD5=$md" >> "$GITHUB_ENV"
+          LAST=""
+          if [ -f .upstream-state.json ]; then
+            LAST=$(python3 -c "import json;print(json.load(open('.upstream-state.json')).get('src_md5',''))" || true)
+          fi
+          echo "上次记录：${LAST:-（无）}"
+          if [ "$md" = "$LAST" ]; then
+            echo "SKIP=2" >> "$GITHUB_ENV"
+            echo "源包没变，不重复编译"
+          fi
+
+      - name: 用固定基座 + 新源包编译候选
+        if: env.SKIP == '0'
+        run: |
+          set -e
+          python3 build_clean.py all --src /tmp/newsrc.jar --out jar/qist_spider_next.jar 2>&1 | tee next.log
+          rc=${PIPESTATUS[0]}
+          echo "NEXT_RC=$rc" >> "$GITHUB_ENV"
+          if [ $rc -ne 0 ]; then
+            echo "::error::新源包覆盖不全或校验未通过，已拦下，正式包没动"
+            exit 1
+          fi
+          echo "NEXT_SIZE=$(stat -c%s jar/qist_spider_next.jar)" >> "$GITHUB_ENV"
+          echo "NEXT_MD5=$(md5sum jar/qist_spider_next.jar | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: 发布候选 / 替换正式
+        if: env.SKIP == '0' && env.NEXT_RC == '0'
+        run: |
+          set -e
+          md5sum jar/qist_spider_next.jar | cut -d' ' -f1 > jar/qist_spider_next.jar.md5
+          if [ "$AUTO_PROMOTE" = "true" ]; then
+            cp jar/qist_spider.jar jar/qist_spider_prev.jar || true
+            cp jar/qist_spider_next.jar jar/qist_spider.jar
+            md5sum jar/qist_spider.jar | cut -d' ' -f1 > jar/qist_spider.jar.md5
+            echo "已替换正式包，旧包存为 jar/qist_spider_prev.jar"
+          else
+            echo "只出候选包 jar/qist_spider_next.jar，正式包未动"
+          fi
+          python3 scripts/write_state.py ok
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f jar/qist_spider_next.jar jar/qist_spider_next.jar.md5 .upstream-state.json
+          if [ "$AUTO_PROMOTE" = "true" ]; then
+            git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/qist_spider_prev.jar
+          fi
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 跟随源包候选 ${NEXT_MD5:0:8}"
+            git pull --rebase origin main || true
+            git push
+          fi
+
+      - name: 失败时只记录，不动正式包
+        if: failure() && env.SKIP == '0'
+        run: |
+          python3 scripts/write_state.py failed || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .upstream-state.json
+          git commit -m "chore: 源包 ${SRC_MD5:0:8} 校验未通过，仅记录" || true
+          git push || true
+
+      - name: 保留产物和日志
+        if: always() && env.SKIP == '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: spider-next-${{ github.run_number }}
+          path: |
+            next.log
+            jar/qist_spider_next.jar
+            .upstream-state.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: 结果摘要
+        if: always()
+        run: |
+          {
+            echo "## 源包跟随结果"
+            echo ""
+            if [ "$SKIP" = "1" ]; then
+              echo "没配置源包地址，今天没动作。"
+              echo ""
+              echo "要用这个功能：仓库 Settings → Secrets and variables → Actions → Variables，"
+              echo "新建 \`UPSTREAM_JAR\`，值是源包直链。"
+            elif [ "$SKIP" = "2" ]; then
+              echo "源包没变化（md5 \`${SRC_MD5:0:8}\`），今天没重复编译。"
+            elif [ "$NEXT_RC" = "0" ]; then
+              echo "| 项 | 值 |"
+              echo "|---|---|"
+              echo "| 源包体积 | ${SRC_SIZE} B |"
+              echo "| 源包 md5 | \`${SRC_MD5}\` |"
+              echo "| 候选包 | \`jar/qist_spider_next.jar\` |"
+              echo "| 候选体积 | ${NEXT_SIZE} B |"
+              echo "| 候选 md5 | \`${NEXT_MD5}\` |"
+              if [ "$AUTO_PROMOTE" = "true" ]; then
+                echo "| 正式包 | 已替换，旧包存为 \`jar/qist_spider_prev.jar\` |"
+              else
+                echo "| 正式包 | 未动，等你确认后替换 |"
+              fi
+            else
+              echo "**新源包没通过校验，已拦下，正式包没动。**"
+              echo ""
+              echo "最常见原因：新包里缺了某些源依赖的类（覆盖不到 13 个源）。"
+              echo ""
+              echo '```'
+              tail -25 next.log 2>/dev/null || echo "无日志"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
