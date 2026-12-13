@@ -9,6 +9,7 @@ on:
       - "assets/author_spider.dex"
       - "assets/base11.jar"
       - "assets/classes7.dex"
+      - "assets/classes8.dex"
       - ".github/workflows/build-spider.yml"
 
 concurrency:
@@ -86,6 +87,19 @@ jobs:
               fail=1
             fi
           fi
+          need8_size=1543992
+          if [ -f assets/classes8.dex ]; then
+            sz8=$(stat -c%s assets/classes8.dex)
+            md8=$(md5sum assets/classes8.dex | cut -d' ' -f1)
+            echo "OK  assets/classes8.dex  $sz8 B / md5 $md8（外部源补类 635 类）"
+            if [ "$sz8" != "$need8_size" ]; then
+              echo "::error::assets/classes8.dex 体积不对（期望 $need8_size B，实际 $sz8 B），文件传错了"
+              fail=1
+            fi
+          else
+            echo "::warning::缺少 assets/classes8.dex，将只编 13 源（不补小米/香雅情的外部源类）"
+          fi
+
           if [ -f assets/classes7.dex ]; then
             echo "OK  assets/classes7.dex  $(stat -c%s assets/classes7.dex) B（固定追加 dex，保证产物 md5 可复现）"
           else
@@ -107,7 +121,7 @@ jobs:
             if [ -f jar/qist_spider.jar ]; then
               echo "| 项 | 值 |"
               echo "|---|---|"
-              echo "| 文件 | \`qist_spider.jar\` |"
+              echo "| 文件 | \`qist_spider.jar\` + \`spider_all_final.jar\`（同字节） |"
               echo "| 体积 | $(stat -c%s jar/qist_spider.jar) B（$(awk "BEGIN{printf \"%.2f\", $(stat -c%s jar/qist_spider.jar)/1048576}") MB） |"
               echo "| MD5 | \`$(md5sum jar/qist_spider.jar | cut -d' ' -f1)\` |"
               echo "| dex 数 | $(unzip -l jar/qist_spider.jar | grep -c '\.dex$') |"
@@ -115,7 +129,7 @@ jobs:
               echo "下载地址（本仓库 raw）："
               echo ""
               echo '```'
-              echo "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/jar/qist_spider.jar"
+              echo "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/jar/spider_all_final.jar"
               echo '```'
             else
               echo "未生成产物，见下方编译日志。"
@@ -138,6 +152,7 @@ jobs:
           path: |
             jar/qist_spider.jar
             jar/qist_spider.jar.md5
+            jar/spider_all_final.jar
             build.log
           if-no-files-found: warn
           retention-days: 90
@@ -151,7 +166,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5
+          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/spider_all_final.jar
           if git diff --cached --quiet; then
             echo "产物无变化，跳过提交"
           else
