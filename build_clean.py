@@ -46,11 +46,21 @@ DIR_AUTH = os.path.join(TMP, "sm_author")
 NEED_FILE = os.path.join(TMP, "need.txt")
 DEX7 = os.path.join(TMP, "classes7.dex")
 
-# 13 个第三方源的类名特征
-SRCS = [("AppTd", "apptd"), ("Bh", "/bh/"), ("Bi", "/bi/"), ("DongPian", "dongpian"),
-        ("Dubk", "dubk"), ("DyXia", "dyxia"), ("HongguoSign", "hongguosign"),
-        ("JianSou", "jiansou"), ("JinPai", "jinpai"), ("KuKuMusic", "kukumusic"),
-        ("MacCms", "maccms"), ("MiNO", "mino"), ("PanCms", "pancms")]
+# 13 个第三方源：按精确主类名认定，绝不用子串（"bh" 会误命中别的类）
+SRCS = ["AppTd", "Bh", "Bi", "DongPian", "Dubk", "DyXia", "HongguoSign",
+        "JianSou", "JinPai", "KuKuMusic", "MacCms", "MiNO", "PanCms"]
+SPIDER_PKG = "Lcom/github/catvod/spider/"
+
+
+def src_main(name):
+    """源的主类 descriptor，例如 Lcom/github/catvod/spider/Bh;"""
+    return SPIDER_PKG + name + ";"
+
+
+def src_family(classes, name):
+    """该源在主类基础上派生出的所有类（Bh、Bh$1、Bh$DanmuHook…）"""
+    p = SPIDER_PKG + name
+    return {c for c in classes if c == p + ";" or c.startswith(p + "$")}
 
 CLS = re.compile(r"\.class[^\n]*?(L[\w/$]+;)")
 METHOD = re.compile(r"^\s*\.method", re.M)
@@ -224,13 +234,13 @@ def stage_closure():
     print("    基座唯一类 %d / 作者类 %d" % (len(base), len(auth)))
 
     entries, added, premade, missing = {}, [], [], []
-    for name, tok in SRCS:
-        hit = next((c for c in auth if tok in c.lower() and c not in base), None)
-        if hit:
-            entries[hit] = name
+    for name in SRCS:
+        main = src_main(name)
+        if main in base:
+            premade.append(name)          # 基座已有这个源的主类，整源不动
+        elif main in auth:
+            entries[main] = name          # 基座没有，从源包按主类追加
             added.append(name)
-        elif any(tok in c.lower() for c in base):
-            premade.append(name)
         else:
             missing.append(name)
     print("    需追加 %2d：%s" % (len(added), ",".join(added) or "-"))
@@ -238,7 +248,7 @@ def stage_closure():
         print("    基座已有 %d：%s" % (len(premade), ",".join(premade)))
     if missing:
         fail("这些源在基座和作者 dex 里都找不到：%s" % ",".join(missing))
-    print("    覆盖源 %d/13" % (len(added) + len(premade)))
+    print("    覆盖源 %d/%d" % (len(added) + len(premade), len(SRCS)))
 
     need, queue = set(entries), list(entries)
     while queue:
@@ -412,9 +422,10 @@ def stage_verify(base_state):
         newcls = set()
         print("    本次无新增 dex（基座已含全部源）")
 
-    hit = [n for n, tok in SRCS if any(tok in c.lower() for c in (newcls | basecls))]
-    print("    13 源命中：%d/13" % len(hit))
-    miss = [n for n, _ in SRCS if n not in hit]
+    allcls = newcls | basecls
+    hit = [n for n in SRCS if src_main(n) in allcls]
+    print("    13 源命中：%d/%d" % (len(hit), len(SRCS)))
+    miss = [n for n in SRCS if n not in hit]
     if miss:
         fails.append("缺源：%s" % ",".join(miss))
 
