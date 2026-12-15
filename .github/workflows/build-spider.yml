@@ -1,12 +1,12 @@
-name: 云仓全量编译（多 dex 基座 + 缺类补丁）
+name: 云仓编译（单 dex 产物）
 
 # 说明：
 #   旧方案产出多 dex，但当时误判「TVBox 只加载 classes.dex」，
 #   于是把后几个 dex 的类全算成缺失，绕了一大圈。
-#   实际情况：JarLoader 用 DexClassLoader 传的是整个 jar 路径，
-#   Android 会自动加载 jar 内所有 classes*.dex（MultiDex），多 dex 完全可用。
-#   因此本流程的做法是：以 all_qist_spider.jar 的 7 个 dex 原样保留为基座，
-#   只把基座里没有的类汇编成补丁 dex 追加，产物仍叫 jar/qist_spider.jar。
+#   实际情况：JarLoader 用 new DexClassLoader(jar, ...)，只解析 jar 内 classes.dex
+#   这一个条目，classes2.dex 及之后的类永远取不到。产物必须是单 dex，
+#   且 XBPQ 必须落在 classes.dex 里，否则首页空白、无分类。
+#   build.py 已加门禁：产物不是单 dex 或 XBPQ 不在主 dex 就 exit 2，不发布。
 #
 #   补丁 dex 分两部分：
 #     1) 脚本内嵌的固定 dex（Wexduanjuvmp / Wexduanjuvop / WexYinyuetai / Mgtv）
@@ -68,7 +68,7 @@ jobs:
           set -e
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/spider_all_final.jar jar/stats.json || true
+          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/spider_all_final.jar jar/stats.json 69.json || true
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
             exit 0
