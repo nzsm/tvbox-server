@@ -87,94 +87,30 @@ https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/baohe_spider.jar
 '''
 
 # --- 配置地址：脚本从这些配置里抠出所有 csp_ 类名 ---
+# 【2026-12-15 收敛说明】
+#   原来这里挂 4 个配置、加上 79 个 EXTRA_TARGETS，目标合集需要 2 万多个类，
+#   单 dex 65536 方法根本装不下 —— 当初就是为了绕这个上限才改成多 dex，
+#   而多 dex 在 TVBox（DexClassLoader 只读 classes.dex）上等于残包。
+#   现在只保留当前真正在用的 69.json，其余原样注释备查，需要时解开即可。
 CONFIGS = '''
-https://raw.githubusercontent.com/nzsm/tvbox-server/main/tvbox.json
-https://raw.githubusercontent.com/nzsm/tvbox-server/main/merged_config.txt
-https://raw.githubusercontent.com/guxiangbin/tvbox2/main/johnjackson.txt
-https://raw.githubusercontent.com/c120487/00/main/00wh0515.txt
+https://raw.githubusercontent.com/nzsm/tvbox-server/main/69.json
+'''
+# 原清单（备查，不要删）：
+# https://raw.githubusercontent.com/nzsm/tvbox-server/main/tvbox.json
+# https://raw.githubusercontent.com/nzsm/tvbox-server/main/merged_config.txt
+# https://raw.githubusercontent.com/guxiangbin/tvbox2/main/johnjackson.txt
+# https://raw.githubusercontent.com/c120487/00/main/00wh0515.txt
+
+# 明确排除的类：它们的 jsoup（merge 包）版本与主包 XBPQ 不兼容，
+# 一个 JavDb 就能拖出 274 个缺失类、一个 Youtube 缺 39 个 merge 类。
+# 强行并入只会把本来干净的包搅坏，所以单独留给别的 jar，不进主包。
+SKIP_TARGETS = '''
+XMVideo
+JavDb
 '''
 
 # --- 额外点名要的类（配置没写但你想要），一行一个 ---
 EXTRA_TARGETS = '''
-AList
-Alist
-Anime1
-App99
-AppDrama
-AppFerr
-AppLY
-AppRJ
-AppV6Amns
-AppV7Amns
-AppYs
-AppYsV2
-BLSGod
-BddjAmns
-Bili
-Cg51
-Ddrk
-Dm84
-Doll
-Duboku
-Eighteen
-FirstAid
-FourKHDR
-Gz360
-HHkkAmns
-Hanime
-HuyaLiveAmns
-IQIYI
-Ikanbot
-Iktv
-Jable
-JavBus
-JavDb
-JianPian
-Keke
-Kkys
-KubaCL
-LiteApple
-Live2Vod
-MeijuMi
-MeijuTT
-Mgtv
-Miss
-Mp4Mov
-NanGua
-New6v
-NewGrV2Amns
-NiNi
-PanWebShare
-PanWebShareKF
-Push
-QQ
-SP33
-SP360
-SeHuaTang
-SeedHub
-ShuangXing
-Smb4nas
-Taohuazu
-TianQuanGuard
-TingShijie
-WexMingriys
-Wexduanjuvmp
-Wexduanjuvop
-Wexxpgtv
-WoGG
-Wobg
-Wogg
-XBPQ
-XMVideo
-XPath
-XYQHiker
-Xb6v
-Xinsj
-Xunlei8
-YQKan
-Ying
-Yinyuetai
-Ysj
 '''
 
 # --- 手工别名表：假名 真类名（一般不用填，脚本会自动发现）---
@@ -216,6 +152,7 @@ FILES = {
     'aliases.txt': 'ALIASES',
     'bridges.txt': 'BRIDGES',
     'patch.txt':   'FULL_PATCH_JARS',
+    'skip_targets.txt': 'SKIP_TARGETS',
 }
 
 
@@ -378,10 +315,18 @@ def classpath():
 
 def load_base():
     if os.path.exists(BASE_GZ):
-        if os.path.isdir(BASE_SMALI) and any(
-                f.endswith('.smali') for _, _, fs in os.walk(BASE_SMALI) for f in fs):
-            log('    复用已解压的基座')
+        # 缓存必须与当前 gz 内容对应，否则会沿用上一次的旧类集
+        # （曾因此把 880 类的基座跑成 872 类，丢掉了 SpiderApi/Notify 等补丁类）
+        stamp = os.path.join(BASE_SMALI, '.base_md5')
+        gz_md5 = hashlib.md5(open(BASE_GZ, 'rb').read()).hexdigest()
+        if (os.path.isdir(BASE_SMALI) and os.path.exists(stamp)
+                and open(stamp, encoding='utf-8').read().strip() == gz_md5
+                and any(f.endswith('.smali') for _, _, fs in os.walk(BASE_SMALI) for f in fs)):
+            log('    复用已解压的基座（md5 一致）')
             return scan_smali_root(BASE_SMALI)
+        if os.path.isdir(BASE_SMALI):
+            log('    基座内容已变更，清掉旧缓存重建')
+            shutil.rmtree(BASE_SMALI, ignore_errors=True)
 
         raw = gzip.decompress(open(BASE_GZ, 'rb').read())
         tmp = os.path.join(WORK, 'base.dex')
@@ -393,6 +338,8 @@ def load_base():
         if os.path.exists(tmp):
             os.remove(tmp)
         idx = scan_smali_root(BASE_SMALI)
+        os.makedirs(BASE_SMALI, exist_ok=True)
+        open(os.path.join(BASE_SMALI, '.base_md5'), 'w', encoding='utf-8').write(gz_md5)
         log('    基座解出 %d 个类' % len(idx))
         return idx
 
@@ -494,6 +441,15 @@ def collect_targets():
     # 统一补成完整类路径：jar 里存的是 com/github/catvod/spider/Xxx，
     # 和配置里的裸类名对不上会导致"基座已覆盖 0"这种假象。
     targets = {SP + t for t in targets}
+    # 排除与主包 merge 版本冲突的类（XMVideo / JavDb 等），
+    # 否则 plan() 会把它们的闭包一起拖进来，方法数瞬间超限。
+    skip = {SP + t.strip() for t in read_list('skip_targets.txt') if t.strip()}
+    if skip:
+        hit = targets & skip
+        if hit:
+            log('    按 SKIP_TARGETS 排除 %d 个类: %s'
+                % (len(hit), ' '.join(sorted(x.split('/')[-1] for x in hit))))
+        targets -= skip
     return targets, configs_seen
 
 
@@ -601,7 +557,7 @@ def auto_alias(targets, base_short):
 
 def plan(base_idx, srcidx, targets, aliases):
     base_short = {p.split('/')[-1] for p in base_idx}
-    need = [t for t in targets if t not in base_short]
+    need = [t for t in targets if t.split('/')[-1] not in base_short]
 
     queue, seen, added, missing = [], set(), [], []
 
@@ -612,7 +568,8 @@ def plan(base_idx, srcidx, targets, aliases):
     queue, seen, added, missing = [], set(), [], []
 
     for c in need:
-        rel = 'com/github/catvod/spider/' + c
+        # collect_targets 返回的已经是完整路径，这里不能再拼一次前缀
+        rel = c if c.startswith('com/') else 'com/github/catvod/spider/' + c
         for d, idx in srcidx.items():
             if rel in idx:
                 queue.append((rel, idx[rel]))
@@ -707,11 +664,18 @@ def package():
     if os.path.isdir(tmp):
         shutil.rmtree(tmp)
     os.makedirs(tmp)
-    shutil.copy2(OUTDEX, os.path.join(tmp, 'classes.dex'))
+    dex_bytes = open(OUTDEX, 'rb').read()
     if os.path.exists(OUTJAR):
         os.remove(OUTJAR)
-    subprocess.run(['zip', '-q', '-X', '-9', OUTJAR, 'classes.dex'],
-                   cwd=tmp, check=True)
+    # 关键：时间戳固定为 1980-01-01，属性固定 0644，
+    # 使「同样的类集」每次都压出逐字节相同的 jar（md5 恒定），
+    # 这样每天自动编译也不会让 69.json 里的 ;md5; 漂移。
+    zi = zipfile.ZipInfo('classes.dex', date_time=(1980, 1, 1, 0, 0, 0))
+    zi.compress_type = zipfile.ZIP_DEFLATED
+    zi.external_attr = 0o644 << 16
+    zi.create_system = 3
+    with zipfile.ZipFile(OUTJAR, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr(zi, dex_bytes)
 
     # 兼容旧产物名：仓库里原有配置可能指向 spider_all_final.jar
     alias = os.path.join(REPO, 'jar', 'spider_all_final.jar')
@@ -724,14 +688,105 @@ def package():
     return os.path.getsize(OUTJAR)
 
 
+def sync_config_md5(md5):
+    """把新产物的 md5 回写进 69.json 的 spider 行。
+
+    宿主 JarLoader 对「带 ;md5; 的 jar」做缓存校验：缓存文件 md5 与配置不符才重新下载。
+    自动编译每天可能产出新 md5，若不回写，配置里那串就会过期，
+    导致 TVBox 每次启动都重下一次。回写后两边始终一致。
+    """
+    cfg = os.path.join(REPO, '69.json')
+    if not os.path.exists(cfg):
+        log('    未找到 69.json，跳过 md5 回写')
+        return
+    try:
+        raw = open(cfg, encoding='utf-8').read()
+        m = re.search(r'("spider"\s*:\s*"[^"]*?qist_spider\.jar)(;md5;[0-9a-fA-F]{32})?(")', raw)
+        if not m:
+            log('    spider 行未匹配，跳过 md5 回写')
+            return
+        if (m.group(2) or '').lower() == ';md5;' + md5.lower():
+            log('    md5 与配置一致，无需回写')
+            return
+        new = m.group(1) + ';md5;' + md5 + m.group(3)
+        open(cfg, 'w', encoding='utf-8').write(raw[:m.start()] + new + raw[m.end():])
+        log('    已把新 md5 回写进 69.json')
+    except Exception as e:
+        log('    md5 回写失败（忽略）: %s' % str(e)[:80])
+
+
+def _dex_class_names(blob):
+    """从 dex 的 class_defs 里取出全部 descriptor，用于门禁判定（不看字符串引用）。"""
+    if blob[:4] != b'dex\n':
+        return []
+    def u32(o):
+        return struct.unpack_from('<I', blob, o)[0]
+    sids_size, sids_off = u32(0x38), u32(0x3C)
+    tids_size, tids_off = u32(0x40), u32(0x44)
+    cds_size, cds_off = u32(0x60), u32(0x64)
+    out = []
+    for i in range(cds_size):
+        try:
+            t_idx = u32(cds_off + 32 * i)
+            if t_idx >= tids_size:
+                continue
+            s_idx = u32(tids_off + 4 * t_idx)
+            if s_idx >= sids_size:
+                continue
+            p = u32(sids_off + 4 * s_idx)
+            while blob[p] & 0x80:      # 跳过 uleb128 长度前缀
+                p += 1
+            p += 1
+            end = blob.index(b'\x00', p)
+            out.append(blob[p:end].decode('utf-8', 'replace'))
+        except Exception:
+            continue
+    return out
+
+
+def verify_loadable(jar_path):
+    """硬门禁：DexClassLoader 只读 classes.dex，多 dex 或主 dex 无 XBPQ 一律拒发。
+
+    这道检查存在的理由：曾经因为误信「多 dex 会被全部加载」，
+    发出过一个 8 dex 的包，XBPQ 落在 classes2.dex，
+    结果 TVBox 上所有 csp_XBPQ 站都加载不出来。加这道门就是不让它再发生。
+    """
+    z = zipfile.ZipFile(jar_path)
+    dexes = _dex_order([n for n in z.namelist() if re.match(r'classes\d*\.dex$', n)])
+    if len(dexes) != 1 or dexes[0] != 'classes.dex':
+        log('!! 门禁失败：jar 里有 %d 个 dex %s' % (len(dexes), dexes))
+        log('   DexClassLoader 只读 classes.dex，多出来的在 TVBox 上等同于不存在')
+        return False
+    blob = z.read('classes.dex')
+    methods = struct.unpack_from('<I', blob, 0x58)[0]
+    if methods > DEX_LIMIT:
+        log('!! 门禁失败：方法数 %d 超过单 dex 上限 %d' % (methods, DEX_LIMIT))
+        return False
+    names = set(_dex_class_names(blob))
+    if 'Lcom/github/catvod/spider/XBPQ;' not in names:
+        log('!! 门禁失败：classes.dex 的 class_def 里没有 XBPQ')
+        log('   （仅被别处引用不算，必须真的定义了该类）')
+        return False
+    log('    单 dex ✓  %d 类 / %d 方法 / XBPQ 在主 dex ✓' % (len(names), methods))
+    return True
+
+
 # ============================================================
-# 全量模式（默认）：以现成的多 dex 大包为基座，只补缺的类
+# 全量模式（已废弃，FULL_MODE 恒为 False，保留只为兼容旧调用）
 # ============================================================
-# 为什么这么做：
-#   jar 里 classes.dex / classes2.dex / classes3.dex … 会全部被 DexClassLoader
-#   加载（MultiDex 就是这个机制），所以完全不必把所有东西压进一个 dex，
-#   单 dex 65536 方法的上限也就不再是问题。
-FULL_MODE = True
+# 【2026-12-15 更正 · 原注释是错的，别再打开】
+#   原注释写的是「classes.dex / classes2.dex … 会被 DexClassLoader 全部加载」。
+#   这是错的，实测和源码都可以否定它：
+#     · Android BaseDexClassLoader 运行时加载外部 jar，走 DexFile.loadDex()，
+#       它只从 zip 里取 classes.dex 这一个条目，classes2.dex 及以后根本不读；
+#     · MultiDex 那套只作用于 APK 安装时由 MultiDex.install() 展开的场景，
+#       对 DexClassLoader 加载的任意 jar 不生效；
+#     · 所以 65536 方法上限在 jar 场景下依然成立，绕不过去。
+#   后果：all_qist_spider.jar 是 7 dex 且 XBPQ 落在 classes2.dex，
+#   以它做基座产出的 8 dex 包，在 TVBox 上 classes.dex 里根本没有 XBPQ，
+#   16 个 csp_XBPQ 站全部加载失败 —— 这就是首页一直转圈的直接原因。
+#   结论：只走 main() 的单 dex 路径，FULL_MODE 永久关闭。
+FULL_MODE = False
 
 FULL_BASE = 'https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar'
 
@@ -1531,12 +1586,54 @@ def main():
     log('[2] 载入基座')
     base_idx = load_base()
     base_short = {p.split('/')[-1] for p in base_idx}
-    miss_now = [t for t in targets if t not in base_short]
+    # targets 是完整路径，base_short 是裸类名，比较前先取末段
+    miss_now = [t for t in targets if t.split('/')[-1] not in base_short]
     log('    基座 %d 类，清单还缺 %d 个' % (len(base_idx), len(miss_now)))
 
+    # 类集指纹：基座已覆盖全部目标类且基座未变时，直接复用现有 jar。
+    # dexlib2 汇编每次输出的 dex 并非逐字节相同，会导致 md5 每天漂移，
+    # 这里用"类清单指纹"把重编挡在门外，md5 才能真正稳定。
+    fp = hashlib.md5('\n'.join(sorted(base_idx.keys())).encode('utf-8')).hexdigest()
+    fpfile = os.path.join(REPO, 'jar', '.build_fingerprint')
+    if not miss_now and os.path.exists(OUTJAR) and os.path.exists(fpfile):
+        try:
+            if open(fpfile, encoding='utf-8').read().strip() == fp:
+                old_md5 = hashlib.md5(open(OUTJAR, 'rb').read()).hexdigest()
+                old_size = os.path.getsize(OUTJAR)
+                log('[2b] 类集指纹未变（%s），复用现有 jar' % fp[:12])
+                log('     %d B  md5 %s' % (old_size, old_md5))
+                sync_config_md5(old_md5)
+                try:
+                    prev = json.load(open(os.path.join(REPO, 'jar', 'stats.json'),
+                                          encoding='utf-8'))
+                    cls_n = prev.get('classes', 0)
+                    mth_n = prev.get('methods', 0)
+                except Exception:
+                    cls_n = mth_n = 0
+                stats = {
+                    'time': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                    'configs': len(cfgs), 'targets': len(targets),
+                    'covered': len(targets), 'rate': 100.0,
+                    'classes': cls_n, 'methods': mth_n,
+                    'size': old_size, 'md5': old_md5,
+                    'added_this_run': 0, 'missing': [],
+                    'reused': True,
+                }
+                os.makedirs(os.path.join(REPO, 'jar'), exist_ok=True)
+                json.dump(stats, open(os.path.join(REPO, 'jar', 'stats.json'), 'w'),
+                          ensure_ascii=False, indent=2)
+                log('完成（类集未变，未重编，md5 保持不变）')
+                return
+        except Exception as e:
+            log('    指纹检查跳过：%s' % e)
+
     log('[3] 下载源池')
-    jars = download_sources()
-    log('    有效 jar %d 个' % len(jars))
+    if miss_now:
+        jars = download_sources()
+        log('    有效 jar %d 个' % len(jars))
+    else:
+        jars = []
+        log('    目标类已全部在基座里，无需下载源池（跳过）')
 
     log('[4] 反编译源池')
     srcidx = {}
@@ -1590,14 +1687,30 @@ def main():
 
     log('[8] 打包')
     size = package()
+    log('[8b] 门禁：必须单 dex，且 XBPQ 在主 dex')
+    if not verify_loadable(OUTJAR):
+        log('!! 产物不合格，已停止发布')
+        sys.exit(2)
     md5 = hashlib.md5(open(OUTJAR, 'rb').read()).hexdigest()
     log('    %d B  md5 %s' % (size, md5))
+
+    log('[8c] 同步 md5 到 69.json')
+    sync_config_md5(md5)
+
+    # 记录本次产物的类集指纹，下次跑到这里若指纹相同就直接复用，不再重编
+    try:
+        os.makedirs(os.path.join(REPO, 'jar'), exist_ok=True)
+        open(os.path.join(REPO, 'jar', '.build_fingerprint'), 'w',
+             encoding='utf-8').write(fp)
+        log('    类集指纹已记录 %s' % fp[:12])
+    except Exception as e:
+        log('    指纹记录失败（不影响发布）：%s' % e)
 
     log('[9] 回写基座')
     save_base(OUTDEX)
 
     final_short = {p.split('/')[-1] for p in scan_smali_root(BASE_SMALI)}
-    covered = sum(1 for t in targets if t in final_short)
+    covered = sum(1 for t in targets if t.split('/')[-1] in final_short)
     rate = covered * 100.0 / max(1, len(targets))
     log('[10] 覆盖率 %d/%d = %.1f%%' % (covered, len(targets), rate))
 
