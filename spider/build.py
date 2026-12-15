@@ -41,6 +41,13 @@ SKIP_PREFIX = ('cibntest/', 'com/github/catvod/spider/merge/')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 
 MAVEN = 'https://repo1.maven.org/maven2'
+# 同一套工具在多个镜像上都有，单个域名被限/瞬断时换下一个，避免编译第一步就 exit 3
+MAVEN_MIRRORS = [
+    'https://repo1.maven.org/maven2',
+    'https://repo.maven.apache.org/maven2',
+    'https://maven.aliyun.com/repository/public',
+    'https://mirrors.cloud.tencent.com/nexus/repository/maven-public',
+]
 TOOL_JARS = [
     ('org/smali/smali/2.5.2/smali-2.5.2.jar',                 'smali.jar'),
     ('org/smali/baksmali/2.5.2/baksmali-2.5.2.jar',           'baksmali.jar'),
@@ -338,16 +345,27 @@ def scan_smali_root(root):
 
 def setup_tools():
     os.makedirs(TOOLS, exist_ok=True)
+    local = os.path.join(ROOT, 'tools')          # 仓库内预置的工具（有就不联网）
     for path, name in TOOL_JARS:
         dst = os.path.join(TOOLS, name)
         if os.path.exists(dst) and os.path.getsize(dst) > 10000:
             continue
-        log('    取工具', name)
-        d = fetch(MAVEN + '/' + path)
-        if not d:
+        cand = os.path.join(local, name)
+        if os.path.exists(cand) and os.path.getsize(cand) > 10000:
+            shutil.copy2(cand, dst)
+            log('    用仓库内工具', name)
+            continue
+        ok = False
+        for m in MAVEN_MIRRORS:
+            log('    取工具 %s  <- %s' % (name, m.split('/')[2]))
+            d = fetch(m + '/' + path, retries=2, timeout=90)
+            if d and len(d) > 10000:
+                open(dst, 'wb').write(d)
+                ok = True
+                break
+        if not ok:
             log('!! 工具下载失败:', name)
             sys.exit(3)
-        open(dst, 'wb').write(d)
 
 
 def classpath():
@@ -1227,7 +1245,14 @@ def build_full():
 
     # ---------- 1. 基座 ----------
     log('[1] 下载全量基座')
-    data = fetch(FULL_BASE, retries=3, timeout=600)
+    data = None
+    for fb in (FULL_BASE,
+               'https://gh-proxy.com/' + FULL_BASE,
+               'https://github.com/nzsm/tvbox-server/raw/main/jar/all_qist_spider.jar'):
+        data = fetch(fb, retries=2, timeout=600)
+        if data and data[:2] == b'PK':
+            break
+        data = None
     if not data or data[:2] != b'PK':
         log('!! 基座下载失败，中止（旧包保留）')
         sys.exit(2)
