@@ -1,23 +1,34 @@
-name: 云仓双jar编译（11-26基座 + 13源闭包）
+name: 云仓全量编译（多 dex 基座 + 缺类补丁）
+
+# 说明：
+#   旧方案产出多 dex，但当时误判「TVBox 只加载 classes.dex」，
+#   于是把后几个 dex 的类全算成缺失，绕了一大圈。
+#   实际情况：JarLoader 用 DexClassLoader 传的是整个 jar 路径，
+#   Android 会自动加载 jar 内所有 classes*.dex（MultiDex），多 dex 完全可用。
+#   因此本流程的做法是：以 all_qist_spider.jar 的 7 个 dex 原样保留为基座，
+#   只把基座里没有的类汇编成补丁 dex 追加，产物仍叫 jar/qist_spider.jar。
+#
+#   补丁 dex 分两部分：
+#     1) 脚本内嵌的固定 dex（Wexduanjuvmp / Wexduanjuvop / WexYinyuetai / Mgtv）
+#        —— 这几个类所在的 ext_u_wex.jar 没有稳定外链，直接固化进 build.py
+#     2) 运行时从补丁源池抽出来再汇编的动态 dex（缺什么补什么）
 
 on:
+  schedule:
+    - cron: '30 20 * * *'      # 每天北京时间 04:30
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "build_clean.py"
-      - "assets/author_spider.dex"
-      - "assets/base11.jar"
-      - "assets/classes7.dex"
-      - "assets/classes8.dex"
-      - ".github/workflows/build-spider.yml"
-
-concurrency:
-  group: spider-build
-  cancel-in-progress: true
+      - 'spider/build.py'
+      - '.github/workflows/build-spider.yml'
 
 permissions:
   contents: write
+
+concurrency:
+  group: spider-build
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,149 +39,112 @@ jobs:
       - name: 拉取仓库
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
-      - name: 设置 JDK 11
+      - name: 设置 JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "11"
+          java-version: '17'
 
-      - name: 环境自检
-        run: |
-          java -version
-          python3 --version
-          echo "---- 仓库根目录 ----"
-          ls -l
-          echo "---- assets ----"
-          ls -l assets || true
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: 基座与素材硬校验（不合格立即失败，不带病编译）
+      - name: 编译
+        run: python3 spider/build.py
+
+      - name: 校验成品
         run: |
           set -e
-          fail=0
-          for f in tools_all.jar jc-1.48.jar assets/author_spider.dex; do
-            if [ -f "$f" ]; then
-              echo "OK  $f  $(stat -c%s "$f") B"
-            else
-              echo "MISSING  $f"
-              fail=1
+          ls -l jar/qist_spider.jar
+
+          # 1) dex 数量 >= 1（多 dex 合法，不再要求单 dex）
+          N=$(unzip -l jar/qist_spider.jar | grep -c '\.dex$' || true)
+          echo "dex 数: $N"
+          if [ "$N" -lt 1 ]; then
+            echo "::error::产物里没有任何 dex"
+            exit 1
+          fi
+
+          # 2) 命名必须从 classes.dex 开始且连续，缺号会导致加载中断
+          names=$(unzip -Z1 jar/qist_spider.jar | grep '\.dex$' | sort -V | tr '\n' ' ')
+          echo "dex 列表: $names"
+          expect=classes.dex
+          i=2
+          for n in $names; do
+            if [ "$n" != "$expect" ]; then
+              echo "::error::dex 命名不连续，期望 $expect 实际 $n"
+              exit 1
             fi
+            expect="classes$i.dex"
+            i=$((i+1))
           done
 
-          need_size=10502518
-          need_md5=b99fcf9c931d89c808f57ee28430f675
-          if [ -f assets/base11.jar ]; then
-            sz=$(stat -c%s assets/base11.jar)
-            md=$(md5sum assets/base11.jar | cut -d' ' -f1)
-            echo "assets/base11.jar  $sz B / md5 $md"
-            if [ "$sz" != "$need_size" ] || [ "$md" != "$need_md5" ]; then
-              echo "::warning::assets/base11.jar 不是 11-26 原版，尝试用 11-26 commit 的产物覆盖"
-              if curl -fsSL -o assets/base11.jar \
-                  "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/15d9c03/jar/qist_spider.jar"; then
-                sz=$(stat -c%s assets/base11.jar)
-                md=$(md5sum assets/base11.jar | cut -d' ' -f1)
-                echo "覆盖后  $sz B / md5 $md"
-              fi
-            fi
-            if [ "$(stat -c%s assets/base11.jar)" != "$need_size" ]; then
-              echo "::error::基座仍不匹配（期望 $need_size B），请把 11-26 原版 jar 放到 assets/base11.jar"
-              fail=1
-            fi
-          else
-            echo "::warning::缺少 assets/base11.jar，尝试自动拉取 11-26 原版"
-            if curl -fsSL -o assets/base11.jar \
-                "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/15d9c03/jar/qist_spider.jar"; then
-              echo "已拉取 $(stat -c%s assets/base11.jar) B / md5 $(md5sum assets/base11.jar | cut -d' ' -f1)"
-            else
-              echo "::error::无法获取基座"
-              fail=1
-            fi
-          fi
-          need8_size=1543992
-          if [ -f assets/classes8.dex ]; then
-            sz8=$(stat -c%s assets/classes8.dex)
-            md8=$(md5sum assets/classes8.dex | cut -d' ' -f1)
-            echo "OK  assets/classes8.dex  $sz8 B / md5 $md8（外部源补类 635 类）"
-            if [ "$sz8" != "$need8_size" ]; then
-              echo "::error::assets/classes8.dex 体积不对（期望 $need8_size B，实际 $sz8 B），文件传错了"
-              fail=1
-            fi
-          else
-            echo "::warning::缺少 assets/classes8.dex，将只编 13 源（不补小米/香雅情的外部源类）"
+          # 3) 每个 dex 头部必须是合法 dex 魔数
+          for n in $names; do
+            magic=$(unzip -p jar/qist_spider.jar "$n" | head -c 8 | xxd -p)
+            echo "$n magic=$magic"
+            case "$magic" in
+              6465780a*) ;;
+              *) echo "::error::$n 不是合法 dex"; exit 1 ;;
+            esac
+          done
+
+          # 4) 体积门槛
+          SIZE=$(stat -c%s jar/qist_spider.jar)
+          echo "size=$SIZE"
+          if [ "$SIZE" -lt 8000000 ]; then
+            echo "::error::成品异常小（$SIZE），拒绝提交"
+            exit 1
           fi
 
-          if [ -f assets/classes7.dex ]; then
-            echo "OK  assets/classes7.dex  $(stat -c%s assets/classes7.dex) B（固定追加 dex，保证产物 md5 可复现）"
-          else
-            echo "::warning::缺少 assets/classes7.dex，将现场汇编（每次字节可能不同）"
-          fi
-          exit $fail
-
-      - name: 编译（基座 6 dex 零改动 + 13 源闭包 -> classes7.dex）
+      - name: 覆盖率门槛
         run: |
-          python3 build_clean.py all 2>&1 | tee build.log
-          test "${PIPESTATUS[0]}" -eq 0
+          python3 -c "
+          import json,sys
+          s=json.load(open('jar/stats.json'))
+          print(json.dumps(s,ensure_ascii=False,indent=1))
+          sys.exit(1) if s['rate'] < 95.0 else None
+          "
+
+      - name: 提交产物
+        run: |
+          set -e
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/spider_all_final.jar jar/stats.json || true
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 全量编译 $(date -u +%Y-%m-%dT%H:%MZ) $(md5sum jar/qist_spider.jar | cut -c1-8)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            echo "推送重试 $i"
+            sleep 10
+          done
 
       - name: 产物摘要
         if: always()
         run: |
           {
-            echo "## 云编译结果"
+            echo "## 全量编译结果"
             echo ""
             if [ -f jar/qist_spider.jar ]; then
               echo "| 项 | 值 |"
               echo "|---|---|"
-              echo "| 文件 | \`qist_spider.jar\` + \`spider_all_final.jar\`（同字节） |"
-              echo "| 体积 | $(stat -c%s jar/qist_spider.jar) B（$(awk "BEGIN{printf \"%.2f\", $(stat -c%s jar/qist_spider.jar)/1048576}") MB） |"
+              echo "| 体积 | $(stat -c%s jar/qist_spider.jar) B |"
               echo "| MD5 | \`$(md5sum jar/qist_spider.jar | cut -d' ' -f1)\` |"
               echo "| dex 数 | $(unzip -l jar/qist_spider.jar | grep -c '\.dex$') |"
               echo ""
-              echo "下载地址（本仓库 raw）："
-              echo ""
-              echo '```'
-              echo "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/jar/spider_all_final.jar"
-              echo '```'
+              echo "下载：https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/jar/qist_spider.jar"
             else
-              echo "未生成产物，见下方编译日志。"
+              echo "未生成产物"
             fi
             echo ""
-            echo "<details><summary>编译日志</summary>"
-            echo ""
             echo '```'
-            tail -60 build.log 2>/dev/null || echo "无日志"
+            cat jar/stats.json 2>/dev/null || echo "无 stats"
             echo '```'
-            echo ""
-            echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: 保留产物
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: qist_spider-${{ github.run_number }}
-          path: |
-            jar/qist_spider.jar
-            jar/qist_spider.jar.md5
-            jar/spider_all_final.jar
-            build.log
-          if-no-files-found: warn
-          retention-days: 90
-
-      - name: 提交产物到仓库
-        run: |
-          set -e
-          if [ ! -f jar/qist_spider.jar ]; then
-            echo "::error::没有产物可提交"
-            exit 1
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f jar/qist_spider.jar jar/qist_spider.jar.md5 jar/spider_all_final.jar
-          if git diff --cached --quiet; then
-            echo "产物无变化，跳过提交"
-          else
-            git commit -m "chore: 云编译 qist_spider.jar $(date -u +%Y-%m-%dT%H:%MZ) $(md5sum jar/qist_spider.jar | cut -c1-8)"
-            git pull --rebase origin main || true
-            git push
-          fi
