@@ -1257,6 +1257,11 @@ def build_full():
         log('!! 基座下载失败，中止（旧包保留）')
         sys.exit(2)
     z = zipfile.ZipFile(io.BytesIO(data))
+    # 落盘备查：selftest.py 的 D1（基座类零丢失）需要拿基座做差集
+    try:
+        open(os.path.join(WORK, 'base.jar'), 'wb').write(data)
+    except Exception:
+        pass
     names = _dex_order([n for n in z.namelist()
                         if re.match(r'classes\d*\.dex$', n)])
     dexs = {n: z.read(n) for n in names}
@@ -1382,6 +1387,17 @@ def build_full():
             sys.exit(2)
         log('    内嵌补丁 %d 类: %s'
             % (len(fcls), ' '.join(sorted(x.split('/')[-1] for x in fcls))))
+        # 反编译后并入 patch_smali，与缺类一起汇编成"同一个"dex。
+        # 不能单独打成一个 dex：基座 7 dex + 缺类 dex + 内嵌 dex = 9 dex，
+        # 实测 9 dex 在 TVBox 上触发 jar load error，8 dex（与旧包同数）正常。
+        r = subprocess.run(['java', '-Xmx2000m', '-cp', classpath(),
+                            'org.jf.baksmali.Main', 'd', fixed_dex, '-o', patch_smali],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            log('!! 内嵌补丁反编译失败，中止（旧包保留）')
+            log((r.stderr or '')[-800:])
+            sys.exit(2)
+        fixed_dex = None   # 已并入 patch_smali，后面不再单独打包
 
     # ---------- 5. 汇编补丁 dex ----------
     patch_dex = None
@@ -1482,6 +1498,12 @@ def build_full():
 
     if not ok_seq:
         log('!! dex 命名不连续，拒绝发布')
+        sys.exit(2)
+
+    # 硬门槛：dex 数量不得超过 8。基座本身 7 个，补丁必须并成 1 个。
+    # 超过 8 个时 TVBox 端会直接抛 jar load error（实测 9 dex 必炸）。
+    if len(cnames) > 8:
+        log('!! dex 数量 %d > 8，TVBox 会报 jar load error，拒绝发布' % len(cnames))
         sys.exit(2)
 
     log('=' * 58)
