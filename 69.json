@@ -26,7 +26,9 @@
         "链接": "https://www.51heiliaofulishe.com/v/+href=\"/voddetail/&&/\"+/",
         "搜索模式": 1,
         "搜索url": "https://www.51heiliaofulishe.com/s/page/{pg}/wd/{wd}/",
-        "分类": "首页$1#分类$2#AI短剧$3#国产$4",
+        "分类数组": "<a&&/a",
+        "分类标题": ">&&<",
+        "分类ID": "/t/&&/",
         "分类url": "https://www.51heiliaofulishe.com/t/{cateId}-{catePg}/;;z"
        }
     },
