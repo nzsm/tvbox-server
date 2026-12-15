@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T08:47:25Z",
+ "time": "2026-12-15T08:48:02Z",
  "mode": "full",
  "dex_count": 8,
  "targets": 220,
@@ -8,7 +8,7 @@
  "classes": 26727,
  "methods": 186133,
  "size": 11927974,
- "md5": "32e7bd4897417b7e14469a3d98e89b2d",
+ "md5": "0f26470ad29c697ba469bf2f17bd2bfe",
  "missing": [
   "com/github/catvod/spider/Dora",
   "com/github/catvod/spider/Tkys"
