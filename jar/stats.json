@@ -1,14 +1,14 @@
 {
- "time": "2026-12-15T06:09:05Z",
+ "time": "2026-12-15T08:47:25Z",
  "mode": "full",
- "dex_count": 9,
+ "dex_count": 8,
  "targets": 220,
  "covered": 218,
  "rate": 99.1,
  "classes": 26727,
  "methods": 186133,
- "size": 11928273,
- "md5": "d76ceac354aa977bf95681d0159d06eb",
+ "size": 11927974,
+ "md5": "32e7bd4897417b7e14469a3d98e89b2d",
  "missing": [
   "com/github/catvod/spider/Dora",
   "com/github/catvod/spider/Tkys"
