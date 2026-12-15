@@ -55,59 +55,13 @@ jobs:
       - name: 编译
         run: python3 spider/build.py
 
-      - name: 校验成品
+      - name: 校验成品（18 项回归自检）
         run: |
           set -e
           ls -l jar/qist_spider.jar
-
-          # 1) dex 数量 >= 1（多 dex 合法，不再要求单 dex）
-          N=$(unzip -l jar/qist_spider.jar | grep -c '\.dex$' || true)
-          echo "dex 数: $N"
-          if [ "$N" -lt 1 ]; then
-            echo "::error::产物里没有任何 dex"
-            exit 1
-          fi
-
-          # 2) 命名必须从 classes.dex 开始且连续，缺号会导致加载中断
-          names=$(unzip -Z1 jar/qist_spider.jar | grep '\.dex$' | sort -V | tr '\n' ' ')
-          echo "dex 列表: $names"
-          expect=classes.dex
-          i=2
-          for n in $names; do
-            if [ "$n" != "$expect" ]; then
-              echo "::error::dex 命名不连续，期望 $expect 实际 $n"
-              exit 1
-            fi
-            expect="classes$i.dex"
-            i=$((i+1))
-          done
-
-          # 3) 每个 dex 头部必须是合法 dex 魔数
-          for n in $names; do
-            magic=$(unzip -p jar/qist_spider.jar "$n" | head -c 8 | xxd -p)
-            echo "$n magic=$magic"
-            case "$magic" in
-              6465780a*) ;;
-              *) echo "::error::$n 不是合法 dex"; exit 1 ;;
-            esac
-          done
-
-          # 4) 体积门槛
-          SIZE=$(stat -c%s jar/qist_spider.jar)
-          echo "size=$SIZE"
-          if [ "$SIZE" -lt 8000000 ]; then
-            echo "::error::成品异常小（$SIZE），拒绝提交"
-            exit 1
-          fi
-
-      - name: 覆盖率门槛
-        run: |
-          python3 -c "
-          import json,sys
-          s=json.load(open('jar/stats.json'))
-          print(json.dumps(s,ensure_ascii=False,indent=1))
-          sys.exit(1) if s['rate'] < 95.0 else None
-          "
+          BASE=""
+          if [ -f spider/.work/base.jar ]; then BASE="--base spider/.work/base.jar"; fi
+          python3 spider/selftest.py jar/qist_spider.jar $BASE
 
       - name: 提交产物
         run: |
