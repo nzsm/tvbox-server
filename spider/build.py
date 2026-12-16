@@ -1584,6 +1584,57 @@ def main():
     log('    配置 %d 个，目标类 %d 个' % (len(cfgs), len(targets)))
 
     log('[2] 载入基座')
+
+    # 全量包直通：仓库里的 spider_all_final.jar（多 dex、约 1.8 万类）比重新汇编出来的
+    # 单 dex 产物全得多。配置点名的类如果它全都有，就直接原样复用，
+    # 绝不重新汇编——单 dex 上限 65536 方法，重编只会把包缩成三千类的残包。
+    full = os.path.join(REPO, 'jar', 'spider_all_final.jar')
+    if os.path.exists(full):
+        try:
+            fz = zipfile.ZipFile(full)
+            full_cls = set()
+            full_dex = [n for n in fz.namelist()
+                        if re.match(r'classes\d*\.dex$', n)]
+            for n in full_dex:
+                full_cls |= set(dex_classes(fz.read(n)))
+            fz.close()
+            full_short = {c.split('/')[-1] for c in full_cls}
+            miss_full = [t for t in targets if t.split('/')[-1] not in full_short]
+            if not miss_full:
+                size = os.path.getsize(full)
+                md5 = hashlib.md5(open(full, 'rb').read()).hexdigest()
+                log('    全量包命中：%d 个 dex / %d 类 / %d B'
+                    % (len(full_dex), len(full_cls), size))
+                log('    配置目标类全部在内，原样复用（不重新汇编）')
+                shutil.copy2(full, OUTJAR)
+                open(OUTJAR + '.md5', 'w').write(md5 + '\n')
+                os.makedirs(os.path.join(REPO, 'jar'), exist_ok=True)
+                cls_n = len(full_cls)
+                mth_n = 0
+                for n in full_dex:
+                    m_, _c = dex_stat(zipfile.ZipFile(full).read(n))
+                    mth_n += m_
+                stats = {
+                    'time': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                    'configs': len(cfgs), 'targets': len(targets),
+                    'covered': len(targets), 'rate': 100.0,
+                    'classes': cls_n, 'methods': mth_n,
+                    'size': size, 'md5': md5,
+                    'added_this_run': 0, 'missing': [],
+                    'reused': True, 'source': 'spider_all_final.jar',
+                }
+                json.dump(stats, open(os.path.join(REPO, 'jar', 'stats.json'), 'w'),
+                          ensure_ascii=False, indent=2)
+                sync_config_md5(md5)
+                log('完成（复用全量包，md5 %s）' % md5[:12])
+                return
+            else:
+                log('    全量包缺 %d 个目标类，需要补：%s'
+                    % (len(miss_full), ' '.join(sorted(miss_full)[:8])))
+                log('    载内容合并进全量包（多 dex 追加）')
+        except Exception as e:
+            log('    全量包检查失败（忽略）: %s' % str(e)[:80])
+
     base_idx = load_base()
     base_short = {p.split('/')[-1] for p in base_idx}
     # targets 是完整路径，base_short 是裸类名，比较前先取末段
