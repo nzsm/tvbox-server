@@ -1,14 +1,14 @@
 //大部分资源来源于网络和各大佬整合，在此致敬！
 //软件接口完全免费，仅供学习交流使用，如有侵权请联系删除！
 {
-  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;09670c15d436ae792f2a4db8a53afd19",
+  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;e21586a5204a4737ec2984587ced3d3c",
   "wallpaper": "./by/66tv.png",
   "warningText": "勿信视频中任何广告！专人维护•定期更新！",
   "logo": "https://gitee.com/lltv/by/raw/main/logo.png",
   "sites": [
     {
       "key": "高清xxxx黑料-公子",
-      "name": "👇长按主页刷新资源•首次加载较慢•推荐电信网络",
+      "name": "👇长按主页刷新资源•首次加载较慢•推荐电信网络[修正2]",
       "type": 3,
       "api": "csp_XBPQ",
       "searchable": 1,
@@ -17,7 +17,7 @@
       "ext": {
         "主页url": "https://www.51heiliaofulishe.com/t/2-1/",
         "数组": "class=\"item-box\">&&</a",
-        "图片": "src=\"&&\"",
+        "图片": "<img src=\"&&\"",
         "副标题": "<!-- <small>&&</small> -->",
         "简介": "description\" content=\"&&\"",
         "链接": "https://www.51heiliaofulishe.com/v/+href=\"/voddetail/&&/\"+/",
@@ -28,9 +28,10 @@
         "分类ID": "/t/&&/",
         "分类url": "https://www.51heiliaofulishe.com/t/{cateId}-{catePg}/",
         "标题": "title=\"&&\"",
-        "播放数组": "player_aaaa=&&</script>",
-        "播放列表": "\"url\":\"&&\"",
-        "播放链接": "&&"
+        "播放数组": "class=\"vod-episodes-grid\">&&</div>",
+        "播放列表": "<a&&</a>",
+        "播放标题": "title=\"&&\"",
+        "播放链接": "https://www.51heiliaofulishe.com+href=\"&&\"+"
       }
     },
     {
