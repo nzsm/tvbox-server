@@ -33,6 +33,30 @@ PASS = 0
 SKIP = 0
 
 
+def config_csp_names():
+    """读当前启用的配置，取出所有 csp_ 后的假名（含 _ / 数字）。
+
+    返回 None 表示读不到配置，此时调用方应保守地把所有检查都跑一遍。
+    """
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cand = [
+        os.path.join(repo, '69.json'),
+        os.path.join(repo, 'config.json'),
+    ]
+    for p in cand:
+        if not os.path.exists(p):
+            continue
+        try:
+            raw = open(p, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            continue
+        names = set()
+        for m in re.finditer(r'csp_([A-Za-z0-9_]+)', raw):
+            names.add(m.group(1))
+        return names
+    return None
+
+
 def ok(name, detail=''):
     global PASS
     PASS += 1
@@ -189,8 +213,10 @@ def main():
     else:
         ok('A5 无空 dex')
 
-    if size < 8000000:
-        bad('A6 体积门槛', '%d B < 8MB，异常偏小' % size)
+    # 单 dex 流程下，体积取决于「配置点名了多少类」，配置精简后 3MB 左右属正常；
+    # 8MB 是旧的多 dex 全量包时代的期望值，拿它卡单 dex 产物每天必挂。
+    if size < 2500000:
+        bad('A6 体积门槛', '%d B < 2.5MB，异常偏小' % size)
     else:
         ok('A6 体积门槛', '%,d B'.replace('%,d', '{:,}').format(size))
 
@@ -275,21 +301,34 @@ def main():
     else:
         skip('D1 基座类零丢失', '未提供 --base')
 
-    # 桥接真类必须存在
+    # 桥接真类必须存在——但只校验「当前配置真的引用了这个假名」的那些。
+    # 单 dex 流程只补配置点名的类，没点名的桥接本来就不该在包里，
+    # 以前无条件全查，导致配置精简后每天必挂、产物发不出去。
+    need = config_csp_names()
     bridges = {'Smb4nas': 'Samba', 'TianQuanGuard': 'TQdjAmns', 'AppFerr': 'AppFQ'}
-    miss_b = [v for v in bridges.values() if (SP + v) not in spider_cls]
-    if miss_b:
-        bad('D4 桥接目标类存在', '缺 %s' % miss_b)
+    if need is not None:
+        bridges = {k: v for k, v in bridges.items() if k in need}
+    if not bridges:
+        skip('D4 桥接目标类存在', '当前配置未引用桥接假名')
     else:
-        ok('D4 桥接目标类存在', ' '.join(bridges.values()))
+        miss_b = [v for v in bridges.values() if (SP + v) not in spider_cls]
+        if miss_b:
+            bad('D4 桥接目标类存在', '缺 %s' % miss_b)
+        else:
+            ok('D4 桥接目标类存在', ' '.join(bridges.values()))
 
-    # wex 四件套
+    # wex 四件套：同样按配置引用校验
     wex = ['Wexduanjuvmp', 'Wexduanjuvop', 'WexYinyuetai', 'Mgtv']
-    miss_w = [w for w in wex if (SP + w) not in spider_cls]
-    if miss_w:
-        bad('D5 wex/mgtv 类存在', '缺 %s' % miss_w)
+    if need is not None:
+        wex = [w for w in wex if w in need]
+    if not wex:
+        skip('D5 wex/mgtv 类存在', '当前配置未引用 wex 类')
     else:
-        ok('D5 wex/mgtv 类存在', ' '.join(wex))
+        miss_w = [w for w in wex if (SP + w) not in spider_cls]
+        if miss_w:
+            bad('D5 wex/mgtv 类存在', '缺 %s' % miss_w)
+        else:
+            ok('D5 wex/mgtv 类存在', ' '.join(wex))
 
     # 覆盖率（若 stats.json 在）
     sp = os.path.join(os.path.dirname(os.path.abspath(jarpath)), 'stats.json')
