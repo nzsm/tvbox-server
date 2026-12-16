@@ -1,15 +1,16 @@
 {
-  "time": "2026-12-16T15:36:32Z",
-  "configs": 2,
+  "time": "2026-12-16T17:48:48Z",
+  "configs": 1,
   "targets": 1,
   "covered": 1,
   "rate": 100.0,
-  "classes": 17857,
+  "classes": 26727,
   "methods": 186133,
-  "size": 11927974,
-  "md5": "434c87f2605c65a245e8593585894285",
+  "size": 11902331,
+  "md5": "7aba1d904b0152866b340449dc74ba64",
   "added_this_run": 0,
   "missing": [],
-  "reused": true,
-  "source": "spider_all_final.jar"
+  "reused": false,
+  "source": "spider_all_final.jar",
+  "multi_dex_rebuild": true
 }
