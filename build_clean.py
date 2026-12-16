@@ -518,6 +518,18 @@ def main():
     pack(base_state)
     stage_verify(base_state)
 
+    # 体积门禁：产物明显小于基座，说明这一趟卷成了残包。
+    # 直接以非 0 退出，上层工作流（watch-upstream）不会把它发布成正式包。
+    try:
+        bsz = os.path.getsize(BASE_JAR)
+        osz = os.path.getsize(OUT_JAR)
+        if bsz > 0 and osz < bsz * 7 // 10:
+            print("!! 体积门禁失败：产物 %d B 不足基座 %d B 的 70%%，疑似残包" % (osz, bsz))
+            sys.exit(2)
+        print("体积门禁通过：产物 %d B / 基座 %d B" % (osz, bsz))
+    except OSError as e:
+        print("体积门禁跳过：%s" % e)
+
 
 if __name__ == "__main__":
     main()
