@@ -1,0 +1,17 @@
+var rule = {
+    title: 'heiliao',
+    host: 'https://www.51heiliaofulishe.com',
+    homeUrl: '/t/2-1/',
+    url: '/t/fyclass-fypage/',
+    searchUrl: '/s/page/fypage/wd/**/',
+    class_name: '最新',
+    class_url: '2',
+    headers: {'User-Agent': 'MOBILE_UA'},
+    timeout: 8000,
+    limit: 60,
+    play_parse: true,
+    lazy: '',
+    一级: '.item-box;a&&title;img&&src;;;a&&href',
+    二级: "js:var h = input.indexOf('http') === 0 ? input : rule.host + input; var m = h.match(/(\\d+)/); var id = m ? m[1] : ''; var p = request(rule.host + '/v/' + id + '/'); var r = p.match(/player_aaaa=(\\{[\\s\\S]*?\\})<\\/script>/); if (!r) { setResult({vod_play_from: '线路', vod_play_url: ''}); } else { var o = JSON.parse(r[1]); setResult({vod_play_from: '线路', vod_play_url: '正片$' + o.url}); }",
+    搜索: '.item-box;a&&title;img&&src;;;a&&href',
+}
