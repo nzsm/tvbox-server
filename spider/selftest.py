@@ -40,7 +40,7 @@ def config_csp_names():
     """
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     cand = [
-        os.path.join(repo, '69.json'),
+        os.path.join(repo, 'hl11.json'),
         os.path.join(repo, 'config.json'),
     ]
     for p in cand:

@@ -93,7 +93,6 @@ https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/baohe_spider.jar
 #   而多 dex 在 TVBox（DexClassLoader 只读 classes.dex）上等于残包。
 #   现在只保留当前真正在用的 69.json，其余原样注释备查，需要时解开即可。
 CONFIGS = '''
-https://raw.githubusercontent.com/nzsm/tvbox-server/main/69.json
 https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl11.json
 '''
 # 原清单（备查，不要删）：
