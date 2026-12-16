@@ -1,0 +1,18 @@
+var rule = {
+    title: 'heiliao',
+    host: 'https://www.51heiliaofulishe.com',
+    homeUrl: 'https://www.51heiliaofulishe.com/t/2-1/',
+    url: '/t/fyclass-fypage/',
+    searchUrl: '/s/page/fypage/wd/**/',
+    class_name: 'AI短剧&国产视频&网曝黑料&主播大秀&国产自拍&抖阴视频&国产传媒&综合传媒&麻豆合集&葫芦影业&天美传媒&果冻传媒&91制片厂&蜜桃传媒&日本无码&人妻熟女&日本调教&日本出轨&中文字幕&日本素人&巨乳无码&制服无码&精东影业&皇家华人&SWAG&兔子先生&大象传媒&乌鸦传媒&糖心VLOG&星空传媒&国模私拍&空姐模特&国产学生&人妻熟女&国产 OL&国产名人&国产精品&国产剧情&日本有码&丝袜美腿&绝美少女&日本口爆&萝莉少女&强奸乱伦&日本巨乳&制服诱惑&波多野结衣&三上悠亚&河北彩花&葵司&桃乃木香奈&松本一香&篠田優&川上奈奈美&综合番号&200GANA&259LUXU&300MIUM&300MAAN&MIAA&SSIS&STARS',
+    class_url: '247&163&232&236&48&231&2&227&38&109&111&112&131&113&5&10&11&12&13&16&32&35&114&115&116&120&125&126&128&130&45&67&69&70&74&75&17&18&1&36&53&58&234&6&7&9&89&87&230&90&93&103&205&215&225&142&146&143&149&190&191&186',
+    headers: {'User-Agent': 'MOBILE_UA','Referer': 'https://www.51heiliaofulishe.com/'},
+    timeout: 8000,
+    limit: 60,
+    推荐: '*',
+    play_parse: true,
+    lazy: "js:input = {parse: 0, url: input, jx: 0}",
+    一级: '.item-box;a&&title;img&&src;;a&&href',
+    二级: "js:var h = input; if (h.indexOf('http') !== 0) { h = rule.host + h; } var seg = h.split('voddetail/'); var id = seg.length > 1 ? seg[1].split('/')[0] : ''; if (!id) { var ps = h.split('/'); for (var a = ps.length - 1; a >= 0; a--) { var t = ps[a]; if (t) { var ok = true; for (var b = 0; b < t.length; b++) { var c = t.charCodeAt(b); if (c < 48 || c > 57) { ok = false; break; } } if (ok) { id = t; break; } } } } var p = request(rule.host + '/v/' + id + '/'); var name = ''; var hi = p.indexOf('<h1'); if (hi > 0) { var hs = p.indexOf('>', hi) + 1; var he = p.indexOf('<', hs); if (he > hs) { name = p.substring(hs, he).trim(); } } if (!name) { var ti = p.indexOf('<title>'); if (ti > 0) { var ts = ti + 7; var te = p.indexOf('<', ts); name = p.substring(ts, te).trim(); } } var pic = ''; var pi = p.indexOf('property=\"og:image\"'); if (pi < 0) { pi = p.indexOf('itemprop=\"image\"'); } if (pi < 0) { pi = p.indexOf('<img'); } if (pi > 0) { var cs = p.indexOf('src=\"', pi); if (cs > 0) { cs += 5; var ce = p.indexOf('\"', cs); if (ce > cs) { pic = p.substring(cs, ce); } } } if (pic.indexOf('yandex') > -1 || pic.indexOf('/watch/') > -1) { pic = ''; } var url = ''; var k = p.indexOf('player_aaaa='); if (k > 0) { var s2 = p.indexOf('{', k); var e2 = p.indexOf('<' + '/script>', s2); if (e2 > s2) { var raw = p.substring(s2, e2).trim(); var o = JSON.parse(raw); url = o.url || ''; if (url.indexOf('https://') === 0) { url = 'http://' + url.substring(8); } } } VOD = { vod_id: id, vod_name: name, vod_pic: pic, vod_content: '', vod_play_from: '线路', vod_play_url: url ? ('正片$' + url) : '' };",
+    搜索: '.item-box;a&&title;img&&src;;a&&href',
+}
