@@ -679,8 +679,16 @@ def package():
         z.writestr(zi, dex_bytes)
 
     # 兼容旧产物名：仓库里原有配置可能指向 spider_all_final.jar
+    # 但绝不允许用小的单 dex 产物覆盖已有的多 dex 全量包，
+    # 否则 11MB 基座会被一次汇编永久毁掉（历史上就是这样缩成 3MB 的）。
     alias = os.path.join(REPO, 'jar', 'spider_all_final.jar')
-    shutil.copy2(OUTJAR, alias)
+    new_size = os.path.getsize(OUTJAR)
+    if os.path.exists(alias) and os.path.getsize(alias) > new_size * 2:
+        log('    跳过覆盖 %s：已有 %.2f MB 全量包，本次产物仅 %.2f MB'
+            % ('spider_all_final.jar', os.path.getsize(alias) / 1048576.0,
+               new_size / 1048576.0))
+    else:
+        shutil.copy2(OUTJAR, alias)
 
     # md5 文件（沿用仓库原有习惯）
     md5 = hashlib.md5(open(OUTJAR, 'rb').read()).hexdigest()
