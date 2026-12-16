@@ -2,7 +2,7 @@ name: 影视源包跟随（新包自动编译+校验）
 
 # 逻辑：基座永远是仓库里验证过的 assets/base11.jar，绝不替换。
 # 这个流程只负责：发现你有新的「源包」（多源合集 jar / author_spider.dex），
-# 拿它当 13 源的类来源，重新算闭包、编出一版候选包，校验通过才产出。
+# 拿它当类来源，重新算闭包、编出一版候选包，校验通过才产出。
 #
 # 需要你填一个地址（仓库 Settings → Variables → New variable）：
 #   UPSTREAM_JAR = 新源包的直链（每次有新包，改这个变量就行）
@@ -91,6 +91,21 @@ jobs:
           echo "NEXT_SIZE=$(stat -c%s jar/qist_spider_next.jar)" >> "$GITHUB_ENV"
           echo "NEXT_MD5=$(md5sum jar/qist_spider_next.jar | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
+      # ↓↓↓ 本次新增：体积门禁，防止残包把大包顶掉 ↓↓↓
+      - name: 体积门禁（候选不得远小于正式包）
+        if: env.SKIP == '0' && env.NEXT_RC == '0'
+        run: |
+          cur=$(stat -c%s jar/qist_spider.jar 2>/dev/null || echo 0)
+          nxt=$(stat -c%s jar/qist_spider_next.jar 2>/dev/null || echo 0)
+          echo "正式包 ${cur} B / 候选包 ${nxt} B"
+          echo "CUR_SIZE=$cur" >> "$GITHUB_ENV"
+          if [ "$cur" -gt 0 ] && [ "$nxt" -lt $(( cur * 70 / 100 )) ]; then
+            echo "::error::候选体积 ${nxt} B 不足正式包 ${cur} B 的 70%，疑似残包，已拦下，正式包没动"
+            python3 scripts/write_state.py failed || true
+            exit 1
+          fi
+          echo "体积门禁通过"
+
       - name: 发布候选 / 替换正式
         if: env.SKIP == '0' && env.NEXT_RC == '0'
         run: |
@@ -162,6 +177,8 @@ jobs:
               echo "| 源包 md5 | \`${SRC_MD5}\` |"
               echo "| 候选包 | \`jar/qist_spider_next.jar\` |"
               echo "| 候选体积 | ${NEXT_SIZE} B |"
+              echo "| 正式包体积 | ${CUR_SIZE} B |"
+              echo "| 体积门禁 | 候选需 ≥ 正式包的 70% |"
               echo "| 候选 md5 | \`${NEXT_MD5}\` |"
               if [ "$AUTO_PROMOTE" = "true" ]; then
                 echo "| 正式包 | 已替换，旧包存为 \`jar/qist_spider_prev.jar\` |"
@@ -171,7 +188,7 @@ jobs:
             else
               echo "**新源包没通过校验，已拦下，正式包没动。**"
               echo ""
-              echo "最常见原因：新包里缺了某些源依赖的类（覆盖不到 13 个源）。"
+              echo "最常见原因：新包里缺了某些源依赖的类（覆盖不全），或产物体积明显缩小。"
               echo ""
               echo '```'
               tail -25 next.log 2>/dev/null || echo "无日志"

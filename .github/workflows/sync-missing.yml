@@ -28,14 +28,24 @@ jobs:
       - name: 自动提取缺失文件（扫描全部配置，每份按自己目录解析）
         run: python3 scripts/fetch_missing.py --config . --upstream upstream-sources.txt
 
+      # ↓↓↓ 本次改动：只提交「新增」文件，不再 add -A 把 jar 等改动一起卷进去 ↓↓↓
       - name: 提交新增文件
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+
+          # 撤回所有「修改」和「删除」，只保留新增(A)
+          git diff --cached --name-status | awk '$1 ~ /^(M|D|R)/ { $1=""; sub(/^ /,""); print }' | while IFS= read -r f; do
+            [ -n "$f" ] && git restore --staged -- "$f" 2>/dev/null || true
+          done
+
           if git diff --cached --quiet; then
             echo "✅ 没有新增文件，跳过提交"
           else
+            echo "本次新增文件："
+            git diff --cached --name-status
             git commit -m "chore: 自动补齐缺失资源 $(date -u +%F)"
+            git pull --rebase origin main || true
             git push
           fi
