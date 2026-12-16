@@ -1,16 +1,13 @@
 {
- "time": "2026-12-15T21:27:45Z",
- "mode": "full",
- "dex_count": 8,
- "targets": 220,
- "covered": 218,
- "rate": 99.1,
- "classes": 26727,
- "methods": 186133,
- "size": 11927974,
- "md5": "434c87f2605c65a245e8593585894285",
- "missing": [
-  "com/github/catvod/spider/Dora",
-  "com/github/catvod/spider/Tkys"
- ]
+  "time": "2026-12-16T14:38:32Z",
+  "configs": 1,
+  "targets": 1,
+  "covered": 1,
+  "rate": 100.0,
+  "classes": 3922,
+  "methods": 29096,
+  "size": 3205707,
+  "md5": "bdf812762212d403306889cea89b8067",
+  "added_this_run": 25,
+  "missing": []
 }
