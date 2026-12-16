@@ -696,6 +696,167 @@ def package():
     return os.path.getsize(OUTJAR)
 
 
+# ---------------------------------------------------------------- 多 dex
+# TVBox 的 JarLoader 会依次加载 classes.dex、classes2.dex … classes8.dex，
+# 一共 8 个。单 dex 方法上限 65536，全量类库远超这个数，
+# 所以按方法数把 smali 分组、每组汇编成一个 dex，最多 8 个。
+
+FULL_MAX_DEX = 8
+
+
+def baksmali_all_dex(jarpath, outdir):
+    """把 jar 里所有 classes*.dex 反编译到同一个 smali 目录。"""
+    if os.path.isdir(outdir):
+        shutil.rmtree(outdir, ignore_errors=True)
+    os.makedirs(outdir, exist_ok=True)
+    with zipfile.ZipFile(jarpath) as z:
+        names = [n for n in z.namelist() if re.match(r'classes(\d*)\.dex$', n)]
+        names.sort(key=lambda s: (0 if s == 'classes.dex' else 1, s))
+        for n in names:
+            tmp = os.path.join(WORK, 'xd_' + n)
+            open(tmp, 'wb').write(z.read(n))
+            subprocess.run(['java', '-Xmx3000m', '-cp', classpath(),
+                            'org.jf.baksmali.Main', 'd', tmp, '-o', outdir],
+                           check=False, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+            if os.path.exists(tmp):
+                os.remove(tmp)
+    return scan_smali_root(outdir)
+
+
+def split_smali(src_dir, max_methods=METHOD_CAP, max_dex=FULL_MAX_DEX):
+    """按方法数把 smali 贪心分组，返回 [[绝对路径...], ...]，组数不超过 max_dex。"""
+    files = []
+    for r, _, fs in os.walk(src_dir):
+        for f in fs:
+            if f.endswith('.smali'):
+                files.append(os.path.join(r, f))
+    stats = []
+    for p in files:
+        try:
+            t = open(p, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            t = ''
+        stats.append((p, t.count('\n.method ')))
+    stats.sort(key=lambda x: -x[1])
+
+    groups, cur, cur_m = [], [], 0
+    for p, m in stats:
+        if cur_m + m > max_methods and cur:
+            groups.append(cur)
+            cur, cur_m = [], 0
+        cur.append(p)
+        cur_m += m
+    if cur:
+        groups.append(cur)
+
+    if len(groups) > max_dex:
+        log('!! 需要 %d 个 dex，超过上限 %d，无法完整装下' % (len(groups), max_dex))
+        return None
+    return groups
+
+
+def assemble_groups(groups, outdir):
+    """逐组汇编成 classes.dex / classes2.dex … / classes8.dex。"""
+    os.makedirs(outdir, exist_ok=True)
+    dexes = []
+    for i, g in enumerate(groups):
+        d = os.path.join(WORK, 'grp%d' % i)
+        if os.path.isdir(d):
+            shutil.rmtree(d, ignore_errors=True)
+        for p in g:
+            rel = os.path.relpath(p, BASE_SMALI)
+            dst = os.path.join(d, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(p, dst)
+        name = 'classes.dex' if i == 0 else 'classes%d.dex' % (i + 1)
+        out = os.path.join(outdir, name)
+        if os.path.exists(out):
+            os.remove(out)
+        log('    汇编 %s（%d 个类）...' % (name, len(g)))
+        r = subprocess.run(['java', '-Xmx3500m', '-cp', classpath(),
+                            'org.jf.smali.Main', 'a', d, '-o', out],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not os.path.exists(out):
+            log('!! %s 汇编失败' % name)
+            log((r.stderr or '')[-1200:])
+            return None
+        dexes.append(out)
+        shutil.rmtree(d, ignore_errors=True)
+    return dexes
+
+
+def package_multi(dex_paths, outjar=None):
+    """把多个 dex 打进同一个 jar，时间戳固定，保证 md5 可复现。"""
+    out = outjar or OUTJAR
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.exists(out):
+        os.remove(out)
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for i, p in enumerate(dex_paths):
+            name = 'classes.dex' if i == 0 else 'classes%d.dex' % (i + 1)
+            zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            zi.create_system = 3
+            z.writestr(zi, open(p, 'rb').read())
+    md5 = hashlib.md5(open(out, 'rb').read()).hexdigest()
+    open(out + '.md5', 'w').write(md5 + '\n')
+    return os.path.getsize(out)
+
+
+def build_multi_dex(full_jar):
+    """逐个 dex 反编译再汇编回去，重建整包。
+
+    为什么不是「全部类重新分组」：
+    dex 的硬限制不只是 65536 个方法，还有字符串/类型/字段/方法四个引用池各 65536。
+    1.8 万个类混在一起重新分组，必然把某个引用池撑爆
+    （实测报 Unsigned short value out of range: 68288）。
+    原始全量包的 8 个 dex 是别人按引用池分好的，每个都在限内，
+    所以保持分组不变、每个 dex 各自往返一遍，才是能跑通的正编译。
+    """
+    with zipfile.ZipFile(full_jar) as z:
+        names = [n for n in z.namelist() if re.match(r'classes(\d*)\.dex$', n)]
+    names.sort(key=lambda s: (0 if s == 'classes.dex' else 1, s))
+
+    tmpdir = os.path.join(WORK, 'dexes')
+    if os.path.isdir(tmpdir):
+        shutil.rmtree(tmpdir, ignore_errors=True)
+    os.makedirs(tmpdir)
+
+    outs = []
+    for i, n in enumerate(names):
+        d = os.path.join(WORK, 'rb_%d' % i)
+        if os.path.isdir(d):
+            shutil.rmtree(d, ignore_errors=True)
+        src = os.path.join(WORK, 'rbsrc.dex')
+        with zipfile.ZipFile(full_jar) as z:
+            open(src, 'wb').write(z.read(n))
+
+        subprocess.run(['java', '-Xmx3000m', '-cp', classpath(),
+                        'org.jf.baksmali.Main', 'd', src, '-o', d],
+                       check=False, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+
+        out = os.path.join(tmpdir, n)
+        log('    %s 反编译后重新汇编...' % n)
+        r = subprocess.run(['java', '-Xmx3500m', '-cp', classpath(),
+                            'org.jf.smali.Main', 'a', d, '-o', out],
+                           capture_output=True, text=True)
+        if r.returncode != 0 or not os.path.exists(out):
+            log('!! %s 汇编失败' % n)
+            log((r.stderr or '')[-1000:])
+            return None
+        shutil.rmtree(d, ignore_errors=True)
+        outs.append(out)
+
+    if os.path.exists(src):
+        os.remove(src)
+    size = package_multi(outs)
+    log('    打包完成：%d 个 dex / %d B' % (len(outs), size))
+    return size
+
+
 def sync_config_md5(md5):
     """把新产物的 md5 回写进 69.json 的 spider 行。
 
@@ -1609,19 +1770,41 @@ def main():
             full_short = {c.split('/')[-1] for c in full_cls}
             miss_full = [t for t in targets if t.split('/')[-1] not in full_short]
             if not miss_full:
-                size = os.path.getsize(full)
-                md5 = hashlib.md5(open(full, 'rb').read()).hexdigest()
+                src_size = os.path.getsize(full)
+                src_md5 = hashlib.md5(open(full, 'rb').read()).hexdigest()
                 log('    全量包命中：%d 个 dex / %d 类 / %d B'
-                    % (len(full_dex), len(full_cls), size))
-                log('    配置目标类全部在内，原样复用（不重新汇编）')
-                shutil.copy2(full, OUTJAR)
+                    % (len(full_dex), len(full_cls), src_size))
+
+                rebuilt = False
+                if os.environ.get('MULTI_REBUILD', '1') != '0' and len(full_dex) > 1:
+                    log('    按多 dex 正编译重建（%d 个 dex 全部重新汇编）' % len(full_dex))
+                    if build_multi_dex(full):
+                        rs = os.path.getsize(OUTJAR)
+                        if rs < src_size * 0.7:
+                            log('!! 产物 %.2f MB 不足基座 %.2f MB 的 70%%，判为残包，回退'
+                                % (rs / 1048576.0, src_size / 1048576.0))
+                            shutil.copy2(full, OUTJAR)
+                        else:
+                            rebuilt = True
+                            log('    重建成功：%.2f MB' % (rs / 1048576.0))
+                    else:
+                        log('!! 多 dex 重建失败，回退为原样复用')
+                        shutil.copy2(full, OUTJAR)
+                else:
+                    log('    原样复用（不重新汇编）')
+                    shutil.copy2(full, OUTJAR)
+
+                size = os.path.getsize(OUTJAR)
+                md5 = hashlib.md5(open(OUTJAR, 'rb').read()).hexdigest()
                 open(OUTJAR + '.md5', 'w').write(md5 + '\n')
                 os.makedirs(os.path.join(REPO, 'jar'), exist_ok=True)
-                cls_n = len(full_cls)
-                mth_n = 0
-                for n in full_dex:
-                    m_, _c = dex_stat(zipfile.ZipFile(full).read(n))
-                    mth_n += m_
+                cls_n = mth_n = 0
+                with zipfile.ZipFile(OUTJAR) as zf:
+                    for n in [x for x in zf.namelist()
+                              if re.match(r'classes(\d*)\.dex$', x)]:
+                        m_, c_ = dex_stat(zf.read(n))
+                        mth_n += m_
+                        cls_n += c_
                 stats = {
                     'time': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                     'configs': len(cfgs), 'targets': len(targets),
@@ -1629,12 +1812,14 @@ def main():
                     'classes': cls_n, 'methods': mth_n,
                     'size': size, 'md5': md5,
                     'added_this_run': 0, 'missing': [],
-                    'reused': True, 'source': 'spider_all_final.jar',
+                    'reused': not rebuilt, 'source': 'spider_all_final.jar',
+                    'multi_dex_rebuild': rebuilt,
                 }
                 json.dump(stats, open(os.path.join(REPO, 'jar', 'stats.json'), 'w'),
                           ensure_ascii=False, indent=2)
                 sync_config_md5(md5)
-                log('完成（复用全量包，md5 %s）' % md5[:12])
+                log('完成（%s，md5 %s）'
+                    % ('多 dex 正编译' if rebuilt else '复用全量包', md5[:12]))
                 return
             else:
                 log('    全量包缺 %d 个目标类，需要补：%s'

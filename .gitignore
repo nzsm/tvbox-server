@@ -1,0 +1,5 @@
+.work/
+spider/.work/
+spider/tools/
+__pycache__/
+*.pyc
