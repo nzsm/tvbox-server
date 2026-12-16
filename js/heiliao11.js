@@ -9,7 +9,7 @@ var rule = {
     headers: {'User-Agent': 'MOBILE_UA','Referer': 'https://www.51heiliaofulishe.com/'},
     timeout: 8000,
     limit: 60,
-    推荐: "js:var h = request(input); var its = h.split('class=\"item-box\"').slice(1); var out = []; for (var i = 0; i < its.length && out.length < 16; i++) { var s = its[i]; var t1 = s.indexOf('title=\"'); var u1 = s.indexOf('href=\"/voddetail/'); if (t1 < 0 || u1 < 0) { continue; } var t2 = s.indexOf('\"', t1 + 7); var u2 = s.indexOf('\"', u1 + 6); var p1 = s.indexOf('src=\"'); var p2 = p1 > 0 ? s.indexOf('\"', p1 + 5) : -1; if (t2 < 0 || u2 < 0) { continue; } out.push({ title: s.substring(t1 + 7, t2), url: s.substring(u1 + 6, u2), pic: p1 > 0 ? s.substring(p1 + 5, p2) : '', desc: '' }); } VODS = out;",
+    推荐: "js:var h = request(input); var its = h.split('class=\"item-box\"').slice(1); var out = []; for (var i = 0; i < its.length && out.length < 16; i++) { var s = its[i]; var t1 = s.indexOf('title=\"'); var u1 = s.indexOf('href=\"/voddetail/'); if (t1 < 0 || u1 < 0) { continue; } var t2 = s.indexOf('\"', t1 + 7); var u2 = s.indexOf('\"', u1 + 6); var p1 = s.indexOf('src=\"'); var p2 = p1 > 0 ? s.indexOf('\"', p1 + 5) : -1; if (t2 < 0 || u2 < 0) { continue; } var pv = p1 > 0 ? s.substring(p1 + 5, p2) : ''; if (pv && pv.indexOf('http') !== 0) { pv = pv.indexOf('//') === 0 ? 'https:' + pv : rule.host + pv; } out.push({ title: s.substring(t1 + 7, t2), url: s.substring(u1 + 6, u2), pic_url: pv, img: pv, desc: '' }); } VODS = out;",
     play_parse: true,
     lazy: "js:input = {parse: 0, url: input, jx: 0}",
     一级: '.item-box;a&&title;img&&src;;a&&href',
