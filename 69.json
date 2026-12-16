@@ -28,10 +28,10 @@
         "分类ID": "/t/&&/",
         "分类url": "https://www.51heiliaofulishe.com/t/{cateId}-{catePg}/",
         "标题": "title=\"&&\"",
-        "播放数组": "class=\"vod-episodes-grid\">&&</div>",
-        "播放列表": "<a&&</a>",
-        "播放标题": "title=\"&&\"",
-        "播放链接": "https://www.51heiliaofulishe.com+href=\"&&\"+"
+        "播放数组": "player_aaaa=&&</script>",
+        "播放列表": "{&&}",
+        "播放标题": "\"server\":\"&&\"",
+        "播放链接": "\"url\":\"&&\""
       }
     },
     {
