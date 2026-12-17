@@ -42,6 +42,8 @@ ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
 SPIDER_BASE = ('https://gh-proxy.com/https://raw.githubusercontent.com/'
                'nzsm/tvbox-server/main/jar/qist_spider.jar')
+ASSET_BASE = ('https://gh-proxy.com/https://raw.githubusercontent.com/'
+              'nzsm/tvbox-server/main/')
 
 # 抓不到就别写盘的门槛
 MIN_SITES = 10
@@ -129,18 +131,20 @@ def force_engine(cfg):
     if n:
         log('把 %d 个站的 drpy2 运行时换成仓库版本 ./js/drpy2.min.js' % n)
 
-    # 规则文件也搬到 js/ 下，和引擎同目录：TVBox 解析 ext 相对路径时
-    # 若以 api 目录为基准，跨目录的 ./rose/private/lib/xxx.js 会取不到
+    # 规则文件改用绝对地址。
+    # 引擎 init(ext) 的分支是 if (ext.startsWith("http") || is_file) 才会去下载解析；
+    # 相对路径不满足条件，会被当成规则代码本身直接 eval 一个路径字符串，
+    # rule 变成空对象，homeObj.class_name 取不到 → 分类 tab 全丢，只剩主页。
     m = 0
     for s in cfg.get('sites', []):
         if not isinstance(s, dict):
             continue
         ext = str(s.get('ext') or '')
         if ext.startswith('./rose/') and ext.endswith('douban.js'):
-            s['ext'] = './js/douban.js'
+            s['ext'] = ASSET_BASE + 'js/douban.js'
             m += 1
     if m:
-        log('把 %d 个站的规则文件搬到 ./js/douban.js（与引擎同目录）' % m)
+        log('把 %d 个站的规则文件换成绝对地址 %sjs/douban.js' % (m, ASSET_BASE))
     return cfg
 
 
