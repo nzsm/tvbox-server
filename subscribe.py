@@ -211,3 +211,12 @@ def run():
 
 if __name__ == "__main__":
     run()
+
+    # 顺带同步 rose.tvdog.top 的镜像（独立文件，失败不影响主流程）
+    # 对方更新 → rose.json 与 rose/ 资源跟着更新；本地手动跑只写盘不提交
+    try:
+        import rose_sync
+        auto = ["--commit"] if os.environ.get("GITHUB_ACTIONS") == "true" else []
+        rose_sync.main(auto)
+    except Exception as e:
+        print(f"rose 镜像同步跳过: {e}", flush=True)
