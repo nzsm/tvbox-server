@@ -1,16 +1,16 @@
 {
-  "time": "2026-12-17T01:45:00Z",
+  "time": "2026-12-17T02:20:00Z",
   "configs": 1,
   "targets": 1,
   "covered": 1,
   "rate": 100.0,
   "classes": 25641,
-  "methods": 178201,
-  "size": 11626689,
-  "md5": "cf76fcea19b86ca92c1f2e55406f6df5",
+  "methods": 186133,
+  "size": 11927974,
+  "md5": "434c87f2605c65a245e8593585894285",
   "added_this_run": 0,
   "missing": [],
   "reused": false,
-  "source": "dex-merge(8->4)",
-  "multi_dex_rebuild": true
+  "source": "rollback-8dex",
+  "multi_dex_rebuild": false
 }
