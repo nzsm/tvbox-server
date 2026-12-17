@@ -1,7 +1,7 @@
 //大部分资源来源于网络和各大佬整合，在此致敬！
 //软件接口完全免费，仅供学习交流使用，如有侵权请联系删除！
 {
-  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_9f6c.jar;md5;9f6c36abf4d787f32856dfadd1f04217",
+  "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;434c87f2605c65a245e8593585894285",
   "wallpaper": "./by/66tv.png",
   "warningText": "勿信视频中任何广告！专人维护•定期更新！",
   "logo": "https://gitee.com/lltv/by/raw/main/logo.png",
