@@ -22,7 +22,7 @@
       "type": 3,
       "playerType": 1,
       "api": "./js/drpy2.min.js",
-      "ext": "./mov/js/ss直播.js"
+      "ext": "./69/mov/js/ss直播.js"
     },
     {
       "key": "hipy_js_36直播[密]",
@@ -33,7 +33,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 0,
-      "ext": "./mov/js/36直播[密].js"
+      "ext": "./69/mov/js/36直播[密].js"
     },
     {
       "key": "155-公子-高天流云9918",
@@ -92,7 +92,7 @@
       "api": "csp_XMVideo",
       "searchable": 1,
       "filterable": 1,
-      "jar": "./jar/182.jar"
+      "jar": "./69/jar/182.jar"
     },
     {
       "key": "红桃-公子",
@@ -189,14 +189,14 @@
       "name": "🔞黄色仓库&1",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "./mov/json/黄色仓库cc.json"
+      "ext": "./69/mov/json/黄色仓库cc.json"
     },
     {
       "key": "黄色仓库-xyz",
       "name": "🔞黄色仓库&2",
       "type": 3,
       "api": "csp_XBPQ",
-      "ext": "./mov/json/黄色仓库xyz.json"
+      "ext": "./69/mov/json/黄色仓库xyz.json"
     },
     {
       "key": "乱伦群视频-公子",
@@ -248,7 +248,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 2,
-      "ext": "./mov/js/采集之王[合].js?type=url&params=./mov/json/采集[密]静态.json"
+      "ext": "./mov/js/采集之王[合].js?type=url&params=./69/mov/json/采集[密]静态.json"
     },
     {
       "key": "乐播资源",
@@ -302,7 +302,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 0,
-      "ext": "./mov/js/小女18[密].js"
+      "ext": "./69/mov/js/小女18[密].js"
     },
     {
       "key": "hipy_js_R18撸[密]-道长",
@@ -313,7 +313,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 0,
-      "ext": "./mov/js/R18撸[密].js"
+      "ext": "./69/mov/js/R18撸[密].js"
     },
     {
       "key": "00色猫资源",
@@ -359,7 +359,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "order_num": 0,
-      "ext": "./mov/js/乐草TV[密].js"
+      "ext": "./69/mov/js/乐草TV[密].js"
     },
     {
       "key": "番号",
@@ -456,14 +456,14 @@
       "name": "🔞AV直转点",
       "type": 3,
       "api": "./js/直转点.js",
-      "ext": "./mov/json/直转点.txt"
+      "ext": "./69/mov/json/直转点.txt"
     },
     {
       "key": "福利直播-公子",
       "name": "🔞福利直播",
       "type": 3,
       "api": "./js/直转点.js",
-      "ext": "./mov/json/lf_live1.txt"
+      "ext": "./69/mov/json/lf_live1.txt"
     },
     {
       "key": "大地",
@@ -484,7 +484,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "ext": "./mov/json/我爱AV.json"
+      "ext": "./69/mov/json/我爱AV.json"
     },
     {
       "key": "老鸭-高天流云9918",
@@ -1105,7 +1105,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
-      "ext": "./mov/json/榨汁姬.json"
+      "ext": "./69/mov/json/榨汁姬.json"
     },
     {
       "key": "玉兔专场",
@@ -2486,7 +2486,7 @@
       "name": "ALive2",
       "type": 0,
       "playerType": 1,
-      "url": "./avlive2.txt",
+      "url": "./69/avlive2.txt",
       "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://epg.112114.xyz/logo/{name}.png",
       "timeout": 10
