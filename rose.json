@@ -24,7 +24,7 @@
       "key": "js豆瓣1",
       "name": "豆瓣 | 精选",
       "type": 3,
-      "api": "./rose/private/lib/drpy2.min.js",
+      "api": "./js/drpy2.min.js",
       "ext": "./rose/private/lib/douban.js",
       "searchable": 0,
       "quickSearch": 0,

@@ -109,6 +109,28 @@ def rewrite(node, mapping):
     return node
 
 
+def force_engine(cfg):
+    """把对方自带的 drpy2 运行时换成本仓库的版本
+
+    对方那个 40 KB 的 drpy2.min.js 开头是
+        import cheerio from "assets://js/lib/cheerio.min.js"
+    依赖 App 内置 assets 资源，多数 TVBox 没有这个文件，
+    结果就是站点加载不出来、首页空白。
+    本仓库的 js/drpy2.min.js（111 KB）自带 drpy-core-lite，hl13 里已验证可用。
+    """
+    n = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        api = str(s.get('api') or '')
+        if api.startswith('./rose/') and api.endswith('drpy2.min.js'):
+            s['api'] = './js/drpy2.min.js'
+            n += 1
+    if n:
+        log('把 %d 个站的 drpy2 运行时换成仓库版本 ./js/drpy2.min.js' % n)
+    return cfg
+
+
 def load_lenient(path):
     """读 hl13.json 这类带 // 注释的配置"""
     raw = open(path, encoding='utf-8').read()
@@ -229,6 +251,7 @@ def main(args=None):
 
     # 2) 改写配置：资源本地化 + spider 指自己的 jar
     cfg = rewrite(cfg, assets)
+    cfg = force_engine(cfg)
 
     md5 = jar_md5()
     if md5:
