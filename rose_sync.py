@@ -128,6 +128,19 @@ def force_engine(cfg):
             n += 1
     if n:
         log('把 %d 个站的 drpy2 运行时换成仓库版本 ./js/drpy2.min.js' % n)
+
+    # 规则文件也搬到 js/ 下，和引擎同目录：TVBox 解析 ext 相对路径时
+    # 若以 api 目录为基准，跨目录的 ./rose/private/lib/xxx.js 会取不到
+    m = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        ext = str(s.get('ext') or '')
+        if ext.startswith('./rose/') and ext.endswith('douban.js'):
+            s['ext'] = './js/douban.js'
+            m += 1
+    if m:
+        log('把 %d 个站的规则文件搬到 ./js/douban.js（与引擎同目录）' % m)
     return cfg
 
 
