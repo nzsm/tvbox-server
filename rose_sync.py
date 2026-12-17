@@ -109,6 +109,76 @@ def rewrite(node, mapping):
     return node
 
 
+def load_lenient(path):
+    """读 hl13.json 这类带 // 注释的配置"""
+    raw = open(path, encoding='utf-8').read()
+    raw = '\n'.join(l for l in raw.split('\n') if not l.strip().startswith('//'))
+    return json.loads(raw)
+
+
+def rebuild_merged(dry=False):
+    """把 hl13.json（主配置）和 rose.json 合成一份 hlrose.json
+
+    - hl13 的站点排在前面，rose 的接在后面
+    - 按 key+api 去重，按 url 去重直播源
+    - 两边的相对路径都在本仓库内（./js ./69 ./rose），合并不影响解析
+    """
+    hl = os.path.join(REPO, 'hl13.json')
+    merged_path = os.path.join(REPO, 'hlrose.json')
+    if not (os.path.exists(hl) and os.path.exists(OUT)):
+        log('缺少 hl13.json 或 rose.json，跳过合并')
+        return
+
+    try:
+        a = load_lenient(hl)
+        b = json.load(open(OUT, encoding='utf-8'))
+    except Exception as e:
+        log('合并读取失败，保留现有 hlrose.json：%s' % str(e)[:80])
+        return
+
+    sa = [s for s in (a.get('sites') or []) if isinstance(s, dict)]
+    sb = [s for s in (b.get('sites') or []) if isinstance(s, dict)]
+
+    seen = set()
+    sites = []
+    for s in sa + sb:
+        k = (str(s.get('key') or s.get('name') or '').strip(),
+             str(s.get('api') or '').strip())
+        if k in seen:
+            continue
+        seen.add(k)
+        sites.append(s)
+
+    seen_l = set()
+    lives = []
+    for l in (a.get('lives') or []) + (b.get('lives') or []):
+        if not isinstance(l, dict):
+            continue
+        k = str(l.get('url') or l.get('api') or '').strip()
+        if not k or k in seen_l:
+            continue
+        seen_l.add(k)
+        lives.append(l)
+
+    out = {'spider': b.get('spider') or a.get('spider'),
+           'lives': lives, 'sites': sites}
+    text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
+
+    old = ''
+    if os.path.exists(merged_path):
+        old = open(merged_path, encoding='utf-8').read()
+    if old == text:
+        log('合并文件无变化（%d 站 / %d 直播）' % (len(sites), len(lives)))
+        return
+
+    log('合并结果：%d 站 / %d 直播（hl13 %d + rose %d，去重 %d）'
+        % (len(sites), len(lives), len(sa), len(sb), len(sa) + len(sb) - len(sites)))
+    if not dry:
+        with open(merged_path, 'w', encoding='utf-8') as f:
+            f.write(text)
+        log('已写入 %s' % merged_path)
+
+
 def main(args=None):
     args = list(sys.argv[1:] if args is None else args)
     dry = '--dry-run' in args
@@ -183,6 +253,7 @@ def main(args=None):
         % ('有变化' if changed else '无变化', len(text.encode()), len(old.encode()), downloaded))
 
     if dry:
+        rebuild_merged(dry=True)
         log('--dry-run，不写盘')
         return 0
 
@@ -193,9 +264,13 @@ def main(args=None):
     else:
         log('跳过写入')
 
+    # 同步重建「hl13 + rose」的合并配置
+    rebuild_merged()
+
     if commit and (changed or downloaded):
         try:
-            subprocess.run(['git', 'add', '-f', 'rose.json', 'rose'], cwd=REPO, check=True)
+            subprocess.run(['git', 'add', '-f', 'rose.json', 'rose', 'hlrose.json'],
+                           cwd=REPO, check=True)
             diff = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=REPO)
             if diff.returncode == 0:
                 log('git 无暂存改动')
