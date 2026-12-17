@@ -1776,7 +1776,7 @@ def main():
                     % (len(full_dex), len(full_cls), src_size))
 
                 rebuilt = False
-                if os.environ.get('MULTI_REBUILD', '1') != '0' and len(full_dex) > 1:
+                if os.environ.get('MULTI_REBUILD', '0') != '0' and len(full_dex) > 1:
                     log('    按多 dex 正编译重建（%d 个 dex 全部重新汇编）' % len(full_dex))
                     if build_multi_dex(full):
                         rs = os.path.getsize(OUTJAR)
