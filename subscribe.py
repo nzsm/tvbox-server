@@ -24,8 +24,17 @@ from urllib.request import Request, urlopen
 #    环境变量 SUB_SOURCES 优先级高于内置（Actions 里用环境变量注入）
 # ============================================================
 DEFAULT_SOURCES = [
-    "XC|https://ghfast.top/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
-    "宝盒|https://ghfast.top/https://raw.githubusercontent.com/guot55/yg/main/ygbox.json",
+    "XC|https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+    "宝盒|https://raw.githubusercontent.com/guot55/yg/main/ygbox.json",
+]
+
+# 抓取镜像：按顺序尝试，第一个成功即用；空串代表直连。
+# 注意 ghfast.top 已于 2026-12 域名失效（DNS 无解析记录），不可再用。
+MIRRORS = [
+    "",
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/",
+    "https://gh.llkk.cc/",
 ]
 
 # 输出文件（相对当前目录；Actions 里即仓库根目录）
@@ -33,7 +42,24 @@ OUT_JSON = "nzsm_merge.json"
 OUT_TXT = "nzsm.txt"
 
 # 顶层 spider（自己的云 jar——指向全能引擎合并版 qist_spider.jar）
-SPIDER = "https://ghfast.top/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+SPIDER = "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+
+
+def spider_with_md5():
+    """spider 地址必须带 ;md5; 校验。
+
+    去掉 md5 后 TVBox 不会重新下载校验，会直接拿不完整的旧缓存，
+    表现为一直转圈然后闪退（已实测复现）。md5 从仓库文件动态读，
+    这样每天 04:30 云编译换了包也能自动对上。
+    """
+    try:
+        txt = open(os.path.join("jar", "qist_spider.jar.md5"), encoding="utf-8").read().strip()
+        md5 = txt.split()[0] if txt else ""
+        if len(md5) == 32 and all(c in "0123456789abcdef" for c in md5.lower()):
+            return SPIDER + ";md5;" + md5.lower()
+    except Exception as e:
+        print(f"⚠️ 读取 jar md5 失败({e})，spider 不带校验", flush=True)
+    return SPIDER
 
 # 基础池：保留本地手动维护的配置（如 202 源优化版），订阅只做增量
 # 首次运行自动把现有 nzsm_merge.json 快照为 nzsm_merge_base.json
@@ -70,6 +96,40 @@ def stealth_fetch(url, timeout=25):
     req = Request(url, headers=tvbox_headers(url))
     with urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_any(url, timeout=25):
+    """依次尝试直连与各个镜像，第一个成功即返回 (文本, 实际使用的地址)。
+
+    用 curl 而不是 urlopen：urlopen 的 timeout 管不住 DNS 解析，
+    遇到失效域名会卡到系统 getaddrinfo 超时（实测卡了 7 分钟导致整条流水线挂掉）。
+    curl 的 --max-time 是硬超时，到点直接杀。
+    """
+    from urllib.parse import urlparse
+    last = "未知错误"
+    for m in MIRRORS:
+        target = (m + url) if m else url
+        host = urlparse(target).netloc
+        try:
+            r = subprocess.run(
+                ["curl", "-sL", "--connect-timeout", "12",
+                 "--max-time", str(timeout),
+                 "-A", "okhttp/4.9.0",
+                 "-H", "Referer: https://" + host + "/",
+                 "-H", "Accept: */*",
+                 target],
+                capture_output=True, timeout=timeout + 8,
+            )
+        except subprocess.TimeoutExpired:
+            last = "curl 硬超时"
+            print(f"   镜像 {m or '直连'} 超时", flush=True)
+            continue
+        body = r.stdout or b""
+        if r.returncode == 0 and len(body) > 200:
+            return body.decode("utf-8", errors="ignore"), target
+        last = f"curl rc={r.returncode} size={len(body)}"
+        print(f"   镜像 {m or '直连'} 失败（{last}）", flush=True)
+    raise RuntimeError(last)
 
 
 # ============================================================
@@ -113,7 +173,7 @@ def strip_comments(txt):
 # ============================================================
 def merge_sources(decoded_list, base_cfg=None):
     """订阅源 + 基础池 合并去重（按 key，订阅优先），统一剔除黑名单域名"""
-    merged = {"spider": SPIDER, "sites": []}
+    merged = {"spider": spider_with_md5(), "sites": []}
     seen = set()
     pools = []
     for tag, cfg in decoded_list:
@@ -134,23 +194,36 @@ def merge_sources(decoded_list, base_cfg=None):
 
 
 def load_base():
-    """基础池：存在 base 文件用它；否则把现有 nzsm_merge.json 快照为 base"""
-    if os.path.exists(BASE_JSON):
+    """基础池：base 快照 + 现有产物 取并集。
+
+    只增不减——订阅源被对方删站、或某一版抓少了，都不能把已有站点弄丢。
+    """
+    pools = []
+    for path, label in ((BASE_JSON, "基础池"), (OUT_JSON, "现有产物")):
+        if not os.path.exists(path):
+            continue
         try:
-            return json.load(open(BASE_JSON, encoding="utf-8"))
+            cfg = json.load(open(path, encoding="utf-8"))
+            if cfg.get("sites"):
+                pools.append((label, cfg))
         except Exception as e:
-            print(f"⚠️ 基础池读取失败({e})，跳过", flush=True)
-            return None
-    if os.path.exists(OUT_JSON):
-        try:
-            cfg = json.load(open(OUT_JSON, encoding="utf-8"))
-            json.dump(cfg, open(BASE_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            print(f"📸 已把现有 {OUT_JSON}（{len(cfg.get('sites', []))} 源）快照为基础池 {BASE_JSON}",
-                  flush=True)
-            return cfg
-        except Exception as e:
-            print(f"⚠️ 快照失败({e})", flush=True)
-    return None
+            print(f"⚠️ {label} 读取失败({e})，跳过", flush=True)
+
+    if not pools:
+        return None
+
+    sites, seen = [], set()
+    for label, cfg in pools:
+        added = 0
+        for s in cfg.get("sites", []):
+            k = s.get("key") or s.get("name")
+            if k in seen:
+                continue
+            seen.add(k)
+            sites.append(s)
+            added += 1
+        print(f"   {label}：{len(cfg.get('sites', []))} 源，新增 {added}", flush=True)
+    return {"sites": sites}
 
 
 def build_txt(cfg):
@@ -176,17 +249,37 @@ def run():
         print("❌ 没有订阅源：请设置 SUB_SOURCES 环境变量或填 DEFAULT_SOURCES")
         sys.exit(1)
 
-    # 2. 逐源抓取+解密
+    # 2. 逐源抓取+解密（单源失败不中断整条流水线）
     decoded = []
     for tag, url in sources:
+        if "--local" not in sys.argv:
+            d = random.uniform(0, 900)   # 隐身：打破固定抓取时间规律
+            print(f"[{tag}] 随机延时 {d:.0f}s", flush=True)
+            time.sleep(d)
         print(f"[{tag}] 抓取 {url[:60]}...", flush=True)
-        raw = stealth_fetch(url)
-        print(f"[{tag}] 抓到 {len(raw)} 字符, 解密...", flush=True)
-        txt = tvbox_decrypt(raw)
-        cfg = strip_comments(txt)
+        try:
+            raw, used = fetch_any(url)
+        except Exception as e:
+            print(f"[{tag}] ❌ 所有镜像都失败，跳过：{e}", flush=True)
+            continue
+        print(f"[{tag}] 抓到 {len(raw)} 字符（走 {used[:40]}），解密...", flush=True)
+        try:
+            txt = tvbox_decrypt(raw)
+            cfg = strip_comments(txt)
+        except Exception as e:
+            print(f"[{tag}] ❌ 解密/解析失败，跳过：{e}", flush=True)
+            continue
         n = len(cfg.get("sites", []))
+        if n < 5:
+            print(f"[{tag}] ❌ 站点数异常（{n}），疑似降级页面，跳过", flush=True)
+            continue
         decoded.append((tag, cfg))
         print(f"[{tag}] ✅ {n} 个源", flush=True)
+
+    if not decoded:
+        # 全挂时绝不能用空数据覆盖线上文件，保留上一版直接退出（退出码 0，不把流水线标红）
+        print("⚠️ 所有订阅源都抓取失败，保留现有文件不覆盖", flush=True)
+        return
 
     # 3. 合并（订阅源 + 基础池）
     base = load_base()
