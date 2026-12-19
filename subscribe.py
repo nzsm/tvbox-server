@@ -37,6 +37,23 @@ MIRRORS = [
     "https://gh.llkk.cc/",
 ]
 
+# 已失效的加速前缀。环境变量 SUB_SOURCES 里若还带着这些前缀，
+# 会自动剥掉再交给 MIRRORS 重试——这样即使 workflow 文件改不动也能自愈。
+DEAD_PROXIES = (
+    "https://ghfast.top/",
+    "http://ghfast.top/",
+    "https://ghproxy.com/",
+    "https://gh.api.99988866.xyz/",
+)
+
+
+def strip_dead_proxy(url):
+    for p in DEAD_PROXIES:
+        if url.startswith(p):
+            print(f"   剥掉失效前缀 {p}", flush=True)
+            return url[len(p):]
+    return url
+
 # 输出文件（相对当前目录；Actions 里即仓库根目录）
 OUT_JSON = "nzsm_merge.json"
 OUT_TXT = "nzsm.txt"
@@ -182,13 +199,15 @@ def merge_sources(decoded_list, base_cfg=None):
         pools.append(("基础池", base_cfg.get("sites", [])))
     for tag, sites in pools:
         for s in sites:
+            # 先过黑名单再占 key：否则带死域名的同名站会先占住 key，
+            # 随后被剔除，基础池里那份正常版本反而被跳过，白丢站点
+            raw = json.dumps(s, ensure_ascii=False)
+            if any(d in raw for d in DEAD_DOMAINS):
+                continue
             key = s.get("key") or s.get("name")
             if key in seen:
                 continue
             seen.add(key)
-            raw = json.dumps(s, ensure_ascii=False)
-            if any(d in raw for d in DEAD_DOMAINS):
-                continue
             merged["sites"].append(s)
     return merged
 
@@ -239,12 +258,12 @@ def run():
         for item in env.split(";"):
             if "|" in item:
                 tag, url = item.split("|", 1)
-                sources.append((tag.strip(), url.strip()))
+                sources.append((tag.strip(), strip_dead_proxy(url.strip())))
     else:
         for item in DEFAULT_SOURCES:
             if "|" in item:
                 tag, url = item.split("|", 1)
-                sources.append((tag, url))
+                sources.append((tag, strip_dead_proxy(url)))
     if not sources:
         print("❌ 没有订阅源：请设置 SUB_SOURCES 环境变量或填 DEFAULT_SOURCES")
         sys.exit(1)
