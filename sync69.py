@@ -30,7 +30,6 @@ CONFIG = os.path.join(REPO, 'hl13.json')
 
 UPSTREAM = [
     'https://raw.githubusercontent.com/666tv/69/main/',
-    'https://gh-proxy.com/https://raw.githubusercontent.com/666tv/69/main/',
 ]
 UA = {'User-Agent': 'Mozilla/5.0'}
 

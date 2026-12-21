@@ -1471,7 +1471,6 @@ def build_full():
     log('[1] 下载全量基座')
     data = None
     for fb in (FULL_BASE,
-               'https://gh-proxy.com/' + FULL_BASE,
                'https://github.com/nzsm/tvbox-server/raw/main/jar/all_qist_spider.jar'):
         data = fetch(fb, retries=2, timeout=600)
         if data and data[:2] == b'PK':

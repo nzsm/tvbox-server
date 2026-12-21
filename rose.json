@@ -50,8 +50,8 @@
   {
    "key": "艾旦影视",
    "name": "🧿艾旦┃蓝光",
-   "type": 3,
-   "api": "./js/drpy2.min.js",
+   "type": 1,
+   "api": "https://lovedan.net/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "categories": [
@@ -86,8 +86,7 @@
     "西方伦理",
     "日本伦理",
     "直播"
-   ],
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/aidan.js"
+   ]
   },
   {
    "key": "csp_XBPQ_起看",

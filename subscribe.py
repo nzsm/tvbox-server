@@ -32,7 +32,6 @@ DEFAULT_SOURCES = [
 # 注意 ghfast.top 已于 2026-12 域名失效（DNS 无解析记录），不可再用。
 MIRRORS = [
     "",
-    "https://gh-proxy.com/",
     "https://ghproxy.net/",
     "https://gh.llkk.cc/",
 ]
@@ -59,7 +58,7 @@ OUT_JSON = "nzsm_merge.json"
 OUT_TXT = "nzsm.txt"
 
 # 顶层 spider（自己的云 jar——指向全能引擎合并版 qist_spider.jar）
-SPIDER = "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+SPIDER = "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
 
 
 def spider_with_md5():

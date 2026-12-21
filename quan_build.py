@@ -282,7 +282,7 @@ def main(argv):
     live_cfg.append({'name': '🌐全部频道', 'url': './live/all.m3u'})
 
     md5 = jar_md5()
-    spider = 'https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/' + JAR_NAME
+    spider = 'https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/' + JAR_NAME
     if md5:
         spider += ';md5;' + md5
 

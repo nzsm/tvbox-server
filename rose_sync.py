@@ -60,12 +60,29 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 1,
     },
+    # 艾旦：保持上游原始形态（type:1 原生苹果CMS采集 + https 直连）。
+    # 曾经改成 drpy2 规则绕 TLS，结果详情拿不到 id 时退化成全站第一页，
+    # 表现为"点哪个条目都播同一部"，已回退，别再往 drpy2 改。
+    {
+        "key": "艾旦影视",
+        "name": "🧿艾旦┃蓝光",
+        "type": 1,
+        "api": "https://lovedan.net/api.php/provide/vod/",
+        "searchable": 1,
+        "quickSearch": 1,
+        "categories": ["动作片", "喜剧片", "爱情片", "科幻片", "恐怖片", "犯罪片",
+                       "战争片", "剧情片", "动画电影", "国产剧", "港台剧", "日韩剧",
+                       "欧美剧", "海外剧", "三级伦理", "网红主播", "日韩综艺",
+                       "港台综艺", "欧美综艺", "大陆综艺", "国产动漫", "日韩动漫",
+                       "欧美动漫", "海外动漫", "海外抖音", "影视解说", "港台三级",
+                       "韩国伦理", "西方伦理", "日本伦理", "直播"],
+    },
 ]
 ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
-SPIDER_BASE = ('https://gh-proxy.com/https://raw.githubusercontent.com/'
+SPIDER_BASE = ('https://raw.githubusercontent.com/'
                'nzsm/tvbox-server/main/jar/qist_spider.jar')
-ASSET_BASE = ('https://gh-proxy.com/https://raw.githubusercontent.com/'
+ASSET_BASE = ('https://raw.githubusercontent.com/'
               'nzsm/tvbox-server/main/')
 
 # 抓不到就别写盘的门槛
@@ -173,39 +190,23 @@ def force_engine(cfg):
     # 走影视仓/FongMi 这类原生 Python 蜘蛛的客户端，直接吃 .py；
     # 文件本身带 LOCAL-PATCH 标记，上面的资源下载循环会跳过覆盖，轮询改造不会丢。
 
-    # 艾旦：lovedan.net 的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时）。
-    # type:1 的站分类必须靠首次请求 ?ac=list 拿，一超时就只剩"主页"一个 tab。
-    # 改成 drpy2 规则：70 个分类写死在规则里，分类面板不再依赖网络；
-    # 真正取数据时 http/https 轮流试，成功率从 50% 提到接近 100%。
+    # 艾旦保持 type:1 原生采集（https 直连），不再改 drpy2、不再降级 http。
+    # 2026-12-22 回退：drpy2 版二级拿不到有效 id 时，接口对空 ids 会返回
+    # 全站第一页，list[0] 恒为同一部，表现就是"点哪个都播同一个"。
     a = 0
     for s in cfg.get('sites', []):
         if not isinstance(s, dict):
             continue
-        api = str(s.get('api') or '')
-        if 'lovedan.net' in api:
-            s['api'] = './js/drpy2.min.js'
-            s['ext'] = ASSET_BASE + 'js/aidan.js'
-            s['type'] = 3
-            a += 1
-    if a:
-        log('艾旦站改用 drpy2 规则 js/aidan.js（%d 个，分类静态化）' % a)
-
-    # 这几个域名的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时），
-    # 但同一域名的 http 稳定 200。TVBox 用 https 请求超时后拿不到 class，
-    # 表现就是"只剩一个主页 tab、分类全空"，跟 APK 无关，必须降到 http。
-    FORCE_HTTP_HOSTS = {'lovedan.net'}
-    h = 0
-    for s in cfg.get('sites', []):
-        if not isinstance(s, dict):
+        if 'lovedan.net' in str(s.get('ext') or ''):
+            s.pop('ext', None)
+        if s.get('key') != '艾旦影视':
             continue
-        api = str(s.get('api') or '')
-        hit = next((x for x in FORCE_HTTP_HOSTS
-                    if api.startswith('https://' + x + '/')), None)
-        if hit:
-            s['api'] = 'http://' + api[len('https://'):]
-            h += 1
-    if h:
-        log('强制降级 http：%d 个站（https 握手被随机掐断）' % h)
+        s['type'] = 1
+        s['api'] = 'https://lovedan.net/api.php/provide/vod/'
+        a += 1
+    if a:
+        log('艾旦站保持 type:1 原生采集（%d 个）' % a)
+
     return cfg
 
 
