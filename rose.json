@@ -21,6 +21,22 @@
   ],
   "sites": [
     {
+      "key": "js豆瓣1",
+      "name": "豆瓣 | 精选",
+      "type": 3,
+      "api": "./js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/douban.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "吃瓜",
+      "name": "🧿我要┃吃瓜",
+      "type": 3,
+      "api": "./rose/51chigua.py"
+    },
+    {
       "key": "艾旦影视",
       "name": "🧿艾旦┃蓝光",
       "type": 1,
@@ -60,22 +76,6 @@
         "日本伦理",
         "直播"
       ]
-    },
-    {
-      "key": "吃瓜",
-      "name": "🧿我要┃吃瓜",
-      "type": 3,
-      "api": "./rose/51chigua.py"
-    },
-    {
-      "key": "js豆瓣1",
-      "name": "豆瓣 | 精选",
-      "type": 3,
-      "api": "./js/drpy2.min.js",
-      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/douban.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0
     },
     {
       "key": "csp_XBPQ_起看",
