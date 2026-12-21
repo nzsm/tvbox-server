@@ -1,5 +1,5 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;b63caade2f384730a2642df69bd74b3e",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;b63caade2f384730a2642df69bd74b3e",
  "sites": [
   {
    "key": "豆瓣",
@@ -4298,7 +4298,7 @@
    "searchable": 0,
    "changeable": 0,
    "ext": "https://szyyds.cn/js/app.json",
-   "jar": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar"
+   "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar"
   },
   {
    "key": "xiaoma_push_agent",
