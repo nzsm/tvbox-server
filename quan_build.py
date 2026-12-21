@@ -235,8 +235,11 @@ def write_m3u(path, items, title):
 
 # ---------------- 组装 ----------------
 
+JAR_NAME = 'qist_spider_plus.jar'   # 基座 8 dex 原样 + 追加 classes9.dex（9 个 Guard 类）
+
+
 def jar_md5():
-    p = os.path.join(REPO, 'jar', 'qist_spider.jar')
+    p = os.path.join(REPO, 'jar', JAR_NAME)
     if not os.path.exists(p):
         return ''
     import hashlib
@@ -279,7 +282,7 @@ def main(argv):
     live_cfg.append({'name': '🌐全部频道', 'url': './live/all.m3u'})
 
     md5 = jar_md5()
-    spider = 'https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar'
+    spider = 'https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/' + JAR_NAME
     if md5:
         spider += ';md5;' + md5
 
