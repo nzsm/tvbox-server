@@ -274,7 +274,7 @@ class Spider(Spider):
     def localProxy(self, param):
         if param.get('type') == 'img':
             res=requests.get(param['url'], headers=self.headers, proxies=self.proxies, timeout=6)
-            return [200,res.headers.get('Content-Type'),self.aesimg(res.content)]
+            return [200,'image/jpeg',self.aesimg(res.content)]
         elif param.get('type') == 'm3u8':return self.m3Proxy(param['url'])
         else:return self.tsProxy(param['url'])
 
@@ -347,21 +347,41 @@ class Spider(Spider):
             'https://51cg1.com'
         ]
         
-        # Test each URL to find a working one
-        for url in dynamic_urls:
+        # 动态域名会间歇性 503 / 超时（实测同一域名连测三次：超时、200、200），
+        # 串行探测一次抖动就要等满 6s，8 个候选能把 init 拖到 20s+。
+        # 改为并行探测，全部候选同时发出，9s 内按优先级取最快可用的那个。
+        results = {}
+        lock = threading.Lock()
+
+        def _probe(idx, url):
             try:
-                response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=6)
-                if response.status_code == 200:
-                    # Verify it has the expected content structure
-                    data = self.getpq(response.text)
-                    articles = data('#index article a')
-                    if len(articles) > 0:
-                        self.log(f"选用可用站点: {url}")
-                        print(f"选用可用站点: {url}")
-                        return url
-            except Exception as e:
-                continue
-        
+                r = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=8)
+                if r.status_code != 200 or len(r.content) < 2000:
+                    return  # 非 200 或跳转壳页
+                if len(self.getpq(r.text)('#index article a')) > 0:
+                    with lock:
+                        results[idx] = url
+            except Exception:
+                pass
+
+        threads = [threading.Thread(target=_probe, args=(i, u), daemon=True)
+                   for i, u in enumerate(dynamic_urls)]
+        for t in threads:
+            t.start()
+        # 一有结果就再收 0.6s（让更靠前的候选有机会返回），然后立即返回，不等慢线程
+        deadline = time.time() + 9
+        while time.time() < deadline:
+            if results:
+                time.sleep(0.6)
+                break
+            time.sleep(0.1)
+
+        if results:
+            host = results[min(results)]  # 仍按 dynamic_urls 的顺序优先
+            self.log(f"选用可用站点: {host}")
+            print(f"选用可用站点: {host}")
+            return host
+
         # Fallback to first URL if none work (better than crashing)
         self.log(f"未检测到可用站点，回退: {dynamic_urls[0]}")
         print(f"未检测到可用站点，回退: {dynamic_urls[0]}")
@@ -380,7 +400,7 @@ class Spider(Spider):
                 videos.append({
                     'vod_id': f"{a}{'@folder' if l else ''}",
                     'vod_name': b.replace('\n', ' '),
-                    'vod_pic': self.getimg(k('script').text()),
+                    'vod_pic': self.getimg(k('script').text()) or self.getbg(k),
                     'vod_remarks': c or '',
                     'vod_tag': 'folder' if l else '',
                     'style': {"type": "rect", "ratio": 1.33}
@@ -404,6 +424,15 @@ class Spider(Spider):
                 'vod_remarks':x.text()
                 })
         return videos
+
+    def getbg(self, k):
+        """新模板封面：<div class="blog-background" x-bg-loader-url="https://pic.../xxx.jpeg">
+        站点会在 x-/z- 等单字母前缀之间轮换该属性名（实测首页 x 和 z 各占一半），故用通配匹配"""
+        html = k.html() or ''
+        m = re.search(r'[a-z]-bg-loader-url=["\']([^"\']+)', html)
+        if m:
+            return f"{self.getProxyUrl()}&url={m.group(1)}&type=img"
+        return ''
 
     def getimg(self, text):
         match = re.search(r"loadBannerDirect\('([^']+)'", text)
