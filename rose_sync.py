@@ -253,6 +253,15 @@ def main(args=None):
     downloaded = 0
     for url, rel in assets:
         dst = os.path.join(ASSET_DIR, rel)
+        # 本地改造过的文件（例如加了多域名轮询的 51chigua.py）不能被上游原版覆盖
+        if os.path.exists(dst):
+            try:
+                head = open(dst, 'rb').read(2048)
+                if b'LOCAL-PATCH' in head:
+                    log('  本地已改造，跳过上游覆盖：%s' % rel)
+                    continue
+            except Exception:
+                pass
         blob = fetch(url)
         if not blob:
             log('  资源抓取失败，保留本地已有版本：%s' % rel)
