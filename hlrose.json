@@ -2041,13 +2041,13 @@
   },
   {
    "key": "吃瓜",
-   "name": "🧿我要┃吃瓜",
+   "name": "吃瓜",
    "type": 3,
    "api": "./rose/51chigua.py"
   },
   {
    "key": "艾旦影视",
-   "name": "🧿艾旦┃蓝光",
+   "name": "艾旦┃蓝光",
    "type": 1,
    "api": "https://lovedan.net/api.php/provide/vod/",
    "searchable": 1,
@@ -2088,7 +2088,7 @@
   },
   {
    "key": "csp_XBPQ_起看",
-   "name": "🧿悦享┃蓝光",
+   "name": "悦享┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -2116,7 +2116,7 @@
   },
   {
    "key": "lebo",
-   "name": "🧿乐播┃资源",
+   "name": "乐播┃资源",
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/at/json/?ac=list",
    "searchable": 1,
@@ -2125,7 +2125,7 @@
   },
   {
    "key": "dadi",
-   "name": "🧿量子┃资源",
+   "name": "量子┃资源",
    "type": 1,
    "api": "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
@@ -2134,7 +2134,7 @@
   },
   {
    "key": "gay",
-   "name": "🧿gay┃资源",
+   "name": "gay┃资源",
    "type": 1,
    "api": "https://slapibf.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
@@ -2143,7 +2143,7 @@
   },
   {
    "key": "taohua",
-   "name": "🧿桃花┃资源",
+   "name": "桃花┃资源",
    "type": 1,
    "api": "https://thzy1.me/api.php/provide/vod/?ac=list",
    "searchable": 1,
@@ -2152,7 +2152,7 @@
   },
   {
    "key": "csp_XBPQ_六八",
-   "name": "🧿秒播┃蓝光",
+   "name": "秒播┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -2179,7 +2179,7 @@
   },
   {
    "key": "csp_XBPQ_韩片",
-   "name": "🧿韩片┃蓝光",
+   "name": "韩片┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -2207,7 +2207,7 @@
   },
   {
    "key": "C影院",
-   "name": "🧿大众┃蓝光",
+   "name": "大众┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -2224,7 +2224,7 @@
   },
   {
    "key": "csp_XBPQ_zhuijuba",
-   "name": "🧿追剧┃蓝光",
+   "name": "追剧┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -2238,7 +2238,7 @@
   },
   {
    "key": "大师兄",
-   "name": "🧿拾光┃蓝光",
+   "name": "拾光┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2250,7 +2250,7 @@
   },
   {
    "key": "多影视",
-   "name": "🧿喜多┃影视",
+   "name": "喜多┃影视",
    "type": 3,
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
    "api": "csp_XBPQ",
@@ -2265,7 +2265,7 @@
   },
   {
    "key": "兔兔影院",
-   "name": "🧿兔兔┃影视",
+   "name": "兔兔┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2305,7 +2305,7 @@
   },
   {
    "key": "真鹏影院",
-   "name": "🧿真鹏┃影视",
+   "name": "真鹏┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2353,7 +2353,7 @@
   },
   {
    "key": "好看影视",
-   "name": "🧿苹果┃蓝光",
+   "name": "苹果┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2381,7 +2381,7 @@
   },
   {
    "key": "时光影视",
-   "name": "🧿时光┃蓝光",
+   "name": "时光┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2395,7 +2395,7 @@
   },
   {
    "key": "龛影影视",
-   "name": "🧿看影┃蓝光",
+   "name": "看影┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2409,7 +2409,7 @@
   },
   {
    "key": "星空影视",
-   "name": "🧿星空┃蓝光",
+   "name": "星空┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2423,7 +2423,7 @@
   },
   {
    "key": "sm影视",
-   "name": "🧿神马┃蓝光",
+   "name": "神马┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2438,7 +2438,7 @@
   },
   {
    "key": "好剧影视",
-   "name": "🧿好剧┃蓝光",
+   "name": "好剧┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2452,7 +2452,7 @@
   },
   {
    "key": "kankan影视",
-   "name": "🧿看看屋┃蓝光",
+   "name": "看看屋┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2466,7 +2466,7 @@
   },
   {
    "key": "花姐影院",
-   "name": "🧿花姐┃影视",
+   "name": "花姐┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2489,7 +2489,7 @@
   },
   {
    "key": "xbpq_高清剧场",
-   "name": "🧿高清┃影视",
+   "name": "高清┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2502,7 +2502,7 @@
   },
   {
    "key": "iysdq",
-   "name": "🧿爱优┃影视",
+   "name": "爱优┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2516,7 +2516,7 @@
   },
   {
    "key": "csp_河马",
-   "name": "🧿河马┃影视",
+   "name": "河马┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2531,7 +2531,7 @@
   },
   {
    "key": "csp_大海",
-   "name": "🧿大海┃秒播",
+   "name": "大海┃秒播",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2546,7 +2546,7 @@
   },
   {
    "key": "胖虎影视",
-   "name": "🧿胖虎┃蓝光",
+   "name": "胖虎┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2561,7 +2561,7 @@
   },
   {
    "key": "片库影视",
-   "name": "🧿片库┃蓝光",
+   "name": "片库┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2576,7 +2576,7 @@
   },
   {
    "key": "322影视",
-   "name": "🧿瓜瓜┃蓝光",
+   "name": "瓜瓜┃蓝光",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2591,7 +2591,7 @@
   },
   {
    "key": "zp011",
-   "name": "🧿正品┃影视",
+   "name": "正品┃影视",
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/",
    "searchable": 1,
@@ -2600,7 +2600,7 @@
   },
   {
    "key": "大地专场",
-   "name": "🧿大地┃采集",
+   "name": "大地┃采集",
    "type": 0,
    "api": "https://dadiapi.com/api.php",
    "playUrl": "",
@@ -2633,7 +2633,7 @@
   },
   {
    "key": "fh资源",
-   "name": "🧿凤凰┃影视",
+   "name": "凤凰┃影视",
    "type": 1,
    "api": "http://fhapi9.com/api.php/provide/vod/",
    "searchable": 1,
@@ -2641,7 +2641,7 @@
   },
   {
    "key": "番外",
-   "name": "🧿番外┃采集",
+   "name": "番外┃采集",
    "type": 1,
    "api": "http://fhapi9.com/api.php/provide/vod/",
    "playUrl": "",
@@ -2669,7 +2669,7 @@
   },
   {
    "key": "JAVSB",
-   "name": "🧿春堂┃资源",
+   "name": "春堂┃资源",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2686,7 +2686,7 @@
   },
   {
    "key": "SOAV",
-   "name": "🧿搜视┃影视",
+   "name": "搜视┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2709,7 +2709,7 @@
   },
   {
    "key": "快活影網",
-   "name": "🧿快活┃影视",
+   "name": "快活┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2729,7 +2729,7 @@
   },
   {
    "key": "jap影網",
-   "name": "🧿流云┃影视",
+   "name": "流云┃影视",
    "type": 3,
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
@@ -2749,7 +2749,7 @@
   },
   {
    "key": "牛Y",
-   "name": "🧿妞妞┃影视",
+   "name": "妞妞┃影视",
    "type": 1,
    "api": "https://api.niuniuzy.me/api.php/provide/vod/",
    "searchable": 1,

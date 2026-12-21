@@ -148,6 +148,26 @@ def force_engine(cfg):
     return cfg
 
 
+def strip_brand(cfg):
+    """去掉上游塞进站名里的品牌标记
+
+    上游给每个站名前加 🧿，给吃瓜冠上「我要」，这是它的品牌水印，
+    不是站点本名。只清显示名，api / ext / 规则一个字不动。
+    """
+    n = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        name = str(s.get('name') or '')
+        new = name.replace('🧿', '').replace('我要┃', '').strip()
+        if new and new != name:
+            s['name'] = new
+            n += 1
+    if n:
+        log('去掉 %d 个站名里的上游品牌标记' % n)
+    return cfg
+
+
 def load_lenient(path):
     """读 hl13.json 这类带 // 注释的配置"""
     raw = open(path, encoding='utf-8').read()
@@ -269,6 +289,7 @@ def main(args=None):
     # 2) 改写配置：资源本地化 + spider 指自己的 jar
     cfg = rewrite(cfg, assets)
     cfg = force_engine(cfg)
+    cfg = strip_brand(cfg)
 
     md5 = jar_md5()
     if md5:
