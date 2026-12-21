@@ -1,5 +1,5 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;9b9565019e4a7cd07291556f2968ad55",
+ "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;b63caade2f384730a2642df69bd74b3e",
  "sites": [
   {
    "key": "豆瓣",
@@ -4801,7 +4801,8 @@
    "playerType": 2,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 1
+   "changeable": 1,
+   "ext": "https://www.czzy77.com/"
   },
   {
    "key": "xiaoma_文采",
@@ -6696,7 +6697,8 @@
    "playerType": 2,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 1
+   "changeable": 1,
+   "ext": "https://www.czzy77.com/"
   },
   {
    "key": "文采",
