@@ -1,611 +1,621 @@
-quan.json 站点可加载性清单
-生成时间：2026-12-21    jar：qist_spider.jar（8 dex / md5 434c87f2605c65a245e8593585894285）
-总站 592 ｜ 确定可用 288 ｜ 确定不可用 243 ｜ 待实测 61
-========================================================================
+TVBox quan.json 可用性清单 (刷新于 2026-12-22)
 
-【一】确定可用 288 站：jar 里有对应类，直接能点
-   🐼┃QQ频道：肥猫宝贝┃                 csp_Douban
-   🐼┃豆瓣┃预告                      csp_YGP
-   🐼┃配置┃中心                      csp_Config
-   🏜┃潮流┃APP                     csp_AppRJ
-   🐼┃肥猫┃APP                     csp_AppQi
-   📀┃光盘┃APP                     csp_AppQi
-   ⭕┃韩圈 ┃APP                    csp_Hxq
-   👀┃一起┃APP                     csp_AppYQK
-   🕊┃︎咕噜┃APP                    csp_Gulu
-   🥇️┃金牌┃影视                     csp_Jpys
-   🌤︎️┃云播┃影视                    csp_Tvyb
-   🎬┃荐片┃影视                      csp_Jianpian
-   🔥┃火火┃影视                      csp_SaoHuo
-   🍉┃瓜子┃影视                      csp_Gz360
-   🏭┃厂长┃影视                      csp_Czsapp
-   📺┃360┃官源                     csp_SP360
-   🅱┃️哔哩┃合集                     csp_Bili
-   🤣┃动漫┃巴士                      csp_Dm84
-   🐷┃方舟┃动漫                      csp_AppGet
-   🍠┃番薯┃动漫                      csp_AppGet
-   🚑┃急救┃教学                      csp_FirstAid
-   🐾┃酷狗┃音乐                      csp_Kugou
-   🎧┃明星┃MV                      csp_Bili
-   ⚾┃看球┃直播                      csp_Kanqiu
-   🏀┃瓜子┃体育                      csp_GuaziTY
-   🌖┃米搜┃网盘                      csp_MiSou
-   🚃┃盘搜┃网盘                      csp_PanSearch
-   📚┃少儿┃教育                      csp_Bili
-   📚┃小学┃课堂                      csp_Bili
-   📚┃初中┃课堂                      csp_Bili
-   📚┃高中┃课堂                      csp_Bili
-   QQ频道：肥猫宝贝                    csp_Push
-   🌕┃豆瓣┃热播                      csp_DouDou
-   🎰┃蜂蜜┃商店                      csp_Market
-   👽玩偶哥哥┃4K弹幕                   csp_WoGG
-   🚀┃叨观┃新片                      csp_YGP
-   🌟┃Lib┃秒播                     csp_Libvio
-   💮┃文采┃秒播                      csp_Jpys
-   🍎┃苹果┃IJK                     csp_LiteApple
-   👀┃萌米┃多线                      csp_AppTT
-   👓┃欢视┃多线                      csp_AppTT
-   🎃┃南瓜┃多线                      csp_NanGua
-   📺┃热播┃多线                      csp_AppTT
-   🍊┃在线┃外剧                      csp_Zxzj
-   ⏮️┃低端┃外剧                     csp_Ddrk
-   🍄┃Btt┃秒播                     csp_Bttwoo
-   🏝┃Aue┃无广                     csp_Auete
-   🧲┃新6V┃磁力                     csp_SixV
-   💢┃耐看┃电影                      csp_XBPQ
-   💰️┃Free┃影院                   csp_XBPQ
-   💕┃爱看┃影视                      csp_Ikan
-   🐕┃疯狗┃影视                      csp_FengGo
-   ⭕┃剧圈┃影视                      csp_Juqq
-    🕵┃忍者┃影视                     csp_AppRZ
-   ️️👌┃Fre┃影视                   csp_FreeOK
-   🦙┃毛驴┃影视                      csp_MaoLv
-   🐯┃虎虎┃影视                      csp_XBPQ
-   🏰┃圣城┃影视                      csp_SC1080
-   💢┃兄弟┃影视                      csp_XBPQ
-   🎬┃荐片┃影视                      csp_Jianpian
-   💋┃爱看┃Bot                     csp_Ikanbot
-   🏵┃韩剧┃高清                      csp_XBPQ
-   🍁┃久久┃影视                      csp_XYQHiker
-   🎦┃VS┃影院                      csp_XYQHiker
-   ⛈┃素白白┃影视                     csp_XYQHiker
-   🍖┃电影牛┃影院                     csp_XYQHiker
-   🎀┃异界┃动漫                      csp_Ysj
-   🚌┃动漫┃巴士                      csp_Dm84
-   🌸┃日本┃动漫                      csp_Anime1
-   💮┃樱花┃动漫                      csp_Ying
-   🚑急救┃教学                       csp_FirstAid
-   🐌夸搜┃搜索                       csp_PanSearch
-   🎯易搜┃搜索                       csp_YiSo
-   📀盘搜┃搜索                       csp_PanSou
-   🌤️Up搜┃搜索                     csp_UpYun
-   🏵️盘Se┃搜索                     csp_PanSearch
-   🛴手机┃推送                       csp_Push
-   🔎┃阿里┃七夜                      csp_Dovx
-   🔍┃阿里┃Zhaozy                  csp_Zhaozy
-   🛫┃泥巴┃飞                       csp_NiNi
-   🛫┃唐人街┃飞                      csp_Tangrenjie
-   👀┃快看┃影视                      csp_Kuaikan
-   ️️💦┃哔嘀┃影视                    csp_Bdys
-   🗽┃六九┃美剧                      csp_AppYsV2
-   🥇┃鑫鑫┃App                     csp_AppYsV2
-   🎪┃极狐┃App                     csp_AppYsV2
-   🌝┃益达┃App                     csp_AppYsV2
-   💮┃鸭鸭┃App                     csp_AppYsV2
-   🍉┃西瓜┃v3                      csp_AppYsV2
-   🚵┃骑骑┃v3                      csp_AppYsV2
-   🐜1080P┃蚂蚁                    csp_AppYsV2
-   👋1080P┃即刻                    csp_XBPQ
-   👌┃赞赞┃切片                      csp_AppYsV2
-   🐰┃加速┃APP                     csp_AppYsV2
-   💡┃亮亮┃APP                     csp_AppYsV2
-   🐦┃乌鸦┃影视                      csp_XBPQ
-   🍵┃茶杯┃狐                       csp_XBPQ
-   🔥┃热播┃之家                      csp_XBPQ
-   🔥┃骚火┃电影                      csp_XBPQ
-   🦊┃黑狐┃影视                      csp_XBPQ
-   🥚┃蛋蛋┃看剧                      csp_XBPQ
-   📻┃相声┃合集                      csp_XBPQ
-   📻┃评书┃合集                      csp_XBPQ
-   🛀┃03┃影院                      csp_XBPQ
-   🍄┃蘑菇┃影视                      csp_XBPQ
-   🐯┃胖虎┃影视                      csp_XBPQ
-   🌊┃蛋蛋┃影院                      csp_XBPQ
-   🐢┃达龟┃影院                      csp_XBPQ
-   🦝┃黑狐┃影视                      csp_XBPQ
-   🧼┃奇优┃影院                      csp_XBPQ
-   🅱️┃TVB┃云播                    csp_XBPQ
-   🅱️┃骚火┃影视                     csp_XBPQ
-   🅱️┃农民┃影视                     csp_XBPQ
-   🅱️┃奇优┃影视                     csp_XBPQ
-   🅱️┃疯狗┃影视                     csp_XBPQ
-   🅱️┃万达┃影视                     csp_XBPQ
-   🅱️┃爱看┃影视                     csp_XBPQ
-   🅱️┃七新┃影视                     csp_XBPQ
-   🅱️┃超前┃点播                     csp_XBPQ
-   🅱️┃4K┃剧院                     csp_XBPQ
-   🅱️┃不卡┃影视                     csp_XBPQ
-   🅱️┃午舞┃影视                     csp_XBPQ
-   🅱️┃视觉┃影视                     csp_XBPQ
-   🅱️┃圣城┃影视                     csp_XBPQ
-   🅱️┃好戏┃影视                     csp_XBPQ
-   🅱️┃七月┃影视                     csp_XBPQ
-   🅱️┃348┃影视                    csp_XBPQ
-   🅱️┃土豪┃影视                     csp_XBPQ
-   🅱️┃┃YYDS┃影视                  csp_XBPQ
-   🅱️┃苹果┃影视                     csp_XBPQ
-   🅱️┃米爱┃影视                     csp_XBPQ
-   🅱️┃非凡┃资源                     csp_XBPQ
-   🅱️┃量子┃资源                     csp_XBPQ
-   💢┃南柯┃电影                      csp_XBPQ
-   📯┃555┃电影                     csp_XBPQ
-   🌾┃VOF┃高清                     csp_XBPQ
-   💢┃耐看┃电影                      csp_XBPQ
-   💢┃来看┃点播                      csp_XBPQ
-   🛳┃港口┃磁力                      csp_XYQHiker
-   🧲美剧迷                         csp_MeijuMi
-   🧲迅雷吧                         csp_Xunlei8
-   🐼维奇丨动漫                       csp_XBPQ
-   📺央视｜经典                       csp_Bili
-   🐧企鹅┃直播                       csp_XPath
-   📽️网红┃直播                      csp_Yj1211
-   🎤┃酷奇┃音乐                      csp_XBPQ
-   🎧刷刷｜短剧                       csp_XBPQ
-   🎦┃短剧┃BiL                     csp_Bili
-   🎦┃短剧┃葡萄                      csp_XBPQ
-   🎦┃短剧┃嗷嗷                      csp_XBPQ
-   🅱哔哔┃合集                       csp_Bili
-   🅱哔哔┃歌曲                       csp_Bili
-   🚑急救┃教学                       csp_FirstAid
-   📚少儿┃教育                       csp_Bili
-   📚小学┃课堂                       csp_Bili
-   📚初中┃课堂                       csp_Bili
-   📚高中┃课堂                       csp_Bili
-   🅱️┃哔哩┃合集                     csp_Bili
-   💋┃搭讪┃教程                      csp_Bili
-   💃┃搭配┃教程                      csp_Bili
-   🅱️┃美食┃合集                     csp_Bili
-   🅱️┃幼儿┃教育                     csp_Bili
-   🅱️┃小学┃教育                     csp_Bili
-   🅱️┃初中┃教育                     csp_Bili
-   🅱️┃高中┃教育                     csp_Bili
-   🅱️┃中医┃药区                     csp_Bili
-   🅱️┃戏曲┃合集                     csp_Bili
-   🅱️┃体育┃健身                     csp_Bili
-   🅱️┃相声┃小品                     csp_Bili
-   🅱️┃球队┃球星                     csp_Bili
-   🅱️┃美女┃舞蹈                     csp_Bili
-   🅱️┃歌手┃合集                     csp_Bili
-   🅱️┃女团┃热舞                     csp_Bili
-   🅱️┃歌曲┃演唱                     csp_Bili
-   🅱️┃音悦┃合集                     csp_Bili
-   本地存储                         csp_Local
-   AList                        csp_AList
-   WebDAV                       csp_WebDAV
-   小雅｜云盘                        csp_AList
-   📱┃网红┃美女                      csp_XBPQ
-   应用商店                         csp_Market
-   秒看                           csp_AppGet
-   还行                           csp_AppYs
-   📢龙马精神、金戈铁马、骏马迎春、马行千里！        csp_Douban
-   📢公告停更                        csp_Notice
-   🐲歌配置｜中心                      csp_Config
-   ❤配置｜中心                       csp_Config
-   ❤装歌APP                       csp_PanWebShare
-   ❤重新领取                        csp_PanWebShare
-   📢手机｜推送                       csp_Push
-   🛒本地包更新                       csp_Market
-   📢长期维护切勿贩卖                    csp_Douban
-   🔥公众号：聚玩盒                     csp_DouDou
-   🧲┃Mp4┃4k                     csp_Mp4Mov
-   🧲┃SeedHub┃4k                 csp_SeedHub
-   💕┃磁力┃4K                      csp_SixV
-   👼┃七新┃2K                      csp_XBPQ
-   ❤┃一起┃2K                      csp_YQKan
-   📺┃竞技┃直播                      csp_Yj1211
-   📺┃央视┃经典                      csp_Bili
-   🍊┃小柚┃App                     csp_AppSK
-   🎃┃南坊┃App                     csp_AppMao
-   🌙┃夸克┃影视                      csp_XBPQ
-   🕶┃耐看┃影视                      csp_XBPQ
-   🎃┃南瓜┃App                     csp_NanGua
-   👀┃萌米┃App                     csp_AppMao
-   💥┃繁星┃App                     csp_AppMao
-   🌾┃农民┃直连                      csp_Nmys
-   👒┃七七┃App                     csp_Kunyu77
-   🎗┃奈飞┃秒播                      csp_XYQHiker
-   💡┃天天┃影视                      csp_TTian
-   🅱┃哔哔┃合集                      csp_Bili
-   🍩┃赛文┃资源                      csp_AppYsV2
-   ⚡┃明星┃MV                      csp_Bili
-   😍┃相声┃小品                      csp_Bili
-   👵┃老年┃戏曲                      csp_Bili
-   👽┃玩偶┃4K①                     csp_WoGG
-   测┃玩我┃哥哥                      csp_XYQHikerAL
-   测┃玩偶┃哥哥                      csp_XYQHikerAL
-   测┃玩偶┃运输                      csp_XYQHikerAL
-   🦊┃盘搜┃搜索                      csp_PanSou
-   😻┃Up搜┃搜索                     csp_UpYun
-   🙀┃盘Se┃搜索                     csp_PanSearch
-   😾┃七夜┃搜索                      csp_Dovx
-   🐲阿里┃云盘登录                     csp_AliYunPan
-   📽推送                          csp_PushAgent
-   🔍聚玩盒子-本接口免费-🈲贩卖              csp_DouDou
-   🏭厂长                          csp_Czsapp
-   🌎一起看                         csp_YQKan
-   🎃南瓜                          csp_NanGua
-   💡酷看                          csp_Kkys
-   🌸率率                          csp_AppLd
-   👀萌米                          csp_AppMao
-   💥星奇                          csp_AppMao
-   🧲荐片                          csp_Jianpian
-   📺低端                          csp_Ddrk
-   🐼奥特                          csp_Auete
-   🐴毛驴                          csp_MLYS
-   ✨新视觉                         csp_Xinsj
-   ✌比特                          csp_Bttwoo
-   🔷LibVio                      csp_Libvio
-   👀快看                          csp_Kuaikan
-   👒酷云七七                        csp_Kunyu77
-   💘360                         csp_SP33
-   🧲新6V                         csp_SixV
-   🌸动漫                          csp_Anime1
-   🚌动漫巴士                        csp_Dm84
-   🌸樱花动漫                        csp_Ying
-   📮异世界                         csp_Ysj
-   🎭短剧                          csp_Duanju
-   📽️在线直播                       csp_Yj1211
-   ⚽88看球                        csp_Kanqiu
-   🚑急救教学                        csp_FirstAid
-   👽玩偶哥哥                        csp_WoGG
-   🆎易搜                          csp_YiSo
-   📀盘搜                          csp_PanSou
-   ☁️UP云搜                       csp_UpYun
-   🙀盘搜索                         csp_PanSearch
-   😾七夜                          csp_Dovx
-   🦊找资源                         csp_Zhaozy
-   🍭推送                          csp_Push
-   👑泥巴(墙外)                      csp_NiNi
-   🛫唐人街(墙外)                     csp_Tangrenjie
-   🥝农民                          csp_XBPQ
-   💢骚火                          csp_XBPQ
-   ️💢奇优                         csp_XBPQ
-   💢云播                          csp_XBPQ
-   ☘️短视频                        csp_XBPQ
-   🎸酷奇MV                        csp_XBPQ
-   🅱️哔哩哔哩                       csp_Bili
-   🅱️相声小品                       csp_Bili
-   🅱️戏曲                         csp_Bili
-   🅱️少儿                         csp_Bili
-   🅱️小学                         csp_Bili
-   🅱️初中                         csp_Bili
-   🅱️高中                         csp_Bili
-   👽玩偶哥哥┃4K弹幕                   csp_WoGG
-   📚少儿┃教育                       csp_Bili
-   📚小学┃课堂                       csp_Bili
-   📚初中┃课堂                       csp_Bili
-   📚高中┃课堂                       csp_Bili
-   AList                        csp_AList
-   🔥公众号：聚玩盒                     csp_DouDou
-   👀┃萌米┃App                     csp_AppMao
-   ⚡┃明星┃MV                      csp_Bili
-   📽推送                          csp_PushAgent
-   🌸率率                          csp_AppLd
-   ️💢奇优                         csp_XBPQ
+订阅: https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/quan.json
+jar md5: 53cc98768a0795dfe40746134ac963af  14293093 B  classes8=3141类/24738方法
 
-【二】必定空白 151 站：Guard 外壳类
-   原因：这类站的真实实现由 native 库（.so）在运行时注入，
-         外壳类要调 Init.getSpider() 去取，但云仓 jar 的 Init 里没有这个方法，
-         DexNative.getSpider 是 native 且 jar 内无 .so、无 loadLibrary。
-         补类、换 jar 都无解，只能换带 native 库的客户端。
-   🐮【免费分享】🐮                     csp_NewDouBanGuard
-   🐮【更新日期:20261221】🐮            csp_NewDouBanGuard
-   🐮配置┃中心🐮                      csp_PanConfigGuard
-   🐮我的┃网盘🐮                      csp_MyPanGuard
-   💓花卷┃4K💓‍                     csp_AiNewHuaJuanGuard
-   💓‍玩偶┃4K💓‍                    csp_AiNewWoggGuard
-   💓‍观影┃4K💓‍                    csp_AiNewGuanYingGuard
-   💓‍七味┃4K💓‍                    csp_AiQwMkvGuard
-   💓盘库┃4K💓                      csp_AiNewPianKuGuard
-   💓虎斑┃4K💓                      csp_AiNewHuBanGuard
-   💓木偶┃4K💓                      csp_AiNewMuOuGuard
-   💓多多┃4K💓                      csp_AiNewDuoDuoGuard
-   💓快影┃4K💓                      csp_AiNewKuaiYingGuard
-   💓蜡笔┃4K💓                      csp_AiNewLaBiGuard
-   💓剧透┃4K💓                      csp_AiNewJuTouGuard
-   💓立播┃4K💓                      csp_AiNewLibvioGuard
-   💓‍原盘┃4K💓‍                    csp_AiNewZhiNan4KGuard
-   💓‍蜗牛┃4K💓‍                    csp_AiNewWoNiu4KGuard
-   💓盘迷┃4K💓                      csp_AiPan1MeGuard
-   💓逸动┃4K💓                      csp_AiNewYiDong4KGuard
-   💥韩剧┃秒播💥                      csp_WexAiHanXiaoQuanGuard
-   💥瓜子┃秒播💥                      csp_WexAiGuaZiGuard
-   💥咕噜┃秒播💥                      csp_WexAiGuLuGuard
-   💥独播┃秒播💥                      csp_WexAiDuBoKuGuard
-   💥闪电┃秒播💥                      csp_WexAiYueYueGuard
-   💥文才┃秒播💥                      csp_WexAiWenCaiGuard
-   💥小枫┃秒播💥                      csp_WexFengYe4KGuard
-   💥贱片┃秒播💥                      csp_WexAiJianPianGuard
-   💥苹果┃秒播💥                      csp_WexAiPingGuoGuard
-   💥橘汁┃秒播💥                      csp_WexAiJuZhiGuard
-   💥下饭┃秒播💥                      csp_WexAiJuXiaFanGuard
-   💥师兄┃秒播💥                      csp_WexAppV7Guard
-   💥粉猪┃秒播💥                      csp_WexAppV7Guard
-   💥追剧┃秒播💥                      csp_WexAppV7Guard
-   💥柚子┃秒播💥                      csp_WexAppV7Guard
-   💥太奇┃秒播💥                      csp_WexAppV7Guard
-   💥黄人┃秒播💥                      csp_WexAppV7Guard
-   💥伊影┃秒播💥                      csp_WexAiYiYsGuard
-   💥热播┃秒播💥                      csp_WexAiReBoGuard
-   🎇伯伯┃秒播🎇                      csp_WexAiBoBoGuard
-   🎇爱看┃采集🎇                      csp_WexAiIkanBotGuard
-   🐯‍虎牙┃直播🐯‍                    csp_LiveAiHuYaGuard
-   🐳斗鱼┃直播🐳                      csp_LiveAiDouYuGuard
-   🍉漫短┃小红🍉                      csp_ManJuAiHongGuoGuard
-   🍉漫剧┃小龙🍉                      csp_ManJuAiHuoLongGuard
-   🍉漫剧┃小猫🍉                      csp_ManJuAiQiMaoGuard
-   🍉漫短┃小喜🍉                      csp_ManJuAiXiFanGuard
-   🍉漫短┃小马🍉                      csp_ManJuAiHeMaGuard
-   🍉短剧┃好看🍉                      csp_DuanJuAiHaoKanGuard
-   🍉短剧┃小猫🍉                      csp_DuanJuAiQiMiaoGuard
-   🍉短剧┃星星🍉                      csp_DuanJuAiXingYaGuard
-   🍉短剧┃小薇🍉                      csp_DuanJuAiWeiGuanGuard
-   🤡共和┃动漫🤡                      csp_AnimeAiGongHeGuoGuard
-   🤡稀饭┃动漫🤡                      csp_AnimeXiFanGuard
-   🤡次元┃动漫🤡                      csp_AnimeCiYuanChengGuard
-   🤡魔都┃动漫🤡                      csp_AnimeAiMoDuGuard
-   🎃‍小云┃听书🎃                     csp_BookYunTingGuard
-   🎃‍小红┃听书🎃                     csp_BookHongGuoGuard
-   🎃‍小马┃听书🎃                     csp_BookHeMaGuard
-   🎃‍悦庭┃听书🎃                     csp_BookAiYueTingGuard
-   🎃‍爱上┃听书🎃                     csp_BookAi23TingShuGuard
-   👼宝宝┃儿歌👼                      csp_ChildrenAiBaoBaoGuard
-   👼贝贝┃儿歌👼                      csp_ChildrenAiBeiWaGuard
-   👼兔兔┃儿歌👼                      csp_ChildrenAiTuTuGuard
-   💃跳舞┃教学💃                      csp_MusicAiTangDouGuard
-   🎎戏曲┃秒播🎎                      csp_MusicAiLiYuanGuard
-   🎼蜻蜓┃电台🎼                      csp_MusicAiQingTingGuard
-   🎼KTV┃音乐🎼                     csp_MusicAiIKtvGuard
-   🎼小酷┃音乐🎼                      csp_MusicAiKuWoaGuard
-   🎼易听┃音乐🎼                      csp_MusicAi163Guard
-   🎼酷听┃音乐🎼                      csp_MusicAiKuWoGuard
-   🎼轮回┃舞曲🎼                      csp_MusicAiLunHuiGuard
-   🌐飞球┃体育🌐                      csp_SportAiFeiQiuGuard
-   🌐瓜子┃体育🌐                      csp_SportAiGuaZiGuard
-   🌐球通┃体育🌐                      csp_SportAiKanQiuTongGuard
-   🌐八八┃体育🌐                      csp_SportAiKanqiuGuard
-   🌐咖啡┃体育🌐                      csp_SportAiKaFeiGuard
-   🌐WWE┃体育🌐                     csp_SportAiWweGuard
-   💓115┃分享💓‍                    csp_FakeAi115ShareGuard
-   💓Emby┃4K💓                    csp_EmbyGuard
-   💓Emby001┃4K💓                 csp_EmbyDiyGuard
-   👁️Alist┃DIY👁️                csp_AListGuard
-   👁️WebDav┃DIY👁️               csp_WebDAVGuard
-   👁Vod┃DIY👁️                   csp_DiyVodGuard
-   🅱哔哩┃影视🅱                      csp_BiliYsGuard
-    🅱‍哔哩┃合集🅱‍                   csp_BiliGuard
-    🅱‍哔哩┃戏曲🅱‍                   csp_BiliGuard
-    🅱‍哔哩┃歌曲🅱‍                   csp_BiliGuard
-   📚少儿┃教育📚                      csp_BiliGuard
-   📚小学┃课堂📚                      csp_BiliGuard
-   📚初中┃课堂📚                      csp_BiliGuard
-   📚高中┃课堂📚                      csp_BiliGuard
-   🎠盘搜┃综合🎠                      csp_SoAiHaiYinGuard
-   🎠九七┃综合🎠                      csp_SoAiPanSooGuard
-   🎠爱盘┃综合🎠                      csp_SoAiAiPanSoGuard
-   🎠卡卡┃综合🎠                      csp_SoKaKaGuard
-   🎠全盘┃综合🎠                      csp_SoAiQuanPanGuard
-   推送                           csp_PushGuard
-   免费分享                         csp_DouDouGuard
-   🗂我的云盘┃我配置                    csp_MyDriveGuard
-   手机┃推送                        csp_AweSomeGuard
-   👽玩偶哥哥┃4K弹幕                   csp_WoGGGuard
-   📚少儿┃教育                       csp_BiliGuard
-   📚小学┃课堂                       csp_BiliGuard
-   📚初中┃课堂                       csp_BiliGuard
-   📚高中┃课堂                       csp_BiliGuard
-   AList                        csp_AweSomeGuard
-   🚀叨观荐影┃预告片                    csp_YGPGuard
-   🎙️易听音乐┃带歌词                   csp_MusicGuard
-   🚌巴士┃动漫                       csp_Dm84Guard
-   🐾日本┃动漫                       csp_Anime1Guard
-   🧲新6V┃磁力                      csp_SixVGuard
-   🐭荐片┃P2P                      csp_JPJGuard
-   📔厂长┃秒播                       csp_NewCzGuard
-   💮文采┃秒播                       csp_JpysGuard
-   ☀原创┃秒播                       csp_YCyzGuard
-   🍄比特┃秒播                       csp_BttwooGuard
-   🍓糯米┃多线                       csp_NmyswvGuard
-   📺热播┃多线                       csp_AppTTGuard
-   🐻剧圈┃多线                       csp_AppSxGuard
-   🌞光影┃多线                       csp_AppSxGuard
-   🍙视界┃多线                       csp_AppSxGuard
-   🥝花花┃多线                       csp_AppSxGuard
-   🦊播客┃多线                       csp_AppSxGuard
-   👀爱影┃多线                       csp_AppSxGuard
-   🐟猫猫┃多线                       csp_AppSxGuard
-   奥特┃多线                        csp_AueteGuard
-   ⚽吃瓜┃看球                       csp_LiveGzGuard
-   ⚽手机┃看球                       csp_KanqiuGuard
-   🎶明星┃MV                       csp_BiliGuard
-   🅱哔哔演唱会┃弹幕                    csp_BiliGuard
-   🅱哔哔合集┃弹幕                     csp_BiliGuard
-   🚑急救┃教学                       csp_FirstAidGuard
-   ⚽八八┃看球                       csp_Sir88Guard
-   推送                           csp_PushGuard
-   手机┃推送                        csp_AweSomeGuard
-   👽玩偶哥哥┃4K弹幕                   csp_WoGGGuard
-   🚀叨观荐影┃预告片                    csp_YGPGuard
-   🧲新6V┃磁力                      csp_SixVGuard
-   🐭荐片┃P2P                      csp_JPJGuard
-   📔厂长┃秒播                       csp_NewCzGuard
-   💮文采┃秒播                       csp_JpysGuard
-   ☀原创┃秒播                       csp_YCyzGuard
-   🍄比特┃秒播                       csp_BttwooGuard
-   🍓糯米┃多线                       csp_NmyswvGuard
-   📺热播┃多线                       csp_AppTTGuard
-   ⚽手机┃看球                       csp_KanqiuGuard
-   🎶明星┃MV                       csp_BiliGuard
-   🅱哔哔演唱会┃弹幕                    csp_BiliGuard
-   🅱哔哔合集┃弹幕                     csp_BiliGuard
-   🚑急救┃教学                       csp_FirstAidGuard
+总站 592  |  csp 站 474 可加载 455 (96.0%)  |  非csp(js/py/json规则) 118
 
-【三】必定空白 57 站：相对路径资源
-   原因：配置写的是 ./libs/js/xxx.js 这类相对路径，本仓库没有对应资源目录。
-   📚┃儿童┃启蒙                      ./js/drpy2.min.js
-   📺︎┃电视┃点播                     ./libs/tv/zb.min.js
-   🐯┃虎牙┃直播                      ./js/drpy2.min.js
-   🐟┃斗鱼┃直播                      ./js/drpy2.min.js
-   🐭┃贱贱┃P2P                     ./js/drpy2.min.js
-   ☁️┃云播┃影视                     ./js/drpy2.min.js
-   📽️聚短┃视频                      ./js/drpy2.min.js
-   🎧有声┃小说                       ./js/drpy2.min.js
-   💣┃磁力p2p┃搜索                   ./libs/js/lf_p2p1_min.js
-   🏰┃圣城┃影视                      ./js/drpy2.min.js
-   ☁️┃云播┃影视                     ./js/drpy2.min.js
-   ❤┃爱看┃蓝光                      ./js/drpy2.min.js
-   🕵‍┃特工┃影视                     ./js/drpy2.min.js
-   🔥┃低端┃Js                      ./js/drpy2.min.js
-    🍩┃奇优┃影视                     ./js/drpy2.min.js
-   🎃┃南瓜┃影视                      ./js/drpy2.min.js
-   🔥┃骚火┃影视                      ./js/drpy2.min.js
-   ⏳┃荐片┃Js                      ./js/drpy2.min.js
-   🍲┃Lib┃影视                     ./js/drpy2.min.js
-   🏭️┃厂长┃Js                     ./js/drpy2.min.js
-   🐵┃师兄┃影视                      ./js/drpy2.min.js
-   🤵┃电影┃先生                      ./js/drpy2.min.js
-   🐠┃视觉┃影院                      ./js/drpy2.min.js
-   👨‍🌾┃农民┃影视                    ./js/drpy2.min.js
-   🌋┃B站┃影视                      ./js/drpy2.min.js
-   🌟┃三五┃影视                      ./js/drpy2.min.js
-   🥝┃爱奇异(官)                     ./js/drpy2.min.js
-   🥔┃优酷(官)                      ./js/drpy2.min.js
-   🐧┃腾讯(官)                      ./js/drpy2.min.js
-   🥭┃芒果(官)                      ./js/drpy2.min.js
-   🚛┃搜狗(官)                      ./js/drpy2.min.js
-   📺┃360(官)                     ./js/drpy2.min.js
-   🦍┃奇珍┃异兽                      ./js/drpy2.min.js
-   ☁️┃腾云┃驾雾                     ./js/drpy2.min.js
-   🍋┃百忙┃无果                      ./js/drpy2.min.js
-   🧲世界磁力┃Js                     ./js/drpy2.min.js
-   ✡️六维磁力┃Js                    ./js/drpy2.min.js
-   🐻‍贝尔磁力┃Js                    ./js/drpy2.min.js
-   😎酷吧磁力┃Js                     ./js/drpy2.min.js
-   📺央视｜少儿                       py_cctv_full
-   🏀┃企鹅┃体育                      py_qie
-   ❤️┃央视┃py                     py_cctv
-   ⚽ 88┃看球                      ./js/drpy2.min.js
-   ⚽ Jrs┃球迷                     ./js/drpy2.min.js
-   ⚽310┃看球                      ./js/drpy2.min.js
-   🎤酷奇┃MV                       ./js/drpy2.min.js
-   🥎┃格斗┃直播                      ./js/drpy2.min.js
-   🎸┃奥迪┃音乐                      ./js/drpy2.min.js
-   📽️聚短┃视频                      ./js/drpy2.min.js
-   🎧有声┃小说                       ./js/drpy2.min.js
-   🧗‍┃童趣┃播视                     ./js/drpy2.min.js
-   📚儿童┃启蒙                       ./js/drpy2.min.js
-   🅱️┃哔哩┃精简                     ./js/drpy2.min.js
-   🅱️┃哔哩┃直播                     ./js/drpy2.min.js
-   网盘 | Alist[js]               ./libs/js/alist.min.js
-   📺┃央视┃少儿                      py_cctv_full
-   🎧有声┃小说                       ./js/drpy2.min.js
+仍缺类的站 (19):
+  缺 AppTe                    🦆┃天鹅┃APP
+  缺 Music                    🎤世纪┃音乐
+  缺 AiNewKuaiYingGuard       💓快影┃4K💓
+  缺 AiNewLaBiGuard           💓蜡笔┃4K💓
+  缺 WexAiGuLuGuard           💥咕噜┃秒播💥
+  缺 WexAiPingGuoGuard        💥苹果┃秒播💥
+  缺 WexAiJuZhiGuard          💥橘汁┃秒播💥
+  缺 WexAiJuXiaFanGuard       💥下饭┃秒播💥
+  缺 AnimeAiGongHeGuoGuard    🤡共和┃动漫🤡
+  缺 BookYunTingGuard         🎃‍小云┃听书🎃
+  缺 SoAiQuanPanGuard         🎠全盘┃综合🎠
+  缺 KungFu404                🔥┃设置Token
+  缺 Netfixtv                 💌┃至臻┃影视
+  缺 AweSomeGuard             手机┃推送
+  缺 AweSomeGuard             AList
+  缺 Cs1369                   🎀┃九六┃直连
+  缺 Panda                    🥰┃短剧┃视频
+  缺 Panda                    💮┃短剧┃视频
+  缺 AweSomeGuard             手机┃推送
 
-【四】必定空白 35 站：类缺失（非 Guard，理论上可补但本地无来源）
-   🐼┃网盘┃应用                      csp_PanMarket
-   🎮┃游戏┃直播                      csp_Alllive
-   ⚡┃闪电┃优汐                      csp_Duopan
-   🖍︎┃蜡笔┃影视                     csp_Duopan
-   🍚┃干饭┃APP                     csp_AppDrama2
-   😌┃行动┃APP                     csp_AppDrama2
-   ✌️┃再来┃APP                    csp_AppDrama2
-   🥣┃一碗┃APP                     csp_AppDrama2
-   🦆┃天鹅┃APP                     csp_AppTe
-   🎤世纪┃音乐                       csp_Music
-   🔥┃设置Token                    csp_KungFu404
-   📽️┃一直播┃LIVE                  csp_Alllive
-   🦋┃米盘┃搜搜                      csp_MIPanSo
-   🍄┃抠抠┃搜搜                      csp_KkSs
-   🍓┃糯米┃秒播                      csp_Nmyswv
-   👻┃可可┃多线                      csp_Kekys
-   📔┃厂长┃不卡                      csp_NewCz
-   ☀┃原创┃不卡                      csp_YCyz
-   🌎┃美剧┃影视                      csp_KmeiJu
-   🏳️┃素白┃影视                     csp_SuBaiBai
-   💌┃至臻┃影视                      csp_Netfixtv
-   🎼┃Vid┃影视                     csp_Vidhub2
-   🖍︎┃蜡笔┃云盘                     csp_Duopan
-   🐼┃绿豆┃影视                      csp_Lvdou
-   🦐┃皮皮┃影视                      csp_PipiXia
-   📺央视｜大全                       csp_CCTV
-   弹幕|小窗                        csp_Huban
-   🐲接口失效                        csp_Duopan
-   🐲关注公众号                       csp_Duopan
-   📺┃央视┃大全                      csp_CCTV
-   🎀┃九六┃直连                      csp_Cs1369
-   🥰┃短剧┃视频                      csp_Panda
-   💮┃短剧┃视频                      csp_Panda
-   🦋┃米盘┃搜搜                      csp_MIPanSo
-   📔┃厂长┃不卡                      csp_NewCz
-
-【五】待实测 61 站：直接 HTTP 接口，取决于源站当天是否活着
-   👒┃小胡┃资源┃                     http://c.小胡.icu/api.php/provide/vod/
-   🐉┃索尼┃高清                      https://suoniapi.com/api.php/provide/vod/?ac=list
-   🕹️淘片┃采集                      https://taopianapi.com/cjapi/mc/vod/json.html
-   🥗┃非凡┃资源                      http://ffzy1.tv/api.php/provide/vod/
-   🥑┃量子┃资源                      https://lzizy1.com/api.php/provide/vod/
-   🦁┃四九┃资源                      https://49zy1.com/api.php/provide/vod/?ac=list
-   🛰️飞速┃采集                      https://www.feisuzyapi.com/api.php/provide/vod/?ac=list
-   🐯┃奇虎┃采集                      https://caiji.qhzyapi.com/api.php/provide/vod/
-   ⛱┃可可┃采集                      https://kekezy1.com/api.php/provide/vod/?ac=list
-   🐯虎牙采集                        https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
-   🦊火狐采集                        https://hhzyapi.com/api.php/provide/vod/
-   🌪️暴风影音                       https://app.bfzyapi.com/api.php/provide/vod/
-   🎏百度┃采集                       https://api.apibdzy.com/api.php/provide/vod/?ac=list
-   🎶明星┃MV                       https://mv.wogg.link/mv/vod
-   🎹┃MTV┃合集                     https://mv.wogg.link/mv/vod
-   🐼｜独播库                        https://files.catbox.moe/gd1tos.js
-   影视 | 电影天堂                    http://caiji.dyttzyapi.com/api.php/provide/vod
-   影视 | 天涯                      http://tyyszy.com/api.php/provide/vod
-   影视 | 量子[直连]                  https://cj.lziapi.com/api.php/provide/vod/
-   影视 | 非凡[直连]                  http://ffzy.tv/api.php/provide/vod/
-   影视 | 索尼[直连]                  https://suoniapi.com/api.php/provide/vod/at/xml/
-   影视 | 极速[直连]                  https://jszyapi.com/api.php/provide/vod/?ac=list
-   影视 | 建安                      http://154.219.117.232:9981/jacloudapi.php/provide/vod
-   影视 | 率率[直连]                  https://suoniapi.com/api.php/provide/vod/?ac=list
-   百度                           https://api.apibdzy.com/api.php/provide/vod?ac=list
-   影视 | 暴風[直连]                  https://bfzyapi.com/api.php/provide/vod/?ac=list
-   爱奇艺                          https://szyyds.cn/js/6F02.js
-   优酷视频                         https://szyyds.cn/js/6F02.js
-   腾讯视频                         https://szyyds.cn/js/6F02.js
-   芒果TV                         https://szyyds.cn/js/6F02.js
-   ️天堂┃采集                       http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8
-   📚儿童┃启蒙                       https://git.yylx.win/https://raw.githubusercontent.com/fanta
-   量子资源(切)                      http://cj.lziapi.com/api.php/provide/vod/
-   红牛资源(切)                      https://www.hongniuzy2.com/api.php/provide/vod/
-   闪电资源(切)                      http://sdzyapi.com/api.php/provide/vod/
-   光速资源(切)                      https://api.guangsuapi.com/api.php/provide/vod/
-   新浪资源(切)                      http://api.xinlangapi.com/xinlangapi.php/provide/vod/
-   📢接口软件永远免费                    https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_do
-   🔥聚玩盒子4K                      https://jihulab.com/yydfys/yydf/-/raw/main/yydf/lib/drpy2.mi
-   🔥┃小胡┃4K                      http://xh1.xn--yetu07f.icu/api.php/provide/vod/
-   📺┃网红┃直播                      http://alist.xn--z7x900a.live/ddrpy2.m.js
-   🧡┃360┃官源                     https://jihulab.com/yw88075/tvbox/-/raw/main/dr/lib/drpy2.mi
-   🧡┃初恋┃官源                      https://video.adminqt.cn/api.php/provide/vod/
-   🧲┃荐片┃磁力                      http://rihou.vip:55/lib/drpy2.min.js
-   🐻┃熊掌┃高清                      https://xzcjz.com/api.php/provide/vod
-   🐓┃爱坤┃资源                      https://ikunzyapi.com/api.php/provide/vod 
-   🎥┃豪华┃资源                      https://hhzyapi.com/api.php/provide/vod/?ac=list
-   🎥┃红牛┃资源                      https://www.hongniuzy2.com/api.php/provide/vod/
-   🎥┃光速┃资源                      https://api.guangsuapi.com/api.php/provide/vod/
-   🎥┃量子┃资源                      https://cj.lziapi.com/api.php/provide/vod/
-   🎥┃索尼┃资源                      https://suoniapi.com/api.php/provide/vod/
-   ⚽310直播                       https://github.moeyy.xyz/raw.githubusercontent.com/gaotianli
-   🐯虎牙直播                        http://xhztv.top/xhz/js/lib/drpy2.min.js
-   🐠斗鱼直播                        http://xhztv.top/xhz/js/lib/drpy2.min.js
-   有声小说吧                        http://xhztv.top/xhz/js/lib/drpy2.min.js
-   JRKAN直播                      http://xhztv.top/xhz/js/lib/drpy.min.js
-   百度                           https://api.apibdzy.com/api.php/provide/vod?ac=list
-   ️天堂┃采集                       http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8
-   📚儿童┃启蒙                       https://git.yylx.win/https://raw.githubusercontent.com/fanta
-   量子资源(切)                      http://cj.lziapi.com/api.php/provide/vod/
-   🧲┃荐片┃磁力                      http://rihou.vip:55/lib/drpy2.min.js
+各站明细:
+  [可加载] 🐼┃QQ频道：肥猫宝贝┃  Douban
+  [可加载] 🐼┃豆瓣┃预告  YGP
+  [可加载] 🐼┃配置┃中心  Config
+  [可加载] 🐼┃网盘┃应用  PanMarket
+  [可加载] 🎮┃游戏┃直播  Alllive
+  [可加载] ⚡┃闪电┃优汐  Duopan
+  [可加载] 🖍︎┃蜡笔┃影视  Duopan
+  [可加载] 🏜┃潮流┃APP  AppRJ
+  [可加载] 🐼┃肥猫┃APP  AppQi
+  [可加载] 🍚┃干饭┃APP  AppDrama2
+  [可加载] 📀┃光盘┃APP  AppQi
+  [可加载] 😌┃行动┃APP  AppDrama2
+  [可加载] ✌️┃再来┃APP  AppDrama2
+  [可加载] 🥣┃一碗┃APP  AppDrama2
+  [可加载] ⭕┃韩圈 ┃APP  Hxq
+  [可加载] 👀┃一起┃APP  AppYQK
+  [可加载] 🕊┃︎咕噜┃APP  Gulu
+  [可加载] 🥇️┃金牌┃影视  Jpys
+  [缺类] 🦆┃天鹅┃APP  AppTe
+  [可加载] 🌤︎️┃云播┃影视  Tvyb
+  [可加载] 🎬┃荐片┃影视  Jianpian
+  [可加载] 🔥┃火火┃影视  SaoHuo
+  [可加载] 🍉┃瓜子┃影视  Gz360
+  [可加载] 🏭┃厂长┃影视  Czsapp
+  [可加载] 📺┃360┃官源  SP360
+  [可加载] 🅱┃️哔哩┃合集  Bili
+  [可加载] 🤣┃动漫┃巴士  Dm84
+  [可加载] 🐷┃方舟┃动漫  AppGet
+  [可加载] 🍠┃番薯┃动漫  AppGet
+  [可加载] 🚑┃急救┃教学  FirstAid
+  [缺类] 🎤世纪┃音乐  Music
+  [可加载] 🐾┃酷狗┃音乐  Kugou
+  [可加载] 🎧┃明星┃MV  Bili
+  [可加载] ⚾┃看球┃直播  Kanqiu
+  [可加载] 🏀┃瓜子┃体育  GuaziTY
+  [可加载] 🌖┃米搜┃网盘  MiSou
+  [可加载] 🚃┃盘搜┃网盘  PanSearch
+  [非csp] 📚┃儿童┃启蒙  ./js/drpy2.min.js
+  [可加载] 📚┃少儿┃教育  Bili
+  [可加载] 📚┃小学┃课堂  Bili
+  [可加载] 📚┃初中┃课堂  Bili
+  [可加载] 📚┃高中┃课堂  Bili
+  [可加载] QQ频道：肥猫宝贝  Push
+  [可加载] 🐮【免费分享】🐮  NewDouBanGuard
+  [可加载] 🐮【更新日期:20261221】🐮  NewDouBanGuard
+  [可加载] 🐮配置┃中心🐮  PanConfigGuard
+  [可加载] 🐮我的┃网盘🐮  MyPanGuard
+  [可加载] 💓花卷┃4K💓‍  AiNewHuaJuanGuard
+  [可加载] 💓‍玩偶┃4K💓‍  AiNewWoggGuard
+  [可加载] 💓‍观影┃4K💓‍  AiNewGuanYingGuard
+  [可加载] 💓‍七味┃4K💓‍  AiQwMkvGuard
+  [可加载] 💓盘库┃4K💓  AiNewPianKuGuard
+  [可加载] 💓虎斑┃4K💓  AiNewHuBanGuard
+  [可加载] 💓木偶┃4K💓  AiNewMuOuGuard
+  [可加载] 💓多多┃4K💓  AiNewDuoDuoGuard
+  [缺类] 💓快影┃4K💓  AiNewKuaiYingGuard
+  [缺类] 💓蜡笔┃4K💓  AiNewLaBiGuard
+  [可加载] 💓剧透┃4K💓  AiNewJuTouGuard
+  [可加载] 💓立播┃4K💓  AiNewLibvioGuard
+  [可加载] 💓‍原盘┃4K💓‍  AiNewZhiNan4KGuard
+  [可加载] 💓‍蜗牛┃4K💓‍  AiNewWoNiu4KGuard
+  [可加载] 💓盘迷┃4K💓  AiPan1MeGuard
+  [可加载] 💓逸动┃4K💓  AiNewYiDong4KGuard
+  [可加载] 💥韩剧┃秒播💥  WexAiHanXiaoQuanGuard
+  [可加载] 💥瓜子┃秒播💥  WexAiGuaZiGuard
+  [缺类] 💥咕噜┃秒播💥  WexAiGuLuGuard
+  [可加载] 💥独播┃秒播💥  WexAiDuBoKuGuard
+  [可加载] 💥闪电┃秒播💥  WexAiYueYueGuard
+  [可加载] 💥文才┃秒播💥  WexAiWenCaiGuard
+  [可加载] 💥小枫┃秒播💥  WexFengYe4KGuard
+  [可加载] 💥贱片┃秒播💥  WexAiJianPianGuard
+  [缺类] 💥苹果┃秒播💥  WexAiPingGuoGuard
+  [缺类] 💥橘汁┃秒播💥  WexAiJuZhiGuard
+  [缺类] 💥下饭┃秒播💥  WexAiJuXiaFanGuard
+  [可加载] 💥师兄┃秒播💥  WexAppV7Guard
+  [可加载] 💥粉猪┃秒播💥  WexAppV7Guard
+  [可加载] 💥追剧┃秒播💥  WexAppV7Guard
+  [可加载] 💥柚子┃秒播💥  WexAppV7Guard
+  [可加载] 💥太奇┃秒播💥  WexAppV7Guard
+  [可加载] 💥黄人┃秒播💥  WexAppV7Guard
+  [可加载] 💥伊影┃秒播💥  WexAiYiYsGuard
+  [可加载] 💥热播┃秒播💥  WexAiReBoGuard
+  [可加载] 🎇伯伯┃秒播🎇  WexAiBoBoGuard
+  [可加载] 🎇爱看┃采集🎇  WexAiIkanBotGuard
+  [可加载] 🐯‍虎牙┃直播🐯‍  LiveAiHuYaGuard
+  [可加载] 🐳斗鱼┃直播🐳  LiveAiDouYuGuard
+  [可加载] 🍉漫短┃小红🍉  ManJuAiHongGuoGuard
+  [可加载] 🍉漫剧┃小龙🍉  ManJuAiHuoLongGuard
+  [可加载] 🍉漫剧┃小猫🍉  ManJuAiQiMaoGuard
+  [可加载] 🍉漫短┃小喜🍉  ManJuAiXiFanGuard
+  [可加载] 🍉漫短┃小马🍉  ManJuAiHeMaGuard
+  [可加载] 🍉短剧┃好看🍉  DuanJuAiHaoKanGuard
+  [可加载] 🍉短剧┃小猫🍉  DuanJuAiQiMiaoGuard
+  [可加载] 🍉短剧┃星星🍉  DuanJuAiXingYaGuard
+  [可加载] 🍉短剧┃小薇🍉  DuanJuAiWeiGuanGuard
+  [缺类] 🤡共和┃动漫🤡  AnimeAiGongHeGuoGuard
+  [可加载] 🤡稀饭┃动漫🤡  AnimeXiFanGuard
+  [可加载] 🤡次元┃动漫🤡  AnimeCiYuanChengGuard
+  [可加载] 🤡魔都┃动漫🤡  AnimeAiMoDuGuard
+  [缺类] 🎃‍小云┃听书🎃  BookYunTingGuard
+  [可加载] 🎃‍小红┃听书🎃  BookHongGuoGuard
+  [可加载] 🎃‍小马┃听书🎃  BookHeMaGuard
+  [可加载] 🎃‍悦庭┃听书🎃  BookAiYueTingGuard
+  [可加载] 🎃‍爱上┃听书🎃  BookAi23TingShuGuard
+  [可加载] 👼宝宝┃儿歌👼  ChildrenAiBaoBaoGuard
+  [可加载] 👼贝贝┃儿歌👼  ChildrenAiBeiWaGuard
+  [可加载] 👼兔兔┃儿歌👼  ChildrenAiTuTuGuard
+  [可加载] 💃跳舞┃教学💃  MusicAiTangDouGuard
+  [可加载] 🎎戏曲┃秒播🎎  MusicAiLiYuanGuard
+  [可加载] 🎼蜻蜓┃电台🎼  MusicAiQingTingGuard
+  [可加载] 🎼KTV┃音乐🎼  MusicAiIKtvGuard
+  [可加载] 🎼小酷┃音乐🎼  MusicAiKuWoaGuard
+  [可加载] 🎼易听┃音乐🎼  MusicAi163Guard
+  [可加载] 🎼酷听┃音乐🎼  MusicAiKuWoGuard
+  [可加载] 🎼轮回┃舞曲🎼  MusicAiLunHuiGuard
+  [可加载] 🌐飞球┃体育🌐  SportAiFeiQiuGuard
+  [可加载] 🌐瓜子┃体育🌐  SportAiGuaZiGuard
+  [可加载] 🌐球通┃体育🌐  SportAiKanQiuTongGuard
+  [可加载] 🌐八八┃体育🌐  SportAiKanqiuGuard
+  [可加载] 🌐咖啡┃体育🌐  SportAiKaFeiGuard
+  [可加载] 🌐WWE┃体育🌐  SportAiWweGuard
+  [可加载] 💓115┃分享💓‍  FakeAi115ShareGuard
+  [可加载] 💓Emby┃4K💓  Emby
+  [可加载] 💓Emby001┃4K💓  EmbyDiyGuard
+  [可加载] 👁️Alist┃DIY👁️  AList
+  [可加载] 👁️WebDav┃DIY👁️  WebDAV
+  [可加载] 👁Vod┃DIY👁️  DiyVodGuard
+  [可加载] 🅱哔哩┃影视🅱  BiliYsGuard
+  [可加载]  🅱‍哔哩┃合集🅱‍  Bili
+  [可加载]  🅱‍哔哩┃戏曲🅱‍  Bili
+  [可加载]  🅱‍哔哩┃歌曲🅱‍  Bili
+  [可加载] 📚少儿┃教育📚  Bili
+  [可加载] 📚小学┃课堂📚  Bili
+  [可加载] 📚初中┃课堂📚  Bili
+  [可加载] 📚高中┃课堂📚  Bili
+  [可加载] 🎠盘搜┃综合🎠  SoAiHaiYinGuard
+  [可加载] 🎠九七┃综合🎠  SoAiPanSooGuard
+  [可加载] 🎠爱盘┃综合🎠  SoAiAiPanSoGuard
+  [可加载] 🎠卡卡┃综合🎠  SoKaKaGuard
+  [缺类] 🎠全盘┃综合🎠  SoAiQuanPanGuard
+  [可加载] 推送  Push
+  [可加载] 🌕┃豆瓣┃热播  DouDou
+  [缺类] 🔥┃设置Token  KungFu404
+  [可加载] 🎰┃蜂蜜┃商店  Market
+  [非csp] 📺︎┃电视┃点播  ./libs/tv/zb.min.js
+  [非csp] 🐯┃虎牙┃直播  ./js/drpy2.min.js
+  [非csp] 🐟┃斗鱼┃直播  ./js/drpy2.min.js
+  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
+  [可加载] 🚀┃叨观┃新片  YGP
+  [可加载] 📽️┃一直播┃LIVE  Alllive
+  [可加载] 🦋┃米盘┃搜搜  MIPanSo
+  [可加载] 🍄┃抠抠┃搜搜  KkSs
+  [可加载] 🌟┃Lib┃秒播  Libvio
+  [可加载] 💮┃文采┃秒播  Jpys
+  [可加载] 🍓┃糯米┃秒播  Nmyswv
+  [可加载] 🍎┃苹果┃IJK  LiteApple
+  [可加载] 👀┃萌米┃多线  AppTT
+  [可加载] 👓┃欢视┃多线  AppTT
+  [可加载] 🎃┃南瓜┃多线  NanGua
+  [可加载] 📺┃热播┃多线  AppTT
+  [可加载] 👻┃可可┃多线  Kekys
+  [可加载] 🍊┃在线┃外剧  Zxzj
+  [可加载] ⏮️┃低端┃外剧  Ddrk
+  [非csp] 🐭┃贱贱┃P2P  ./js/drpy2.min.js
+  [可加载] 📔┃厂长┃不卡  NewCz
+  [可加载] ☀┃原创┃不卡  YCyz
+  [可加载] 🍄┃Btt┃秒播  Bttwoo
+  [可加载] 🏝┃Aue┃无广  Auete
+  [可加载] 🧲┃新6V┃磁力  SixV
+  [可加载] 💢┃耐看┃电影  XBPQ
+  [可加载] 💰️┃Free┃影院  XBPQ
+  [可加载] 🌎┃美剧┃影视  KmeiJu
+  [可加载] 🏳️┃素白┃影视  SuBaiBai
+  [可加载] 💕┃爱看┃影视  Ikan
+  [可加载] 🐕┃疯狗┃影视  FengGo
+  [可加载] ⭕┃剧圈┃影视  Juqq
+  [缺类] 💌┃至臻┃影视  Netfixtv
+  [可加载] 🎼┃Vid┃影视  Vidhub2
+  [可加载]  🕵┃忍者┃影视  AppRZ
+  [可加载] ️️👌┃Fre┃影视  FreeOK
+  [可加载] 🦙┃毛驴┃影视  MaoLv
+  [非csp] ☁️┃云播┃影视  ./js/drpy2.min.js
+  [可加载] 🐯┃虎虎┃影视  XBPQ
+  [可加载] 🏰┃圣城┃影视  SC1080
+  [可加载] 💢┃兄弟┃影视  XBPQ
+  [可加载] 🖍︎┃蜡笔┃云盘  Duopan
+  [可加载] 🎬┃荐片┃影视  Jianpian
+  [可加载] 💋┃爱看┃Bot  Ikanbot
+  [可加载] 🏵┃韩剧┃高清  XBPQ
+  [可加载] 🍁┃久久┃影视  XYQHiker
+  [可加载] 🎦┃VS┃影院  XYQHiker
+  [可加载] ⛈┃素白白┃影视  XYQHiker
+  [可加载] 🍖┃电影牛┃影院  XYQHiker
+  [可加载] 🎀┃异界┃动漫  Ysj
+  [可加载] 🚌┃动漫┃巴士  Dm84
+  [可加载] 🌸┃日本┃动漫  Anime1
+  [可加载] 💮┃樱花┃动漫  Ying
+  [非csp] 📽️聚短┃视频  ./js/drpy2.min.js
+  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
+  [可加载] 🚑急救┃教学  FirstAid
+  [可加载] 🐌夸搜┃搜索  PanSearch
+  [可加载] 🎯易搜┃搜索  YiSo
+  [可加载] 📀盘搜┃搜索  PanSou
+  [可加载] 🌤️Up搜┃搜索  UpYun
+  [可加载] 🏵️盘Se┃搜索  PanSearch
+  [可加载] 🛴手机┃推送  Push
+  [可加载] 🔎┃阿里┃七夜  Dovx
+  [可加载] 🔍┃阿里┃Zhaozy  Zhaozy
+  [非csp] 💣┃磁力p2p┃搜索  ./libs/js/lf_p2p1_min.js
+  [可加载] 🛫┃泥巴┃飞  NiNi
+  [可加载] 🛫┃唐人街┃飞  Tangrenjie
+  [可加载] 🐼┃绿豆┃影视  Lvdou
+  [可加载] 👀┃快看┃影视  Kuaikan
+  [可加载] ️️💦┃哔嘀┃影视  Bdys
+  [可加载] 🦐┃皮皮┃影视  PipiXia
+  [可加载] 🗽┃六九┃美剧  AppYsV2
+  [可加载] 🥇┃鑫鑫┃App  AppYsV2
+  [可加载] 🎪┃极狐┃App  AppYsV2
+  [可加载] 🌝┃益达┃App  AppYsV2
+  [可加载] 💮┃鸭鸭┃App  AppYsV2
+  [可加载] 🍉┃西瓜┃v3  AppYsV2
+  [可加载] 🚵┃骑骑┃v3  AppYsV2
+  [非csp] 🏰┃圣城┃影视  ./js/drpy2.min.js
+  [非csp] ☁️┃云播┃影视  ./js/drpy2.min.js
+  [非csp] ❤┃爱看┃蓝光  ./js/drpy2.min.js
+  [非csp] 🕵‍┃特工┃影视  ./js/drpy2.min.js
+  [非csp] 🔥┃低端┃Js  ./js/drpy2.min.js
+  [非csp]  🍩┃奇优┃影视  ./js/drpy2.min.js
+  [非csp] 🎃┃南瓜┃影视  ./js/drpy2.min.js
+  [非csp] 🔥┃骚火┃影视  ./js/drpy2.min.js
+  [非csp] ⏳┃荐片┃Js  ./js/drpy2.min.js
+  [非csp] 🍲┃Lib┃影视  ./js/drpy2.min.js
+  [非csp] 🏭️┃厂长┃Js  ./js/drpy2.min.js
+  [非csp] 🐵┃师兄┃影视  ./js/drpy2.min.js
+  [非csp] 🤵┃电影┃先生  ./js/drpy2.min.js
+  [非csp] 🐠┃视觉┃影院  ./js/drpy2.min.js
+  [非csp] 👨‍🌾┃农民┃影视  ./js/drpy2.min.js
+  [非csp] 🌋┃B站┃影视  ./js/drpy2.min.js
+  [非csp] 🌟┃三五┃影视  ./js/drpy2.min.js
+  [非csp] 🥝┃爱奇异(官)  ./js/drpy2.min.js
+  [非csp] 🥔┃优酷(官)  ./js/drpy2.min.js
+  [非csp] 🐧┃腾讯(官)  ./js/drpy2.min.js
+  [非csp] 🥭┃芒果(官)  ./js/drpy2.min.js
+  [非csp] 🚛┃搜狗(官)  ./js/drpy2.min.js
+  [非csp] 📺┃360(官)   ./js/drpy2.min.js
+  [非csp] 🦍┃奇珍┃异兽  ./js/drpy2.min.js
+  [非csp] ☁️┃腾云┃驾雾  ./js/drpy2.min.js
+  [非csp] 🍋┃百忙┃无果  ./js/drpy2.min.js
+  [可加载] 🐜1080P┃蚂蚁  AppYsV2
+  [可加载] 👋1080P┃即刻  XBPQ
+  [可加载] 👌┃赞赞┃切片  AppYsV2
+  [可加载] 🐰┃加速┃APP  AppYsV2
+  [可加载] 💡┃亮亮┃APP  AppYsV2
+  [可加载] 🐦┃乌鸦┃影视  XBPQ
+  [可加载] 🍵┃茶杯┃狐  XBPQ
+  [可加载] 🔥┃热播┃之家  XBPQ
+  [可加载] 🔥┃骚火┃电影  XBPQ
+  [可加载] 🦊┃黑狐┃影视  XBPQ
+  [可加载] 🥚┃蛋蛋┃看剧  XBPQ
+  [非csp] 👒┃小胡┃资源┃  http://c.小胡.icu/api.php/provide/vod/
+  [可加载] 📻┃相声┃合集  XBPQ
+  [可加载] 📻┃评书┃合集  XBPQ
+  [可加载] 🛀┃03┃影院  XBPQ
+  [可加载] 🍄┃蘑菇┃影视  XBPQ
+  [可加载] 🐯┃胖虎┃影视  XBPQ
+  [可加载] 🌊┃蛋蛋┃影院  XBPQ
+  [可加载] 🐢┃达龟┃影院  XBPQ
+  [可加载] 🦝┃黑狐┃影视  XBPQ
+  [可加载] 🧼┃奇优┃影院  XBPQ
+  [可加载] 🅱️┃TVB┃云播  XBPQ
+  [可加载] 🅱️┃骚火┃影视  XBPQ
+  [可加载] 🅱️┃农民┃影视  XBPQ
+  [可加载] 🅱️┃奇优┃影视  XBPQ
+  [可加载] 🅱️┃疯狗┃影视  XBPQ
+  [可加载] 🅱️┃万达┃影视  XBPQ
+  [可加载] 🅱️┃爱看┃影视  XBPQ
+  [可加载] 🅱️┃七新┃影视  XBPQ
+  [可加载] 🅱️┃超前┃点播  XBPQ
+  [可加载] 🅱️┃4K┃剧院  XBPQ
+  [可加载] 🅱️┃不卡┃影视  XBPQ
+  [可加载] 🅱️┃午舞┃影视  XBPQ
+  [可加载] 🅱️┃视觉┃影视  XBPQ
+  [可加载] 🅱️┃圣城┃影视  XBPQ
+  [可加载] 🅱️┃好戏┃影视  XBPQ
+  [可加载] 🅱️┃七月┃影视  XBPQ
+  [可加载] 🅱️┃348┃影视  XBPQ
+  [可加载] 🅱️┃土豪┃影视  XBPQ
+  [可加载] 🅱️┃┃YYDS┃影视  XBPQ
+  [可加载] 🅱️┃苹果┃影视  XBPQ
+  [可加载] 🅱️┃米爱┃影视  XBPQ
+  [可加载] 🅱️┃非凡┃资源  XBPQ
+  [可加载] 🅱️┃量子┃资源  XBPQ
+  [可加载] 💢┃南柯┃电影  XBPQ
+  [可加载] 📯┃555┃电影  XBPQ
+  [可加载] 🌾┃VOF┃高清  XBPQ
+  [可加载] 💢┃耐看┃电影  XBPQ
+  [可加载] 💢┃来看┃点播  XBPQ
+  [非csp] 🐉┃索尼┃高清  https://suoniapi.com/api.php/provide/vod/?ac=list
+  [非csp] 🕹️淘片┃采集  https://taopianapi.com/cjapi/mc/vod/json.html
+  [非csp] 🥗┃非凡┃资源  http://ffzy1.tv/api.php/provide/vod/
+  [非csp] 🥑┃量子┃资源  https://lzizy1.com/api.php/provide/vod/
+  [非csp] 🦁┃四九┃资源  https://49zy1.com/api.php/provide/vod/?ac=list
+  [非csp] 🛰️飞速┃采集  https://www.feisuzyapi.com/api.php/provide/vod/?ac=list
+  [非csp] 🐯┃奇虎┃采集  https://caiji.qhzyapi.com/api.php/provide/vod/
+  [非csp] ⛱┃可可┃采集  https://kekezy1.com/api.php/provide/vod/?ac=list
+  [非csp] 🐯虎牙采集  https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
+  [非csp] 🦊火狐采集  https://hhzyapi.com/api.php/provide/vod/
+  [非csp] 🌪️暴风影音  https://app.bfzyapi.com/api.php/provide/vod/
+  [非csp] 🎏百度┃采集  https://api.apibdzy.com/api.php/provide/vod/?ac=list
+  [非csp] 🧲世界磁力┃Js  ./js/drpy2.min.js
+  [非csp] ✡️六维磁力┃Js  ./js/drpy2.min.js
+  [非csp] 🐻‍贝尔磁力┃Js  ./js/drpy2.min.js
+  [非csp] 😎酷吧磁力┃Js  ./js/drpy2.min.js
+  [可加载] 🛳┃港口┃磁力  XYQHiker
+  [可加载] 🧲美剧迷  MeijuMi
+  [可加载] 🧲迅雷吧  Xunlei8
+  [可加载] 🐼维奇丨动漫  XBPQ
+  [可加载] 📺央视｜大全  CCTV
+  [非csp] 📺央视｜少儿  py_cctv_full
+  [可加载] 📺央视｜经典  Bili
+  [可加载] 🐧企鹅┃直播  XPath
+  [非csp] 🏀┃企鹅┃体育  py_qie
+  [非csp] ❤️┃央视┃py  py_cctv
+  [非csp] 🎶明星┃MV  https://mv.wogg.link/mv/vod
+  [可加载] 📽️网红┃直播  Yj1211
+  [可加载] 🎤┃酷奇┃音乐  XBPQ
+  [非csp] ⚽ 88┃看球  ./js/drpy2.min.js
+  [非csp] ⚽ Jrs┃球迷  ./js/drpy2.min.js
+  [非csp] ⚽310┃看球  ./js/drpy2.min.js
+  [非csp] 🎤酷奇┃MV  ./js/drpy2.min.js
+  [非csp] 🥎┃格斗┃直播  ./js/drpy2.min.js
+  [非csp] 🎸┃奥迪┃音乐  ./js/drpy2.min.js
+  [可加载] 🎧刷刷｜短剧  XBPQ
+  [非csp] 📽️聚短┃视频  ./js/drpy2.min.js
+  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
+  [可加载] 🎦┃短剧┃BiL  Bili
+  [可加载] 🎦┃短剧┃葡萄  XBPQ
+  [可加载] 🎦┃短剧┃嗷嗷  XBPQ
+  [可加载] 🅱哔哔┃合集  Bili
+  [可加载] 🅱哔哔┃歌曲  Bili
+  [可加载] 🚑急救┃教学  FirstAid
+  [非csp] 🧗‍┃童趣┃播视  ./js/drpy2.min.js
+  [非csp] 📚儿童┃启蒙  ./js/drpy2.min.js
+  [可加载] 📚少儿┃教育  Bili
+  [可加载] 📚小学┃课堂  Bili
+  [可加载] 📚初中┃课堂  Bili
+  [可加载] 📚高中┃课堂  Bili
+  [可加载] 🅱️┃哔哩┃合集  Bili
+  [可加载] 💋┃搭讪┃教程  Bili
+  [可加载] 💃┃搭配┃教程  Bili
+  [非csp] 🅱️┃哔哩┃精简  ./js/drpy2.min.js
+  [可加载] 🅱️┃美食┃合集  Bili
+  [可加载] 🅱️┃幼儿┃教育  Bili
+  [可加载] 🅱️┃小学┃教育  Bili
+  [可加载] 🅱️┃初中┃教育  Bili
+  [可加载] 🅱️┃高中┃教育  Bili
+  [可加载] 🅱️┃中医┃药区  Bili
+  [可加载] 🅱️┃戏曲┃合集  Bili
+  [可加载] 🅱️┃体育┃健身  Bili
+  [可加载] 🅱️┃相声┃小品  Bili
+  [可加载] 🅱️┃球队┃球星  Bili
+  [可加载] 🅱️┃美女┃舞蹈  Bili
+  [可加载] 🅱️┃歌手┃合集  Bili
+  [可加载] 🅱️┃女团┃热舞  Bili
+  [非csp] 🎹┃MTV┃合集  https://mv.wogg.link/mv/vod
+  [可加载] 🅱️┃歌曲┃演唱  Bili
+  [可加载] 🅱️┃音悦┃合集  Bili
+  [非csp] 🅱️┃哔哩┃直播  ./js/drpy2.min.js
+  [非csp] 网盘 | Alist[js]  ./libs/js/alist.min.js
+  [可加载] 本地存储  Local
+  [可加载] AList  AList
+  [可加载] WebDAV  WebDAV
+  [可加载] 小雅｜云盘  AList
+  [可加载] 📱┃网红┃美女  XBPQ
+  [可加载] 免费分享  DouDou
+  [可加载] 🗂我的云盘┃我配置  MyDriveGuard
+  [可加载] 应用商店  Market
+  [缺类] 手机┃推送  AweSomeGuard
+  [非csp] 🐼｜独播库  https://files.catbox.moe/gd1tos.js
+  [非csp] 影视 | 电影天堂  http://caiji.dyttzyapi.com/api.php/provide/vod
+  [非csp] 影视 | 天涯  http://tyyszy.com/api.php/provide/vod
+  [非csp] 影视 | 量子[直连]  https://cj.lziapi.com/api.php/provide/vod/
+  [非csp] 影视 | 非凡[直连]  http://ffzy.tv/api.php/provide/vod/
+  [非csp] 影视 | 索尼[直连]  https://suoniapi.com/api.php/provide/vod/at/xml/
+  [非csp] 影视 | 极速[直连]  https://jszyapi.com/api.php/provide/vod/?ac=list
+  [非csp] 影视 | 建安  http://154.219.117.232:9981/jacloudapi.php/provide/vod
+  [非csp] 影视 | 率率[直连]  https://suoniapi.com/api.php/provide/vod/?ac=list
+  [非csp] 百度  https://api.apibdzy.com/api.php/provide/vod?ac=list
+  [非csp] 影视 | 暴風[直连]  https://bfzyapi.com/api.php/provide/vod/?ac=list
+  [非csp] 爱奇艺  https://szyyds.cn/js/6F02.js
+  [非csp] 优酷视频  https://szyyds.cn/js/6F02.js
+  [非csp] 腾讯视频  https://szyyds.cn/js/6F02.js
+  [非csp] 芒果TV  https://szyyds.cn/js/6F02.js
+  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
+  [可加载] 弹幕|小窗  Huban
+  [非csp] ️天堂┃采集  http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/
+  [非csp] 📚儿童┃启蒙  https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js
+  [可加载] 📚少儿┃教育  Bili
+  [可加载] 📚小学┃课堂  Bili
+  [可加载] 📚初中┃课堂  Bili
+  [可加载] 📚高中┃课堂  Bili
+  [缺类] AList  AweSomeGuard
+  [可加载] 🚀叨观荐影┃预告片  YGP
+  [可加载] 🎙️易听音乐┃带歌词  MusicGuard
+  [可加载] 🚌巴士┃动漫  Dm84
+  [可加载] 🐾日本┃动漫  Anime1
+  [可加载] 🧲新6V┃磁力  SixV
+  [可加载] 🐭荐片┃P2P  JPJGuard
+  [可加载] 📔厂长┃秒播  NewCzGuard
+  [可加载] 💮文采┃秒播  Jpys
+  [可加载] ☀原创┃秒播  YCyzGuard
+  [可加载] 🍄比特┃秒播  Bttwoo
+  [可加载] 🍓糯米┃多线  NmyswvGuard
+  [可加载] 📺热播┃多线  AppTT
+  [可加载] 🐻剧圈┃多线  AppSxGuard
+  [可加载] 🌞光影┃多线  AppSxGuard
+  [可加载] 🍙视界┃多线  AppSxGuard
+  [可加载] 🥝花花┃多线  AppSxGuard
+  [可加载] 🦊播客┃多线  AppSxGuard
+  [可加载] 👀爱影┃多线  AppSxGuard
+  [可加载] 🐟猫猫┃多线  AppSxGuard
+  [可加载] 奥特┃多线  Auete
+  [非csp] 量子资源(切)  http://cj.lziapi.com/api.php/provide/vod/
+  [非csp] 红牛资源(切)  https://www.hongniuzy2.com/api.php/provide/vod/
+  [非csp] 闪电资源(切)  http://sdzyapi.com/api.php/provide/vod/
+  [非csp] 光速资源(切)  https://api.guangsuapi.com/api.php/provide/vod/
+  [非csp] 新浪资源(切)  http://api.xinlangapi.com/xinlangapi.php/provide/vod/
+  [可加载] 秒看  AppGet
+  [可加载] 还行  AppYs
+  [可加载] ⚽吃瓜┃看球  LiveGzGuard
+  [可加载] ⚽手机┃看球  Kanqiu
+  [可加载] 🎶明星┃MV  Bili
+  [可加载] 🅱哔哔演唱会┃弹幕  Bili
+  [可加载] 🅱哔哔合集┃弹幕  Bili
+  [可加载] 🚑急救┃教学  FirstAid
+  [可加载] ⚽八八┃看球  Sir88Guard
+  [可加载] 📢龙马精神、金戈铁马、骏马迎春、马行千里！  Douban
+  [可加载] 📢公告停更  Notice
+  [可加载] 🐲歌配置｜中心  Config
+  [可加载] ❤配置｜中心  Config
+  [可加载] 🐲接口失效  Duopan
+  [可加载] 🐲关注公众号  Duopan
+  [可加载] ❤装歌APP  PanWebShare
+  [可加载] ❤重新领取  PanWebShare
+  [可加载] 📢手机｜推送  Push
+  [可加载] 🛒本地包更新  Market
+  [非csp] 📢接口软件永远免费  https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py
+  [可加载] 📢长期维护切勿贩卖  Douban
+  [非csp] 🔥聚玩盒子4K  https://jihulab.com/yydfys/yydf/-/raw/main/yydf/lib/drpy2.min.js
+  [可加载] 🔥公众号：聚玩盒  DouDou
+  [非csp] 🔥┃小胡┃4K  http://xh1.xn--yetu07f.icu/api.php/provide/vod/
+  [可加载] 🧲┃Mp4┃4k  Mp4Mov
+  [可加载] 🧲┃SeedHub┃4k  SeedHub
+  [可加载] 💕┃磁力┃4K  SixV
+  [可加载] 👼┃七新┃2K  XBPQ
+  [可加载] ❤┃一起┃2K  YQKan
+  [可加载] 📺┃竞技┃直播  Yj1211
+  [非csp] 📺┃网红┃直播  http://alist.xn--z7x900a.live/ddrpy2.m.js
+  [可加载] 📺┃央视┃大全  CCTV
+  [非csp] 📺┃央视┃少儿  py_cctv_full
+  [可加载] 📺┃央视┃经典  Bili
+  [非csp] 🧡┃360┃官源  https://jihulab.com/yw88075/tvbox/-/raw/main/dr/lib/drpy2.min.js
+  [非csp] 🧡┃初恋┃官源  https://video.adminqt.cn/api.php/provide/vod/
+  [可加载] 🍊┃小柚┃App  AppSK
+  [可加载] 🎃┃南坊┃App  AppMao
+  [可加载] 🌙┃夸克┃影视  XBPQ
+  [可加载] 🕶┃耐看┃影视  XBPQ
+  [可加载] 🎃┃南瓜┃App  NanGua
+  [可加载] 👀┃萌米┃App  AppMao
+  [可加载] 💥┃繁星┃App  AppMao
+  [可加载] 🌾┃农民┃直连  Nmys
+  [非csp] 🧲┃荐片┃磁力  http://rihou.vip:55/lib/drpy2.min.js
+  [可加载] 👒┃七七┃App  Kunyu77
+  [可加载] 🎗┃奈飞┃秒播  XYQHiker
+  [缺类] 🎀┃九六┃直连  Cs1369
+  [非csp] 🐻┃熊掌┃高清  https://xzcjz.com/api.php/provide/vod
+  [非csp] 🐓┃爱坤┃资源  https://ikunzyapi.com/api.php/provide/vod 
+  [可加载] 💡┃天天┃影视  TTian
+  [可加载] 🅱┃哔哔┃合集  Bili
+  [可加载] 🍩┃赛文┃资源  AppYsV2
+  [非csp] 🎥┃豪华┃资源  https://hhzyapi.com/api.php/provide/vod/?ac=list
+  [非csp] 🎥┃红牛┃资源  https://www.hongniuzy2.com/api.php/provide/vod/
+  [非csp] 🎥┃光速┃资源  https://api.guangsuapi.com/api.php/provide/vod/
+  [非csp] 🎥┃量子┃资源  https://cj.lziapi.com/api.php/provide/vod/
+  [非csp] 🎥┃索尼┃资源  https://suoniapi.com/api.php/provide/vod/
+  [非csp] ⚽310直播  https://github.moeyy.xyz/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js
+  [可加载] ⚡┃明星┃MV  Bili
+  [可加载] 😍┃相声┃小品  Bili
+  [可加载] 👵┃老年┃戏曲  Bili
+  [缺类] 🥰┃短剧┃视频  Panda
+  [缺类] 💮┃短剧┃视频  Panda
+  [可加载] 👽┃玩偶┃4K①  WoGG
+  [可加载] 测┃玩我┃哥哥  XYQHikerAL
+  [可加载] 测┃玩偶┃哥哥  XYQHikerAL
+  [可加载] 测┃玩偶┃运输  XYQHikerAL
+  [可加载] 🦊┃盘搜┃搜索  PanSou
+  [可加载] 😻┃Up搜┃搜索  UpYun
+  [可加载] 🙀┃盘Se┃搜索  PanSearch
+  [可加载] 😾┃七夜┃搜索  Dovx
+  [可加载] 🐲阿里┃云盘登录  AliYunPan
+  [可加载] 📽推送  PushAgent
+  [可加载] 🔍聚玩盒子-本接口免费-🈲贩卖  DouDou
+  [可加载] 🏭厂长  Czsapp
+  [可加载] 🌎一起看  YQKan
+  [可加载] 🎃南瓜  NanGua
+  [可加载] 💡酷看  Kkys
+  [可加载] 🌸率率  AppLd
+  [可加载] 👀萌米  AppMao
+  [可加载] 💥星奇  AppMao
+  [可加载] 🧲荐片  Jianpian
+  [可加载] 📺低端  Ddrk
+  [可加载] 🐼奥特  Auete
+  [可加载] 🐴毛驴  MLYS
+  [可加载] ✨新视觉  Xinsj
+  [可加载] ✌比特  Bttwoo
+  [可加载] 🔷LibVio  Libvio
+  [可加载] 👀快看  Kuaikan
+  [可加载] 👒酷云七七  Kunyu77
+  [可加载] 💘360  SP33
+  [可加载] 🧲新6V  SixV
+  [可加载] 🌸动漫  Anime1
+  [可加载] 🚌动漫巴士  Dm84
+  [可加载] 🌸樱花动漫  Ying
+  [可加载] 📮异世界  Ysj
+  [可加载] 🎭短剧  Duanju
+  [可加载] 📽️在线直播  Yj1211
+  [可加载] ⚽88看球  Kanqiu
+  [可加载] 🚑急救教学  FirstAid
+  [可加载] 👽玩偶哥哥  WoGG
+  [可加载] 🆎易搜  YiSo
+  [可加载] 📀盘搜  PanSou
+  [可加载] ☁️UP云搜  UpYun
+  [可加载] 🙀盘搜索  PanSearch
+  [可加载] 😾七夜  Dovx
+  [可加载] 🦊找资源  Zhaozy
+  [可加载] 🍭推送  Push
+  [可加载] 👑泥巴(墙外)  NiNi
+  [可加载] 🛫唐人街(墙外)  Tangrenjie
+  [可加载] 🥝农民  XBPQ
+  [可加载] 💢骚火  XBPQ
+  [可加载] ️💢奇优  XBPQ
+  [可加载] 💢云播  XBPQ
+  [非csp] 🐯虎牙直播  http://xhztv.top/xhz/js/lib/drpy2.min.js
+  [非csp] 🐠斗鱼直播  http://xhztv.top/xhz/js/lib/drpy2.min.js
+  [非csp] 有声小说吧  http://xhztv.top/xhz/js/lib/drpy2.min.js
+  [非csp] JRKAN直播  http://xhztv.top/xhz/js/lib/drpy.min.js
+  [可加载] ☘️短视频  XBPQ
+  [可加载] 🎸酷奇MV  XBPQ
+  [可加载] 🅱️哔哩哔哩  Bili
+  [可加载] 🅱️相声小品  Bili
+  [可加载] 🅱️戏曲  Bili
+  [可加载] 🅱️少儿  Bili
+  [可加载] 🅱️小学  Bili
+  [可加载] 🅱️初中  Bili
+  [可加载] 🅱️高中  Bili
+  [可加载] 推送  Push
+  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
+  [可加载] 🦋┃米盘┃搜搜  MIPanSo
+  [可加载] 📔┃厂长┃不卡  NewCz
+  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
+  [可加载] 📚少儿┃教育  Bili
+  [可加载] 📚小学┃课堂  Bili
+  [可加载] 📚初中┃课堂  Bili
+  [可加载] 📚高中┃课堂  Bili
+  [可加载] AList  AList
+  [缺类] 手机┃推送  AweSomeGuard
+  [非csp] 百度  https://api.apibdzy.com/api.php/provide/vod?ac=list
+  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
+  [非csp] ️天堂┃采集  http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/
+  [非csp] 📚儿童┃启蒙  https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js
+  [可加载] 🚀叨观荐影┃预告片  YGP
+  [可加载] 🧲新6V┃磁力  SixV
+  [可加载] 🐭荐片┃P2P  JPJGuard
+  [可加载] 📔厂长┃秒播  NewCzGuard
+  [可加载] 💮文采┃秒播  Jpys
+  [可加载] ☀原创┃秒播  YCyzGuard
+  [可加载] 🍄比特┃秒播  Bttwoo
+  [可加载] 🍓糯米┃多线  NmyswvGuard
+  [可加载] 📺热播┃多线  AppTT
+  [非csp] 量子资源(切)  http://cj.lziapi.com/api.php/provide/vod/
+  [可加载] ⚽手机┃看球  Kanqiu
+  [可加载] 🎶明星┃MV  Bili
+  [可加载] 🅱哔哔演唱会┃弹幕  Bili
+  [可加载] 🅱哔哔合集┃弹幕  Bili
+  [可加载] 🚑急救┃教学  FirstAid
+  [可加载] 🔥公众号：聚玩盒  DouDou
+  [可加载] 👀┃萌米┃App  AppMao
+  [非csp] 🧲┃荐片┃磁力  http://rihou.vip:55/lib/drpy2.min.js
+  [可加载] ⚡┃明星┃MV  Bili
+  [可加载] 📽推送  PushAgent
+  [可加载] 🌸率率  AppLd
+  [可加载] ️💢奇优  XBPQ
