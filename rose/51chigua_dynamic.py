@@ -7,7 +7,7 @@ import sys
 import threading
 import time
 from base64 import b64decode, b64encode
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 import requests
 from Crypto.Cipher import AES
@@ -51,8 +51,8 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         try:
-            response = requests.get(self.host, headers=self.headers, proxies=self.proxies, timeout=15)
-            if response.status_code != 200:
+            response = self._get(self.host)
+            if response is None:
                 return {'class': [], 'list': []}
                 
             data = self.getpq(response.text)
@@ -119,8 +119,8 @@ class Spider(Spider):
 
     def homeVideoContent(self):
         try:
-            response = requests.get(self.host, headers=self.headers, proxies=self.proxies, timeout=15)
-            if response.status_code != 200:
+            response = self._get(self.host)
+            if response is None:
                 return {'list': []}
             data = self.getpq(response.text)
             return {'list': self.getlist(data('#index article a, #archive article a'))}
@@ -128,23 +128,41 @@ class Spider(Spider):
             print(f"homeVideoContent error: {e}")
             return {'list': []}
 
+    def _get(self, url, retries=2, timeout=15):
+        """带重试的 GET：站点会间歇 5xx/超时（实测详情连续 5 条约 1 条失败）"""
+        for i in range(retries):
+            try:
+                r = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=timeout)
+                if r.status_code == 200:
+                    return r
+            except Exception:
+                pass
+            if i + 1 < retries:
+                time.sleep(0.4)
+        return None
+
     def categoryContent(self, tid, pg, filter, extend):
         try:
             if '@folder' in tid:
-                id = tid.replace('@folder', '')
-                videos = self.getfod(id)
+                fid = tid.replace('@folder', '')
+                videos = self.getfod(fid)
             else:
                 # Build URL properly
                 if tid.startswith('/'):
-                    if pg and pg != '1':
-                        url = f"{self.host}{tid}page/{pg}/"
+                    if pg and str(pg) != '1':
+                        # 分类页翻页是 /category/xxx/2/，拼成 /category/xxx/page/2/ 会 410 Gone；
+                        # 首页翻页才是 /page/2/
+                        if tid.startswith('/category/'):
+                            url = f"{self.host}{tid.rstrip('/')}/{pg}/"
+                        else:
+                            url = f"{self.host}{tid}page/{pg}/"
                     else:
                         url = f"{self.host}{tid}"
                 else:
                     url = f"{self.host}/{tid}"
                     
-                response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
-                if response.status_code != 200:
+                response = self._get(url)
+                if response is None:
                     return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 90, 'total': 0}
                     
                 data = self.getpq(response.text)
@@ -153,7 +171,15 @@ class Spider(Spider):
             result = {}
             result['list'] = videos
             result['page'] = pg
-            result['pagecount'] = 1 if '@folder' in tid else 99999
+            if '@folder' in tid:
+                result['pagecount'] = 1
+            else:
+                try:
+                    cur = int(pg)
+                except Exception:
+                    cur = 1
+                # 凑满一页才认为有下一页，避免 99999 让客户端无限往下拉
+                result['pagecount'] = cur + 1 if len(videos) >= 10 else cur
             result['limit'] = 90
             result['total'] = 999999
             return result
@@ -165,10 +191,11 @@ class Spider(Spider):
     def detailContent(self, ids):
         try:
             url = f"{self.host}{ids[0]}" if not ids[0].startswith('http') else ids[0]
-            response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
+            response = self._get(url)
             
-            if response.status_code != 200:
-                return {'list': [{'vod_play_from': '51吸瓜', 'vod_play_url': f'页面加载失败${url}'}]}
+            if response is None:
+                # 不能把网页地址当播放地址，播放器会拿它去嗅探，一直转圈
+                return {'list': [{'vod_play_from': '51吸瓜', 'vod_play_url': '', 'vod_remarks': '页面加载失败，请重试'}]}
                 
             data = self.getpq(response.text)
             vod = {'vod_play_from': '51吸瓜'}
@@ -232,23 +259,26 @@ class Spider(Spider):
                     print(f"拼装播放列表，共{len(plist)}个")
                     vod['vod_play_url'] = '#'.join(plist)
                 else:
-                    vod['vod_play_url'] = f"未找到视频源${url}"
+                    vod['vod_play_url'] = ''
+                    vod['vod_remarks'] = '源站无视频，可能是图文贴'
                     
             except Exception as e:
-                vod['vod_play_url'] = f"视频解析失败${url}"
+                vod['vod_play_url'] = ''
+                vod['vod_remarks'] = '解析失败，请重试'
                 
             return {'list': [vod]}
             
         except Exception as e:
             print(f"detailContent error: {e}")
-            return {'list': [{'vod_play_from': '51吸瓜', 'vod_play_url': f'详情页加载失败${ids[0] if ids else ""}'}]}
+            return {'list': [{'vod_play_from': '51吸瓜', 'vod_play_url': '', 'vod_remarks': '详情页加载失败，请重试'}]}
 
     def searchContent(self, key, quick, pg="1"):
         try:
-            url = f"{self.host}/search/{key}/{pg}" if pg != "1" else f"{self.host}/search/{key}/"
-            response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
+            q = quote(str(key), safe='')
+            url = f"{self.host}/search/{q}/{pg}" if str(pg) != "1" else f"{self.host}/search/{q}/"
+            response = self._get(url)
             
-            if response.status_code != 200:
+            if response is None:
                 return {'list': [], 'page': pg}
                 
             data = self.getpq(response.text)
@@ -273,8 +303,15 @@ class Spider(Spider):
 
     def localProxy(self, param):
         if param.get('type') == 'img':
-            res=requests.get(param['url'], headers=self.headers, proxies=self.proxies, timeout=6)
-            return [200,'image/jpeg',self.aesimg(res.content)]
+            try:
+                res = requests.get(param.get('url', ''), headers=self.headers,
+                                   proxies=self.proxies, timeout=8)
+                if res.status_code != 200 or len(res.content) < 64:
+                    return [502, 'text/plain; charset=utf-8', b'']
+                return [200, 'image/jpeg', self.aesimg(res.content)]
+            except Exception:
+                # 源图挂了或返回的不是加密图，别让异常冒到客户端
+                return [502, 'text/plain; charset=utf-8', b'']
         elif param.get('type') == 'm3u8':return self.m3Proxy(param['url'])
         else:return self.tsProxy(param['url'])
 
@@ -284,11 +321,11 @@ class Spider(Spider):
 
     def m3Proxy(self, url):
         url=self.d64(url)
-        ydata = requests.get(url, headers=self.headers, proxies=self.proxies, allow_redirects=False)
+        ydata = requests.get(url, headers=self.headers, proxies=self.proxies, allow_redirects=False, timeout=15)
         data = ydata.content.decode('utf-8')
         if ydata.headers.get('Location'):
             url = ydata.headers['Location']
-            data = requests.get(url, headers=self.headers, proxies=self.proxies).content.decode('utf-8')
+            data = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15).content.decode('utf-8')
         lines = data.strip().split('\n')
         last_r = url[:url.rfind('/')]
         parsed_url = urlparse(url)
@@ -308,12 +345,12 @@ class Spider(Spider):
                     string = domain + ('' if string.startswith('/') else '/') + string
                 lines[index] = self.proxy(string, string.split('.')[-1].split('?')[0])
         data = '\n'.join(lines)
-        return [200, "application/vnd.apple.mpegur", data]
+        return [200, "application/vnd.apple.mpegurl", data]
 
     def tsProxy(self, url):
         url = self.d64(url)
-        data = requests.get(url, headers=self.headers, proxies=self.proxies, stream=True)
-        return [200, data.headers['Content-Type'], data.content]
+        data = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=20)
+        return [200, data.headers.get('Content-Type', 'video/mp2t'), data.content]
 
     def e64(self, text):
         try:
@@ -382,10 +419,15 @@ class Spider(Spider):
             print(f"选用可用站点: {host}")
             return host
 
-        # Fallback to first URL if none work (better than crashing)
-        self.log(f"未检测到可用站点，回退: {dynamic_urls[0]}")
-        print(f"未检测到可用站点，回退: {dynamic_urls[0]}")
-        return dynamic_urls[0]
+        # 全部探测失败时不要回退到 51cgf39.com / chigua.com——
+        # 前者是 307 字节的 JS 跳转壳、后者源站已挂，回退过去只会得到空列表。
+        # 退到第一个真实站点域名，后续请求还有机会成功。
+        shells = ('51cgf39.com', 'chigua.com')
+        real = [u for u in dynamic_urls if not any(x in u for x in shells)]
+        fallback = real[0] if real else dynamic_urls[0]
+        self.log(f"未检测到可用站点，回退: {fallback}")
+        print(f"未检测到可用站点，回退: {fallback}")
+        return fallback
 
 
     def getlist(self, data, tid=''):
@@ -409,7 +451,10 @@ class Spider(Spider):
 
     def getfod(self, id):
         url = f"{self.host}{id}"
-        data = self.getpq(requests.get(url, headers=self.headers, proxies=self.proxies).text)
+        resp = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
+        if resp.status_code != 200:
+            return []
+        data = self.getpq(resp.text)
         vdata=data('.post-content[itemprop="articleBody"]')
         r=['.txt-apps','.line','blockquote','.tags','.content-tabs']
         for i in r:vdata.remove(i)

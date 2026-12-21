@@ -190,32 +190,27 @@ class Spider(SpiderBase):
         # 这里再套 2 次会把单个域名的耗时翻倍（12s×2），三个候选串起来
         # 一次取数最坏 72 秒，APP 早就超时报"取不到信息"了。
         # 超时也从 12s 压到 6s，一个域名卡住就立刻换下一个。
-        for attempt in range(1):
-            try:
-                req = urllib.request.Request(target_url, headers=headers)
-                with self.opener.open(req, timeout=6) as resp:
-                    code = resp.getcode()
-                    final_url = resp.geturl()
-                    raw = resp.read()
-                    enc = getattr(resp, "headers", {}).get("Content-Encoding", "")
-                    if raw.startswith(b"\x1f\x8b") or enc == "gzip":
-                        raw = gzip.decompress(raw)
-                    elif enc == "deflate":
-                        try:
-                            raw = zlib.decompress(raw)
-                        except Exception:
-                            raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+        try:
+            req = urllib.request.Request(target_url, headers=headers)
+            with self.opener.open(req, timeout=6) as resp:
+                code = resp.getcode()
+                final_url = resp.geturl()
+                raw = resp.read()
+                enc = getattr(resp, "headers", {}).get("Content-Encoding", "")
+                if raw.startswith(b"\x1f\x8b") or enc == "gzip":
+                    raw = gzip.decompress(raw)
+                elif enc == "deflate":
                     try:
-                        text = raw.decode("utf-8")
+                        raw = zlib.decompress(raw)
                     except Exception:
-                        text = raw.decode("latin1", errors="ignore")
-                    return {"code": code, "text": text, "bytes": raw, "err": "", "final_url": final_url}
-            except Exception as e:
-                if attempt == 0:
-                    continue
-                return {"code": -1, "text": "", "bytes": b"", "err": str(e), "final_url": target_url}
-
-        return {"code": -1, "text": "", "bytes": b"", "err": "timeout", "final_url": target_url}
+                        raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+                try:
+                    text = raw.decode("utf-8")
+                except Exception:
+                    text = raw.decode("latin1", errors="ignore")
+                return {"code": code, "text": text, "bytes": raw, "err": "", "final_url": final_url}
+        except Exception as e:
+            return {"code": -1, "text": "", "bytes": b"", "err": str(e), "final_url": target_url}
 
     def _wrap_pic(self, pic_url):
         if not pic_url:
@@ -306,7 +301,7 @@ class Spider(SpiderBase):
                 "vod_id": event_id,
                 "vod_name": name,
                 "vod_pic": final_pic,
-                "vod_remarks": "蝴蝶影视",
+                "vod_remarks": "",
                 "style": {"type": "rect", "ratio": 1.78}
             })
 
@@ -431,7 +426,16 @@ class Spider(SpiderBase):
             "本贴为您解析到【%d】个现场视频片段，点击下方片段即可起播！\n\n%s"
         ) % (self.tgGroup, len(episodes), desc)
 
-        play_url = "#".join(episodes) if episodes else ("无可用视频流$http://127.0.0.1")
+        # 无流时留空，绝对不能塞 http://127.0.0.1——播放器会拿它去嗅探，
+        # 结果就是一直转圈、左上角报"页面不存在"、右上角 0Bps
+        play_url = "#".join(episodes) if episodes else ""
+
+        if episodes:
+            remarks = "共 %d 个片段" % len(episodes)
+        elif detail_html:
+            remarks = "源站无视频，可能是图文贴"
+        else:
+            remarks = "取数据失败，请重试"
 
         return {
             "list": [{
@@ -440,7 +444,7 @@ class Spider(SpiderBase):
                 "vod_pic": self._wrap_pic(cover),
                 "vod_actor": self.brandActor,
                 "vod_director": self.brandDirector,
-                "vod_remarks": "共 %d 个片段" % len(episodes) if len(episodes) > 1 else "蝴蝶影视",
+                "vod_remarks": remarks,
                 "vod_content": full_desc,
                 "vod_play_from": "电视狗在线播放",
                 "vod_play_url": play_url
@@ -492,7 +496,10 @@ class Spider(SpiderBase):
         if not url:
             return [404, "text/plain; charset=utf-8", "Missing url parameter"]
         res = self._fetch(url, referer=self.imgReferer)
-        return [res.get("code", 200), "image/jpeg", res.get("bytes", b"")]
+        code = res.get("code")
+        if code not in (200, 206) or not res.get("bytes"):
+            return [502, "text/plain; charset=utf-8", b""]
+        return [code, "image/jpeg", res.get("bytes", b"")]
 
     def destroy(self):
         self.options = {}
