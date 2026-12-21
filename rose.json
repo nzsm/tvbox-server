@@ -220,7 +220,8 @@
     "跳转播放链接": "var player_*\"url\":\"&&\"",
     "分类url": "https://www.ccttv1.cc/video/{cateId}/area/{area}/by/{by}/class/{class}/page/{catePg}/year/{year}/",
     "分类": "电影&连续剧&综艺&动漫&爽文短剧&伦理片",
-    "分类值": "dianying&lianxuju&zongyi&dongman&shuangwenduanju&lunlipian"
+    "分类值": "dianying&lianxuju&zongyi&dongman&shuangwenduanju&lunlipian",
+    "图片": "data-original=\"&&\""
    },
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar"
   },
