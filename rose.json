@@ -40,7 +40,7 @@
   },
   {
    "key": "51chigua_dynamic",
-   "name": "我要┃吃瓜(51动态版)",
+   "name": "🧿我要┃吃瓜(51动态版)",
    "type": 3,
    "api": "./rose/51chigua_dynamic.py",
    "searchable": 1,
