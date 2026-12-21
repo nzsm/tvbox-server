@@ -1,5 +1,5 @@
 {
- "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;d9ecc60b4b0ed3587b10a9722dab908d",
+ "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;efe9f34b27e4811a7d11d44bf43fc1b3",
  "sites": [
   {
    "key": "豆瓣",
