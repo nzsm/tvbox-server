@@ -186,10 +186,14 @@ class Spider(SpiderBase):
             "Connection": "keep-alive"
         }
 
-        for attempt in range(2):
+        # 单次请求不再重试：外层的候选域名轮询本身就是重试，
+        # 这里再套 2 次会把单个域名的耗时翻倍（12s×2），三个候选串起来
+        # 一次取数最坏 72 秒，APP 早就超时报"取不到信息"了。
+        # 超时也从 12s 压到 6s，一个域名卡住就立刻换下一个。
+        for attempt in range(1):
             try:
                 req = urllib.request.Request(target_url, headers=headers)
-                with self.opener.open(req, timeout=12) as resp:
+                with self.opener.open(req, timeout=6) as resp:
                     code = resp.getcode()
                     final_url = resp.geturl()
                     raw = resp.read()
