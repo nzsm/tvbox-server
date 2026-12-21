@@ -235,7 +235,7 @@ def write_m3u(path, items, title):
 
 # ---------------- 组装 ----------------
 
-JAR_NAME = 'qist_spider_plus.jar'   # 基座 8 dex 原样 + 追加 classes9.dex（9 个 Guard 类）
+JAR_NAME = 'qist_spider.jar'   # 已验证可加载的 8 dex 基座（补 Guard 壳无效，见注释）
 
 
 def jar_md5():
