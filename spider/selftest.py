@@ -40,6 +40,7 @@ def config_csp_names():
     """
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     cand = [
+        os.path.join(repo, 'quan.json'),
         os.path.join(repo, 'hl13.json'),
         os.path.join(repo, 'hl9.json'),
         os.path.join(repo, 'config.json'),
@@ -48,13 +49,23 @@ def config_csp_names():
         if not os.path.exists(p):
             continue
         try:
-            raw = open(p, encoding='utf-8', errors='ignore').read()
+            d = json.load(open(p, encoding='utf-8'))
         except Exception:
             continue
-        names = set()
-        for m in re.finditer(r'csp_([A-Za-z0-9_]+)', raw):
-            names.add(m.group(1))
-        return names
+        # 按站解析：只认 sites[].api 里的 csp_ 前缀，且跳过自带 jar 字段的站
+        # （它们用自己的 jar，主 jar 缺类与它们无关）。
+        # 早期版本在整份 JSON 文本里正则抓 csp_，会把 ext、备注里的字样一起算进来，
+        # 分母虚高、分母里混进根本不存在的类名。
+        names = []
+        for st in (d.get('sites') or []):
+            if st.get('jar'):
+                continue
+            api = (st.get('api') or '').strip()
+            m = re.match(r'csp_([A-Za-z0-9_$]+)', api)
+            if m:
+                names.append(m.group(1))
+        if names:
+            return names
     return None
 
 
@@ -144,6 +155,67 @@ def dex_classes(d):
 
 def dex_methods(d):
     return struct.unpack_from('<I', d, 0x58)[0]
+
+
+def class_defines_method(d, cls, meth):
+    """该 dex 是否在 class_defs 中为 cls 定义了名为 meth 的方法。
+
+    注意 encoded_method.method_idx 是差分编码：首个为绝对值，
+    其后为与上一个的差，必须累加，否则会读错 method_ids。
+    """
+    n_str, off_str = struct.unpack_from('<II', d, 0x38)
+    n_type, off_type = struct.unpack_from('<II', d, 0x40)
+    n_mid, off_mid = struct.unpack_from('<II', d, 0x58)
+    n_cls, off_cls = struct.unpack_from('<II', d, 0x60)
+
+    def gs(i):
+        o = struct.unpack_from('<I', d, off_str + 4 * i)[0]
+        j = o
+        ln = 0
+        sh = 0
+        while True:
+            b = d[j]
+            j += 1
+            ln |= (b & 0x7f) << sh
+            sh += 7
+            if not b & 0x80:
+                break
+        return d[j:j + ln].decode('utf-8', 'replace')
+
+    def uleb(o):
+        r = 0
+        sh = 0
+        while True:
+            b = d[o]
+            o += 1
+            r |= (b & 0x7f) << sh
+            sh += 7
+            if not b & 0x80:
+                return r, o
+
+    for i in range(n_cls):
+        base = off_cls + 32 * i
+        cidx = struct.unpack_from('<I', d, base)[0]
+        if gs(struct.unpack_from('<I', d, off_type + 4 * cidx)[0]) != cls:
+            continue
+        cm_off = struct.unpack_from('<I', d, base + 24)[0]
+        if not cm_off:
+            return False
+        n, o = uleb(cm_off)
+        prev = 0
+        for k in range(n):
+            diff, o = uleb(o)
+            o = uleb(o)[1]          # access_flags
+            o = uleb(o)[1]          # code_off
+            midx = diff if k == 0 else prev + diff
+            prev = midx
+            if midx >= n_mid:
+                continue
+            name_idx = struct.unpack_from('<I', d, off_mid + 8 * midx + 4)[0]
+            if gs(name_idx) == meth:
+                return True
+        return False
+    return False
 
 
 DEXRE = re.compile(r'^classes(\d*)\.dex$')
@@ -332,14 +404,30 @@ def main():
             ok('D5 wex/mgtv 类存在', ' '.join(wex))
 
     # 覆盖率（若 stats.json 在）
+    # D2 以实际配置实测为准：Guard 站依赖基座 Init.getSpider(String)，
+    # 基座没有就必抛 NoSuchMethodError，计入覆盖率会让数字虚高，故单列到 D7。
     sp = os.path.join(os.path.dirname(os.path.abspath(jarpath)), 'stats.json')
-    if os.path.exists(sp):
+    if need:
+        normal = sorted(n for n in need if not n.endswith('Guard'))
+        miss_n = [n for n in normal if (SP + n) not in spider_cls]
+        rate = (len(normal) - len(miss_n)) * 100.0 / max(1, len(normal))
+        if rate < 95.0:
+            bad('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) 缺 %s' % (rate, len(normal) - len(miss_n),
+                                                          len(normal), miss_n[:6]))
+        else:
+            ok('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) 实测' % (rate, len(normal) - len(miss_n), len(normal)))
+    elif os.path.exists(sp):
         s = json.load(open(sp, encoding='utf-8'))
         rate = s.get('rate', 0)
         if rate < 95.0:
             bad('D2 覆盖率 >= 95%', '%.1f%%' % rate)
         else:
-            ok('D2 覆盖率 >= 95%', '%.1f%% (%d/%d)' % (rate, s.get('covered', 0), s.get('targets', 0)))
+            ok('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) stats 兜底' % (rate, s.get('covered', 0), s.get('targets', 0)))
+    else:
+        rate = None
+
+    if os.path.exists(sp):
+        s = json.load(open(sp, encoding='utf-8'))
         # D3 缺失清单与实测一致
         miss_listed = set(s.get('missing') or [])
         if miss_listed:
@@ -358,6 +446,26 @@ def main():
             ok('D6 stats.md5 一致', md5[:12])
     else:
         skip('D2/D3 stats 检查', '无 stats.json')
+
+    # D7 Guard 链路：BaseSpiderGuard 构造时写死调 Init.getSpider(String)，
+    # 基座 Init 缺这个单参方法就全部 NoSuchMethodError（历史 jar 一直如此）。
+    guard = sorted(n for n in (need or ()) if n.endswith('Guard'))
+    if not guard:
+        skip('D7 Guard 依赖 Init.getSpider', '配置未引用 Guard 站')
+    else:
+        has = False
+        for n in dexnames:
+            try:
+                if class_defines_method(dexbytes[n], SP + 'Init', 'getSpider'):
+                    has = True
+                    break
+            except Exception:
+                pass
+        if has:
+            ok('D7 Guard 依赖 Init.getSpider', '基座有该方法，%d 个 Guard 站可走通' % len(guard))
+        else:
+            warn('D7 Guard 依赖 Init.getSpider',
+                 '基座 Init 无 getSpider(String)，配置里 %d 个 Guard 站不可用' % len(guard))
 
     print('\n产物: %s  %,d B  md5=%s'.replace('%,d', '{:,}').format(size) % (jarpath, md5))
     finish()

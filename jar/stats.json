@@ -1,16 +1,21 @@
 {
-  "time": "2026-12-17T02:20:00Z",
-  "configs": 1,
-  "targets": 1,
-  "covered": 1,
-  "rate": 100.0,
-  "classes": 25641,
-  "methods": 186133,
-  "size": 11927974,
-  "md5": "434c87f2605c65a245e8593585894285",
-  "added_this_run": 0,
-  "missing": [],
-  "reused": false,
-  "source": "rollback-8dex",
-  "multi_dex_rebuild": false
+ "time": "2026-12-22T00:00:00Z",
+ "configs": 1,
+ "targets": 232,
+ "covered": 229,
+ "rate": 98.7,
+ "classes": 28658,
+ "methods": 210433,
+ "size": 14293093,
+ "md5": "53cc98768a0795dfe40746134ac963af",
+ "added_this_run": 18,
+ "missing": [
+  "AppTe",
+  "Music",
+  "Cs1369"
+ ],
+ "reused": false,
+ "source": "merge-isolate-8dex",
+ "multi_dex_rebuild": false,
+ "note": "targets/covered 只统计主 jar 负责的非 Guard csp 站；Guard 109 站因基座 Init 缺 getSpider(String) 不可用，见 D7"
 }

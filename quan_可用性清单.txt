@@ -1,621 +1,642 @@
-TVBox quan.json 可用性清单 (刷新于 2026-12-22)
+quan.json 站点可用性清单（按真实加载机制分组）
+生成时间 2026-12-22   仓库 nzsm/tvbox-server   分支 main
 
-订阅: https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/quan.json
-jar md5: 53cc98768a0795dfe40746134ac963af  14293093 B  classes8=3141类/24738方法
+订阅地址  https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/quan.json
+直连兜底  https://raw.githubusercontent.com/nzsm/tvbox-server/main/quan.json
 
-总站 592  |  csp 站 474 可加载 455 (96.0%)  |  非csp(js/py/json规则) 118
+jar: jar/qist_spider.jar  14,293,093 B  8 dex  28,658 类   md5 53cc98768a0795dfe40746134ac963af
 
-仍缺类的站 (19):
-  缺 AppTe                    🦆┃天鹅┃APP
-  缺 Music                    🎤世纪┃音乐
-  缺 AiNewKuaiYingGuard       💓快影┃4K💓
-  缺 AiNewLaBiGuard           💓蜡笔┃4K💓
-  缺 WexAiGuLuGuard           💥咕噜┃秒播💥
-  缺 WexAiPingGuoGuard        💥苹果┃秒播💥
-  缺 WexAiJuZhiGuard          💥橘汁┃秒播💥
-  缺 WexAiJuXiaFanGuard       💥下饭┃秒播💥
-  缺 AnimeAiGongHeGuoGuard    🤡共和┃动漫🤡
-  缺 BookYunTingGuard         🎃‍小云┃听书🎃
-  缺 SoAiQuanPanGuard         🎠全盘┃综合🎠
-  缺 KungFu404                🔥┃设置Token
-  缺 Netfixtv                 💌┃至臻┃影视
-  缺 AweSomeGuard             手机┃推送
-  缺 AweSomeGuard             AList
-  缺 Cs1369                   🎀┃九六┃直连
-  缺 Panda                    🥰┃短剧┃视频
-  缺 Panda                    💮┃短剧┃视频
-  缺 AweSomeGuard             手机┃推送
+==========================================================================
+一、结论（口径已修正）
+==========================================================================
+  主 jar 负责的非 Guard csp 站：232 个，可用 229 个，可用率 98.7%
+  Guard 站：109 个，其中 97 个类在，但因基座 Init 缺 getSpider(String)
+            构造即 NoSuchMethodError，实际可用 0 个（历史状态，非本次引入）
+  规则类（js/py）：113 个，不经过主 jar，缺类与之无关
+  自带 jar 的站：138 个，用自己的 jar，不靠主 jar
 
-各站明细:
-  [可加载] 🐼┃QQ频道：肥猫宝贝┃  Douban
-  [可加载] 🐼┃豆瓣┃预告  YGP
-  [可加载] 🐼┃配置┃中心  Config
-  [可加载] 🐼┃网盘┃应用  PanMarket
-  [可加载] 🎮┃游戏┃直播  Alllive
-  [可加载] ⚡┃闪电┃优汐  Duopan
-  [可加载] 🖍︎┃蜡笔┃影视  Duopan
-  [可加载] 🏜┃潮流┃APP  AppRJ
-  [可加载] 🐼┃肥猫┃APP  AppQi
-  [可加载] 🍚┃干饭┃APP  AppDrama2
-  [可加载] 📀┃光盘┃APP  AppQi
-  [可加载] 😌┃行动┃APP  AppDrama2
-  [可加载] ✌️┃再来┃APP  AppDrama2
-  [可加载] 🥣┃一碗┃APP  AppDrama2
-  [可加载] ⭕┃韩圈 ┃APP  Hxq
-  [可加载] 👀┃一起┃APP  AppYQK
-  [可加载] 🕊┃︎咕噜┃APP  Gulu
-  [可加载] 🥇️┃金牌┃影视  Jpys
-  [缺类] 🦆┃天鹅┃APP  AppTe
-  [可加载] 🌤︎️┃云播┃影视  Tvyb
-  [可加载] 🎬┃荐片┃影视  Jianpian
-  [可加载] 🔥┃火火┃影视  SaoHuo
-  [可加载] 🍉┃瓜子┃影视  Gz360
-  [可加载] 🏭┃厂长┃影视  Czsapp
-  [可加载] 📺┃360┃官源  SP360
-  [可加载] 🅱┃️哔哩┃合集  Bili
-  [可加载] 🤣┃动漫┃巴士  Dm84
-  [可加载] 🐷┃方舟┃动漫  AppGet
-  [可加载] 🍠┃番薯┃动漫  AppGet
-  [可加载] 🚑┃急救┃教学  FirstAid
-  [缺类] 🎤世纪┃音乐  Music
-  [可加载] 🐾┃酷狗┃音乐  Kugou
-  [可加载] 🎧┃明星┃MV  Bili
-  [可加载] ⚾┃看球┃直播  Kanqiu
-  [可加载] 🏀┃瓜子┃体育  GuaziTY
-  [可加载] 🌖┃米搜┃网盘  MiSou
-  [可加载] 🚃┃盘搜┃网盘  PanSearch
-  [非csp] 📚┃儿童┃启蒙  ./js/drpy2.min.js
-  [可加载] 📚┃少儿┃教育  Bili
-  [可加载] 📚┃小学┃课堂  Bili
-  [可加载] 📚┃初中┃课堂  Bili
-  [可加载] 📚┃高中┃课堂  Bili
-  [可加载] QQ频道：肥猫宝贝  Push
-  [可加载] 🐮【免费分享】🐮  NewDouBanGuard
-  [可加载] 🐮【更新日期:20261221】🐮  NewDouBanGuard
-  [可加载] 🐮配置┃中心🐮  PanConfigGuard
-  [可加载] 🐮我的┃网盘🐮  MyPanGuard
-  [可加载] 💓花卷┃4K💓‍  AiNewHuaJuanGuard
-  [可加载] 💓‍玩偶┃4K💓‍  AiNewWoggGuard
-  [可加载] 💓‍观影┃4K💓‍  AiNewGuanYingGuard
-  [可加载] 💓‍七味┃4K💓‍  AiQwMkvGuard
-  [可加载] 💓盘库┃4K💓  AiNewPianKuGuard
-  [可加载] 💓虎斑┃4K💓  AiNewHuBanGuard
-  [可加载] 💓木偶┃4K💓  AiNewMuOuGuard
-  [可加载] 💓多多┃4K💓  AiNewDuoDuoGuard
-  [缺类] 💓快影┃4K💓  AiNewKuaiYingGuard
-  [缺类] 💓蜡笔┃4K💓  AiNewLaBiGuard
-  [可加载] 💓剧透┃4K💓  AiNewJuTouGuard
-  [可加载] 💓立播┃4K💓  AiNewLibvioGuard
-  [可加载] 💓‍原盘┃4K💓‍  AiNewZhiNan4KGuard
-  [可加载] 💓‍蜗牛┃4K💓‍  AiNewWoNiu4KGuard
-  [可加载] 💓盘迷┃4K💓  AiPan1MeGuard
-  [可加载] 💓逸动┃4K💓  AiNewYiDong4KGuard
-  [可加载] 💥韩剧┃秒播💥  WexAiHanXiaoQuanGuard
-  [可加载] 💥瓜子┃秒播💥  WexAiGuaZiGuard
-  [缺类] 💥咕噜┃秒播💥  WexAiGuLuGuard
-  [可加载] 💥独播┃秒播💥  WexAiDuBoKuGuard
-  [可加载] 💥闪电┃秒播💥  WexAiYueYueGuard
-  [可加载] 💥文才┃秒播💥  WexAiWenCaiGuard
-  [可加载] 💥小枫┃秒播💥  WexFengYe4KGuard
-  [可加载] 💥贱片┃秒播💥  WexAiJianPianGuard
-  [缺类] 💥苹果┃秒播💥  WexAiPingGuoGuard
-  [缺类] 💥橘汁┃秒播💥  WexAiJuZhiGuard
-  [缺类] 💥下饭┃秒播💥  WexAiJuXiaFanGuard
-  [可加载] 💥师兄┃秒播💥  WexAppV7Guard
-  [可加载] 💥粉猪┃秒播💥  WexAppV7Guard
-  [可加载] 💥追剧┃秒播💥  WexAppV7Guard
-  [可加载] 💥柚子┃秒播💥  WexAppV7Guard
-  [可加载] 💥太奇┃秒播💥  WexAppV7Guard
-  [可加载] 💥黄人┃秒播💥  WexAppV7Guard
-  [可加载] 💥伊影┃秒播💥  WexAiYiYsGuard
-  [可加载] 💥热播┃秒播💥  WexAiReBoGuard
-  [可加载] 🎇伯伯┃秒播🎇  WexAiBoBoGuard
-  [可加载] 🎇爱看┃采集🎇  WexAiIkanBotGuard
-  [可加载] 🐯‍虎牙┃直播🐯‍  LiveAiHuYaGuard
-  [可加载] 🐳斗鱼┃直播🐳  LiveAiDouYuGuard
-  [可加载] 🍉漫短┃小红🍉  ManJuAiHongGuoGuard
-  [可加载] 🍉漫剧┃小龙🍉  ManJuAiHuoLongGuard
-  [可加载] 🍉漫剧┃小猫🍉  ManJuAiQiMaoGuard
-  [可加载] 🍉漫短┃小喜🍉  ManJuAiXiFanGuard
-  [可加载] 🍉漫短┃小马🍉  ManJuAiHeMaGuard
-  [可加载] 🍉短剧┃好看🍉  DuanJuAiHaoKanGuard
-  [可加载] 🍉短剧┃小猫🍉  DuanJuAiQiMiaoGuard
-  [可加载] 🍉短剧┃星星🍉  DuanJuAiXingYaGuard
-  [可加载] 🍉短剧┃小薇🍉  DuanJuAiWeiGuanGuard
-  [缺类] 🤡共和┃动漫🤡  AnimeAiGongHeGuoGuard
-  [可加载] 🤡稀饭┃动漫🤡  AnimeXiFanGuard
-  [可加载] 🤡次元┃动漫🤡  AnimeCiYuanChengGuard
-  [可加载] 🤡魔都┃动漫🤡  AnimeAiMoDuGuard
-  [缺类] 🎃‍小云┃听书🎃  BookYunTingGuard
-  [可加载] 🎃‍小红┃听书🎃  BookHongGuoGuard
-  [可加载] 🎃‍小马┃听书🎃  BookHeMaGuard
-  [可加载] 🎃‍悦庭┃听书🎃  BookAiYueTingGuard
-  [可加载] 🎃‍爱上┃听书🎃  BookAi23TingShuGuard
-  [可加载] 👼宝宝┃儿歌👼  ChildrenAiBaoBaoGuard
-  [可加载] 👼贝贝┃儿歌👼  ChildrenAiBeiWaGuard
-  [可加载] 👼兔兔┃儿歌👼  ChildrenAiTuTuGuard
-  [可加载] 💃跳舞┃教学💃  MusicAiTangDouGuard
-  [可加载] 🎎戏曲┃秒播🎎  MusicAiLiYuanGuard
-  [可加载] 🎼蜻蜓┃电台🎼  MusicAiQingTingGuard
-  [可加载] 🎼KTV┃音乐🎼  MusicAiIKtvGuard
-  [可加载] 🎼小酷┃音乐🎼  MusicAiKuWoaGuard
-  [可加载] 🎼易听┃音乐🎼  MusicAi163Guard
-  [可加载] 🎼酷听┃音乐🎼  MusicAiKuWoGuard
-  [可加载] 🎼轮回┃舞曲🎼  MusicAiLunHuiGuard
-  [可加载] 🌐飞球┃体育🌐  SportAiFeiQiuGuard
-  [可加载] 🌐瓜子┃体育🌐  SportAiGuaZiGuard
-  [可加载] 🌐球通┃体育🌐  SportAiKanQiuTongGuard
-  [可加载] 🌐八八┃体育🌐  SportAiKanqiuGuard
-  [可加载] 🌐咖啡┃体育🌐  SportAiKaFeiGuard
-  [可加载] 🌐WWE┃体育🌐  SportAiWweGuard
-  [可加载] 💓115┃分享💓‍  FakeAi115ShareGuard
-  [可加载] 💓Emby┃4K💓  Emby
-  [可加载] 💓Emby001┃4K💓  EmbyDiyGuard
-  [可加载] 👁️Alist┃DIY👁️  AList
-  [可加载] 👁️WebDav┃DIY👁️  WebDAV
-  [可加载] 👁Vod┃DIY👁️  DiyVodGuard
-  [可加载] 🅱哔哩┃影视🅱  BiliYsGuard
-  [可加载]  🅱‍哔哩┃合集🅱‍  Bili
-  [可加载]  🅱‍哔哩┃戏曲🅱‍  Bili
-  [可加载]  🅱‍哔哩┃歌曲🅱‍  Bili
-  [可加载] 📚少儿┃教育📚  Bili
-  [可加载] 📚小学┃课堂📚  Bili
-  [可加载] 📚初中┃课堂📚  Bili
-  [可加载] 📚高中┃课堂📚  Bili
-  [可加载] 🎠盘搜┃综合🎠  SoAiHaiYinGuard
-  [可加载] 🎠九七┃综合🎠  SoAiPanSooGuard
-  [可加载] 🎠爱盘┃综合🎠  SoAiAiPanSoGuard
-  [可加载] 🎠卡卡┃综合🎠  SoKaKaGuard
-  [缺类] 🎠全盘┃综合🎠  SoAiQuanPanGuard
-  [可加载] 推送  Push
-  [可加载] 🌕┃豆瓣┃热播  DouDou
-  [缺类] 🔥┃设置Token  KungFu404
-  [可加载] 🎰┃蜂蜜┃商店  Market
-  [非csp] 📺︎┃电视┃点播  ./libs/tv/zb.min.js
-  [非csp] 🐯┃虎牙┃直播  ./js/drpy2.min.js
-  [非csp] 🐟┃斗鱼┃直播  ./js/drpy2.min.js
-  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
-  [可加载] 🚀┃叨观┃新片  YGP
-  [可加载] 📽️┃一直播┃LIVE  Alllive
-  [可加载] 🦋┃米盘┃搜搜  MIPanSo
-  [可加载] 🍄┃抠抠┃搜搜  KkSs
-  [可加载] 🌟┃Lib┃秒播  Libvio
-  [可加载] 💮┃文采┃秒播  Jpys
-  [可加载] 🍓┃糯米┃秒播  Nmyswv
-  [可加载] 🍎┃苹果┃IJK  LiteApple
-  [可加载] 👀┃萌米┃多线  AppTT
-  [可加载] 👓┃欢视┃多线  AppTT
-  [可加载] 🎃┃南瓜┃多线  NanGua
-  [可加载] 📺┃热播┃多线  AppTT
-  [可加载] 👻┃可可┃多线  Kekys
-  [可加载] 🍊┃在线┃外剧  Zxzj
-  [可加载] ⏮️┃低端┃外剧  Ddrk
-  [非csp] 🐭┃贱贱┃P2P  ./js/drpy2.min.js
-  [可加载] 📔┃厂长┃不卡  NewCz
-  [可加载] ☀┃原创┃不卡  YCyz
-  [可加载] 🍄┃Btt┃秒播  Bttwoo
-  [可加载] 🏝┃Aue┃无广  Auete
-  [可加载] 🧲┃新6V┃磁力  SixV
-  [可加载] 💢┃耐看┃电影  XBPQ
-  [可加载] 💰️┃Free┃影院  XBPQ
-  [可加载] 🌎┃美剧┃影视  KmeiJu
-  [可加载] 🏳️┃素白┃影视  SuBaiBai
-  [可加载] 💕┃爱看┃影视  Ikan
-  [可加载] 🐕┃疯狗┃影视  FengGo
-  [可加载] ⭕┃剧圈┃影视  Juqq
-  [缺类] 💌┃至臻┃影视  Netfixtv
-  [可加载] 🎼┃Vid┃影视  Vidhub2
-  [可加载]  🕵┃忍者┃影视  AppRZ
-  [可加载] ️️👌┃Fre┃影视  FreeOK
-  [可加载] 🦙┃毛驴┃影视  MaoLv
-  [非csp] ☁️┃云播┃影视  ./js/drpy2.min.js
-  [可加载] 🐯┃虎虎┃影视  XBPQ
-  [可加载] 🏰┃圣城┃影视  SC1080
-  [可加载] 💢┃兄弟┃影视  XBPQ
-  [可加载] 🖍︎┃蜡笔┃云盘  Duopan
-  [可加载] 🎬┃荐片┃影视  Jianpian
-  [可加载] 💋┃爱看┃Bot  Ikanbot
-  [可加载] 🏵┃韩剧┃高清  XBPQ
-  [可加载] 🍁┃久久┃影视  XYQHiker
-  [可加载] 🎦┃VS┃影院  XYQHiker
-  [可加载] ⛈┃素白白┃影视  XYQHiker
-  [可加载] 🍖┃电影牛┃影院  XYQHiker
-  [可加载] 🎀┃异界┃动漫  Ysj
-  [可加载] 🚌┃动漫┃巴士  Dm84
-  [可加载] 🌸┃日本┃动漫  Anime1
-  [可加载] 💮┃樱花┃动漫  Ying
-  [非csp] 📽️聚短┃视频  ./js/drpy2.min.js
-  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
-  [可加载] 🚑急救┃教学  FirstAid
-  [可加载] 🐌夸搜┃搜索  PanSearch
-  [可加载] 🎯易搜┃搜索  YiSo
-  [可加载] 📀盘搜┃搜索  PanSou
-  [可加载] 🌤️Up搜┃搜索  UpYun
-  [可加载] 🏵️盘Se┃搜索  PanSearch
-  [可加载] 🛴手机┃推送  Push
-  [可加载] 🔎┃阿里┃七夜  Dovx
-  [可加载] 🔍┃阿里┃Zhaozy  Zhaozy
-  [非csp] 💣┃磁力p2p┃搜索  ./libs/js/lf_p2p1_min.js
-  [可加载] 🛫┃泥巴┃飞  NiNi
-  [可加载] 🛫┃唐人街┃飞  Tangrenjie
-  [可加载] 🐼┃绿豆┃影视  Lvdou
-  [可加载] 👀┃快看┃影视  Kuaikan
-  [可加载] ️️💦┃哔嘀┃影视  Bdys
-  [可加载] 🦐┃皮皮┃影视  PipiXia
-  [可加载] 🗽┃六九┃美剧  AppYsV2
-  [可加载] 🥇┃鑫鑫┃App  AppYsV2
-  [可加载] 🎪┃极狐┃App  AppYsV2
-  [可加载] 🌝┃益达┃App  AppYsV2
-  [可加载] 💮┃鸭鸭┃App  AppYsV2
-  [可加载] 🍉┃西瓜┃v3  AppYsV2
-  [可加载] 🚵┃骑骑┃v3  AppYsV2
-  [非csp] 🏰┃圣城┃影视  ./js/drpy2.min.js
-  [非csp] ☁️┃云播┃影视  ./js/drpy2.min.js
-  [非csp] ❤┃爱看┃蓝光  ./js/drpy2.min.js
-  [非csp] 🕵‍┃特工┃影视  ./js/drpy2.min.js
-  [非csp] 🔥┃低端┃Js  ./js/drpy2.min.js
-  [非csp]  🍩┃奇优┃影视  ./js/drpy2.min.js
-  [非csp] 🎃┃南瓜┃影视  ./js/drpy2.min.js
-  [非csp] 🔥┃骚火┃影视  ./js/drpy2.min.js
-  [非csp] ⏳┃荐片┃Js  ./js/drpy2.min.js
-  [非csp] 🍲┃Lib┃影视  ./js/drpy2.min.js
-  [非csp] 🏭️┃厂长┃Js  ./js/drpy2.min.js
-  [非csp] 🐵┃师兄┃影视  ./js/drpy2.min.js
-  [非csp] 🤵┃电影┃先生  ./js/drpy2.min.js
-  [非csp] 🐠┃视觉┃影院  ./js/drpy2.min.js
-  [非csp] 👨‍🌾┃农民┃影视  ./js/drpy2.min.js
-  [非csp] 🌋┃B站┃影视  ./js/drpy2.min.js
-  [非csp] 🌟┃三五┃影视  ./js/drpy2.min.js
-  [非csp] 🥝┃爱奇异(官)  ./js/drpy2.min.js
-  [非csp] 🥔┃优酷(官)  ./js/drpy2.min.js
-  [非csp] 🐧┃腾讯(官)  ./js/drpy2.min.js
-  [非csp] 🥭┃芒果(官)  ./js/drpy2.min.js
-  [非csp] 🚛┃搜狗(官)  ./js/drpy2.min.js
-  [非csp] 📺┃360(官)   ./js/drpy2.min.js
-  [非csp] 🦍┃奇珍┃异兽  ./js/drpy2.min.js
-  [非csp] ☁️┃腾云┃驾雾  ./js/drpy2.min.js
-  [非csp] 🍋┃百忙┃无果  ./js/drpy2.min.js
-  [可加载] 🐜1080P┃蚂蚁  AppYsV2
-  [可加载] 👋1080P┃即刻  XBPQ
-  [可加载] 👌┃赞赞┃切片  AppYsV2
-  [可加载] 🐰┃加速┃APP  AppYsV2
-  [可加载] 💡┃亮亮┃APP  AppYsV2
-  [可加载] 🐦┃乌鸦┃影视  XBPQ
-  [可加载] 🍵┃茶杯┃狐  XBPQ
-  [可加载] 🔥┃热播┃之家  XBPQ
-  [可加载] 🔥┃骚火┃电影  XBPQ
-  [可加载] 🦊┃黑狐┃影视  XBPQ
-  [可加载] 🥚┃蛋蛋┃看剧  XBPQ
-  [非csp] 👒┃小胡┃资源┃  http://c.小胡.icu/api.php/provide/vod/
-  [可加载] 📻┃相声┃合集  XBPQ
-  [可加载] 📻┃评书┃合集  XBPQ
-  [可加载] 🛀┃03┃影院  XBPQ
-  [可加载] 🍄┃蘑菇┃影视  XBPQ
-  [可加载] 🐯┃胖虎┃影视  XBPQ
-  [可加载] 🌊┃蛋蛋┃影院  XBPQ
-  [可加载] 🐢┃达龟┃影院  XBPQ
-  [可加载] 🦝┃黑狐┃影视  XBPQ
-  [可加载] 🧼┃奇优┃影院  XBPQ
-  [可加载] 🅱️┃TVB┃云播  XBPQ
-  [可加载] 🅱️┃骚火┃影视  XBPQ
-  [可加载] 🅱️┃农民┃影视  XBPQ
-  [可加载] 🅱️┃奇优┃影视  XBPQ
-  [可加载] 🅱️┃疯狗┃影视  XBPQ
-  [可加载] 🅱️┃万达┃影视  XBPQ
-  [可加载] 🅱️┃爱看┃影视  XBPQ
-  [可加载] 🅱️┃七新┃影视  XBPQ
-  [可加载] 🅱️┃超前┃点播  XBPQ
-  [可加载] 🅱️┃4K┃剧院  XBPQ
-  [可加载] 🅱️┃不卡┃影视  XBPQ
-  [可加载] 🅱️┃午舞┃影视  XBPQ
-  [可加载] 🅱️┃视觉┃影视  XBPQ
-  [可加载] 🅱️┃圣城┃影视  XBPQ
-  [可加载] 🅱️┃好戏┃影视  XBPQ
-  [可加载] 🅱️┃七月┃影视  XBPQ
-  [可加载] 🅱️┃348┃影视  XBPQ
-  [可加载] 🅱️┃土豪┃影视  XBPQ
-  [可加载] 🅱️┃┃YYDS┃影视  XBPQ
-  [可加载] 🅱️┃苹果┃影视  XBPQ
-  [可加载] 🅱️┃米爱┃影视  XBPQ
-  [可加载] 🅱️┃非凡┃资源  XBPQ
-  [可加载] 🅱️┃量子┃资源  XBPQ
-  [可加载] 💢┃南柯┃电影  XBPQ
-  [可加载] 📯┃555┃电影  XBPQ
-  [可加载] 🌾┃VOF┃高清  XBPQ
-  [可加载] 💢┃耐看┃电影  XBPQ
-  [可加载] 💢┃来看┃点播  XBPQ
-  [非csp] 🐉┃索尼┃高清  https://suoniapi.com/api.php/provide/vod/?ac=list
-  [非csp] 🕹️淘片┃采集  https://taopianapi.com/cjapi/mc/vod/json.html
-  [非csp] 🥗┃非凡┃资源  http://ffzy1.tv/api.php/provide/vod/
-  [非csp] 🥑┃量子┃资源  https://lzizy1.com/api.php/provide/vod/
-  [非csp] 🦁┃四九┃资源  https://49zy1.com/api.php/provide/vod/?ac=list
-  [非csp] 🛰️飞速┃采集  https://www.feisuzyapi.com/api.php/provide/vod/?ac=list
-  [非csp] 🐯┃奇虎┃采集  https://caiji.qhzyapi.com/api.php/provide/vod/
-  [非csp] ⛱┃可可┃采集  https://kekezy1.com/api.php/provide/vod/?ac=list
-  [非csp] 🐯虎牙采集  https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
-  [非csp] 🦊火狐采集  https://hhzyapi.com/api.php/provide/vod/
-  [非csp] 🌪️暴风影音  https://app.bfzyapi.com/api.php/provide/vod/
-  [非csp] 🎏百度┃采集  https://api.apibdzy.com/api.php/provide/vod/?ac=list
-  [非csp] 🧲世界磁力┃Js  ./js/drpy2.min.js
-  [非csp] ✡️六维磁力┃Js  ./js/drpy2.min.js
-  [非csp] 🐻‍贝尔磁力┃Js  ./js/drpy2.min.js
-  [非csp] 😎酷吧磁力┃Js  ./js/drpy2.min.js
-  [可加载] 🛳┃港口┃磁力  XYQHiker
-  [可加载] 🧲美剧迷  MeijuMi
-  [可加载] 🧲迅雷吧  Xunlei8
-  [可加载] 🐼维奇丨动漫  XBPQ
-  [可加载] 📺央视｜大全  CCTV
-  [非csp] 📺央视｜少儿  py_cctv_full
-  [可加载] 📺央视｜经典  Bili
-  [可加载] 🐧企鹅┃直播  XPath
-  [非csp] 🏀┃企鹅┃体育  py_qie
-  [非csp] ❤️┃央视┃py  py_cctv
-  [非csp] 🎶明星┃MV  https://mv.wogg.link/mv/vod
-  [可加载] 📽️网红┃直播  Yj1211
-  [可加载] 🎤┃酷奇┃音乐  XBPQ
-  [非csp] ⚽ 88┃看球  ./js/drpy2.min.js
-  [非csp] ⚽ Jrs┃球迷  ./js/drpy2.min.js
-  [非csp] ⚽310┃看球  ./js/drpy2.min.js
-  [非csp] 🎤酷奇┃MV  ./js/drpy2.min.js
-  [非csp] 🥎┃格斗┃直播  ./js/drpy2.min.js
-  [非csp] 🎸┃奥迪┃音乐  ./js/drpy2.min.js
-  [可加载] 🎧刷刷｜短剧  XBPQ
-  [非csp] 📽️聚短┃视频  ./js/drpy2.min.js
-  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
-  [可加载] 🎦┃短剧┃BiL  Bili
-  [可加载] 🎦┃短剧┃葡萄  XBPQ
-  [可加载] 🎦┃短剧┃嗷嗷  XBPQ
-  [可加载] 🅱哔哔┃合集  Bili
-  [可加载] 🅱哔哔┃歌曲  Bili
-  [可加载] 🚑急救┃教学  FirstAid
-  [非csp] 🧗‍┃童趣┃播视  ./js/drpy2.min.js
-  [非csp] 📚儿童┃启蒙  ./js/drpy2.min.js
-  [可加载] 📚少儿┃教育  Bili
-  [可加载] 📚小学┃课堂  Bili
-  [可加载] 📚初中┃课堂  Bili
-  [可加载] 📚高中┃课堂  Bili
-  [可加载] 🅱️┃哔哩┃合集  Bili
-  [可加载] 💋┃搭讪┃教程  Bili
-  [可加载] 💃┃搭配┃教程  Bili
-  [非csp] 🅱️┃哔哩┃精简  ./js/drpy2.min.js
-  [可加载] 🅱️┃美食┃合集  Bili
-  [可加载] 🅱️┃幼儿┃教育  Bili
-  [可加载] 🅱️┃小学┃教育  Bili
-  [可加载] 🅱️┃初中┃教育  Bili
-  [可加载] 🅱️┃高中┃教育  Bili
-  [可加载] 🅱️┃中医┃药区  Bili
-  [可加载] 🅱️┃戏曲┃合集  Bili
-  [可加载] 🅱️┃体育┃健身  Bili
-  [可加载] 🅱️┃相声┃小品  Bili
-  [可加载] 🅱️┃球队┃球星  Bili
-  [可加载] 🅱️┃美女┃舞蹈  Bili
-  [可加载] 🅱️┃歌手┃合集  Bili
-  [可加载] 🅱️┃女团┃热舞  Bili
-  [非csp] 🎹┃MTV┃合集  https://mv.wogg.link/mv/vod
-  [可加载] 🅱️┃歌曲┃演唱  Bili
-  [可加载] 🅱️┃音悦┃合集  Bili
-  [非csp] 🅱️┃哔哩┃直播  ./js/drpy2.min.js
-  [非csp] 网盘 | Alist[js]  ./libs/js/alist.min.js
-  [可加载] 本地存储  Local
-  [可加载] AList  AList
-  [可加载] WebDAV  WebDAV
-  [可加载] 小雅｜云盘  AList
-  [可加载] 📱┃网红┃美女  XBPQ
-  [可加载] 免费分享  DouDou
-  [可加载] 🗂我的云盘┃我配置  MyDriveGuard
-  [可加载] 应用商店  Market
-  [缺类] 手机┃推送  AweSomeGuard
-  [非csp] 🐼｜独播库  https://files.catbox.moe/gd1tos.js
-  [非csp] 影视 | 电影天堂  http://caiji.dyttzyapi.com/api.php/provide/vod
-  [非csp] 影视 | 天涯  http://tyyszy.com/api.php/provide/vod
-  [非csp] 影视 | 量子[直连]  https://cj.lziapi.com/api.php/provide/vod/
-  [非csp] 影视 | 非凡[直连]  http://ffzy.tv/api.php/provide/vod/
-  [非csp] 影视 | 索尼[直连]  https://suoniapi.com/api.php/provide/vod/at/xml/
-  [非csp] 影视 | 极速[直连]  https://jszyapi.com/api.php/provide/vod/?ac=list
-  [非csp] 影视 | 建安  http://154.219.117.232:9981/jacloudapi.php/provide/vod
-  [非csp] 影视 | 率率[直连]  https://suoniapi.com/api.php/provide/vod/?ac=list
-  [非csp] 百度  https://api.apibdzy.com/api.php/provide/vod?ac=list
-  [非csp] 影视 | 暴風[直连]  https://bfzyapi.com/api.php/provide/vod/?ac=list
-  [非csp] 爱奇艺  https://szyyds.cn/js/6F02.js
-  [非csp] 优酷视频  https://szyyds.cn/js/6F02.js
-  [非csp] 腾讯视频  https://szyyds.cn/js/6F02.js
-  [非csp] 芒果TV  https://szyyds.cn/js/6F02.js
-  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
-  [可加载] 弹幕|小窗  Huban
-  [非csp] ️天堂┃采集  http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/
-  [非csp] 📚儿童┃启蒙  https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js
-  [可加载] 📚少儿┃教育  Bili
-  [可加载] 📚小学┃课堂  Bili
-  [可加载] 📚初中┃课堂  Bili
-  [可加载] 📚高中┃课堂  Bili
-  [缺类] AList  AweSomeGuard
-  [可加载] 🚀叨观荐影┃预告片  YGP
-  [可加载] 🎙️易听音乐┃带歌词  MusicGuard
-  [可加载] 🚌巴士┃动漫  Dm84
-  [可加载] 🐾日本┃动漫  Anime1
-  [可加载] 🧲新6V┃磁力  SixV
-  [可加载] 🐭荐片┃P2P  JPJGuard
-  [可加载] 📔厂长┃秒播  NewCzGuard
-  [可加载] 💮文采┃秒播  Jpys
-  [可加载] ☀原创┃秒播  YCyzGuard
-  [可加载] 🍄比特┃秒播  Bttwoo
-  [可加载] 🍓糯米┃多线  NmyswvGuard
-  [可加载] 📺热播┃多线  AppTT
-  [可加载] 🐻剧圈┃多线  AppSxGuard
-  [可加载] 🌞光影┃多线  AppSxGuard
-  [可加载] 🍙视界┃多线  AppSxGuard
-  [可加载] 🥝花花┃多线  AppSxGuard
-  [可加载] 🦊播客┃多线  AppSxGuard
-  [可加载] 👀爱影┃多线  AppSxGuard
-  [可加载] 🐟猫猫┃多线  AppSxGuard
-  [可加载] 奥特┃多线  Auete
-  [非csp] 量子资源(切)  http://cj.lziapi.com/api.php/provide/vod/
-  [非csp] 红牛资源(切)  https://www.hongniuzy2.com/api.php/provide/vod/
-  [非csp] 闪电资源(切)  http://sdzyapi.com/api.php/provide/vod/
-  [非csp] 光速资源(切)  https://api.guangsuapi.com/api.php/provide/vod/
-  [非csp] 新浪资源(切)  http://api.xinlangapi.com/xinlangapi.php/provide/vod/
-  [可加载] 秒看  AppGet
-  [可加载] 还行  AppYs
-  [可加载] ⚽吃瓜┃看球  LiveGzGuard
-  [可加载] ⚽手机┃看球  Kanqiu
-  [可加载] 🎶明星┃MV  Bili
-  [可加载] 🅱哔哔演唱会┃弹幕  Bili
-  [可加载] 🅱哔哔合集┃弹幕  Bili
-  [可加载] 🚑急救┃教学  FirstAid
-  [可加载] ⚽八八┃看球  Sir88Guard
-  [可加载] 📢龙马精神、金戈铁马、骏马迎春、马行千里！  Douban
-  [可加载] 📢公告停更  Notice
-  [可加载] 🐲歌配置｜中心  Config
-  [可加载] ❤配置｜中心  Config
-  [可加载] 🐲接口失效  Duopan
-  [可加载] 🐲关注公众号  Duopan
-  [可加载] ❤装歌APP  PanWebShare
-  [可加载] ❤重新领取  PanWebShare
-  [可加载] 📢手机｜推送  Push
-  [可加载] 🛒本地包更新  Market
-  [非csp] 📢接口软件永远免费  https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py
-  [可加载] 📢长期维护切勿贩卖  Douban
-  [非csp] 🔥聚玩盒子4K  https://jihulab.com/yydfys/yydf/-/raw/main/yydf/lib/drpy2.min.js
-  [可加载] 🔥公众号：聚玩盒  DouDou
-  [非csp] 🔥┃小胡┃4K  http://xh1.xn--yetu07f.icu/api.php/provide/vod/
-  [可加载] 🧲┃Mp4┃4k  Mp4Mov
-  [可加载] 🧲┃SeedHub┃4k  SeedHub
-  [可加载] 💕┃磁力┃4K  SixV
-  [可加载] 👼┃七新┃2K  XBPQ
-  [可加载] ❤┃一起┃2K  YQKan
-  [可加载] 📺┃竞技┃直播  Yj1211
-  [非csp] 📺┃网红┃直播  http://alist.xn--z7x900a.live/ddrpy2.m.js
-  [可加载] 📺┃央视┃大全  CCTV
-  [非csp] 📺┃央视┃少儿  py_cctv_full
-  [可加载] 📺┃央视┃经典  Bili
-  [非csp] 🧡┃360┃官源  https://jihulab.com/yw88075/tvbox/-/raw/main/dr/lib/drpy2.min.js
-  [非csp] 🧡┃初恋┃官源  https://video.adminqt.cn/api.php/provide/vod/
-  [可加载] 🍊┃小柚┃App  AppSK
-  [可加载] 🎃┃南坊┃App  AppMao
-  [可加载] 🌙┃夸克┃影视  XBPQ
-  [可加载] 🕶┃耐看┃影视  XBPQ
-  [可加载] 🎃┃南瓜┃App  NanGua
-  [可加载] 👀┃萌米┃App  AppMao
-  [可加载] 💥┃繁星┃App  AppMao
-  [可加载] 🌾┃农民┃直连  Nmys
-  [非csp] 🧲┃荐片┃磁力  http://rihou.vip:55/lib/drpy2.min.js
-  [可加载] 👒┃七七┃App  Kunyu77
-  [可加载] 🎗┃奈飞┃秒播  XYQHiker
-  [缺类] 🎀┃九六┃直连  Cs1369
-  [非csp] 🐻┃熊掌┃高清  https://xzcjz.com/api.php/provide/vod
-  [非csp] 🐓┃爱坤┃资源  https://ikunzyapi.com/api.php/provide/vod 
-  [可加载] 💡┃天天┃影视  TTian
-  [可加载] 🅱┃哔哔┃合集  Bili
-  [可加载] 🍩┃赛文┃资源  AppYsV2
-  [非csp] 🎥┃豪华┃资源  https://hhzyapi.com/api.php/provide/vod/?ac=list
-  [非csp] 🎥┃红牛┃资源  https://www.hongniuzy2.com/api.php/provide/vod/
-  [非csp] 🎥┃光速┃资源  https://api.guangsuapi.com/api.php/provide/vod/
-  [非csp] 🎥┃量子┃资源  https://cj.lziapi.com/api.php/provide/vod/
-  [非csp] 🎥┃索尼┃资源  https://suoniapi.com/api.php/provide/vod/
-  [非csp] ⚽310直播  https://github.moeyy.xyz/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js
-  [可加载] ⚡┃明星┃MV  Bili
-  [可加载] 😍┃相声┃小品  Bili
-  [可加载] 👵┃老年┃戏曲  Bili
-  [缺类] 🥰┃短剧┃视频  Panda
-  [缺类] 💮┃短剧┃视频  Panda
-  [可加载] 👽┃玩偶┃4K①  WoGG
-  [可加载] 测┃玩我┃哥哥  XYQHikerAL
-  [可加载] 测┃玩偶┃哥哥  XYQHikerAL
-  [可加载] 测┃玩偶┃运输  XYQHikerAL
-  [可加载] 🦊┃盘搜┃搜索  PanSou
-  [可加载] 😻┃Up搜┃搜索  UpYun
-  [可加载] 🙀┃盘Se┃搜索  PanSearch
-  [可加载] 😾┃七夜┃搜索  Dovx
-  [可加载] 🐲阿里┃云盘登录  AliYunPan
-  [可加载] 📽推送  PushAgent
-  [可加载] 🔍聚玩盒子-本接口免费-🈲贩卖  DouDou
-  [可加载] 🏭厂长  Czsapp
-  [可加载] 🌎一起看  YQKan
-  [可加载] 🎃南瓜  NanGua
-  [可加载] 💡酷看  Kkys
-  [可加载] 🌸率率  AppLd
-  [可加载] 👀萌米  AppMao
-  [可加载] 💥星奇  AppMao
-  [可加载] 🧲荐片  Jianpian
-  [可加载] 📺低端  Ddrk
-  [可加载] 🐼奥特  Auete
-  [可加载] 🐴毛驴  MLYS
-  [可加载] ✨新视觉  Xinsj
-  [可加载] ✌比特  Bttwoo
-  [可加载] 🔷LibVio  Libvio
-  [可加载] 👀快看  Kuaikan
-  [可加载] 👒酷云七七  Kunyu77
-  [可加载] 💘360  SP33
-  [可加载] 🧲新6V  SixV
-  [可加载] 🌸动漫  Anime1
-  [可加载] 🚌动漫巴士  Dm84
-  [可加载] 🌸樱花动漫  Ying
-  [可加载] 📮异世界  Ysj
-  [可加载] 🎭短剧  Duanju
-  [可加载] 📽️在线直播  Yj1211
-  [可加载] ⚽88看球  Kanqiu
-  [可加载] 🚑急救教学  FirstAid
-  [可加载] 👽玩偶哥哥  WoGG
-  [可加载] 🆎易搜  YiSo
-  [可加载] 📀盘搜  PanSou
-  [可加载] ☁️UP云搜  UpYun
-  [可加载] 🙀盘搜索  PanSearch
-  [可加载] 😾七夜  Dovx
-  [可加载] 🦊找资源  Zhaozy
-  [可加载] 🍭推送  Push
-  [可加载] 👑泥巴(墙外)  NiNi
-  [可加载] 🛫唐人街(墙外)  Tangrenjie
-  [可加载] 🥝农民  XBPQ
-  [可加载] 💢骚火  XBPQ
-  [可加载] ️💢奇优  XBPQ
-  [可加载] 💢云播  XBPQ
-  [非csp] 🐯虎牙直播  http://xhztv.top/xhz/js/lib/drpy2.min.js
-  [非csp] 🐠斗鱼直播  http://xhztv.top/xhz/js/lib/drpy2.min.js
-  [非csp] 有声小说吧  http://xhztv.top/xhz/js/lib/drpy2.min.js
-  [非csp] JRKAN直播  http://xhztv.top/xhz/js/lib/drpy.min.js
-  [可加载] ☘️短视频  XBPQ
-  [可加载] 🎸酷奇MV  XBPQ
-  [可加载] 🅱️哔哩哔哩  Bili
-  [可加载] 🅱️相声小品  Bili
-  [可加载] 🅱️戏曲  Bili
-  [可加载] 🅱️少儿  Bili
-  [可加载] 🅱️小学  Bili
-  [可加载] 🅱️初中  Bili
-  [可加载] 🅱️高中  Bili
-  [可加载] 推送  Push
-  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
-  [可加载] 🦋┃米盘┃搜搜  MIPanSo
-  [可加载] 📔┃厂长┃不卡  NewCz
-  [非csp] 🎧有声┃小说  ./js/drpy2.min.js
-  [可加载] 📚少儿┃教育  Bili
-  [可加载] 📚小学┃课堂  Bili
-  [可加载] 📚初中┃课堂  Bili
-  [可加载] 📚高中┃课堂  Bili
-  [可加载] AList  AList
-  [缺类] 手机┃推送  AweSomeGuard
-  [非csp] 百度  https://api.apibdzy.com/api.php/provide/vod?ac=list
-  [可加载] 👽玩偶哥哥┃4K弹幕  WoGG
-  [非csp] ️天堂┃采集  http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/
-  [非csp] 📚儿童┃启蒙  https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js
-  [可加载] 🚀叨观荐影┃预告片  YGP
-  [可加载] 🧲新6V┃磁力  SixV
-  [可加载] 🐭荐片┃P2P  JPJGuard
-  [可加载] 📔厂长┃秒播  NewCzGuard
-  [可加载] 💮文采┃秒播  Jpys
-  [可加载] ☀原创┃秒播  YCyzGuard
-  [可加载] 🍄比特┃秒播  Bttwoo
-  [可加载] 🍓糯米┃多线  NmyswvGuard
-  [可加载] 📺热播┃多线  AppTT
-  [非csp] 量子资源(切)  http://cj.lziapi.com/api.php/provide/vod/
-  [可加载] ⚽手机┃看球  Kanqiu
-  [可加载] 🎶明星┃MV  Bili
-  [可加载] 🅱哔哔演唱会┃弹幕  Bili
-  [可加载] 🅱哔哔合集┃弹幕  Bili
-  [可加载] 🚑急救┃教学  FirstAid
-  [可加载] 🔥公众号：聚玩盒  DouDou
-  [可加载] 👀┃萌米┃App  AppMao
-  [非csp] 🧲┃荐片┃磁力  http://rihou.vip:55/lib/drpy2.min.js
-  [可加载] ⚡┃明星┃MV  Bili
-  [可加载] 📽推送  PushAgent
-  [可加载] 🌸率率  AppLd
-  [可加载] ️💢奇优  XBPQ
+  合计 592 站 = 341 主jar + 113 规则类 + 138 自带jar
+
+  ※ 之前报的 455/474 = 96.0% 是错的：它把 97 个"类存在但方法链断裂"的
+    Guard 站算成了可用，也把 138 个自带 jar 的站算进了主 jar 的分母。
+
+==========================================================================
+二、主 jar 非 Guard 缺类站（3 个，全部核实无源）
+==========================================================================
+  AppTe          🦆┃天鹅┃APP
+  Music          🎤世纪┃音乐
+  Cs1369         🎀┃九六┃直连
+
+  这 3 个类在全部 21 个 jar / 32,345 个类名的并集里都不存在。
+
+==========================================================================
+三、Guard 站为什么全废（证据链）
+==========================================================================
+  BaseSpiderGuard.<init>() 里写死：
+    invoke-static {v0}, Lcom/github/catvod/spider/Init;->getSpider(Ljava/lang/String;)Lcom/github/catvod/crawler/Spider;
+  主 jar 的 Init 只定义 21 个方法，没有 getSpider；
+  jar 内无 .so，DexNative.getSpider 是 2 参版本，签名不同；
+  APK 里没有 com.github.catvod.spider.Init，JarLoader.getSpider 是 4 参版本；
+  APK 反编译里完全没有 "Guard" 字样，说明 TVBox 不做特殊处理。
+  历史 jar（all_qist_spider / spider_all_final / qist_spider_lite）的 Init
+  同样只有 21~22 个方法、同样无 getSpider —— 这些站一直是坏的。
+
+  要救回必须以基座换掉 Init，属换 jar 行为，需另行决定。
+
+==========================================================================
+四、592 站逐条状态
+==========================================================================
+归属             类名                     站名                                               状态
+--------------------------------------------------------------------------------------------------------------
+主jar-普通        Douban                 🐼┃QQ频道：肥猫宝贝┃                                     ✅ 可加载
+主jar-普通        YGP                    🐼┃豆瓣┃预告                                          ✅ 可加载
+主jar-普通        Config                 🐼┃配置┃中心                                          ✅ 可加载
+主jar-普通        PanMarket              🐼┃网盘┃应用                                          ✅ 可加载
+主jar-普通        Alllive                🎮┃游戏┃直播                                          ✅ 可加载
+主jar-普通        Duopan                 ⚡┃闪电┃优汐                                          ✅ 可加载
+主jar-普通        Duopan                 🖍︎┃蜡笔┃影视                                         ✅ 可加载
+主jar-普通        AppRJ                  🏜┃潮流┃APP                                         ✅ 可加载
+主jar-普通        AppQi                  🐼┃肥猫┃APP                                         ✅ 可加载
+主jar-普通        AppDrama2              🍚┃干饭┃APP                                         ✅ 可加载
+主jar-普通        AppQi                  📀┃光盘┃APP                                         ✅ 可加载
+主jar-普通        AppDrama2              😌┃行动┃APP                                         ✅ 可加载
+主jar-普通        AppDrama2              ✌️┃再来┃APP                                        ✅ 可加载
+主jar-普通        AppDrama2              🥣┃一碗┃APP                                         ✅ 可加载
+主jar-普通        Hxq                    ⭕┃韩圈 ┃APP                                        ✅ 可加载
+主jar-普通        AppYQK                 👀┃一起┃APP                                         ✅ 可加载
+主jar-普通        Gulu                   🕊┃︎咕噜┃APP                                        ✅ 可加载
+主jar-普通        Jpys                   🥇️┃金牌┃影视                                         ✅ 可加载
+主jar-普通        AppTe                  🦆┃天鹅┃APP                                         ❌ 缺类
+主jar-普通        Tvyb                   🌤︎️┃云播┃影视                                        ✅ 可加载
+主jar-普通        Jianpian               🎬┃荐片┃影视                                          ✅ 可加载
+主jar-普通        SaoHuo                 🔥┃火火┃影视                                          ✅ 可加载
+主jar-普通        Gz360                  🍉┃瓜子┃影视                                          ✅ 可加载
+主jar-普通        Czsapp                 🏭┃厂长┃影视                                          ✅ 可加载
+主jar-普通        SP360                  📺┃360┃官源                                         ✅ 可加载
+主jar-普通        Bili                   🅱┃️哔哩┃合集                                         ✅ 可加载
+主jar-普通        Dm84                   🤣┃动漫┃巴士                                          ✅ 可加载
+主jar-普通        AppGet                 🐷┃方舟┃动漫                                          ✅ 可加载
+主jar-普通        AppGet                 🍠┃番薯┃动漫                                          ✅ 可加载
+主jar-普通        FirstAid               🚑┃急救┃教学                                          ✅ 可加载
+主jar-普通        Music                  🎤世纪┃音乐                                           ❌ 缺类
+主jar-普通        Kugou                  🐾┃酷狗┃音乐                                          ✅ 可加载
+主jar-普通        Bili                   🎧┃明星┃MV                                          ✅ 可加载
+主jar-普通        Kanqiu                 ⚾┃看球┃直播                                          ✅ 可加载
+主jar-普通        GuaziTY                🏀┃瓜子┃体育                                          ✅ 可加载
+主jar-普通        MiSou                  🌖┃米搜┃网盘                                          ✅ 可加载
+主jar-普通        PanSearch              🚃┃盘搜┃网盘                                          ✅ 可加载
+规则类                                   📚┃儿童┃启蒙                                          — 规则类(不受主jar影响)
+主jar-普通        Bili                   📚┃少儿┃教育                                          ✅ 可加载
+主jar-普通        Bili                   📚┃小学┃课堂                                          ✅ 可加载
+主jar-普通        Bili                   📚┃初中┃课堂                                          ✅ 可加载
+主jar-普通        Bili                   📚┃高中┃课堂                                          ✅ 可加载
+主jar-普通        Push                   QQ频道：肥猫宝贝                                        ✅ 可加载
+主jar-Guard     NewDouBanGuard         🐮【免费分享】🐮                                         ⚠️ 类在但不可用
+主jar-Guard     NewDouBanGuard         🐮【更新日期:20261221】🐮                                ⚠️ 类在但不可用
+主jar-Guard     PanConfigGuard         🐮配置┃中心🐮                                          ⚠️ 类在但不可用
+主jar-Guard     MyPanGuard             🐮我的┃网盘🐮                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewHuaJuanGuard      💓花卷┃4K💓‍                                         ⚠️ 类在但不可用
+主jar-Guard     AiNewWoggGuard         💓‍玩偶┃4K💓‍                                        ⚠️ 类在但不可用
+主jar-Guard     AiNewGuanYingGuard     💓‍观影┃4K💓‍                                        ⚠️ 类在但不可用
+主jar-Guard     AiQwMkvGuard           💓‍七味┃4K💓‍                                        ⚠️ 类在但不可用
+主jar-Guard     AiNewPianKuGuard       💓盘库┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewHuBanGuard        💓虎斑┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewMuOuGuard         💓木偶┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewDuoDuoGuard       💓多多┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewKuaiYingGuard     💓快影┃4K💓                                          ❌ 缺类
+主jar-Guard     AiNewLaBiGuard         💓蜡笔┃4K💓                                          ❌ 缺类
+主jar-Guard     AiNewJuTouGuard        💓剧透┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewLibvioGuard       💓立播┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewZhiNan4KGuard     💓‍原盘┃4K💓‍                                        ⚠️ 类在但不可用
+主jar-Guard     AiNewWoNiu4KGuard      💓‍蜗牛┃4K💓‍                                        ⚠️ 类在但不可用
+主jar-Guard     AiPan1MeGuard          💓盘迷┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     AiNewYiDong4KGuard     💓逸动┃4K💓                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiHanXiaoQuanGuard  💥韩剧┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiGuaZiGuard        💥瓜子┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiGuLuGuard         💥咕噜┃秒播💥                                          ❌ 缺类
+主jar-Guard     WexAiDuBoKuGuard       💥独播┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiYueYueGuard       💥闪电┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiWenCaiGuard       💥文才┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexFengYe4KGuard       💥小枫┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiJianPianGuard     💥贱片┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiPingGuoGuard      💥苹果┃秒播💥                                          ❌ 缺类
+主jar-Guard     WexAiJuZhiGuard        💥橘汁┃秒播💥                                          ❌ 缺类
+主jar-Guard     WexAiJuXiaFanGuard     💥下饭┃秒播💥                                          ❌ 缺类
+主jar-Guard     WexAppV7Guard          💥师兄┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAppV7Guard          💥粉猪┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAppV7Guard          💥追剧┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAppV7Guard          💥柚子┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAppV7Guard          💥太奇┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAppV7Guard          💥黄人┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiYiYsGuard         💥伊影┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiReBoGuard         💥热播┃秒播💥                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiBoBoGuard         🎇伯伯┃秒播🎇                                          ⚠️ 类在但不可用
+主jar-Guard     WexAiIkanBotGuard      🎇爱看┃采集🎇                                          ⚠️ 类在但不可用
+主jar-Guard     LiveAiHuYaGuard        🐯‍虎牙┃直播🐯‍                                        ⚠️ 类在但不可用
+主jar-Guard     LiveAiDouYuGuard       🐳斗鱼┃直播🐳                                          ⚠️ 类在但不可用
+主jar-Guard     ManJuAiHongGuoGuard    🍉漫短┃小红🍉                                          ⚠️ 类在但不可用
+主jar-Guard     ManJuAiHuoLongGuard    🍉漫剧┃小龙🍉                                          ⚠️ 类在但不可用
+主jar-Guard     ManJuAiQiMaoGuard      🍉漫剧┃小猫🍉                                          ⚠️ 类在但不可用
+主jar-Guard     ManJuAiXiFanGuard      🍉漫短┃小喜🍉                                          ⚠️ 类在但不可用
+主jar-Guard     ManJuAiHeMaGuard       🍉漫短┃小马🍉                                          ⚠️ 类在但不可用
+主jar-Guard     DuanJuAiHaoKanGuard    🍉短剧┃好看🍉                                          ⚠️ 类在但不可用
+主jar-Guard     DuanJuAiQiMiaoGuard    🍉短剧┃小猫🍉                                          ⚠️ 类在但不可用
+主jar-Guard     DuanJuAiXingYaGuard    🍉短剧┃星星🍉                                          ⚠️ 类在但不可用
+主jar-Guard     DuanJuAiWeiGuanGuard   🍉短剧┃小薇🍉                                          ⚠️ 类在但不可用
+主jar-Guard     AnimeAiGongHeGuoGuard  🤡共和┃动漫🤡                                          ❌ 缺类
+主jar-Guard     AnimeXiFanGuard        🤡稀饭┃动漫🤡                                          ⚠️ 类在但不可用
+主jar-Guard     AnimeCiYuanChengGuard  🤡次元┃动漫🤡                                          ⚠️ 类在但不可用
+主jar-Guard     AnimeAiMoDuGuard       🤡魔都┃动漫🤡                                          ⚠️ 类在但不可用
+主jar-Guard     BookYunTingGuard       🎃‍小云┃听书🎃                                         ❌ 缺类
+主jar-Guard     BookHongGuoGuard       🎃‍小红┃听书🎃                                         ⚠️ 类在但不可用
+主jar-Guard     BookHeMaGuard          🎃‍小马┃听书🎃                                         ⚠️ 类在但不可用
+主jar-Guard     BookAiYueTingGuard     🎃‍悦庭┃听书🎃                                         ⚠️ 类在但不可用
+主jar-Guard     BookAi23TingShuGuard   🎃‍爱上┃听书🎃                                         ⚠️ 类在但不可用
+主jar-Guard     ChildrenAiBaoBaoGuard  👼宝宝┃儿歌👼                                          ⚠️ 类在但不可用
+主jar-Guard     ChildrenAiBeiWaGuard   👼贝贝┃儿歌👼                                          ⚠️ 类在但不可用
+主jar-Guard     ChildrenAiTuTuGuard    👼兔兔┃儿歌👼                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiTangDouGuard    💃跳舞┃教学💃                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiLiYuanGuard     🎎戏曲┃秒播🎎                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiQingTingGuard   🎼蜻蜓┃电台🎼                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiIKtvGuard       🎼KTV┃音乐🎼                                         ⚠️ 类在但不可用
+主jar-Guard     MusicAiKuWoaGuard      🎼小酷┃音乐🎼                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAi163Guard        🎼易听┃音乐🎼                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiKuWoGuard       🎼酷听┃音乐🎼                                          ⚠️ 类在但不可用
+主jar-Guard     MusicAiLunHuiGuard     🎼轮回┃舞曲🎼                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiFeiQiuGuard     🌐飞球┃体育🌐                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiGuaZiGuard      🌐瓜子┃体育🌐                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiKanQiuTongGuard 🌐球通┃体育🌐                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiKanqiuGuard     🌐八八┃体育🌐                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiKaFeiGuard      🌐咖啡┃体育🌐                                          ⚠️ 类在但不可用
+主jar-Guard     SportAiWweGuard        🌐WWE┃体育🌐                                         ⚠️ 类在但不可用
+主jar-Guard     FakeAi115ShareGuard    💓115┃分享💓‍                                        ⚠️ 类在但不可用
+主jar-普通        Emby                   💓Emby┃4K💓                                        ✅ 可加载
+主jar-Guard     EmbyDiyGuard           💓Emby001┃4K💓                                     ⚠️ 类在但不可用
+主jar-普通        AList                  👁️Alist┃DIY👁️                                    ✅ 可加载
+主jar-普通        WebDAV                 👁️WebDav┃DIY👁️                                   ✅ 可加载
+主jar-Guard     DiyVodGuard            👁Vod┃DIY👁️                                       ⚠️ 类在但不可用
+主jar-Guard     BiliYsGuard            🅱哔哩┃影视🅱                                          ⚠️ 类在但不可用
+主jar-普通        Bili                    🅱‍哔哩┃合集🅱‍                                       ✅ 可加载
+主jar-普通        Bili                    🅱‍哔哩┃戏曲🅱‍                                       ✅ 可加载
+主jar-普通        Bili                    🅱‍哔哩┃歌曲🅱‍                                       ✅ 可加载
+主jar-普通        Bili                   📚少儿┃教育📚                                          ✅ 可加载
+主jar-普通        Bili                   📚小学┃课堂📚                                          ✅ 可加载
+主jar-普通        Bili                   📚初中┃课堂📚                                          ✅ 可加载
+主jar-普通        Bili                   📚高中┃课堂📚                                          ✅ 可加载
+主jar-Guard     SoAiHaiYinGuard        🎠盘搜┃综合🎠                                          ⚠️ 类在但不可用
+主jar-Guard     SoAiPanSooGuard        🎠九七┃综合🎠                                          ⚠️ 类在但不可用
+主jar-Guard     SoAiAiPanSoGuard       🎠爱盘┃综合🎠                                          ⚠️ 类在但不可用
+主jar-Guard     SoKaKaGuard            🎠卡卡┃综合🎠                                          ⚠️ 类在但不可用
+主jar-Guard     SoAiQuanPanGuard       🎠全盘┃综合🎠                                          ❌ 缺类
+主jar-普通        Push                   推送                                               ✅ 可加载
+主jar-普通        DouDou                 🌕┃豆瓣┃热播                                          ✅ 可加载
+自带jar                                 🔥┃设置Token                                        — 自带jar
+自带jar                                 🎰┃蜂蜜┃商店                                          — 自带jar
+规则类                                   📺︎┃电视┃点播                                         — 规则类(不受主jar影响)
+规则类                                   🐯┃虎牙┃直播                                          — 规则类(不受主jar影响)
+规则类                                   🐟┃斗鱼┃直播                                          — 规则类(不受主jar影响)
+主jar-普通        WoGG                   👽玩偶哥哥┃4K弹幕                                       ✅ 可加载
+主jar-普通        YGP                    🚀┃叨观┃新片                                          ✅ 可加载
+主jar-普通        Alllive                📽️┃一直播┃LIVE                                      ✅ 可加载
+主jar-普通        MIPanSo                🦋┃米盘┃搜搜                                          ✅ 可加载
+主jar-普通        KkSs                   🍄┃抠抠┃搜搜                                          ✅ 可加载
+主jar-普通        Libvio                 🌟┃Lib┃秒播                                         ✅ 可加载
+主jar-普通        Jpys                   💮┃文采┃秒播                                          ✅ 可加载
+主jar-普通        Nmyswv                 🍓┃糯米┃秒播                                          ✅ 可加载
+主jar-普通        LiteApple              🍎┃苹果┃IJK                                         ✅ 可加载
+主jar-普通        AppTT                  👀┃萌米┃多线                                          ✅ 可加载
+主jar-普通        AppTT                  👓┃欢视┃多线                                          ✅ 可加载
+主jar-普通        NanGua                 🎃┃南瓜┃多线                                          ✅ 可加载
+主jar-普通        AppTT                  📺┃热播┃多线                                          ✅ 可加载
+主jar-普通        Kekys                  👻┃可可┃多线                                          ✅ 可加载
+主jar-普通        Zxzj                   🍊┃在线┃外剧                                          ✅ 可加载
+主jar-普通        Ddrk                   ⏮️┃低端┃外剧                                         ✅ 可加载
+规则类                                   🐭┃贱贱┃P2P                                         — 规则类(不受主jar影响)
+主jar-普通        NewCz                  📔┃厂长┃不卡                                          ✅ 可加载
+主jar-普通        YCyz                   ☀┃原创┃不卡                                          ✅ 可加载
+主jar-普通        Bttwoo                 🍄┃Btt┃秒播                                         ✅ 可加载
+主jar-普通        Auete                  🏝┃Aue┃无广                                         ✅ 可加载
+主jar-普通        SixV                   🧲┃新6V┃磁力                                         ✅ 可加载
+自带jar                                 💢┃耐看┃电影                                          — 自带jar
+自带jar                                 💰️┃Free┃影院                                       — 自带jar
+自带jar                                 🌎┃美剧┃影视                                          — 自带jar
+自带jar                                 🏳️┃素白┃影视                                         — 自带jar
+自带jar                                 💕┃爱看┃影视                                          — 自带jar
+自带jar                                 🐕┃疯狗┃影视                                          — 自带jar
+自带jar                                 ⭕┃剧圈┃影视                                          — 自带jar
+自带jar                                 💌┃至臻┃影视                                          — 自带jar
+自带jar                                 🎼┃Vid┃影视                                         — 自带jar
+自带jar                                  🕵┃忍者┃影视                                         — 自带jar
+自带jar                                 ️️👌┃Fre┃影视                                       — 自带jar
+自带jar                                 🦙┃毛驴┃影视                                          — 自带jar
+自带jar                                 ☁️┃云播┃影视                                         — 自带jar
+自带jar                                 🐯┃虎虎┃影视                                          — 自带jar
+自带jar                                 🏰┃圣城┃影视                                          — 自带jar
+自带jar                                 💢┃兄弟┃影视                                          — 自带jar
+自带jar                                 🖍︎┃蜡笔┃云盘                                         — 自带jar
+自带jar                                 🎬┃荐片┃影视                                          — 自带jar
+自带jar                                 💋┃爱看┃Bot                                         — 自带jar
+自带jar                                 🏵┃韩剧┃高清                                          — 自带jar
+自带jar                                 🍁┃久久┃影视                                          — 自带jar
+自带jar                                 🎦┃VS┃影院                                          — 自带jar
+自带jar                                 ⛈┃素白白┃影视                                         — 自带jar
+自带jar                                 🍖┃电影牛┃影院                                         — 自带jar
+主jar-普通        Ysj                    🎀┃异界┃动漫                                          ✅ 可加载
+主jar-普通        Dm84                   🚌┃动漫┃巴士                                          ✅ 可加载
+主jar-普通        Anime1                 🌸┃日本┃动漫                                          ✅ 可加载
+主jar-普通        Ying                   💮┃樱花┃动漫                                          ✅ 可加载
+规则类                                   📽️聚短┃视频                                          — 规则类(不受主jar影响)
+规则类                                   🎧有声┃小说                                           — 规则类(不受主jar影响)
+主jar-普通        FirstAid               🚑急救┃教学                                           ✅ 可加载
+主jar-普通        PanSearch              🐌夸搜┃搜索                                           ✅ 可加载
+主jar-普通        YiSo                   🎯易搜┃搜索                                           ✅ 可加载
+主jar-普通        PanSou                 📀盘搜┃搜索                                           ✅ 可加载
+主jar-普通        UpYun                  🌤️Up搜┃搜索                                         ✅ 可加载
+主jar-普通        PanSearch              🏵️盘Se┃搜索                                         ✅ 可加载
+主jar-普通        Push                   🛴手机┃推送                                           ✅ 可加载
+主jar-普通        Dovx                   🔎┃阿里┃七夜                                          ✅ 可加载
+主jar-普通        Zhaozy                 🔍┃阿里┃Zhaozy                                      ✅ 可加载
+规则类                                   💣┃磁力p2p┃搜索                                       — 规则类(不受主jar影响)
+主jar-普通        NiNi                   🛫┃泥巴┃飞                                           ✅ 可加载
+主jar-普通        Tangrenjie             🛫┃唐人街┃飞                                          ✅ 可加载
+主jar-普通        Lvdou                  🐼┃绿豆┃影视                                          ✅ 可加载
+自带jar                                 👀┃快看┃影视                                          — 自带jar
+自带jar                                 ️️💦┃哔嘀┃影视                                        — 自带jar
+自带jar                                 🦐┃皮皮┃影视                                          — 自带jar
+主jar-普通        AppYsV2                🗽┃六九┃美剧                                          ✅ 可加载
+主jar-普通        AppYsV2                🥇┃鑫鑫┃App                                         ✅ 可加载
+主jar-普通        AppYsV2                🎪┃极狐┃App                                         ✅ 可加载
+主jar-普通        AppYsV2                🌝┃益达┃App                                         ✅ 可加载
+主jar-普通        AppYsV2                💮┃鸭鸭┃App                                         ✅ 可加载
+主jar-普通        AppYsV2                🍉┃西瓜┃v3                                          ✅ 可加载
+主jar-普通        AppYsV2                🚵┃骑骑┃v3                                          ✅ 可加载
+规则类                                   🏰┃圣城┃影视                                          — 规则类(不受主jar影响)
+规则类                                   ☁️┃云播┃影视                                         — 规则类(不受主jar影响)
+规则类                                   ❤┃爱看┃蓝光                                          — 规则类(不受主jar影响)
+规则类                                   🕵‍┃特工┃影视                                         — 规则类(不受主jar影响)
+规则类                                   🔥┃低端┃Js                                          — 规则类(不受主jar影响)
+规则类                                    🍩┃奇优┃影视                                         — 规则类(不受主jar影响)
+规则类                                   🎃┃南瓜┃影视                                          — 规则类(不受主jar影响)
+规则类                                   🔥┃骚火┃影视                                          — 规则类(不受主jar影响)
+规则类                                   ⏳┃荐片┃Js                                          — 规则类(不受主jar影响)
+规则类                                   🍲┃Lib┃影视                                         — 规则类(不受主jar影响)
+规则类                                   🏭️┃厂长┃Js                                         — 规则类(不受主jar影响)
+规则类                                   🐵┃师兄┃影视                                          — 规则类(不受主jar影响)
+规则类                                   🤵┃电影┃先生                                          — 规则类(不受主jar影响)
+规则类                                   🐠┃视觉┃影院                                          — 规则类(不受主jar影响)
+规则类                                   👨‍🌾┃农民┃影视                                        — 规则类(不受主jar影响)
+规则类                                   🌋┃B站┃影视                                          — 规则类(不受主jar影响)
+规则类                                   🌟┃三五┃影视                                          — 规则类(不受主jar影响)
+规则类                                   🥝┃爱奇异(官)                                         — 规则类(不受主jar影响)
+规则类                                   🥔┃优酷(官)                                          — 规则类(不受主jar影响)
+规则类                                   🐧┃腾讯(官)                                          — 规则类(不受主jar影响)
+规则类                                   🥭┃芒果(官)                                          — 规则类(不受主jar影响)
+规则类                                   🚛┃搜狗(官)                                          — 规则类(不受主jar影响)
+规则类                                   📺┃360(官)                                         — 规则类(不受主jar影响)
+规则类                                   🦍┃奇珍┃异兽                                          — 规则类(不受主jar影响)
+规则类                                   ☁️┃腾云┃驾雾                                         — 规则类(不受主jar影响)
+规则类                                   🍋┃百忙┃无果                                          — 规则类(不受主jar影响)
+自带jar                                 🐜1080P┃蚂蚁                                        — 自带jar
+自带jar                                 👋1080P┃即刻                                        — 自带jar
+自带jar                                 👌┃赞赞┃切片                                          — 自带jar
+自带jar                                 🐰┃加速┃APP                                         — 自带jar
+自带jar                                 💡┃亮亮┃APP                                         — 自带jar
+自带jar                                 🐦┃乌鸦┃影视                                          — 自带jar
+自带jar                                 🍵┃茶杯┃狐                                           — 自带jar
+自带jar                                 🔥┃热播┃之家                                          — 自带jar
+自带jar                                 🔥┃骚火┃电影                                          — 自带jar
+自带jar                                 🦊┃黑狐┃影视                                          — 自带jar
+自带jar                                 🥚┃蛋蛋┃看剧                                          — 自带jar
+规则类                                   👒┃小胡┃资源┃                                         — 规则类(不受主jar影响)
+自带jar                                 📻┃相声┃合集                                          — 自带jar
+自带jar                                 📻┃评书┃合集                                          — 自带jar
+自带jar                                 🛀┃03┃影院                                          — 自带jar
+自带jar                                 🍄┃蘑菇┃影视                                          — 自带jar
+自带jar                                 🐯┃胖虎┃影视                                          — 自带jar
+自带jar                                 🌊┃蛋蛋┃影院                                          — 自带jar
+自带jar                                 🐢┃达龟┃影院                                          — 自带jar
+自带jar                                 🦝┃黑狐┃影视                                          — 自带jar
+自带jar                                 🧼┃奇优┃影院                                          — 自带jar
+自带jar                                 🅱️┃TVB┃云播                                        — 自带jar
+自带jar                                 🅱️┃骚火┃影视                                         — 自带jar
+自带jar                                 🅱️┃农民┃影视                                         — 自带jar
+自带jar                                 🅱️┃奇优┃影视                                         — 自带jar
+自带jar                                 🅱️┃疯狗┃影视                                         — 自带jar
+自带jar                                 🅱️┃万达┃影视                                         — 自带jar
+自带jar                                 🅱️┃爱看┃影视                                         — 自带jar
+自带jar                                 🅱️┃七新┃影视                                         — 自带jar
+自带jar                                 🅱️┃超前┃点播                                         — 自带jar
+自带jar                                 🅱️┃4K┃剧院                                         — 自带jar
+自带jar                                 🅱️┃不卡┃影视                                         — 自带jar
+自带jar                                 🅱️┃午舞┃影视                                         — 自带jar
+自带jar                                 🅱️┃视觉┃影视                                         — 自带jar
+自带jar                                 🅱️┃圣城┃影视                                         — 自带jar
+自带jar                                 🅱️┃好戏┃影视                                         — 自带jar
+自带jar                                 🅱️┃七月┃影视                                         — 自带jar
+自带jar                                 🅱️┃348┃影视                                        — 自带jar
+自带jar                                 🅱️┃土豪┃影视                                         — 自带jar
+自带jar                                 🅱️┃┃YYDS┃影视                                      — 自带jar
+自带jar                                 🅱️┃苹果┃影视                                         — 自带jar
+自带jar                                 🅱️┃米爱┃影视                                         — 自带jar
+自带jar                                 🅱️┃非凡┃资源                                         — 自带jar
+自带jar                                 🅱️┃量子┃资源                                         — 自带jar
+自带jar                                 💢┃南柯┃电影                                          — 自带jar
+自带jar                                 📯┃555┃电影                                         — 自带jar
+自带jar                                 🌾┃VOF┃高清                                         — 自带jar
+自带jar                                 💢┃耐看┃电影                                          — 自带jar
+自带jar                                 💢┃来看┃点播                                          — 自带jar
+规则类                                   🐉┃索尼┃高清                                          — 规则类(不受主jar影响)
+规则类                                   🕹️淘片┃采集                                          — 规则类(不受主jar影响)
+规则类                                   🥗┃非凡┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🥑┃量子┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🦁┃四九┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🛰️飞速┃采集                                          — 规则类(不受主jar影响)
+规则类                                   🐯┃奇虎┃采集                                          — 规则类(不受主jar影响)
+规则类                                   ⛱┃可可┃采集                                          — 规则类(不受主jar影响)
+规则类                                   🐯虎牙采集                                            — 规则类(不受主jar影响)
+规则类                                   🦊火狐采集                                            — 规则类(不受主jar影响)
+规则类                                   🌪️暴风影音                                           — 规则类(不受主jar影响)
+规则类                                   🎏百度┃采集                                           — 规则类(不受主jar影响)
+规则类                                   🧲世界磁力┃Js                                         — 规则类(不受主jar影响)
+规则类                                   ✡️六维磁力┃Js                                        — 规则类(不受主jar影响)
+规则类                                   🐻‍贝尔磁力┃Js                                        — 规则类(不受主jar影响)
+规则类                                   😎酷吧磁力┃Js                                         — 规则类(不受主jar影响)
+自带jar                                 🛳┃港口┃磁力                                          — 自带jar
+自带jar                                 🧲美剧迷                                             — 自带jar
+自带jar                                 🧲迅雷吧                                             — 自带jar
+自带jar                                 🐼维奇丨动漫                                           — 自带jar
+自带jar                                 📺央视｜大全                                           — 自带jar
+自带jar                                 📺央视｜少儿                                           — 自带jar
+自带jar                                 📺央视｜经典                                           — 自带jar
+主jar-普通        XPath                  🐧企鹅┃直播                                           ✅ 可加载
+规则类                                   🏀┃企鹅┃体育                                          — 规则类(不受主jar影响)
+规则类                                   ❤️┃央视┃py                                         — 规则类(不受主jar影响)
+规则类                                   🎶明星┃MV                                           — 规则类(不受主jar影响)
+主jar-普通        Yj1211                 📽️网红┃直播                                          ✅ 可加载
+自带jar                                 🎤┃酷奇┃音乐                                          — 自带jar
+规则类                                   ⚽ 88┃看球                                          — 规则类(不受主jar影响)
+规则类                                   ⚽ Jrs┃球迷                                         — 规则类(不受主jar影响)
+规则类                                   ⚽310┃看球                                          — 规则类(不受主jar影响)
+规则类                                   🎤酷奇┃MV                                           — 规则类(不受主jar影响)
+规则类                                   🥎┃格斗┃直播                                          — 规则类(不受主jar影响)
+规则类                                   🎸┃奥迪┃音乐                                          — 规则类(不受主jar影响)
+自带jar                                 🎧刷刷｜短剧                                           — 自带jar
+规则类                                   📽️聚短┃视频                                          — 规则类(不受主jar影响)
+规则类                                   🎧有声┃小说                                           — 规则类(不受主jar影响)
+自带jar                                 🎦┃短剧┃BiL                                         — 自带jar
+自带jar                                 🎦┃短剧┃葡萄                                          — 自带jar
+自带jar                                 🎦┃短剧┃嗷嗷                                          — 自带jar
+主jar-普通        Bili                   🅱哔哔┃合集                                           ✅ 可加载
+主jar-普通        Bili                   🅱哔哔┃歌曲                                           ✅ 可加载
+主jar-普通        FirstAid               🚑急救┃教学                                           ✅ 可加载
+规则类                                   🧗‍┃童趣┃播视                                         — 规则类(不受主jar影响)
+规则类                                   📚儿童┃启蒙                                           — 规则类(不受主jar影响)
+主jar-普通        Bili                   📚少儿┃教育                                           ✅ 可加载
+主jar-普通        Bili                   📚小学┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚初中┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚高中┃课堂                                           ✅ 可加载
+自带jar                                 🅱️┃哔哩┃合集                                         — 自带jar
+自带jar                                 💋┃搭讪┃教程                                          — 自带jar
+自带jar                                 💃┃搭配┃教程                                          — 自带jar
+规则类                                   🅱️┃哔哩┃精简                                         — 规则类(不受主jar影响)
+自带jar                                 🅱️┃美食┃合集                                         — 自带jar
+自带jar                                 🅱️┃幼儿┃教育                                         — 自带jar
+自带jar                                 🅱️┃小学┃教育                                         — 自带jar
+自带jar                                 🅱️┃初中┃教育                                         — 自带jar
+自带jar                                 🅱️┃高中┃教育                                         — 自带jar
+自带jar                                 🅱️┃中医┃药区                                         — 自带jar
+自带jar                                 🅱️┃戏曲┃合集                                         — 自带jar
+自带jar                                 🅱️┃体育┃健身                                         — 自带jar
+自带jar                                 🅱️┃相声┃小品                                         — 自带jar
+自带jar                                 🅱️┃球队┃球星                                         — 自带jar
+自带jar                                 🅱️┃美女┃舞蹈                                         — 自带jar
+自带jar                                 🅱️┃歌手┃合集                                         — 自带jar
+自带jar                                 🅱️┃女团┃热舞                                         — 自带jar
+规则类                                   🎹┃MTV┃合集                                         — 规则类(不受主jar影响)
+自带jar                                 🅱️┃歌曲┃演唱                                         — 自带jar
+自带jar                                 🅱️┃音悦┃合集                                         — 自带jar
+规则类                                   🅱️┃哔哩┃直播                                         — 规则类(不受主jar影响)
+规则类                                   网盘 | Alist[js]                                   — 规则类(不受主jar影响)
+主jar-普通        Local                  本地存储                                             ✅ 可加载
+主jar-普通        AList                  AList                                            ✅ 可加载
+主jar-普通        WebDAV                 WebDAV                                           ✅ 可加载
+主jar-普通        AList                  小雅｜云盘                                            ✅ 可加载
+自带jar                                 📱┃网红┃美女                                          — 自带jar
+主jar-普通        DouDou                 免费分享                                             ✅ 可加载
+主jar-Guard     MyDriveGuard           🗂我的云盘┃我配置                                        ⚠️ 类在但不可用
+自带jar                                 应用商店                                             — 自带jar
+主jar-Guard     AweSomeGuard           手机┃推送                                            ❌ 缺类
+规则类                                   🐼｜独播库                                            — 规则类(不受主jar影响)
+规则类                                   影视 | 电影天堂                                        — 规则类(不受主jar影响)
+规则类                                   影视 | 天涯                                          — 规则类(不受主jar影响)
+规则类                                   影视 | 量子[直连]                                      — 规则类(不受主jar影响)
+规则类                                   影视 | 非凡[直连]                                      — 规则类(不受主jar影响)
+规则类                                   影视 | 索尼[直连]                                      — 规则类(不受主jar影响)
+规则类                                   影视 | 极速[直连]                                      — 规则类(不受主jar影响)
+规则类                                   影视 | 建安                                          — 规则类(不受主jar影响)
+规则类                                   影视 | 率率[直连]                                      — 规则类(不受主jar影响)
+规则类                                   百度                                               — 规则类(不受主jar影响)
+规则类                                   影视 | 暴風[直连]                                      — 规则类(不受主jar影响)
+规则类                                   爱奇艺                                              — 规则类(不受主jar影响)
+规则类                                   优酷视频                                             — 规则类(不受主jar影响)
+规则类                                   腾讯视频                                             — 规则类(不受主jar影响)
+规则类                                   芒果TV                                             — 规则类(不受主jar影响)
+主jar-普通        WoGG                   👽玩偶哥哥┃4K弹幕                                       ✅ 可加载
+自带jar                                 弹幕|小窗                                            — 自带jar
+规则类                                   ️天堂┃采集                                           — 规则类(不受主jar影响)
+规则类                                   📚儿童┃启蒙                                           — 规则类(不受主jar影响)
+主jar-普通        Bili                   📚少儿┃教育                                           ✅ 可加载
+主jar-普通        Bili                   📚小学┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚初中┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚高中┃课堂                                           ✅ 可加载
+主jar-Guard     AweSomeGuard           AList                                            ❌ 缺类
+主jar-普通        YGP                    🚀叨观荐影┃预告片                                        ✅ 可加载
+主jar-Guard     MusicGuard             🎙️易听音乐┃带歌词                                       ⚠️ 类在但不可用
+主jar-普通        Dm84                   🚌巴士┃动漫                                           ✅ 可加载
+主jar-普通        Anime1                 🐾日本┃动漫                                           ✅ 可加载
+主jar-普通        SixV                   🧲新6V┃磁力                                          ✅ 可加载
+主jar-Guard     JPJGuard               🐭荐片┃P2P                                          ⚠️ 类在但不可用
+主jar-Guard     NewCzGuard             📔厂长┃秒播                                           ⚠️ 类在但不可用
+主jar-普通        Jpys                   💮文采┃秒播                                           ✅ 可加载
+主jar-Guard     YCyzGuard              ☀原创┃秒播                                           ⚠️ 类在但不可用
+主jar-普通        Bttwoo                 🍄比特┃秒播                                           ✅ 可加载
+主jar-Guard     NmyswvGuard            🍓糯米┃多线                                           ⚠️ 类在但不可用
+主jar-普通        AppTT                  📺热播┃多线                                           ✅ 可加载
+主jar-Guard     AppSxGuard             🐻剧圈┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             🌞光影┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             🍙视界┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             🥝花花┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             🦊播客┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             👀爱影┃多线                                           ⚠️ 类在但不可用
+主jar-Guard     AppSxGuard             🐟猫猫┃多线                                           ⚠️ 类在但不可用
+主jar-普通        Auete                  奥特┃多线                                            ✅ 可加载
+规则类                                   量子资源(切)                                          — 规则类(不受主jar影响)
+规则类                                   红牛资源(切)                                          — 规则类(不受主jar影响)
+规则类                                   闪电资源(切)                                          — 规则类(不受主jar影响)
+规则类                                   光速资源(切)                                          — 规则类(不受主jar影响)
+规则类                                   新浪资源(切)                                          — 规则类(不受主jar影响)
+自带jar                                 秒看                                               — 自带jar
+自带jar                                 还行                                               — 自带jar
+主jar-Guard     LiveGzGuard            ⚽吃瓜┃看球                                           ⚠️ 类在但不可用
+主jar-普通        Kanqiu                 ⚽手机┃看球                                           ✅ 可加载
+主jar-普通        Bili                   🎶明星┃MV                                           ✅ 可加载
+主jar-普通        Bili                   🅱哔哔演唱会┃弹幕                                        ✅ 可加载
+主jar-普通        Bili                   🅱哔哔合集┃弹幕                                         ✅ 可加载
+主jar-普通        FirstAid               🚑急救┃教学                                           ✅ 可加载
+主jar-Guard     Sir88Guard             ⚽八八┃看球                                           ⚠️ 类在但不可用
+主jar-普通        Douban                 📢龙马精神、金戈铁马、骏马迎春、马行千里！                            ✅ 可加载
+自带jar                                 📢公告停更                                            — 自带jar
+自带jar                                 🐲歌配置｜中心                                          — 自带jar
+主jar-普通        Config                 ❤配置｜中心                                           ✅ 可加载
+自带jar                                 🐲接口失效                                            — 自带jar
+自带jar                                 🐲关注公众号                                           — 自带jar
+主jar-普通        PanWebShare            ❤装歌APP                                           ✅ 可加载
+主jar-普通        PanWebShare            ❤重新领取                                            ✅ 可加载
+主jar-普通        Push                   📢手机｜推送                                           ✅ 可加载
+主jar-普通        Market                 🛒本地包更新                                           ✅ 可加载
+规则类                                   📢接口软件永远免费                                        — 规则类(不受主jar影响)
+主jar-普通        Douban                 📢长期维护切勿贩卖                                        ✅ 可加载
+规则类                                   🔥聚玩盒子4K                                          — 规则类(不受主jar影响)
+主jar-普通        DouDou                 🔥公众号：聚玩盒                                         ✅ 可加载
+自带jar                                 🔥┃小胡┃4K                                          — 自带jar
+自带jar                                 🧲┃Mp4┃4k                                         — 自带jar
+自带jar                                 🧲┃SeedHub┃4k                                     — 自带jar
+自带jar                                 💕┃磁力┃4K                                          — 自带jar
+自带jar                                 👼┃七新┃2K                                          — 自带jar
+主jar-普通        YQKan                  ❤┃一起┃2K                                          ✅ 可加载
+主jar-普通        Yj1211                 📺┃竞技┃直播                                          ✅ 可加载
+规则类                                   📺┃网红┃直播                                          — 规则类(不受主jar影响)
+自带jar                                 📺┃央视┃大全                                          — 自带jar
+自带jar                                 📺┃央视┃少儿                                          — 自带jar
+自带jar                                 📺┃央视┃经典                                          — 自带jar
+规则类                                   🧡┃360┃官源                                         — 规则类(不受主jar影响)
+规则类                                   🧡┃初恋┃官源                                          — 规则类(不受主jar影响)
+主jar-普通        AppSK                  🍊┃小柚┃App                                         ✅ 可加载
+主jar-普通        AppMao                 🎃┃南坊┃App                                         ✅ 可加载
+自带jar                                 🌙┃夸克┃影视                                          — 自带jar
+自带jar                                 🕶┃耐看┃影视                                          — 自带jar
+主jar-普通        NanGua                 🎃┃南瓜┃App                                         ✅ 可加载
+主jar-普通        AppMao                 👀┃萌米┃App                                         ✅ 可加载
+主jar-普通        AppMao                 💥┃繁星┃App                                         ✅ 可加载
+主jar-普通        Nmys                   🌾┃农民┃直连                                          ✅ 可加载
+规则类                                   🧲┃荐片┃磁力                                          — 规则类(不受主jar影响)
+主jar-普通        Kunyu77                👒┃七七┃App                                         ✅ 可加载
+自带jar                                 🎗┃奈飞┃秒播                                          — 自带jar
+主jar-普通        Cs1369                 🎀┃九六┃直连                                          ❌ 缺类
+自带jar                                 🐻┃熊掌┃高清                                          — 自带jar
+规则类                                   🐓┃爱坤┃资源                                          — 规则类(不受主jar影响)
+自带jar                                 💡┃天天┃影视                                          — 自带jar
+主jar-普通        Bili                   🅱┃哔哔┃合集                                          ✅ 可加载
+自带jar                                 🍩┃赛文┃资源                                          — 自带jar
+规则类                                   🎥┃豪华┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🎥┃红牛┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🎥┃光速┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🎥┃量子┃资源                                          — 规则类(不受主jar影响)
+规则类                                   🎥┃索尼┃资源                                          — 规则类(不受主jar影响)
+规则类                                   ⚽310直播                                           — 规则类(不受主jar影响)
+主jar-普通        Bili                   ⚡┃明星┃MV                                          ✅ 可加载
+主jar-普通        Bili                   😍┃相声┃小品                                          ✅ 可加载
+主jar-普通        Bili                   👵┃老年┃戏曲                                          ✅ 可加载
+自带jar                                 🥰┃短剧┃视频                                          — 自带jar
+自带jar                                 💮┃短剧┃视频                                          — 自带jar
+主jar-普通        WoGG                   👽┃玩偶┃4K①                                         ✅ 可加载
+自带jar                                 测┃玩我┃哥哥                                          — 自带jar
+自带jar                                 测┃玩偶┃哥哥                                          — 自带jar
+自带jar                                 测┃玩偶┃运输                                          — 自带jar
+主jar-普通        PanSou                 🦊┃盘搜┃搜索                                          ✅ 可加载
+主jar-普通        UpYun                  😻┃Up搜┃搜索                                         ✅ 可加载
+主jar-普通        PanSearch              🙀┃盘Se┃搜索                                         ✅ 可加载
+主jar-普通        Dovx                   😾┃七夜┃搜索                                          ✅ 可加载
+自带jar                                 🐲阿里┃云盘登录                                         — 自带jar
+自带jar                                 📽推送                                              — 自带jar
+主jar-普通        DouDou                 🔍聚玩盒子-本接口免费-🈲贩卖                                  ✅ 可加载
+主jar-普通        Czsapp                 🏭厂长                                              ✅ 可加载
+主jar-普通        YQKan                  🌎一起看                                             ✅ 可加载
+主jar-普通        NanGua                 🎃南瓜                                              ✅ 可加载
+主jar-普通        Kkys                   💡酷看                                              ✅ 可加载
+主jar-普通        AppLd                  🌸率率                                              ✅ 可加载
+主jar-普通        AppMao                 👀萌米                                              ✅ 可加载
+主jar-普通        AppMao                 💥星奇                                              ✅ 可加载
+主jar-普通        Jianpian               🧲荐片                                              ✅ 可加载
+主jar-普通        Ddrk                   📺低端                                              ✅ 可加载
+主jar-普通        Auete                  🐼奥特                                              ✅ 可加载
+主jar-普通        MLYS                   🐴毛驴                                              ✅ 可加载
+主jar-普通        Xinsj                  ✨新视觉                                             ✅ 可加载
+主jar-普通        Bttwoo                 ✌比特                                              ✅ 可加载
+主jar-普通        Libvio                 🔷LibVio                                          ✅ 可加载
+主jar-普通        Kuaikan                👀快看                                              ✅ 可加载
+主jar-普通        Kunyu77                👒酷云七七                                            ✅ 可加载
+主jar-普通        SP33                   💘360                                             ✅ 可加载
+主jar-普通        SixV                   🧲新6V                                             ✅ 可加载
+主jar-普通        Anime1                 🌸动漫                                              ✅ 可加载
+主jar-普通        Dm84                   🚌动漫巴士                                            ✅ 可加载
+主jar-普通        Ying                   🌸樱花动漫                                            ✅ 可加载
+主jar-普通        Ysj                    📮异世界                                             ✅ 可加载
+主jar-普通        Duanju                 🎭短剧                                              ✅ 可加载
+主jar-普通        Yj1211                 📽️在线直播                                           ✅ 可加载
+主jar-普通        Kanqiu                 ⚽88看球                                            ✅ 可加载
+主jar-普通        FirstAid               🚑急救教学                                            ✅ 可加载
+主jar-普通        WoGG                   👽玩偶哥哥                                            ✅ 可加载
+主jar-普通        YiSo                   🆎易搜                                              ✅ 可加载
+主jar-普通        PanSou                 📀盘搜                                              ✅ 可加载
+主jar-普通        UpYun                  ☁️UP云搜                                           ✅ 可加载
+主jar-普通        PanSearch              🙀盘搜索                                             ✅ 可加载
+主jar-普通        Dovx                   😾七夜                                              ✅ 可加载
+主jar-普通        Zhaozy                 🦊找资源                                             ✅ 可加载
+主jar-普通        Push                   🍭推送                                              ✅ 可加载
+主jar-普通        NiNi                   👑泥巴(墙外)                                          ✅ 可加载
+主jar-普通        Tangrenjie             🛫唐人街(墙外)                                         ✅ 可加载
+主jar-普通        XBPQ                   🥝农民                                              ✅ 可加载
+主jar-普通        XBPQ                   💢骚火                                              ✅ 可加载
+主jar-普通        XBPQ                   ️💢奇优                                             ✅ 可加载
+主jar-普通        XBPQ                   💢云播                                              ✅ 可加载
+规则类                                   🐯虎牙直播                                            — 规则类(不受主jar影响)
+规则类                                   🐠斗鱼直播                                            — 规则类(不受主jar影响)
+规则类                                   有声小说吧                                            — 规则类(不受主jar影响)
+规则类                                   JRKAN直播                                          — 规则类(不受主jar影响)
+主jar-普通        XBPQ                   ☘️短视频                                            ✅ 可加载
+主jar-普通        XBPQ                   🎸酷奇MV                                            ✅ 可加载
+主jar-普通        Bili                   🅱️哔哩哔哩                                           ✅ 可加载
+主jar-普通        Bili                   🅱️相声小品                                           ✅ 可加载
+主jar-普通        Bili                   🅱️戏曲                                             ✅ 可加载
+主jar-普通        Bili                   🅱️少儿                                             ✅ 可加载
+主jar-普通        Bili                   🅱️小学                                             ✅ 可加载
+主jar-普通        Bili                   🅱️初中                                             ✅ 可加载
+主jar-普通        Bili                   🅱️高中                                             ✅ 可加载
+主jar-普通        Push                   推送                                               ✅ 可加载
+主jar-普通        WoGG                   👽玩偶哥哥┃4K弹幕                                       ✅ 可加载
+主jar-普通        MIPanSo                🦋┃米盘┃搜搜                                          ✅ 可加载
+主jar-普通        NewCz                  📔┃厂长┃不卡                                          ✅ 可加载
+规则类                                   🎧有声┃小说                                           — 规则类(不受主jar影响)
+主jar-普通        Bili                   📚少儿┃教育                                           ✅ 可加载
+主jar-普通        Bili                   📚小学┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚初中┃课堂                                           ✅ 可加载
+主jar-普通        Bili                   📚高中┃课堂                                           ✅ 可加载
+主jar-普通        AList                  AList                                            ✅ 可加载
+主jar-Guard     AweSomeGuard           手机┃推送                                            ❌ 缺类
+规则类                                   百度                                               — 规则类(不受主jar影响)
+主jar-普通        WoGG                   👽玩偶哥哥┃4K弹幕                                       ✅ 可加载
+规则类                                   ️天堂┃采集                                           — 规则类(不受主jar影响)
+规则类                                   📚儿童┃启蒙                                           — 规则类(不受主jar影响)
+主jar-普通        YGP                    🚀叨观荐影┃预告片                                        ✅ 可加载
+主jar-普通        SixV                   🧲新6V┃磁力                                          ✅ 可加载
+主jar-Guard     JPJGuard               🐭荐片┃P2P                                          ⚠️ 类在但不可用
+主jar-Guard     NewCzGuard             📔厂长┃秒播                                           ⚠️ 类在但不可用
+主jar-普通        Jpys                   💮文采┃秒播                                           ✅ 可加载
+主jar-Guard     YCyzGuard              ☀原创┃秒播                                           ⚠️ 类在但不可用
+主jar-普通        Bttwoo                 🍄比特┃秒播                                           ✅ 可加载
+主jar-Guard     NmyswvGuard            🍓糯米┃多线                                           ⚠️ 类在但不可用
+主jar-普通        AppTT                  📺热播┃多线                                           ✅ 可加载
+规则类                                   量子资源(切)                                          — 规则类(不受主jar影响)
+主jar-普通        Kanqiu                 ⚽手机┃看球                                           ✅ 可加载
+主jar-普通        Bili                   🎶明星┃MV                                           ✅ 可加载
+主jar-普通        Bili                   🅱哔哔演唱会┃弹幕                                        ✅ 可加载
+主jar-普通        Bili                   🅱哔哔合集┃弹幕                                         ✅ 可加载
+主jar-普通        FirstAid               🚑急救┃教学                                           ✅ 可加载
+主jar-普通        DouDou                 🔥公众号：聚玩盒                                         ✅ 可加载
+主jar-普通        AppMao                 👀┃萌米┃App                                         ✅ 可加载
+规则类                                   🧲┃荐片┃磁力                                          — 规则类(不受主jar影响)
+主jar-普通        Bili                   ⚡┃明星┃MV                                          ✅ 可加载
+自带jar                                 📽推送                                              — 自带jar
+主jar-普通        AppLd                  🌸率率                                              ✅ 可加载
+主jar-普通        XBPQ                   ️💢奇优                                             ✅ 可加载
