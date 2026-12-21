@@ -331,4 +331,11 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"rose 镜像同步跳过: {e}", flush=True)
 
+    # 再生成「全」聚合配置（影视 + 直播一体），失败同样不影响主流程
+    try:
+        import quan_build
+        quan_build.main([])
+    except Exception as e:
+        print(f"quan 聚合同步跳过: {e}", flush=True)
+
     run()
