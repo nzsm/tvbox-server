@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 蜂蜜影视（FongMi TV）原生 Python 蜘蛛 - 57短剧 正式版 (V4.1 分类ID安全命名修复版)
-# LOCAL-PATCH: domain-rotation v1 —— 本文件已本地改造（多域名轮询），
-# rose_sync.py 检测到此标记会跳过上游覆盖，避免每天同步被还原。
 
 import sys
 import os
@@ -27,29 +25,11 @@ except ImportError:
         def delCache(self, key): return "fail"
 
 class Spider(SpiderBase):
-    # ── 域名候选池 ──────────────────────────────────────────────
-    # 按顺序尝试：前一个连不上，自动换下一个，成功就锁定。
-    # 以后有新的可用域名，直接往对应列表里加一行即可，其它代码不用动。
-    # 也可以在 ext 里传 {"site_candidates":[...]} / {"cg_candidates":[...]} 覆盖。
-    SITE_CANDIDATES = [
-        "https://57duanju.org",
-        "https://57duanju.com",
-        "https://57duanju.net",
-    ]
-    CG_CANDIDATES = [
-        "https://57cg4.com",
-        "https://57cg6.com",
-        "https://57cg9.com",
-        "https://57cg8.com",
-    ]
-
     def __init__(self):
         super(Spider, self).__init__()
-        self.siteCandidates = list(self.SITE_CANDIDATES)
-        self.cgCandidates = list(self.CG_CANDIDATES)
-        self.siteUrl = self.siteCandidates[0]
-        self.cgUrl = self.cgCandidates[0]
-        self.imgReferer = self.cgUrl + "/"
+        self.siteUrl = "https://57duanju.org"
+        self.cgUrl = "https://57cg4.com"
+        self.imgReferer = "https://57cg4.com/"
         self.tgGroup = "https://rose.tvdog.top"
         self.brandActor = "玫瑰电视狗"
         self.brandDirector = "玫瑰电视狗"
@@ -74,22 +54,6 @@ class Spider(SpiderBase):
                 self.options = json.loads(extend)
             except Exception:
                 self.options = {}
-
-        # 允许在 ext 里临时指定候选域名，不改文件也能换：
-        # {"site_candidates":[...], "cg_candidates":[...]}
-        if isinstance(self.options, dict):
-            for key, attr in (("site_candidates", "siteCandidates"),
-                              ("cg_candidates", "cgCandidates")):
-                val = self.options.get(key)
-                if isinstance(val, list) and val:
-                    cleaned = [str(x).strip().rstrip("/") for x in val if str(x).strip()]
-                    if cleaned:
-                        setattr(self, attr, cleaned)
-                        if attr == "siteCandidates":
-                            self.siteUrl = cleaned[0]
-                        else:
-                            self.cgUrl = cleaned[0]
-                            self.imgReferer = cleaned[0] + "/"
         return True
 
     def getName(self):
@@ -102,47 +66,6 @@ class Spider(SpiderBase):
     def manualVideoCheck(self):
         return False
 
-    # ── 域名轮询辅助 ────────────────────────────────────────────
-    def _netloc(self, url):
-        try:
-            return (urlparse(url).netloc or "").lower()
-        except Exception:
-            return ""
-
-    def _group_of(self, url):
-        """这个地址属于哪一组候选域名：site（主站）/ cg（资源站）/ None"""
-        nl = self._netloc(url)
-        if not nl:
-            return None
-        for b in self.siteCandidates:
-            if self._netloc(b) == nl:
-                return "site"
-        for b in self.cgCandidates:
-            if self._netloc(b) == nl:
-                return "cg"
-        return None
-
-    def _with_base(self, url, base):
-        """保留路径和参数，只把域名换成候选域名"""
-        p = urlparse(url)
-        nb = urlparse(base)
-        q = ("?" + p.query) if p.query else ""
-        return "%s://%s%s%s" % (nb.scheme, nb.netloc, p.path or "/", q)
-
-    def _bases(self, group):
-        return self.siteCandidates if group == "site" else self.cgCandidates
-
-    def _cur_base(self, group):
-        return self.siteUrl if group == "site" else self.cgUrl
-
-    def _lock_base(self, group, base):
-        """某个候选域名验证可用后，锁定为主域名"""
-        if group == "site":
-            self.siteUrl = base
-        else:
-            self.cgUrl = base
-            self.imgReferer = base + "/"
-
     def _fetch(self, target_url, referer=""):
         if not target_url:
             return {"code": 0, "text": "", "bytes": b"", "err": "", "final_url": ""}
@@ -151,32 +74,6 @@ class Spider(SpiderBase):
         elif target_url.startswith("/"):
             target_url = self.siteUrl + target_url
 
-        # 属于候选池的地址：当前域名先试，失败按顺序换下一个
-        group = self._group_of(target_url)
-        if group:
-            cur = self._cur_base(group)
-            tries = [cur] + [b for b in self._bases(group)
-                             if b.rstrip("/") != cur.rstrip("/")]
-        else:
-            tries = [None]
-
-        last = None
-        for base in tries:
-            url = target_url if base is None else self._with_base(target_url, base)
-            ref = referer
-            if not ref and group == "cg" and base:
-                ref = base + "/"
-            res = self._fetch_once(url, ref)
-            if res.get("code") in (200, 206) and len(res.get("text") or "") > 200:
-                if base is not None:
-                    self._lock_base(group, base)
-                return res
-            last = res
-
-        return last or {"code": -1, "text": "", "bytes": b"",
-                        "err": "all candidates failed", "final_url": target_url}
-
-    def _fetch_once(self, target_url, referer=""):
         headers = {
             "User-Agent": self._ua,
             "Referer": referer if referer else self.imgReferer,
@@ -186,14 +83,10 @@ class Spider(SpiderBase):
             "Connection": "keep-alive"
         }
 
-        # 单次请求不再重试：外层的候选域名轮询本身就是重试，
-        # 这里再套 2 次会把单个域名的耗时翻倍（12s×2），三个候选串起来
-        # 一次取数最坏 72 秒，APP 早就超时报"取不到信息"了。
-        # 超时也从 12s 压到 6s，一个域名卡住就立刻换下一个。
-        for attempt in range(1):
+        for attempt in range(2):
             try:
                 req = urllib.request.Request(target_url, headers=headers)
-                with self.opener.open(req, timeout=6) as resp:
+                with self.opener.open(req, timeout=12) as resp:
                     code = resp.getcode()
                     final_url = resp.geturl()
                     raw = resp.read()
