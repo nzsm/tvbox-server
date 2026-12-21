@@ -146,22 +146,9 @@ def force_engine(cfg):
     if m:
         log('把 %d 个站的规则文件换成绝对地址 %sjs/douban.js' % (m, ASSET_BASE))
 
-    # 吃瓜站原本挂的是 Python 插件 ./rose/51chigua.py。
-    # qist_spider.jar 不认 .py，点进去必然空白，改成 drpy2 规则 js/chigua.js。
-    k = 0
-    for s in cfg.get('sites', []):
-        if not isinstance(s, dict):
-            continue
-        api = str(s.get('api') or '')
-        if '51chigua.py' in api:
-            s['api'] = './js/drpy2.min.js'
-            s['ext'] = ASSET_BASE + 'js/chigua.js'
-            s['type'] = 3
-            s['searchable'] = 1
-            s['quickSearch'] = 1
-            k += 1
-    if k:
-        log('吃瓜站改用 drpy2 规则 js/chigua.js（%d 个）' % k)
+    # 吃瓜站保持上游原样：挂 Python 插件 ./rose/51chigua.py。
+    # 走影视仓/FongMi 这类原生 Python 蜘蛛的客户端，直接吃 .py；
+    # 文件本身带 LOCAL-PATCH 标记，上面的资源下载循环会跳过覆盖，轮询改造不会丢。
 
     # 艾旦：lovedan.net 的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时）。
     # type:1 的站分类必须靠首次请求 ?ac=list 拿，一超时就只剩"主页"一个 tab。
