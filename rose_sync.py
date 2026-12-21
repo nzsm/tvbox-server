@@ -145,6 +145,23 @@ def force_engine(cfg):
             m += 1
     if m:
         log('把 %d 个站的规则文件换成绝对地址 %sjs/douban.js' % (m, ASSET_BASE))
+
+    # 吃瓜站原本挂的是 Python 插件 ./rose/51chigua.py。
+    # qist_spider.jar 不认 .py，点进去必然空白，改成 drpy2 规则 js/chigua.js。
+    k = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        api = str(s.get('api') or '')
+        if '51chigua.py' in api:
+            s['api'] = './js/drpy2.min.js'
+            s['ext'] = ASSET_BASE + 'js/chigua.js'
+            s['type'] = 3
+            s['searchable'] = 1
+            s['quickSearch'] = 1
+            k += 1
+    if k:
+        log('吃瓜站改用 drpy2 规则 js/chigua.js（%d 个）' % k)
     return cfg
 
 

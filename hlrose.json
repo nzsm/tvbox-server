@@ -2043,7 +2043,10 @@
    "key": "吃瓜",
    "name": "🧿我要┃吃瓜",
    "type": 3,
-   "api": "./rose/51chigua.py"
+   "api": "./js/drpy2.min.js",
+   "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/chigua.js",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "艾旦影视",
