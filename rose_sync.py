@@ -304,12 +304,28 @@ def main(args=None):
     else:
         log('跳过写入')
 
+    # 域名体检：上游换域名的换成新域名、https 被掐的降成 http
+    # 只在「确认能取到数据」时动手，路径模板一个字不改，站名不碰
+    try:
+        import domain_health
+        rep = domain_health.run(OUT, dry=dry, quiet=True)
+        st = rep.get('stat') or {}
+        log('域名体检：保持 %s / 降协议 %s / 换域名 %s / 暂不可用 %s'
+            % (st.get('keep', 0), st.get('to_http', 0),
+               st.get('to_host', 0), st.get('dead', 0)))
+        if rep.get('changes'):
+            changed = True
+            log('地址已修正 %d 处' % len(rep['changes']))
+    except Exception as e:
+        log('域名体检跳过：%s' % str(e)[:120])
+
     # 同步重建「hl13 + rose」的合并配置
     rebuild_merged()
 
     if commit and (changed or downloaded):
         try:
-            subprocess.run(['git', 'add', '-f', 'rose.json', 'rose', 'hlrose.json'],
+            subprocess.run(['git', 'add', '-f', 'rose.json', 'rose', 'hlrose.json',
+                            'domain_health.json'],
                            cwd=REPO, check=True)
             diff = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=REPO)
             if diff.returncode == 0:
