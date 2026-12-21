@@ -148,6 +148,47 @@ def force_engine(cfg):
     return cfg
 
 
+def promote_playable(cfg):
+    """把首站换成真正能点进去出内容的站
+
+    TVBox 的首页推荐由第一个站提供。上游把「豆瓣」放在首位，但：
+      1. 豆瓣 API（api.douban.com / frodo.douban.com）现已返回
+         code=997 invalid_request，apikey 失效，列表取不到；
+      2. 即便取到，这个源的 二级 字段是空字符串，本来就不提供详情和播放，
+         所以任何片子点进去必然是空页。
+    因此豆瓣不能占首位。这里把它和第一个 type=1（苹果CMS 直连 json）的站对调，
+    只动这两位，其余顺序和内容一律不改。
+    """
+    sites = cfg.get('sites') or []
+    if not sites or not isinstance(sites[0], dict):
+        return cfg
+
+    def is_blank_first(s):
+        api = str(s.get('api') or '')
+        ext = str(s.get('ext') or '')
+        # 豆瓣这类 drpy 源：二级为空，不提供播放
+        if api.startswith('./js/') and 'douban' in ext.lower():
+            return True
+        # .py 插件，普通 TVBox 不认
+        if api.endswith('.py'):
+            return True
+        return False
+
+    if not is_blank_first(sites[0]):
+        return cfg
+
+    for i, s in enumerate(sites[1:], 1):
+        if not isinstance(s, dict):
+            continue
+        api = str(s.get('api') or '')
+        if s.get('type') == 1 and api.startswith('http'):
+            sites[0], sites[i] = sites[i], sites[0]
+            log('首站换成能播的站：%s（原首位「%s」天生不支持点进去看）'
+                % (s.get('name'), sites[i].get('name')))
+            break
+    return cfg
+
+
 def load_lenient(path):
     """读 hl13.json 这类带 // 注释的配置"""
     raw = open(path, encoding='utf-8').read()
@@ -269,6 +310,7 @@ def main(args=None):
     # 2) 改写配置：资源本地化 + spider 指自己的 jar
     cfg = rewrite(cfg, assets)
     cfg = force_engine(cfg)
+    cfg = promote_playable(cfg)
 
     md5 = jar_md5()
     if md5:
