@@ -4339,7 +4339,7 @@
    "key": "天涯采集",
    "name": "影视 | 天涯",
    "type": 1,
-   "api": "http://tyyszy.com/api.php/provide/vod",
+   "api": "https://tyyszy.com/api.php/provide/vod",
    "style": {
     "type": "rect",
     "ratio": 1.33
@@ -4388,7 +4388,7 @@
    "key": "非凡",
    "name": "影视 | 非凡[直连]",
    "type": 1,
-   "api": "http://ffzy.tv/api.php/provide/vod/",
+   "api": "https://ffzy.tv/api.php/provide/vod/",
    "searchable": 1,
    "categories": [
     "动作片",
@@ -4965,7 +4965,7 @@
    "key": "闪电资源",
    "name": "闪电资源(切)",
    "type": 1,
-   "api": "http://sdzyapi.com/api.php/provide/vod/",
+   "api": "https://sdzyapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
