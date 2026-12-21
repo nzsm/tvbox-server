@@ -60,7 +60,9 @@ def extract_addr(site):
     """返回 (可探测地址, 写回位置)。写回位置是 'api' 或 ext 的键名。"""
     api = str(site.get('api') or '')
     if api == 'csp_XBPQ':
-        ext = site.get('ext') or {}
+        ext = site.get('ext')
+        if not isinstance(ext, dict):
+            return None, None
         for key in ('分类url', '主页url'):
             v = str(ext.get(key) or '')
             if v.startswith('http'):
