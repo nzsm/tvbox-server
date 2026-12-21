@@ -1,0 +1,14 @@
+{
+ "spider": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;434c87f2605c65a245e8593585894285",
+ "sites": [
+  {
+   "key": "py2js_demo",
+   "name": "PY转JS示范",
+   "type": 3,
+   "api": "./js/py2js_demo.js",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0
+  }
+ ]
+}
