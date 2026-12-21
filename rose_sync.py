@@ -162,6 +162,23 @@ def force_engine(cfg):
             k += 1
     if k:
         log('吃瓜站改用 drpy2 规则 js/chigua.js（%d 个）' % k)
+
+    # 这几个域名的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时），
+    # 但同一域名的 http 稳定 200。TVBox 用 https 请求超时后拿不到 class，
+    # 表现就是"只剩一个主页 tab、分类全空"，跟 APK 无关，必须降到 http。
+    FORCE_HTTP_HOSTS = {'lovedan.net'}
+    h = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        api = str(s.get('api') or '')
+        hit = next((x for x in FORCE_HTTP_HOSTS
+                    if api.startswith('https://' + x + '/')), None)
+        if hit:
+            s['api'] = 'http://' + api[len('https://'):]
+            h += 1
+    if h:
+        log('强制降级 http：%d 个站（https 握手被随机掐断）' % h)
     return cfg
 
 

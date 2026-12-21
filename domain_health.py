@@ -164,8 +164,10 @@ def check_site(addr):
     if looks_alive(code, body):
         return 'keep', addr, 'HTTP 200 有数据'
 
-    # B. https 打不开 → 试同域名 http
-    if scheme == 'https' and code in ('000', 'ERR', 'timeout'):
+    # B. https 拿不到真数据 → 试同域名 http
+    #   不只是握手失败(000)，也包括返回 200 但内容是 Cloudflare 挑战页/空壳的情况：
+    #   这类站 https 看着活着，实际一份数据都给不出来，TVBox 拿不到 class 就只剩主页。
+    if scheme == 'https':
         alt = 'http://' + host + path
         c2, b2, _ = fetch(fill_placeholders(alt))
         if looks_alive(c2, b2):
