@@ -201,19 +201,29 @@ def class_defines_method(d, cls, meth):
         cm_off = struct.unpack_from('<I', d, base + 24)[0]
         if not cm_off:
             return False
-        n, o = uleb(cm_off)
-        prev = 0
-        for k in range(n):
-            diff, o = uleb(o)
+        # class_data_item 有四个 uleb128 计数，顺序固定：
+        # static_fields_size / instance_fields_size / direct_methods_size / virtual_methods_size
+        # 只读第一个就往后跳，会导致整段错位、读成别的类的方法（曾把 Init 读成 AlarmManager）。
+        sf, o = uleb(cm_off)
+        inf, o = uleb(o)
+        dm, o = uleb(o)
+        vm, o = uleb(o)
+        for _ in range(sf + inf):
+            o = uleb(o)[1]          # field_idx_diff
             o = uleb(o)[1]          # access_flags
-            o = uleb(o)[1]          # code_off
-            midx = diff if k == 0 else prev + diff
-            prev = midx
-            if midx >= n_mid:
-                continue
-            name_idx = struct.unpack_from('<I', d, off_mid + 8 * midx + 4)[0]
-            if gs(name_idx) == meth:
-                return True
+        for cnt in (dm, vm):
+            prev = 0
+            for k in range(cnt):
+                diff, o = uleb(o)
+                o = uleb(o)[1]      # access_flags
+                o = uleb(o)[1]      # code_off
+                midx = diff if k == 0 else prev + diff
+                prev = midx
+                if midx >= n_mid:
+                    continue
+                name_idx = struct.unpack_from('<I', d, off_mid + 8 * midx + 4)[0]
+                if gs(name_idx) == meth:
+                    return True
         return False
     return False
 
@@ -456,13 +466,16 @@ def main():
         has = False
         for n in dexnames:
             try:
-                if class_defines_method(dexbytes[n], SP + 'Init', 'getSpider'):
+                if class_defines_method(dexbytes[n], 'L' + SP + 'Init;', 'getSpider'):
                     has = True
                     break
             except Exception:
                 pass
+        real = [g for g in guard if (SP + g[:-5]) in spider_cls]
         if has:
-            ok('D7 Guard 依赖 Init.getSpider', '基座有该方法，%d 个 Guard 站可走通' % len(guard))
+            ok('D7 Guard 依赖 Init.getSpider',
+               '基座有该方法；%d 个 Guard 中仅 %d 个去掉 Guard 后缀后真实类存在，其余只能返回 null'
+               % (len(guard), len(real)))
         else:
             warn('D7 Guard 依赖 Init.getSpider',
                  '基座 Init 无 getSpider(String)，配置里 %d 个 Guard 站不可用' % len(guard))

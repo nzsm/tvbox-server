@@ -6,8 +6,8 @@
  "rate": 98.7,
  "classes": 28658,
  "methods": 210433,
- "size": 14293093,
- "md5": "53cc98768a0795dfe40746134ac963af",
+ "size": 14293167,
+ "md5": "9b9565019e4a7cd07291556f2968ad55",
  "added_this_run": 18,
  "missing": [
   "AppTe",
@@ -17,5 +17,5 @@
  "reused": false,
  "source": "merge-isolate-8dex",
  "multi_dex_rebuild": false,
- "note": "targets/covered 只统计主 jar 负责的非 Guard csp 站；Guard 109 站因基座 Init 缺 getSpider(String) 不可用，见 D7"
+ "note": "targets/covered 只算主 jar 负责的非 Guard csp 站；Guard 109 站中 6 站真实类存在（Init.getSpider 已补），103 站真实类缺失"
 }
