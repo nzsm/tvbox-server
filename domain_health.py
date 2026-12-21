@@ -39,6 +39,12 @@ import urllib.request
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 REPORT = os.path.join(REPO, 'domain_health.json')
+
+# https -> http 降级总开关。
+# 关掉的原因：这站 https 只是偶尔慢/握手抖，降成 http 后会被中间设备插内容、
+# 或者跳到一个固定落地页，表现为"点哪个条目都进同一个画面"。
+# 关掉后体检只报告、不动配置，协议保持上游原样。
+ALLOW_HTTPS_DOWNGRADE = False
 UA = ('Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36')
 TIMEOUT = 9
@@ -171,6 +177,8 @@ def check_site(addr):
         alt = 'http://' + host + path
         c2, b2, _ = fetch(fill_placeholders(alt))
         if looks_alive(c2, b2):
+            if not ALLOW_HTTPS_DOWNGRADE:
+                return 'keep', addr, 'https 暂时取不到，降级开关关闭，原样保留'
             return 'to_http', alt, 'https 握手不通，http 可取数据'
         code, body, redir = c2, b2, ''
 
