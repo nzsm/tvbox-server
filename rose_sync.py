@@ -163,6 +163,23 @@ def force_engine(cfg):
     if k:
         log('吃瓜站改用 drpy2 规则 js/chigua.js（%d 个）' % k)
 
+    # 艾旦：lovedan.net 的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时）。
+    # type:1 的站分类必须靠首次请求 ?ac=list 拿，一超时就只剩"主页"一个 tab。
+    # 改成 drpy2 规则：70 个分类写死在规则里，分类面板不再依赖网络；
+    # 真正取数据时 http/https 轮流试，成功率从 50% 提到接近 100%。
+    a = 0
+    for s in cfg.get('sites', []):
+        if not isinstance(s, dict):
+            continue
+        api = str(s.get('api') or '')
+        if 'lovedan.net' in api:
+            s['api'] = './js/drpy2.min.js'
+            s['ext'] = ASSET_BASE + 'js/aidan.js'
+            s['type'] = 3
+            a += 1
+    if a:
+        log('艾旦站改用 drpy2 规则 js/aidan.js（%d 个，分类静态化）' % a)
+
     # 这几个域名的 https 在 TLS 握手阶段会被随机掐断（实测 4 次里 2 次超时），
     # 但同一域名的 http 稳定 200。TVBox 用 https 请求超时后拿不到 class，
     # 表现就是"只剩一个主页 tab、分类全空"，跟 APK 无关，必须降到 http。

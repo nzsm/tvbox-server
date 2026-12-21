@@ -2051,8 +2051,8 @@
   {
    "key": "艾旦影视",
    "name": "🧿艾旦┃蓝光",
-   "type": 1,
-   "api": "http://lovedan.net/api.php/provide/vod/",
+   "type": 3,
+   "api": "./js/drpy2.min.js",
    "searchable": 1,
    "quickSearch": 1,
    "categories": [
@@ -2087,7 +2087,8 @@
     "西方伦理",
     "日本伦理",
     "直播"
-   ]
+   ],
+   "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/aidan.js"
   },
   {
    "key": "csp_XBPQ_起看",
