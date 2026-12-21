@@ -203,7 +203,7 @@
     "播放标题": ">&&</",
     "跳转播放链接": "data-play=\"&&\"",
     "搜索url": "https://www.hanpian.tv/search/{wd}-------------/",
-    "分类url": "https://www.hanpian.pro/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
+    "分类url": "https://www.hanpian.tv/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
     "分类": "电影$movie#电视剧$tv#综艺$variety#动漫片$anime"
    },
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar"
@@ -302,7 +302,7 @@
     "搜索副标题": "text-right\">&&<",
     "搜索链接": "href=\"&&\"",
     "跳转播放链接": "var player_*\"url\":\"&&\"",
-    "分类url": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+    "分类url": "http://m.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
     "分类": "电影$1#电视剧$2#综艺$3#动漫$4#短剧$36"
    }
   },
@@ -542,7 +542,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "ext": {
-    "分类url": "https://www.aoaoys.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+    "分类url": "https://www.hemahd.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
     "分类": "电影&电视剧&动漫&综艺&私密",
     "分类值": "1&2&3&4&28"
    }
@@ -746,7 +746,7 @@
     "链接": "href=\"&&\"",
     "标题": "alt=\"&&\"",
     "直接播放": "1",
-    "分类url": "https://www.khyy.me/vodtype/{cateId}-{catePg}.html;;z",
+    "分类url": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
     "分类": "国产视频$1#欧美高清$18#日韩视频$17#熟女人妻$25#国产传媒$11#精品推荐$16#网曝私密$2#三级电影$21"
    }
   },

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 # 🌈 Love 
+# LOCAL-PATCH: keep-manual v1 —— 本文件为本地手工维护的影视接口，
+# rose_sync.py 检测到此标记会跳过上游覆盖，同步时不会被还原或替换。
 import json
 import random
 import re

@@ -38,6 +38,29 @@ SRC = 'https://rose.tvdog.top'
 UA = 'okhttp/3.15.0'
 REPO = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(REPO, 'rose.json')
+
+# 这两个是手工维护的影视接口，上游发布会把 rose.json 整体重写，
+# 不锁死的话：上游没有的站直接消失，上游有的站被它的错误定义顶掉。
+# 锁定方式 = 每次都按这里的内容强制写回。
+KEEP_SITES = [
+    {
+        "key": "吃瓜",
+        "name": "🧿我要┃吃瓜",
+        "type": 3,
+        "api": "./rose/51chigua.py",
+        "searchable": 1,
+        "quickSearch": 1,
+    },
+    {
+        "key": "51chigua_dynamic",
+        "name": "🧿我要┃吃瓜(51动态版)",
+        "type": 3,
+        "api": "./rose/51chigua_dynamic.py",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+    },
+]
 ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
 SPIDER_BASE = ('https://gh-proxy.com/https://raw.githubusercontent.com/'
@@ -193,6 +216,50 @@ def load_lenient(path):
     return json.loads(raw)
 
 
+def enforce_keep_sites(cfg):
+    """把 KEEP_SITES 强制写回配置，防上游同步冲掉
+
+    - 上游有同 key 的站：原地替换成本地版本（保住位置，不吃上游的错误定义）
+    - 上游没有：追加到末尾（上游整体重写时补回）
+    """
+    sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
+    keep_by_key = {str(k['key']): k for k in KEEP_SITES}
+    order = [str(k['key']) for k in KEEP_SITES]
+
+    used = set()
+    out = []
+    for s in sites:
+        k = str(s.get('key') or '')
+        if k in keep_by_key:
+            if k in used:
+                continue
+            out.append(dict(keep_by_key[k]))
+            used.add(k)
+        else:
+            out.append(s)
+
+    # 缺失的站按 KEEP_SITES 顺序补回，插到它前一个锁定站后面，
+    # 不是无脑追加到末尾——否则站会从第 3 位漂到最后一位
+    added = [k for k in order if k not in used]
+    for k in added:
+        pos = None
+        for prev in reversed(order[:order.index(k)]):
+            for j, x in enumerate(out):
+                if str(x.get('key') or '') == prev:
+                    pos = j + 1
+                    break
+            if pos is not None:
+                break
+        if pos is None:
+            pos = 0
+        out.insert(pos, dict(keep_by_key[k]))
+
+    cfg['sites'] = out
+    log('锁定本地影视接口 %d 个%s'
+        % (len(keep_by_key), ('（补回：%s）' % '、'.join(added)) if added else ''))
+    return cfg
+
+
 def rebuild_merged(dry=False):
     """把 hl13.json（主配置）和 rose.json 合成一份 hlrose.json
 
@@ -331,6 +398,7 @@ def main(args=None):
             if 'rose' in name.lower() or 'tvdog' in name.lower():
                 live['name'] = '直播源 %s' % 'ABC'[i] if i < 3 else '直播源 %d' % (i + 1)
 
+    cfg = enforce_keep_sites(cfg)
     text = json.dumps(cfg, ensure_ascii=False, indent=2) + '\n'
 
     # 4) 和现有文件比差异
