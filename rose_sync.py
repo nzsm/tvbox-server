@@ -198,6 +198,181 @@ def load_lenient(path):
     return json.loads(raw)
 
 
+# ---------------------------------------------------------------- 字段级锁定
+# KEEP_SITES 是「整站替换」，适合上游根本没有的站（吃瓜）。
+# 下面这些站上游也有，但上游给的是错地址（几套模板参数拼在一起，站方返回空壳页）：
+# 整站替换会连带丢掉上游对简介、排序、图标的更新，所以只锁「我改过的那几个字段」，
+# 其余继续跟上游走。key 与上游保持一致，按 key 命中。
+LOCK_FIELDS = {
+    "dadi": {
+        "api": "https://lzizy1.com/api.php/provide/vod/"
+    },
+    "zp011": {
+        "api": "https://lbapi9.com/api.php/provide/vod/at/xml/"
+    },
+    "csp_XBPQ_韩片": {
+        "ext": {
+            "分类url": "https://www.hanpian.pro/menu/{cateId}/{catePg}/",
+            "搜索url": "https://www.hanpian.pro/search/{wd}-------------/"
+        }
+    },
+    "csp_XBPQ_zhuijuba": {
+        "ext": {
+            "分类url": "https://zjuba.vip/index.php/vod/show/id/{cateId}/page/{catePg}.html",
+            "数组": "href=\"/vod/detail/&&</a>",
+            "标题": "module-poster-item-title\">&&<",
+            "图片": "data-original=\"&&\"",
+            "链接": "href=\"&&\""
+        }
+    },
+    "大师兄": {
+        "ext_full": {
+            "主页url": "https://dsxyxa.com/",
+            "分类url": "https://dsxyxa.com/dqvodtype/{cateId}-{catePg}.html",
+            "分类": "电视剧$2#电影$1#动漫$4#综艺$3",
+            "数组": "<li class=\"col-lg-8&&</li>",
+            "标题": "title=\"&&\"",
+            "图片": "data-original=\"&&\"",
+            "链接": "href=\"&&\"",
+            "简介": "请勿相信影片中的广告，以免上当受骗❗️+剧情介绍：&&</p >",
+            "线路": "<ul class=\"myui-content__list&&</ul>",
+            "播放数组": "<li&&</li>",
+            "播放": "href=\"&&\""
+        }
+    },
+    "多影视": {
+        "ext_full": {
+            "请求头": "User-Agent$MOBILE_UA",
+            "分类url": "https://piaoxue.co/vodtype/{cateId}.html",
+            "分类": "电影$1#电视剧$2#综艺$3#动漫$4#短剧$5",
+            "数组": "module-item-pic&&</div>",
+            "标题": "title=\"&&\"",
+            "图片": "data-src=\"&&\"",
+            "链接": "href=\"&&\"",
+            "主页url": "https://piaoxue.co/",
+            "线路": "module-play-list&&</div>",
+            "播放数组": "module-play-list-link&&</a>",
+            "播放": "href=\"&&\""
+        }
+    },
+    "时光影视": {
+        "ext": {
+            "分类url": "https://www.movie02.com/vod/type/id/{cateId}.html",
+            "数组": "module-item chrono-poster&&</article>",
+            "标题": "title=\"&&\"",
+            "图片": "data-src=\"&&\"",
+            "链接": "href=\"&&\""
+        }
+    },
+    "龛影影视": {
+        "ext_full": {
+            "主页url": "https://www.kanying.app/",
+            "分类url": "https://www.kanying.app/menu/{cateId}/{catePg}/",
+            "分类": "电影$movie#电视剧$tv#综艺$variety#动漫$anime",
+            "数组": "<li class=\"col-lg-8&&</li>",
+            "标题": "title=\"&&\"",
+            "图片": "data-original=\"&&\"",
+            "链接": "href=\"&&\"",
+            "线路": "<ul class=\"myui-content__list&&</ul>",
+            "播放数组": "<li&&</li>",
+            "播放": "href=\"&&\""
+        }
+    },
+    "星空影视": {
+        "ext_full": {
+            "分类url": "https://www.xingkong123.com/xktype/{cateId}/page/{catePg}.html",
+            "分类": "电影$1#剧集$2#动漫$4#综艺$3#伦理剧$20",
+            "数组": "stui-vodlist__thumb&&</a>",
+            "标题": "title=\"&&\"",
+            "图片": "data-original=\"&&\"",
+            "链接": "href=\"&&\"",
+            "主页url": "https://www.xingkong123.com/",
+            "线路": "stui-content__playlist&&</ul>",
+            "播放数组": "<li&&</li>",
+            "播放": "href=\"&&\"",
+            "简介": "detail-content&&</div>"
+        }
+    },
+    "sm影视": {
+        "ext": {
+            "分类url": "https://www.zd2007.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html"
+        }
+    },
+    "iysdq": {
+        "ext": {
+            "分类url": "https://www.iysdq.me/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html"
+        }
+    },
+    "322影视": {
+        "ext_full": {
+            "简介": "col-pd text-collapse content&&</div>",
+            "分类url": "https://www.qpgyy5.net/ty/{cateId}/page/{catePg}.html",
+            "分类": "电影$1#电视剧$2#动漫$4#综艺$3",
+            "数组": "ewave-vodlist__box&&</li>",
+            "标题": "title=\"&&\"",
+            "图片": "src=\"&&\"",
+            "链接": "href=\"&&\"",
+            "主页url": "https://www.qpgyy5.net/",
+            "线路": "ewave-content__playlist&&</ul>",
+            "播放数组": "<li&&</li>",
+            "播放": "href=\"&&\""
+        }
+    },
+    "SOAV": {
+        "ext": {
+            "主页url": "https://soavsp.sbs/",
+            "搜索url": "https://soavsp.sbs/?s={wd}",
+            "分类url": "https://soavsp.sbs/category/{cateId}/page/{catePg}/",
+            "数组": "loop-video&&</a>",
+            "图片": "src=\"&&\"",
+            "标题": "title=\"&&\"",
+            "链接": "href=\"&&\""
+        }
+    }
+}
+
+
+def _deepcopy(o):
+    return json.loads(json.dumps(o, ensure_ascii=False))
+
+
+def apply_lock_fields(cfg, stage=''):
+    """把 LOCK_FIELDS 里的字段强行覆盖回去
+
+    调用两次：同步写完一次，域名体检之后再一次——
+    体检会按 301 改 host、按开关降协议，不压回来的话这里锁的地址照样被改。
+    """
+    sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
+    by_key = {str(s.get('key') or ''): s for s in sites}
+    hit = 0
+    for key, spec in LOCK_FIELDS.items():
+        s = by_key.get(key)
+        if not s:
+            continue
+        touched = False
+        if 'api' in spec and s.get('api') != spec['api']:
+            s['api'] = spec['api']
+            touched = True
+        if 'ext_full' in spec:
+            if s.get('ext') != spec['ext_full']:
+                s['ext'] = _deepcopy(spec['ext_full'])
+                touched = True
+        if 'ext' in spec:
+            ext = s.get('ext')
+            if not isinstance(ext, dict):
+                ext = {}
+            for k, v in spec['ext'].items():
+                if ext.get(k) != v:
+                    ext[k] = v
+                    touched = True
+            s['ext'] = ext
+        if touched:
+            hit += 1
+    if hit:
+        log('锁定字段写回 %d 个站%s' % (hit, ('（%s）' % stage) if stage else ''))
+    return cfg
+
+
 def enforce_keep_sites(cfg):
     """把 KEEP_SITES 强制写回配置，防上游同步冲掉
 
@@ -392,6 +567,7 @@ def main(args=None):
                 live['name'] = '直播源 %s' % 'ABC'[i] if i < 3 else '直播源 %d' % (i + 1)
 
     cfg = enforce_keep_sites(cfg)
+    cfg = apply_lock_fields(cfg, '同步')
     text = json.dumps(cfg, ensure_ascii=False, indent=2) + '\n'
 
     # 4) 和现有文件比差异
@@ -426,6 +602,21 @@ def main(args=None):
             log('地址已修正 %d 处' % len(rep['changes']))
     except Exception as e:
         log('域名体检跳过：%s' % str(e)[:120])
+
+    # 体检会按 301 改 host、按开关降协议，把锁定字段再压回去；
+    # 不压回来，这里锁的地址会被它改掉，等于白锁
+    try:
+        cfg2 = json.load(open(OUT, encoding='utf-8'))
+        before = json.dumps(cfg2, ensure_ascii=False, sort_keys=True)
+        cfg2 = apply_lock_fields(cfg2, '体检后')
+        after = json.dumps(cfg2, ensure_ascii=False, sort_keys=True)
+        if before != after:
+            with open(OUT, 'w', encoding='utf-8') as f:
+                json.dump(cfg2, f, ensure_ascii=False, indent=2)
+            changed = True
+            log('体检改动了锁定字段，已压回 %s' % os.path.basename(OUT))
+    except Exception as e:
+        log('锁定回压失败：%s' % str(e)[:100])
 
     # 同步重建「hl13 + rose」的合并配置
     rebuild_merged()

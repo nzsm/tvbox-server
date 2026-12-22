@@ -289,7 +289,7 @@
     "搜索副标题": "text-right\">&&<",
     "搜索链接": "href=\"&&\"",
     "跳转播放链接": "var player_*\"url\":\"&&\"",
-    "分类url": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+    "分类url": "http://m.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
     "分类": "电影$1#电视剧$2#综艺$3#动漫$4#短剧$36"
    }
   },

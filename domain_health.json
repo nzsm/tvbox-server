@@ -1,50 +1,28 @@
 {
- "ts": "2026-12-22T09:00:57",
+ "ts": "2026-12-23T06:35:45",
  "file": "rose.json",
  "dry_run": false,
- "total": 38,
+ "total": 37,
  "stat": {
   "keep": 14,
   "to_http": 0,
-  "to_host": 0,
-  "dead": 24
+  "to_host": 1,
+  "dead": 22
  },
- "changes": [],
- "unreachable": [
+ "changes": [
   {
-   "name": "🧿韩片┃蓝光",
-   "addr": "https://www.hanpian.tv/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
-   "note": "HTTP 301，原样保留"
-  },
+   "name": "🧿兔兔┃影视",
+   "from": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+   "to": "http://m.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+   "kind": "to_host",
+   "note": "上游已迁到 m.hairuiyy.com"
+  }
+ ],
+ "unreachable": [
   {
    "name": "🧿悦享┃蓝光",
    "addr": "https://m.yncmfs.com/vssysw/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
    "note": "HTTP 301，原样保留"
-  },
-  {
-   "name": "🧿喜多┃影视",
-   "addr": "https://piaoxue.co/vodshow/{cateId}--{by}-{class}--{letter}---{catePg}---{year}.html",
-   "note": "HTTP 403，原样保留"
-  },
-  {
-   "name": "🧿兔兔┃影视",
-   "addr": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
-   "note": "HTTP 403，原样保留"
-  },
-  {
-   "name": "🧿拾光┃蓝光",
-   "addr": "https://www.dsxysproo.com/dqvodshow/{cateId}-{area}--{class}-----{catePg}---{year}.html",
-   "note": "HTTP 301，原样保留"
-  },
-  {
-   "name": "🧿看影┃蓝光",
-   "addr": "https://www.kanying.me/menu/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}",
-   "note": "HTTP 301，原样保留"
-  },
-  {
-   "name": "🧿星空┃蓝光",
-   "addr": "https://www.xingkong123.com/xktype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}",
-   "note": "HTTP 403，原样保留"
   },
   {
    "name": "🧿追剧┃蓝光",
@@ -53,33 +31,8 @@
   },
   {
    "name": "🧿神马┃蓝光",
-   "addr": "https://www.jskji.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "HTTP 444，原样保留"
-  },
-  {
-   "name": "🧿高清┃影视",
-   "addr": "https://www.ikanbd.com/s/{cateId}-{area}-{by}------{catePg}---{year}.html",
-   "note": "HTTP 403，原样保留"
-  },
-  {
-   "name": "🧿爱优┃影视",
-   "addr": "https://www.iysdq.cc/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "HTTP 444，原样保留"
-  },
-  {
-   "name": "🧿好剧┃蓝光",
-   "addr": "http://plbzt.com/lists/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "上游迁到 www.plbzt.com 但新域名取不到数据"
-  },
-  {
-   "name": "🧿大海┃秒播",
-   "addr": "https://www.hemahd.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "addr": "https://www.zd2007.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
    "note": "HTTP 301，原样保留"
-  },
-  {
-   "name": "🧿看看屋┃蓝光",
-   "addr": "https://www.tl39.com/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "HTTP 503，原样保留"
   },
   {
    "name": "🧿花姐┃影视",
@@ -87,18 +40,8 @@
    "note": "HTTP 200，原样保留"
   },
   {
-   "name": "🧿片库┃蓝光",
-   "addr": "https://www.pkcom.cc/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "HTTP 301，原样保留"
-  },
-  {
-   "name": "🧿大地┃采集",
-   "addr": "https://dadiapi.com/api.php",
-   "note": "HTTP 200，原样保留"
-  },
-  {
-   "name": "🧿搜视┃影视",
-   "addr": "https://777170.xyz/category/{cateId}/page/{catePg}/;;z",
+   "name": "🧿爱优┃影视",
+   "addr": "https://www.iysdq.me/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
    "note": "HTTP 301，原样保留"
   },
   {
@@ -107,13 +50,58 @@
    "note": "HTTP 000，原样保留"
   },
   {
-   "name": "🧿流云┃影视",
-   "addr": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
+   "name": "🧿好剧┃蓝光",
+   "addr": "http://plbzt.com/lists/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "note": "上游迁到 www.plbzt.com 但新域名取不到数据"
+  },
+  {
+   "name": "🧿量子┃资源",
+   "addr": "https://lzizy1.com/api.php/provide/vod/",
+   "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿乐播┃资源",
+   "addr": "https://lbapi9.com/api.php/provide/vod/at/json/?ac=list",
+   "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿瓜瓜┃蓝光",
+   "addr": "https://www.qpgyy5.net/ty/{cateId}/page/{catePg}.html",
    "note": "HTTP 301，原样保留"
+  },
+  {
+   "name": "🧿大海┃秒播",
+   "addr": "https://www.hemahd.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "note": "HTTP 503，原样保留"
+  },
+  {
+   "name": "🧿片库┃蓝光",
+   "addr": "https://www.pkcom.cc/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "note": "HTTP 503，原样保留"
+  },
+  {
+   "name": "🧿凤凰┃影视",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "note": "HTTP 503，原样保留"
   },
   {
    "name": "🧿胖虎┃蓝光",
    "addr": "https://www.mgtv.fun/index.php/vod/show/id/{cateId}/area/{area}/by/{by}/class/{class}/page/{catePg}/year/{year}.html",
+   "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿番外┃采集",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "note": "HTTP 503，原样保留"
+  },
+  {
+   "name": "🧿搜视┃影视",
+   "addr": "https://soavsp.sbs/category/{cateId}/page/{catePg}/",
+   "note": "HTTP 301，原样保留"
+  },
+  {
+   "name": "🧿看看屋┃蓝光",
+   "addr": "https://www.tl39.com/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
    "note": "HTTP 000，原样保留"
   },
   {
@@ -124,11 +112,21 @@
   {
    "name": "🧿春堂┃资源",
    "addr": "https://jav.sb/javtype/{cateId}-{catePg}.html",
-   "note": "HTTP 000，原样保留"
+   "note": "HTTP 503，原样保留"
   },
   {
-   "name": "🧿真鹏┃影视",
-   "addr": "https://www.hzptec.com/search.php?page={catePg}&searchtype=5&order={by}&tid={cateId}&area={area}&year={year}&letter=&yuyan={lang}&state=&money=&ver=&jq=",
+   "name": "🧿流云┃影视",
+   "addr": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
+   "note": "HTTP 301，原样保留"
+  },
+  {
+   "name": "🧿大地┃采集",
+   "addr": "https://dadiapi.com/api.php",
+   "note": "HTTP 200，原样保留"
+  },
+  {
+   "name": "🧿正品┃影视",
+   "addr": "https://lbapi9.com/api.php/provide/vod/at/xml/",
    "note": "HTTP 000，原样保留"
   }
  ]
