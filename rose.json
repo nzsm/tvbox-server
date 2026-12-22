@@ -397,8 +397,16 @@
    "quickSearch": 1,
    "filterable": 1,
    "ext": {
-    "分类url": "https://www.kanying.me/menu/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}",
-    "分类": "电影$1#剧集$2#动漫$4#综艺$3#伦理剧$14"
+    "主页url": "https://www.kanying.app/",
+    "分类url": "https://www.kanying.app/menu/{cateId}/{catePg}/",
+    "分类": "电影$movie#电视剧$tv#综艺$variety#动漫$anime",
+    "数组": "<li class=\"col-lg-8&&</li>",
+    "标题": "title=\"&&\"",
+    "图片": "data-original=\"&&\"",
+    "链接": "href=\"&&\"",
+    "线路": "<ul class=\"myui-content__list&&</ul>",
+    "播放数组": "<li&&</li>",
+    "播放": "href=\"&&\""
    }
   },
   {
