@@ -571,7 +571,7 @@
    "key": "zp011",
    "name": "🧿正品┃影视",
    "type": 1,
-   "api": "https://lbapi9.com/api.php/provide/vod/",
+   "api": "https://lbapi9.com/api.php/provide/vod/at/xml/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0
