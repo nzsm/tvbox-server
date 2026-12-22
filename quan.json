@@ -1263,7 +1263,7 @@
    "key": "Emby",
    "name": "💓Emby┃4K💓",
    "type": 3,
-   "api": "csp_Emby",
+   "api": "csp_EmbyGuard",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 0
@@ -1284,7 +1284,7 @@
    "key": "AList",
    "name": "👁️Alist┃DIY👁️",
    "type": 3,
-   "api": "csp_AList",
+   "api": "csp_AListGuard",
    "searchable": 1,
    "changeable": 0
   },
@@ -1292,7 +1292,7 @@
    "key": "webdav",
    "name": "👁️WebDav┃DIY👁️",
    "type": 3,
-   "api": "csp_WebDAV",
+   "api": "csp_WebDAVGuard",
    "searchable": 1,
    "changeable": 0
   },
@@ -1320,7 +1320,7 @@
    "key": "bilibili",
    "name": " 🅱‍哔哩┃合集🅱‍",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -1337,7 +1337,7 @@
    "key": "bilixiqu",
    "name": " 🅱‍哔哩┃戏曲🅱‍",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -1354,7 +1354,7 @@
    "key": "biliych",
    "name": " 🅱‍哔哩┃歌曲🅱‍",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -1371,7 +1371,7 @@
    "key": "少儿教育",
    "name": "📚少儿┃教育📚",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -1387,7 +1387,7 @@
    "key": "小学课堂",
    "name": "📚小学┃课堂📚",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -1403,7 +1403,7 @@
    "key": "初中课堂",
    "name": "📚初中┃课堂📚",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -1419,7 +1419,7 @@
    "key": "高中教育",
    "name": "📚高中┃课堂📚",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -1475,7 +1475,7 @@
    "key": "wangerxiao_push_agent",
    "name": "推送",
    "type": 3,
-   "api": "csp_Push",
+   "api": "csp_PushGuard",
    "searchable": 1,
    "changeable": 0
   },
@@ -4269,7 +4269,7 @@
    "key": "DouBan",
    "name": "免费分享",
    "type": 3,
-   "api": "csp_DouDou",
+   "api": "csp_DouDouGuard",
    "indexs": 1,
    "searchable": 0,
    "quickSearch": 0,
@@ -4298,7 +4298,7 @@
    "searchable": 0,
    "changeable": 0,
    "ext": "https://szyyds.cn/js/app.json",
-   "jar": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar"
+   "jar": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/jar/custom_spider.jar"
   },
   {
    "key": "xiaoma_push_agent",
@@ -4339,7 +4339,7 @@
    "key": "天涯采集",
    "name": "影视 | 天涯",
    "type": 1,
-   "api": "https://tyyszy.com/api.php/provide/vod",
+   "api": "http://tyyszy.com/api.php/provide/vod",
    "style": {
     "type": "rect",
     "ratio": 1.33
@@ -4388,7 +4388,7 @@
    "key": "非凡",
    "name": "影视 | 非凡[直连]",
    "type": 1,
-   "api": "https://ffzy.tv/api.php/provide/vod/",
+   "api": "http://ffzy.tv/api.php/provide/vod/",
    "searchable": 1,
    "categories": [
     "动作片",
@@ -4605,7 +4605,7 @@
    "key": "xiaoma_玩偶",
    "name": "👽玩偶哥哥┃4K弹幕",
    "type": 3,
-   "api": "csp_WoGG",
+   "api": "csp_WoGGGuard",
    "timeout": 30,
    "searchable": 1,
    "quickSearch": 1,
@@ -4650,7 +4650,7 @@
    "key": "xiaoma_少儿教育",
    "name": "📚少儿┃教育",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -4666,7 +4666,7 @@
    "key": "xiaoma_小学课堂",
    "name": "📚小学┃课堂",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -4682,7 +4682,7 @@
    "key": "xiaoma_初中课堂",
    "name": "📚初中┃课堂",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -4698,7 +4698,7 @@
    "key": "xiaoma_高中教育",
    "name": "📚高中┃课堂",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -4731,7 +4731,7 @@
    "key": "xiaoma_YGP",
    "name": "🚀叨观荐影┃预告片",
    "type": 3,
-   "api": "csp_YGP",
+   "api": "csp_YGPGuard",
    "searchable": 0,
    "quickSearch": 0,
    "changeable": 0
@@ -4754,7 +4754,7 @@
    "key": "Dm84",
    "name": "🚌巴士┃动漫",
    "type": 3,
-   "api": "csp_Dm84",
+   "api": "csp_Dm84Guard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -4764,7 +4764,7 @@
    "key": "Anime1",
    "name": "🐾日本┃动漫",
    "type": 3,
-   "api": "csp_Anime1",
+   "api": "csp_Anime1Guard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -4774,7 +4774,7 @@
    "key": "xiaoma_新6V",
    "name": "🧲新6V┃磁力",
    "type": 3,
-   "api": "csp_SixV",
+   "api": "csp_SixVGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -4801,14 +4801,13 @@
    "playerType": 2,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 1,
-   "ext": "https://www.czzy77.com/"
+   "changeable": 1
   },
   {
    "key": "xiaoma_文采",
    "name": "💮文采┃秒播",
    "type": 3,
-   "api": "csp_Jpys",
+   "api": "csp_JpysGuard",
    "timeout": 10,
    "playerType": 2,
    "searchable": 1,
@@ -4830,7 +4829,7 @@
    "key": "xiaoma_比特",
    "name": "🍄比特┃秒播",
    "type": 3,
-   "api": "csp_Bttwoo",
+   "api": "csp_BttwooGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -4850,7 +4849,7 @@
    "key": "xiaoma_热播",
    "name": "📺热播┃多线",
    "type": 3,
-   "api": "csp_AppTT",
+   "api": "csp_AppTTGuard",
    "timeout": 10,
    "playerType": 2,
    "searchable": 1,
@@ -4939,7 +4938,7 @@
    "key": "奥特",
    "name": "奥特┃多线",
    "type": 3,
-   "api": "csp_Auete",
+   "api": "csp_AueteGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -4965,7 +4964,7 @@
    "key": "闪电资源",
    "name": "闪电资源(切)",
    "type": 1,
-   "api": "https://sdzyapi.com/api.php/provide/vod/",
+   "api": "http://sdzyapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -5026,7 +5025,7 @@
    "key": "xiaoma_看球",
    "name": "⚽手机┃看球",
    "type": 3,
-   "api": "csp_Kanqiu",
+   "api": "csp_KanqiuGuard",
    "timeout": 10,
    "searchable": 0,
    "changeable": 0,
@@ -5038,7 +5037,7 @@
    "key": "xiaoma_MTV",
    "name": "🎶明星┃MV",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -5054,7 +5053,7 @@
    "key": "xiaoma_Biliych",
    "name": "🅱哔哔演唱会┃弹幕",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -5070,7 +5069,7 @@
    "key": "xiaoma_Bili",
    "name": "🅱哔哔合集┃弹幕",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -5086,7 +5085,7 @@
    "key": "xiaoma_Aid",
    "name": "🚑急救┃教学",
    "type": 3,
-   "api": "csp_FirstAid",
+   "api": "csp_FirstAidGuard",
    "searchable": 0,
    "quickSearch": 0,
    "changeable": 0,
@@ -6457,7 +6456,7 @@
    "key": "push_agent",
    "name": "推送",
    "type": 3,
-   "api": "csp_Push",
+   "api": "csp_PushGuard",
    "searchable": 1,
    "changeable": 0
   },
@@ -6623,7 +6622,7 @@
    "key": "玩偶",
    "name": "👽玩偶哥哥┃4K弹幕",
    "type": 3,
-   "api": "csp_WoGG",
+   "api": "csp_WoGGGuard",
    "timeout": 30,
    "searchable": 1,
    "quickSearch": 1,
@@ -6661,7 +6660,7 @@
    "key": "YGP",
    "name": "🚀叨观荐影┃预告片",
    "type": 3,
-   "api": "csp_YGP",
+   "api": "csp_YGPGuard",
    "searchable": 0,
    "quickSearch": 0,
    "changeable": 0
@@ -6670,7 +6669,7 @@
    "key": "新6V",
    "name": "🧲新6V┃磁力",
    "type": 3,
-   "api": "csp_SixV",
+   "api": "csp_SixVGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -6697,14 +6696,13 @@
    "playerType": 2,
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 1,
-   "ext": "https://www.czzy77.com/"
+   "changeable": 1
   },
   {
    "key": "文采",
    "name": "💮文采┃秒播",
    "type": 3,
-   "api": "csp_Jpys",
+   "api": "csp_JpysGuard",
    "timeout": 10,
    "playerType": 2,
    "searchable": 1,
@@ -6726,7 +6724,7 @@
    "key": "比特",
    "name": "🍄比特┃秒播",
    "type": 3,
-   "api": "csp_Bttwoo",
+   "api": "csp_BttwooGuard",
    "timeout": 10,
    "searchable": 1,
    "quickSearch": 1,
@@ -6746,7 +6744,7 @@
    "key": "热播",
    "name": "📺热播┃多线",
    "type": 3,
-   "api": "csp_AppTT",
+   "api": "csp_AppTTGuard",
    "timeout": 10,
    "playerType": 2,
    "searchable": 1,
@@ -6766,7 +6764,7 @@
    "key": "看球",
    "name": "⚽手机┃看球",
    "type": 3,
-   "api": "csp_Kanqiu",
+   "api": "csp_KanqiuGuard",
    "timeout": 10,
    "searchable": 0,
    "changeable": 0,
@@ -6778,7 +6776,7 @@
    "key": "MTV",
    "name": "🎶明星┃MV",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -6794,7 +6792,7 @@
    "key": "Biliych",
    "name": "🅱哔哔演唱会┃弹幕",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -6810,7 +6808,7 @@
    "key": "Bili",
    "name": "🅱哔哔合集┃弹幕",
    "type": 3,
-   "api": "csp_Bili",
+   "api": "csp_BiliGuard",
    "style": {
     "type": "rect",
     "ratio": 1.597
@@ -6826,7 +6824,7 @@
    "key": "Aid",
    "name": "🚑急救┃教学",
    "type": 3,
-   "api": "csp_FirstAid",
+   "api": "csp_FirstAidGuard",
    "searchable": 0,
    "quickSearch": 0,
    "changeable": 0,
