@@ -217,9 +217,17 @@
    "api": "csp_XBPQ",
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
    "ext": {
+    "主页url": "https://dsxyxa.com/",
+    "分类url": "https://dsxyxa.com/dqvodtype/{cateId}-{catePg}.html",
+    "分类": "电视剧$2#电影$1#动漫$4#综艺$3",
+    "数组": "<li class=\"col-lg-8&&</li>",
+    "标题": "title=\"&&\"",
+    "图片": "data-original=\"&&\"",
+    "链接": "href=\"&&\"",
     "简介": "请勿相信影片中的广告，以免上当受骗❗️+剧情介绍：&&</p >",
-    "分类url": "https://www.dsxysproo.com/dqvodshow/{cateId}-{area}--{class}-----{catePg}---{year}.html",
-    "分类": "电视剧$2#电影$1#动漫$4#综艺$3"
+    "线路": "<ul class=\"myui-content__list&&</ul>",
+    "播放数组": "<li&&</li>",
+    "播放": "href=\"&&\""
    }
   },
   {
