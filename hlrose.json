@@ -2605,8 +2605,8 @@
       "filterable": 1,
       "ext": {
         "简介": "col-pd text-collapse content&&</div>",
-        "分类url": "https://www.qpgyy5.net/ty/{cateId}/page/{catePg}.html",
-        "分类": "电影$1#电视剧$2#动漫$4#综艺$3",
+        "分类url": "https://www.qpgyy5.net/ty/{cateId}-{catePg}.html",
+        "分类": "电影$919797#电视剧$919811#综艺$919820#动漫$919826#体育赛事$919839#影视解说$919842#短剧$919843#预告片$919851",
         "数组": "ewave-vodlist__box&&</li>",
         "标题": "title=\"&&\"",
         "图片": "src=\"&&\"",
