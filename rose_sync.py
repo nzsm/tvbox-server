@@ -60,22 +60,17 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 1,
     },
-    # 艾旦：保持上游原始形态（type:1 原生苹果CMS采集 + https 直连）。
-    # 曾经改成 drpy2 规则绕 TLS，结果详情拿不到 id 时退化成全站第一页，
-    # 表现为"点哪个条目都播同一部"，已回退，别再往 drpy2 改。
+    # 艾旦：原 type:1 采集源，中文分类会被当成 t= 参数返回 total=0；
+    # 且 lovedan.net 在国内被 DNS 污染，type:1 直连域名会整站失败（分类列表都变空）。
+    # 改为 drpy2 + Cloudflare IP + Host 头穿透，规则内联，不依赖 raw 拉 js。
     {
         "key": "艾旦影视",
         "name": "🧿艾旦┃蓝光",
-        "type": 1,
-        "api": "https://lovedan.net/api.php/provide/vod/",
+        "type": 3,
+        "api": "./js/drpy2.min.js",
         "searchable": 1,
         "quickSearch": 1,
-        "categories": ["动作片", "喜剧片", "爱情片", "科幻片", "恐怖片", "犯罪片",
-                       "战争片", "剧情片", "动画电影", "国产剧", "港台剧", "日韩剧",
-                       "欧美剧", "海外剧", "三级伦理", "网红主播", "日韩综艺",
-                       "港台综艺", "欧美综艺", "大陆综艺", "国产动漫", "日韩动漫",
-                       "欧美动漫", "海外动漫", "海外抖音", "影视解说", "港台三级",
-                       "韩国伦理", "西方伦理", "日本伦理", "直播"],
+        "ext": "__INLINE_AIDAN_JS__",
     },
 ]
 ASSET_DIR = os.path.join(REPO, 'rose')
@@ -190,22 +185,8 @@ def force_engine(cfg):
     # 走影视仓/FongMi 这类原生 Python 蜘蛛的客户端，直接吃 .py；
     # 文件本身带 LOCAL-PATCH 标记，上面的资源下载循环会跳过覆盖，轮询改造不会丢。
 
-    # 艾旦保持 type:1 原生采集（https 直连），不再改 drpy2、不再降级 http。
-    # 2026-12-22 回退：drpy2 版二级拿不到有效 id 时，接口对空 ids 会返回
-    # 全站第一页，list[0] 恒为同一部，表现就是"点哪个都播同一个"。
-    a = 0
-    for s in cfg.get('sites', []):
-        if not isinstance(s, dict):
-            continue
-        if 'lovedan.net' in str(s.get('ext') or ''):
-            s.pop('ext', None)
-        if s.get('key') != '艾旦影视':
-            continue
-        s['type'] = 1
-        s['api'] = 'https://lovedan.net/api.php/provide/vod/'
-        a += 1
-    if a:
-        log('艾旦站保持 type:1 原生采集（%d 个）' % a)
+    # 艾旦不再强制回退 type:1：域名被 DNS 污染，type:1 直连会导致整站不可用。
+    # 现由 KEEP_SITES 锁定为 drpy2 + IP/Host 穿透版本。
 
     return cfg
 
@@ -223,8 +204,19 @@ def enforce_keep_sites(cfg):
     - 上游有同 key 的站：原地替换成本地版本（保住位置，不吃上游的错误定义）
     - 上游没有：追加到末尾（上游整体重写时补回）
     """
+    def _resolve(k):
+        k = dict(k)
+        if k.get('ext') == '__INLINE_AIDAN_JS__':
+            f = os.path.join(REPO, 'js', 'aidan.js')
+            try:
+                k['ext'] = open(f, encoding='utf-8').read()
+            except Exception as e:
+                log('读取 aidan.js 失败：%s' % e)
+                k.pop('ext', None)
+        return k
+
     sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
-    keep_by_key = {str(k['key']): k for k in KEEP_SITES}
+    keep_by_key = {str(k['key']): _resolve(k) for k in KEEP_SITES}
     order = [str(k['key']) for k in KEEP_SITES]
 
     used = set()
