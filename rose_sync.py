@@ -208,7 +208,7 @@ LOCK_FIELDS = {
         "api": "https://lzizy1.com/api.php/provide/vod/"
     },
     "zp011": {
-        "api": "https://lbapi9.com/api.php/provide/vod/at/xml/"
+        "api": "https://lbapi9.com/api.php/provide/vod/at/json/"
     },
     "csp_XBPQ_韩片": {
         "ext": {
