@@ -417,7 +417,7 @@
       "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
+      "filterable": 0,
       "ext": {
         "请求头": "User-Agent$MOBILE_UA",
         "编码": "UTF-8",
@@ -596,7 +596,7 @@
       "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
+      "filterable": 0,
       "ext": {
         "请求头": "User-Agent$MOBILE_UA",
         "编码": "UTF-8",
