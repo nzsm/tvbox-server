@@ -2059,8 +2059,8 @@
   {
    "key": "艾旦影视",
    "name": "🧿艾旦┃蓝光",
-   "type": 3,
-   "api": "./js/drpy2.min.js",
+   "type": 1,
+   "api": "https://lovedan.net/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "categories": [
@@ -2095,8 +2095,7 @@
     "西方伦理",
     "日本伦理",
     "直播"
-   ],
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/js/aidan.js"
+   ]
   },
   {
    "key": "csp_XBPQ_起看",
@@ -2230,8 +2229,7 @@
     "跳转播放链接": "var player_*\"url\":\"&&\"",
     "分类url": "https://www.ccttv1.cc/video/{cateId}/area/{area}/by/{by}/class/{class}/page/{catePg}/year/{year}/",
     "分类": "电影&连续剧&综艺&动漫&爽文短剧&伦理片",
-    "分类值": "dianying&lianxuju&zongyi&dongman&shuangwenduanju&lunlipian",
-    "图片": "data-original=\"&&\""
+    "分类值": "dianying&lianxuju&zongyi&dongman&shuangwenduanju&lunlipian"
    },
    "jar": "https://gitee.com/lwlxh/tvhome/raw/master/o.jar"
   },
@@ -2312,7 +2310,7 @@
     "搜索副标题": "text-right\">&&<",
     "搜索链接": "href=\"&&\"",
     "跳转播放链接": "var player_*\"url\":\"&&\"",
-    "分类url": "http://m.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+    "分类url": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
     "分类": "电影$1#电视剧$2#综艺$3#动漫$4#短剧$36"
    }
   },
@@ -2388,7 +2386,7 @@
     "搜索链接": "href=\"&&\"",
     "线路数组": "data-dropdown-value=&&</div>",
     "线路标题": "<span>&&</small>[替换:</span><small>>>共]+集",
-    "分类url": "http://www.hitv.app/show/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+    "分类url": "https://www.hitv.app/show/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
     "分类": "电影$1#电视剧$2#动漫$4#综艺$3#儿童$58#伦理$60"
    }
   },

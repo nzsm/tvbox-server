@@ -1,54 +1,25 @@
 {
- "ts": "2026-12-21T09:01:15",
+ "ts": "2026-12-22T09:00:57",
  "file": "rose.json",
  "dry_run": false,
  "total": 38,
  "stat": {
-  "keep": 12,
-  "to_http": 1,
-  "to_host": 3,
-  "dead": 22
+  "keep": 14,
+  "to_http": 0,
+  "to_host": 0,
+  "dead": 24
  },
- "changes": [
-  {
-   "name": "🧿韩片┃蓝光",
-   "from": "https://www.hanpian.tv/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
-   "to": "https://www.hanpian.pro/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
-   "kind": "to_host",
-   "note": "上游已迁到 www.hanpian.pro"
-  },
-  {
-   "name": "🧿苹果┃蓝光",
-   "from": "https://www.hitv.app/show/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "to": "http://www.hitv.app/show/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "kind": "to_http",
-   "note": "https 握手不通，http 可取数据"
-  },
-  {
-   "name": "🧿大海┃秒播",
-   "from": "https://www.hemahd.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "to": "https://www.aoaoys.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "kind": "to_host",
-   "note": "上游已迁到 www.aoaoys.com"
-  },
-  {
-   "name": "🧿流云┃影视",
-   "from": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
-   "to": "https://www.khyy.me/vodtype/{cateId}-{catePg}.html;;z",
-   "kind": "to_host",
-   "note": "上游已迁到 www.khyy.me"
-  }
- ],
+ "changes": [],
  "unreachable": [
   {
-   "name": "🧿艾旦┃蓝光",
-   "addr": "https://lovedan.net/api.php/provide/vod/",
-   "note": "HTTP 200，原样保留"
+   "name": "🧿韩片┃蓝光",
+   "addr": "https://www.hanpian.tv/so/{cateId}/{area}-{by}--{lang}----{catePg}---{year}/",
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿悦享┃蓝光",
    "addr": "https://m.yncmfs.com/vssysw/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
-   "note": "HTTP 200，原样保留"
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿喜多┃影视",
@@ -63,12 +34,12 @@
   {
    "name": "🧿拾光┃蓝光",
    "addr": "https://www.dsxysproo.com/dqvodshow/{cateId}-{area}--{class}-----{catePg}---{year}.html",
-   "note": "上游迁到 dsxyxa.com 但新域名取不到数据"
+   "note": "HTTP 301，原样保留"
   },
   {
-   "name": "🧿追剧┃蓝光",
-   "addr": "https://zjuba.vip/index.php/vod/show/id/{cateId}/page/{catePg}.html",
-   "note": "上游迁到 www.zjuba4.com 但新域名取不到数据"
+   "name": "🧿看影┃蓝光",
+   "addr": "https://www.kanying.me/menu/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}",
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿星空┃蓝光",
@@ -76,14 +47,14 @@
    "note": "HTTP 403，原样保留"
   },
   {
+   "name": "🧿追剧┃蓝光",
+   "addr": "https://zjuba.vip/index.php/vod/show/id/{cateId}/page/{catePg}.html",
+   "note": "HTTP 301，原样保留"
+  },
+  {
    "name": "🧿神马┃蓝光",
    "addr": "https://www.jskji.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
    "note": "HTTP 444，原样保留"
-  },
-  {
-   "name": "🧿看影┃蓝光",
-   "addr": "https://www.kanying.me/menu/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}",
-   "note": "上游迁到 www.kanying.app 但新域名取不到数据"
   },
   {
    "name": "🧿高清┃影视",
@@ -101,24 +72,24 @@
    "note": "上游迁到 www.plbzt.com 但新域名取不到数据"
   },
   {
+   "name": "🧿大海┃秒播",
+   "addr": "https://www.hemahd.com/tags/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "note": "HTTP 301，原样保留"
+  },
+  {
    "name": "🧿看看屋┃蓝光",
    "addr": "https://www.tl39.com/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
    "note": "HTTP 503，原样保留"
   },
   {
-   "name": "🧿片库┃蓝光",
-   "addr": "https://www.pkcom.cc/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
-   "note": "HTTP 429，原样保留"
-  },
-  {
-   "name": "🧿河马┃影视",
-   "addr": "https://www.hemabb.com/tags/{cateId}-{area}-------{catePg}---{year}.html",
-   "note": "HTTP 000，原样保留"
-  },
-  {
    "name": "🧿花姐┃影视",
    "addr": "https://www.huajie2.com/search.php?page={catePg}&searchtype=5&order={by}&tid={cateId}&area={area}&year={year}&letter=&yuyan={lang}&state=&money=&ver=&jq=",
    "note": "HTTP 200，原样保留"
+  },
+  {
+   "name": "🧿片库┃蓝光",
+   "addr": "https://www.pkcom.cc/vodshow/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html",
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿大地┃采集",
@@ -128,7 +99,17 @@
   {
    "name": "🧿搜视┃影视",
    "addr": "https://777170.xyz/category/{cateId}/page/{catePg}/;;z",
-   "note": "上游迁到 urlwww.top 但新域名取不到数据"
+   "note": "HTTP 301，原样保留"
+  },
+  {
+   "name": "🧿河马┃影视",
+   "addr": "https://www.hemabb.com/tags/{cateId}-{area}-------{catePg}---{year}.html",
+   "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿流云┃影视",
+   "addr": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿胖虎┃蓝光",
@@ -138,7 +119,7 @@
   {
    "name": "🧿快活┃影视",
    "addr": "https://www.777mmx.com/{cateId}/{class}/index.html",
-   "note": "上游迁到 cmyy.fgzkzv.com 但新域名取不到数据"
+   "note": "HTTP 200，原样保留"
   },
   {
    "name": "🧿春堂┃资源",
