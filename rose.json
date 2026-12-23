@@ -793,6 +793,24 @@
         "爽文短剧",
         "影视解说"
       ]
+    },
+    {
+      "key": "csp_SP2345",
+      "name": "🧿2345┃影视",
+      "type": 3,
+      "api": "csp_SP2345",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "csp_YQKan",
+      "name": "🧿一起看┃App",
+      "type": 3,
+      "api": "csp_YQKan",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
     }
   ]
 }

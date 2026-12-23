@@ -72,6 +72,24 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 0,
     },
+    {
+        "key": "csp_SP2345",
+        "name": "🧿2345┃影视",
+        "type": 3,
+        "api": "csp_SP2345",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+    },
+    {
+        "key": "csp_YQKan",
+        "name": "🧿一起看┃App",
+        "type": 3,
+        "api": "csp_YQKan",
+        "searchable": 1,
+        "quickSearch": 1,
+        "changeable": 1,
+    },
     ]
 # 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
 DROP_KEYS = {'22', '18'}
