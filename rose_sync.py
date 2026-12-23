@@ -73,6 +73,9 @@ KEEP_SITES = [
         "filterable": 0,
     },
     ]
+# 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
+DROP_KEYS = {'22', '18'}
+
 ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
 SPIDER_BASE = ('https://raw.githubusercontent.com/'
@@ -454,6 +457,11 @@ def main(args=None):
         return 1
 
     sites = cfg.get('sites') or []
+    dropped = [str(s.get('key')) for s in sites if isinstance(s, dict) and str(s.get('key') or '') in DROP_KEYS]
+    if dropped:
+        sites = [s for s in sites if not (isinstance(s, dict) and str(s.get('key') or '') in DROP_KEYS)]
+        cfg['sites'] = sites
+        log('按 DROP_KEYS 剔除 %d 个占位站：%s' % (len(dropped), ','.join(dropped)))
     if len(sites) < MIN_SITES:
         log('站点数 %d 低于门槛 %d，判定为异常返回，不覆盖' % (len(sites), MIN_SITES))
         return 1
