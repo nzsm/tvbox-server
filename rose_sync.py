@@ -279,22 +279,7 @@ LOCK_FIELDS = {
         }
     },
     "星空影视": {
-        "ext_full": {
-            "请求头": "User-Agent$MOBILE_UA",
-            "编码": "UTF-8",
-            "主页url": "https://www.xingkong123.com/",
-            "分类url": "https://www.xingkong123.com/xktype/{cateId}/page/{catePg}.html",
-            "分类": "电影$1#剧集$2#动漫$4#综艺$3#理论片$20",
-            "数组": "stui-vodlist__thumb&&</a>",
-            "标题": "title=\"&&\"",
-            "图片": "data-original=\"&&\"",
-            "链接": "href=\"&&\"",
-            "简介": "stui-content__desc col-pd clearfix&&</div>",
-            "播放数组": "stui-content__playlist clearfix&&</ul>",
-            "播放列表": "<a&&</a>",
-            "播放标题": ">&&<",
-            "播放链接": "href=\"&&\""
-        }
+        "ext_full": "{\"主页url\": \"https://www.xingkong123.com/\", \"分类url\": \"https://www.xingkong123.com/xktype/{cateId}/page/{catePg}.html\", \"分类\": \"电影$1#剧集$2#动漫$4#综艺$3#理论片$20\", \"数组\": \"stui-vodlist__thumb&&</a>\", \"标题\": \"title=\\\"&&\\\"\", \"图片\": \"data-original=\\\"&&\\\"\", \"链接\": \"href=\\\"&&\\\"\", \"简介\": \"stui-content__desc col-pd clearfix&&</div>\", \"播放数组\": \"stui-content__playlist clearfix&&</ul>\", \"播放列表\": \"<a&&</a>\", \"播放标题\": \">&&<\", \"播放链接\": \"href=\\\"&&\\\"\"}"
     },
     "sm影视": {
         "ext": {
@@ -307,22 +292,7 @@ LOCK_FIELDS = {
         }
     },
     "322影视": {
-        "ext_full": {
-            "请求头": "User-Agent$MOBILE_UA",
-            "编码": "UTF-8",
-            "主页url": "https://www.qpgyy5.net/",
-            "分类url": "https://www.qpgyy5.net/ty/{cateId}-{catePg}.html",
-            "分类": "电影$919797#电视剧$919811#综艺$919820#动漫$919826#体育赛事$919839#影视解说$919842#短剧$919843#预告片$919851",
-            "数组": "ewave-vodlist__box&&</li>",
-            "标题": "title=\"&&\"",
-            "图片": "src=\"&&\"",
-            "链接": "href=\"&&\"",
-            "简介": "col-pd text-collapse content&&</div>",
-            "播放数组": "ewave-content__playlist&&</ul>",
-            "播放列表": "<a&&</a>",
-            "播放标题": ">&&<",
-            "播放链接": "href=\"&&\""
-        }
+        "ext_full": "{\"主页url\": \"https://www.qpgyy5.net/\", \"分类url\": \"https://www.qpgyy5.net/ty/{cateId}-{catePg}.html\", \"分类\": \"电影$919797#电视剧$919811#综艺$919820#动漫$919826#体育赛事$919839#影视解说$919842#短剧$919843#预告片$919851\", \"数组\": \"ewave-vodlist__box&&</li>\", \"标题\": \"title=\\\"&&\\\"\", \"图片\": \"src=\\\"&&\\\"\", \"链接\": \"href=\\\"&&\\\"\", \"简介\": \"col-pd text-collapse content&&</div>\", \"播放数组\": \"ewave-content__playlist&&</ul>\", \"播放列表\": \"<a&&</a>\", \"播放标题\": \">&&<\", \"播放链接\": \"href=\\\"&&\\\"\"}"
     },
     "SOAV": {
         "ext": {
@@ -334,6 +304,10 @@ LOCK_FIELDS = {
             "标题": "title=\"&&\"",
             "链接": "href=\"&&\""
         }
+    },
+    "csp_XBPQ_起看": {
+        "api": "./js/drpy2.min.js",
+        "ext_full": "var rule = {\"title\": \"悦享\", \"host\": \"https://m.yncmfs.com\", \"homeUrl\": \"/index.php/ajax/data?mid=1&tid=1&limit=10&page=1\", \"url\": \"/index.php/ajax/data?mid=1&fypage=1&limit=10&page=fypage&tid=fyclass\", \"headers\": {\"User-Agent\": \"Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36\"}, \"timeout\": 25000, \"limit\": 10, \"play_parse\": true, \"searchable\": 1, \"quickSearch\": 1, \"filterable\": 0, \"class_name\": \"电影&电视剧&综艺&动漫&短剧\", \"class_url\": \"1&2&3&4&31\", \"推荐\": \"js:var H='https://m.yncmfs.com';var UA='Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';function R(u){try{return request(u,{headers:{'User-Agent':UA}});}catch(e){return '';}}function F(p){p=String(p||'');if(p.indexOf('//')===0)return 'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}var d=null;try{d=JSON.parse(R(H+'/index.php/ajax/data?mid=1&tid=1&limit=10&page=1'));}catch(e){}var L=[];if(d&&d.list){for(var i=0;i<d.list.length;i++){var t=d.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}VODS=L.slice(0,20);\", \"一级\": \"js:var H='https://m.yncmfs.com';var UA='Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';function R(u){try{return request(u,{headers:{'User-Agent':UA}});}catch(e){return '';}}function F(p){p=String(p||'');if(p.indexOf('//')===0)return 'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}var pg=parseInt(MY_PAGE)||1;var d=null;try{d=JSON.parse(R(H+'/index.php/ajax/data?mid=1&tid='+MY_CATE+'&limit=10&page='+pg));}catch(e){}var L=[];if(d&&d.list){for(var i=0;i<d.list.length;i++){var t=d.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}setResult2({page:pg,pagecount:(d&&parseInt(d.pagecount))||pg,limit:L.length,total:(d&&parseInt(d.total))||0,list:L});\", \"二级\": \"js:var H='https://m.yncmfs.com';var UA='Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';function R(u){try{return request(u,{headers:{'User-Agent':UA}});}catch(e){return '';}}function F(p){p=String(p||'');if(p.indexOf('//')===0)return 'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}var id=String(input);var h=R(H+'/vssydt/'+id+'.html');var nm='';var q=h.match(/<h1[^>]*>([\\\\s\\\\S]*?)<\\\\/h1>/);if(q)nm=q[1].replace(/<[^>]+>/g,'').trim();var pic='';var q2=h.match(/<img[^>]*data-src=\\\"([^\\\"]+)\\\"/);if(q2)pic=F(q2[1]);var desc='';var q3=h.match(/<meta name=\\\"description\\\" content=\\\"([^\\\"]*)\\\"/);if(q3)desc=q3[1];var names=[];var rn=/data-dropdown-value=\\\"([^\\\"]*)\\\"/g,mn;while((mn=rn.exec(h))!==null){if(names.indexOf(mn[1])<0)names.push(mn[1]);}var blk=h.split('id=\\\"sort-item-');var from=[],eps=[];for(var b=1;b<blk.length;b++){var seg=blk[b];var re=/href=\\\"(\\\\/vssypy\\\\/[^\\\"]+)\\\"[\\\\s\\\\S]{0,200}?<span>([^<]*)<\\\\/span>/g,m,e2=[];while((m=re.exec(seg))!==null){e2.push([m[2].trim()||('第'+(e2.length+1)+'集'),H+m[1]]);}if(!e2.length)continue;from.push(names[b-1]||('线路'+b));eps.push(e2);}var t0=Date.now(),seg=[],cnt=0;for(var i=0;i<eps.length;i++){var parts=[];for(var j=0;j<eps[i].length;j++){var en=eps[i][j][0],pu=eps[i][j][1],vu=pu;if(Date.now()-t0<30000&&cnt<24){cnt++;try{var ph=R(pu);var k=ph.indexOf('player_aaaa');if(k>=0){var um=ph.substring(k).match(/\\\"url\\\":\\\"([^\\\"]+)\\\"/);if(um&&um[1]){vu=um[1].replace(/\\\\\\\\\\\\//g,'/');}}}catch(e){}}parts.push(en+'$'+vu);}seg.push(parts.join('#'));}VOD={vod_id:id,vod_name:nm,vod_pic:pic,vod_content:desc,vod_play_from:from.join('$$$'),vod_play_url:seg.join('$$$')};\", \"搜索\": \"js:var H='https://m.yncmfs.com';var UA='Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';function R(u){try{return request(u,{headers:{'User-Agent':UA}});}catch(e){return '';}}function F(p){p=String(p||'');if(p.indexOf('//')===0)return 'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}var wd='';try{wd=String((typeof KEY!=='undefined'&&KEY)?KEY:input);}catch(e){wd='';}var d=null;try{d=JSON.parse(R(H+'/index.php/ajax/suggest?mid=1&wd='+encodeURIComponent(wd)));}catch(e){}var L=[];if(d&&d.list){for(var i=0;i<d.list.length;i++){var t=d.list[i];L.push({vod_id:t.id,vod_name:t.name,vod_pic:F(t.pic),vod_remarks:''});}}VODS=L;\"};"
     }
 }
 
