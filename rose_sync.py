@@ -256,7 +256,8 @@ LOCK_FIELDS = {'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
                       'clearfix&&</div>", "播放数组": "stui-content__playlist clearfix&&</ul>", "播放列表": "<a&&</a>", '
                       '"播放标题": ">&&<", "播放链接": "href=\\"&&\\""}'},
  'sm影视': {'ext': {'分类url': 'https://www.zd2007.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html'}},
- 'iysdq': {'ext': {'分类url': 'https://www.iysdq.me/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html'}},
+ 'iysdq': {'ext': {'分类url': 'https://www.iysdq.me/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html',
+                   '图片': 'data-src="&&"'}},
  '322影视': {'ext_full': '{"请求头": "User-Agent$okhttp/3.15.0", "主页url": "https://www.qpgyy5.net/", "分类url": '
                        '"https://www.qpgyy5.net/ty/{cateId}-{catePg}.html", "分类": '
                        '"电影$919797#电视剧$919811#综艺$919820#动漫$919826#体育赛事$919839#影视解说$919842#短剧$919843#预告片$919851", "数组": '
