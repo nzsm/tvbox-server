@@ -249,7 +249,7 @@ LOCK_FIELDS = {'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
                        '线路': '<ul class="myui-content__list&&</ul>',
                        '播放数组': '<li&&</li>',
                        '播放': 'href="&&"'}},
- '星空影视': {'ext_full': '{"主页url": "https://www.xingkong123.com/", "分类url": '
+ '星空影视': {'ext_full': '{"请求头": "User-Agent$okhttp/3.15.0", "主页url": "https://www.xingkong123.com/", "分类url": '
                       '"https://www.xingkong123.com/xktype/{cateId}/page/{catePg}.html", "分类": '
                       '"电影$1#剧集$2#动漫$4#综艺$3#理论片$20", "数组": "stui-vodlist__thumb&&</a>", "标题": "title=\\"&&\\"", "图片": '
                       '"data-original=\\"&&\\"", "链接": "href=\\"&&\\"", "简介": "stui-content__desc col-pd '
@@ -257,7 +257,7 @@ LOCK_FIELDS = {'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
                       '"播放标题": ">&&<", "播放链接": "href=\\"&&\\""}'},
  'sm影视': {'ext': {'分类url': 'https://www.zd2007.com/sh/1-----------/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html'}},
  'iysdq': {'ext': {'分类url': 'https://www.iysdq.me/vodtype/1/area/{area}/by/{by}/class/{class}/id/{cateId}/page/{catePg}/year/{year}.html'}},
- '322影视': {'ext_full': '{"主页url": "https://www.qpgyy5.net/", "分类url": '
+ '322影视': {'ext_full': '{"请求头": "User-Agent$okhttp/3.15.0", "主页url": "https://www.qpgyy5.net/", "分类url": '
                        '"https://www.qpgyy5.net/ty/{cateId}-{catePg}.html", "分类": '
                        '"电影$919797#电视剧$919811#综艺$919820#动漫$919826#体育赛事$919839#影视解说$919842#短剧$919843#预告片$919851", "数组": '
                        '"ewave-vodlist__box&&</li>", "标题": "title=\\"&&\\"", "图片": "src=\\"&&\\"", "链接": '
