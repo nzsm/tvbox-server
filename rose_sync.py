@@ -88,10 +88,11 @@ KEEP_SITES = [
         "key": "csp_YQKan",
         "name": "🧿一起看┃App",
         "type": 3,
-        "api": "csp_YQKan",
+        "api": "./js/drpy2.min.js",
+        "ext": "./libs/js/yqk.js",
         "searchable": 1,
         "quickSearch": 1,
-        "changeable": 1,
+        "filterable": 0,
     },
     ]
 # 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
