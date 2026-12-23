@@ -66,11 +66,11 @@ KEEP_SITES = [
     {
         "key": "艾旦影视",
         "name": "🧿艾旦┃蓝光",
-        "type": 3,
-        "api": "./js/drpy2.min.js",
+        "type": 1,
+        "api": "https://lovedan.net/api.php/provide/vod/",
         "searchable": 1,
         "quickSearch": 1,
-        "ext": "__INLINE_AIDAN_JS__",
+        "filterable": 0,
     },
     {
         "key": "sm精简",
