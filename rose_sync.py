@@ -79,7 +79,8 @@ KEEP_SITES = [
         "name": "🧿2345┃影视",
         "type": 3,
         "api": "./js/drpy2.min.js",
-        "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/libs/js/2345.js",
+        # 内联规则：不走远程 js，避免 raw 拉不动时整站空白
+        "ext": "__INLINE_2345_JS__",
         "searchable": 0,
         "quickSearch": 0,
         "filterable": 0,
@@ -89,7 +90,7 @@ KEEP_SITES = [
         "name": "🧿一起看┃App",
         "type": 3,
         "api": "./js/drpy2.min.js",
-        "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/libs/js/yqk.js",
+        "ext": "__INLINE_YQK_JS__",
         "searchable": 1,
         "quickSearch": 1,
         "filterable": 0,
@@ -395,14 +396,20 @@ def enforce_keep_sites(cfg):
     - 上游有同 key 的站：原地替换成本地版本（保住位置，不吃上游的错误定义）
     - 上游没有：追加到末尾（上游整体重写时补回）
     """
+    _SENTINELS = {
+        '__INLINE_AIDAN_JS__': os.path.join(REPO, 'js', 'aidan.js'),
+        '__INLINE_2345_JS__': os.path.join(REPO, 'libs', 'js', '2345.js'),
+        '__INLINE_YQK_JS__': os.path.join(REPO, 'libs', 'js', 'yqk.js'),
+    }
+
     def _resolve(k):
         k = dict(k)
-        if k.get('ext') == '__INLINE_AIDAN_JS__':
-            f = os.path.join(REPO, 'js', 'aidan.js')
+        f = _SENTINELS.get(k.get('ext'))
+        if f:
             try:
                 k['ext'] = open(f, encoding='utf-8').read()
             except Exception as e:
-                log('读取 aidan.js 失败：%s' % e)
+                log('读取 %s 失败：%s' % (os.path.basename(f), e))
                 k.pop('ext', None)
         return k
 
