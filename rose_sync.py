@@ -72,17 +72,7 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 0,
     },
-    {
-        "key": "sm精简",
-        "name": "🧿神马┃精简版·可删",
-        "type": 3,
-        "api": "./js/drpy2.min.js",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 0,
-        "ext": 'var rule = {"title": "神马精简", "host": "https://www.sdinspur.com", "homeUrl": "https://www.sdinspur.com/index.php/ajax/data?mid=1&tid=1&limit=20&page=1", "url": "https://www.sdinspur.com/index.php/ajax/data?mid=1&fypage=1&limit=20&page=fypage&tid=fyclass", "searchUrl": "https://www.sdinspur.com/index.php/ajax/suggest?mid=1&wd=**", "detailUrl": "https://www.sdinspur.com/post/fyid/", "headers": {"User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"}, "timeout": 20000, "limit": 20, "play_parse": true, "searchable": 1, "quickSearch": 1, "filterable": 0, "class_name": "电影&剧集&综艺&动漫&伦理", "class_url": "1&2&3&4&41", "推荐": "js:var H=\'https://www.sdinspur.com\';var r=\'\';try{r=request(input);}catch(e){}var o=[];try{var a=JSON.parse(r).list||[];for(var i=0;i<a.length;i++){var t=a[i],p=String(t.vod_pic||\'\');if(p.charAt(0)==\'/\')p=H+p;o.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:p,vod_remarks:t.vod_remarks||\'\'});}}catch(e){}VODS=o;", "一级": "js:var H=\'https://www.sdinspur.com\';var r=\'\';try{r=request(input);}catch(e){}var o=[];try{var a=JSON.parse(r).list||[];for(var i=0;i<a.length;i++){var t=a[i],p=String(t.vod_pic||\'\');if(p.charAt(0)==\'/\')p=H+p;o.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:p,vod_remarks:t.vod_remarks||\'\'});}}catch(e){}VODS=o;", "二级": "js:var H=\'https://www.sdinspur.com\';var id=(input.match(/\\\\/post\\\\/(\\\\d+)\\\\//)||[])[1]||input;var h=\'\';try{h=request(input);}catch(e){}var nm=((h.match(/<h1[^>]*>([\\\\s\\\\S]*?)<\\\\/h1>/)||[])[1]||\'\').replace(/<[^>]+>/g,\'\').trim()||id,pic=((h.match(/(?:data-src|data-original|src)=\\"([^\\"]*upload[^\\"]*)\\"/)||[])[1]||\'\');if(pic.charAt(0)==\'/\')pic=H+pic;var de=((h.match(/<meta name=\\"description\\" content=\\"([^\\"]*)\\"/)||[])[1]||\'\'),re=/\\\\/pl\\\\/(\\\\d+)-(\\\\d+)-(\\\\d+)\\\\//g,g={},ord=[],m;while((m=re.exec(h))!==null){if(!g[m[2]]){g[m[2]]=[];ord.push(m[2]);}g[m[2]].push([+m[3],H+\'/pl/\'+m[1]+\'-\'+m[2]+\'-\'+m[3]+\'/\']);}var F=[],U=[];for(var i=0;i<ord.length;i++){var L=g[ord[i]];L.sort(function(x,y){return x[0]-y[0];});var ps=[];for(var j=0;j<L.length;j++){var u=L[j][1];try{var p=request(u),k=p.indexOf(\'player_aaaa\');if(k>=0){var um=p.substring(k).match(/\\"url\\":\\"([^\\"]+)\\"/);if(um)u=um[1].replace(/\\\\\\\\\\\\//g,\'/\');}else{var mu=p.match(/https?:[^\\"\'\\\\s]+\\\\.(?:m3u8|mp4)[^\\"\'\\\\s]*/);if(mu)u=mu[0];}}catch(e){}ps.push(\'第\'+L[j][0]+\'集$\'+u);}if(ps.length){F.push(\'线路\'+(i+1));U.push(ps.join(\'#\'));}}VOD={vod_id:id,vod_name:nm,vod_pic:pic,vod_content:de,vod_play_from:F.join(\'$$$\'),vod_play_url:U.join(\'$$$\')};", "搜索": "js:var H=\'https://www.sdinspur.com\';var r=\'\';try{r=request(input);}catch(e){}var o=[];try{var a=JSON.parse(r).list||[];for(var i=0;i<a.length;i++){var t=a[i],p=String(t.pic||\'\');if(p.charAt(0)==\'/\')p=H+p;o.push({vod_id:t.id,vod_name:t.name,vod_pic:p,vod_remarks:\'\'});}}catch(e){}VODS=o;"};',
-    },
-]
+    ]
 ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
 SPIDER_BASE = ('https://raw.githubusercontent.com/'
