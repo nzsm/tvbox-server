@@ -281,58 +281,89 @@ LOCK_FIELDS = {'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
                              '"电影&电视剧&综艺&动漫&短剧", "class_url": "1&2&3&4&31", "推荐": "js:var '
                              "H='https://m.yncmfs.com';var UAB='Mozilla/5.0 (Linux; Android 13; SM-S9080) "
                              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';var "
-                             "UAL=['okhttp/3.15.0',UAB,''];var LOG=[];function R(u){var t='';for(var "
-                             'i=0;i<UAL.length;i++){try{ '
-                             "if(UAL[i]){t=request(u,{headers:{'User-Agent':UAL[i],'Accept':'*/*'}});}else{t=request(u);} "
-                             "}catch(e){t='';LOG.push('e'+i+':'+String(e&&e.message?e.message:e).substring(0,12));}t=String(t||'');if(t.length>40&&t.indexOf('{')>=0){var "
-                             "k0=t.indexOf('{');if(k0>0)t=t.substring(k0);return "
-                             "t;}LOG.push('u'+i+':'+t.length+(t.indexOf('403')>=0?':403':''));}return '';}function "
+                             "UAL=['okhttp/3.15.0',UAB,''];var LOG=[];var LB='';function "
+                             "ISJ(t){t=String(t||'');if(t.length<40)return false;var "
+                             "k=t.indexOf('{');if(k<0||k>200)return false;var "
+                             'hh=t.substring(0,200).toLowerCase();return '
+                             "hh.indexOf('<html')<0&&hh.indexOf('<!doctype')<0&&hh.indexOf('<head')<0;}function "
+                             "TXT(t){var k=t.indexOf('{');return k>0?t.substring(k):t;}function TK(t){var "
+                             "m=String(t||'').match(/btwaf=([A-Za-z0-9%_.\\\\-]{6,})/);return m?m[1]:'';}function "
+                             "TI(t){var m=String(t||'').match(/<title>([^<]{0,40})/i);return m?m[1]:'';}function "
+                             'ONE(u,ua){var '
+                             "t='';try{t=ua?request(u,{headers:{'User-Agent':ua,'Accept':'*/*'}}):request(u);}catch(e){LOG.push('x:'+String(e&&e.message?e.message:e).substring(0,12));return "
+                             "'';}return String(t||'');}function R(u){for(var i=0;i<UAL.length;i++){var "
+                             't=ONE(u,UAL[i]);if(t.length>20)LB=t;if(ISJ(t))return TXT(t);var '
+                             "tk=TK(t);LOG.push('u'+i+':'+t.length+(tk?':waf':''));if(tk){var "
+                             "u2=u+(u.indexOf('?')>=0?'&':'?')+'btwaf='+tk;var "
+                             't2=ONE(u2,UAL[i]);if(t2.length>20)LB=t2;if(ISJ(t2))return '
+                             "TXT(t2);LOG.push('w'+i+':'+t2.length+':'+TK(t2?t2:''));}}return '';}function "
                              "F(p){p=String(p||'');if(p.indexOf('//')===0)return "
                              "'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}function SET(o){try{if(typeof "
                              "setResult2==='function'){setResult2(o);return;}}catch(e){}try{VODS=o.list;}catch(e){}}function "
                              "DIAG(msg){var s=String(msg||'unknown').replace(/[\\\\r\\\\n\\\\t]+/g,' ');var "
-                             "arr=[],c;for(c=0;c<s.length&&arr.length<6;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
+                             "arr=[],c;for(c=0;c<s.length&&arr.length<8;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
                              'L2=[];for(var '
                              "i=0;i<arr.length;i++){L2.push({vod_id:'dg'+i,vod_name:arr[i],vod_pic:'',vod_remarks:'自检'+(i+1)+'/'+arr.length});}return "
                              "L2;}var txt=R(H+'/index.php/ajax/data?mid=1&tid=1&limit=10&page=1');var L=[];var "
-                             "e3='';try{var dd=JSON.parse(txt);if(dd&&dd.list){for(var i=0;i<dd.list.length;i++){var "
-                             "t=dd.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}}catch(e){e3=String(e&&e.message?e.message:e);}VODS=L.length?L.slice(0,20):DIAG('rec "
-                             'L[\'+LOG.join(\'|\')+\'] len=\'+txt.length+\' \'+e3+\' \'+txt.substring(0,30));", "一级": '
-                             '"js:var H=\'https://m.yncmfs.com\';var UAB=\'Mozilla/5.0 (Linux; Android 13; SM-S9080) '
+                             'dd=null;try{dd=JSON.parse(txt);}catch(e){}if(dd&&dd.list){for(var '
+                             'i=0;i<dd.list.length;i++){var '
+                             "t=dd.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}VODS=L.length?L.slice(0,20):DIAG('rec "
+                             'T=\'+TI(LB)+\' len=\'+(txt?txt.length:0)+\' L[\'+LOG.join(\'|\')+\']\');", "一级": "js:var '
+                             "H='https://m.yncmfs.com';var UAB='Mozilla/5.0 (Linux; Android 13; SM-S9080) "
                              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';var "
-                             "UAL=['okhttp/3.15.0',UAB,''];var LOG=[];function R(u){var t='';for(var "
-                             'i=0;i<UAL.length;i++){try{ '
-                             "if(UAL[i]){t=request(u,{headers:{'User-Agent':UAL[i],'Accept':'*/*'}});}else{t=request(u);} "
-                             "}catch(e){t='';LOG.push('e'+i+':'+String(e&&e.message?e.message:e).substring(0,12));}t=String(t||'');if(t.length>40&&t.indexOf('{')>=0){var "
-                             "k0=t.indexOf('{');if(k0>0)t=t.substring(k0);return "
-                             "t;}LOG.push('u'+i+':'+t.length+(t.indexOf('403')>=0?':403':''));}return '';}function "
+                             "UAL=['okhttp/3.15.0',UAB,''];var LOG=[];var LB='';function "
+                             "ISJ(t){t=String(t||'');if(t.length<40)return false;var "
+                             "k=t.indexOf('{');if(k<0||k>200)return false;var "
+                             'hh=t.substring(0,200).toLowerCase();return '
+                             "hh.indexOf('<html')<0&&hh.indexOf('<!doctype')<0&&hh.indexOf('<head')<0;}function "
+                             "TXT(t){var k=t.indexOf('{');return k>0?t.substring(k):t;}function TK(t){var "
+                             "m=String(t||'').match(/btwaf=([A-Za-z0-9%_.\\\\-]{6,})/);return m?m[1]:'';}function "
+                             "TI(t){var m=String(t||'').match(/<title>([^<]{0,40})/i);return m?m[1]:'';}function "
+                             'ONE(u,ua){var '
+                             "t='';try{t=ua?request(u,{headers:{'User-Agent':ua,'Accept':'*/*'}}):request(u);}catch(e){LOG.push('x:'+String(e&&e.message?e.message:e).substring(0,12));return "
+                             "'';}return String(t||'');}function R(u){for(var i=0;i<UAL.length;i++){var "
+                             't=ONE(u,UAL[i]);if(t.length>20)LB=t;if(ISJ(t))return TXT(t);var '
+                             "tk=TK(t);LOG.push('u'+i+':'+t.length+(tk?':waf':''));if(tk){var "
+                             "u2=u+(u.indexOf('?')>=0?'&':'?')+'btwaf='+tk;var "
+                             't2=ONE(u2,UAL[i]);if(t2.length>20)LB=t2;if(ISJ(t2))return '
+                             "TXT(t2);LOG.push('w'+i+':'+t2.length+':'+TK(t2?t2:''));}}return '';}function "
                              "F(p){p=String(p||'');if(p.indexOf('//')===0)return "
                              "'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}function SET(o){try{if(typeof "
                              "setResult2==='function'){setResult2(o);return;}}catch(e){}try{VODS=o.list;}catch(e){}}function "
                              "DIAG(msg){var s=String(msg||'unknown').replace(/[\\\\r\\\\n\\\\t]+/g,' ');var "
-                             "arr=[],c;for(c=0;c<s.length&&arr.length<6;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
+                             "arr=[],c;for(c=0;c<s.length&&arr.length<8;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
                              'L2=[];for(var '
                              "i=0;i<arr.length;i++){L2.push({vod_id:'dg'+i,vod_name:arr[i],vod_pic:'',vod_remarks:'自检'+(i+1)+'/'+arr.length});}return "
                              "L2;}var pg=parseInt(MY_PAGE)||1;var cate=String(MY_CATE||'');var "
                              "txt=R(H+'/index.php/ajax/data?mid=1&tid='+cate+'&limit=10&page='+pg);var L=[];var "
                              'dd=null;var '
-                             "e3='';try{dd=JSON.parse(txt);}catch(e){e3=String(e&&e.message?e.message:e);}if(dd&&dd.list){for(var "
+                             "e3='';try{dd=JSON.parse(txt);}catch(e){e3=String(e&&e.message?e.message:e).substring(0,24);}if(dd&&dd.list){for(var "
                              'i=0;i<dd.list.length;i++){var '
-                             "t=dd.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}if(L.length){SET({page:pg,pagecount:parseInt(dd.pagecount)||pg,limit:L.length,total:parseInt(dd.total)||0,list:L});}else{SET({page:1,pagecount:1,limit:6,total:6,list:DIAG('c='+cate+' "
-                             "p='+pg+' L['+LOG.join('|')+'] len='+txt.length+' '+e3+' "
-                             '\'+txt.substring(0,30))});}", "二级": "js:var H=\'https://m.yncmfs.com\';var '
-                             "UAB='Mozilla/5.0 (Linux; Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) "
-                             "Chrome/120.0.0.0 Mobile Safari/537.36';var UAL=['okhttp/3.15.0',UAB,''];var "
-                             "LOG=[];function R(u){var t='';for(var i=0;i<UAL.length;i++){try{ "
-                             "if(UAL[i]){t=request(u,{headers:{'User-Agent':UAL[i],'Accept':'*/*'}});}else{t=request(u);} "
-                             "}catch(e){t='';LOG.push('e'+i+':'+String(e&&e.message?e.message:e).substring(0,12));}t=String(t||'');if(t.length>40&&t.indexOf('{')>=0){var "
-                             "k0=t.indexOf('{');if(k0>0)t=t.substring(k0);return "
-                             "t;}LOG.push('u'+i+':'+t.length+(t.indexOf('403')>=0?':403':''));}return '';}function "
+                             "t=dd.list[i];L.push({vod_id:t.vod_id,vod_name:t.vod_name,vod_pic:F(t.vod_pic),vod_remarks:t.vod_remarks||''});}}if(L.length){SET({page:pg,pagecount:parseInt(dd.pagecount)||pg,limit:L.length,total:parseInt(dd.total)||0,list:L});}else{SET({page:1,pagecount:1,limit:8,total:8,list:DIAG('c='+cate+' "
+                             "p='+pg+' T='+TI(LB)+' len='+(txt?txt.length:0)+' L['+LOG.join('|')+'] "
+                             '\'+e3)});}", "二级": "js:var H=\'https://m.yncmfs.com\';var UAB=\'Mozilla/5.0 (Linux; '
+                             'Android 13; SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile '
+                             "Safari/537.36';var UAL=['okhttp/3.15.0',UAB,''];var LOG=[];var LB='';function "
+                             "ISJ(t){t=String(t||'');if(t.length<40)return false;var "
+                             "k=t.indexOf('{');if(k<0||k>200)return false;var "
+                             'hh=t.substring(0,200).toLowerCase();return '
+                             "hh.indexOf('<html')<0&&hh.indexOf('<!doctype')<0&&hh.indexOf('<head')<0;}function "
+                             "TXT(t){var k=t.indexOf('{');return k>0?t.substring(k):t;}function TK(t){var "
+                             "m=String(t||'').match(/btwaf=([A-Za-z0-9%_.\\\\-]{6,})/);return m?m[1]:'';}function "
+                             "TI(t){var m=String(t||'').match(/<title>([^<]{0,40})/i);return m?m[1]:'';}function "
+                             'ONE(u,ua){var '
+                             "t='';try{t=ua?request(u,{headers:{'User-Agent':ua,'Accept':'*/*'}}):request(u);}catch(e){LOG.push('x:'+String(e&&e.message?e.message:e).substring(0,12));return "
+                             "'';}return String(t||'');}function R(u){for(var i=0;i<UAL.length;i++){var "
+                             't=ONE(u,UAL[i]);if(t.length>20)LB=t;if(ISJ(t))return TXT(t);var '
+                             "tk=TK(t);LOG.push('u'+i+':'+t.length+(tk?':waf':''));if(tk){var "
+                             "u2=u+(u.indexOf('?')>=0?'&':'?')+'btwaf='+tk;var "
+                             't2=ONE(u2,UAL[i]);if(t2.length>20)LB=t2;if(ISJ(t2))return '
+                             "TXT(t2);LOG.push('w'+i+':'+t2.length+':'+TK(t2?t2:''));}}return '';}function "
                              "F(p){p=String(p||'');if(p.indexOf('//')===0)return "
                              "'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}function SET(o){try{if(typeof "
                              "setResult2==='function'){setResult2(o);return;}}catch(e){}try{VODS=o.list;}catch(e){}}function "
                              "DIAG(msg){var s=String(msg||'unknown').replace(/[\\\\r\\\\n\\\\t]+/g,' ');var "
-                             "arr=[],c;for(c=0;c<s.length&&arr.length<6;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
+                             "arr=[],c;for(c=0;c<s.length&&arr.length<8;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
                              'L2=[];for(var '
                              "i=0;i<arr.length;i++){L2.push({vod_id:'dg'+i,vod_name:arr[i],vod_pic:'',vod_remarks:'自检'+(i+1)+'/'+arr.length});}return "
                              "L2;}var id=String(input);var h=R(H+'/vssydt/'+id+'.html');var nm='';var "
@@ -350,20 +381,30 @@ LOCK_FIELDS = {'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
                              "ph=R(pu);var kk=ph.indexOf('player_aaaa');if(kk>=0){var "
                              'um=ph.substring(kk).match(/\\"url\\":\\"([^\\"]+)\\"/);if(um&&um[1]){vu=um[1].replace(/\\\\\\\\\\\\//g,\'/\');}}}catch(e){}}parts.push(en+\'$\'+vu);}sg.push(parts.join(\'#\'));}if(!sg.length){VOD={vod_id:id,vod_name:\'详情 '
                              "len='+h.length+' "
-                             '\'+h.substring(0,40),vod_pic:\'\',vod_content:\'\',vod_play_from:\'\',vod_play_url:\'\'};}else{VOD={vod_id:id,vod_name:nm||(\'id\'+id),vod_pic:pic,vod_content:desc,vod_play_from:from.join(\'$$$\'),vod_play_url:sg.join(\'$$$\')};}", '
+                             'T=\'+TI(h),vod_pic:\'\',vod_content:\'\',vod_play_from:\'\',vod_play_url:\'\'};}else{VOD={vod_id:id,vod_name:nm||(\'id\'+id),vod_pic:pic,vod_content:desc,vod_play_from:from.join(\'$$$\'),vod_play_url:sg.join(\'$$$\')};}", '
                              '"搜索": "js:var H=\'https://m.yncmfs.com\';var UAB=\'Mozilla/5.0 (Linux; Android 13; '
                              'SM-S9080) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile '
-                             "Safari/537.36';var UAL=['okhttp/3.15.0',UAB,''];var LOG=[];function R(u){var "
-                             "t='';for(var i=0;i<UAL.length;i++){try{ "
-                             "if(UAL[i]){t=request(u,{headers:{'User-Agent':UAL[i],'Accept':'*/*'}});}else{t=request(u);} "
-                             "}catch(e){t='';LOG.push('e'+i+':'+String(e&&e.message?e.message:e).substring(0,12));}t=String(t||'');if(t.length>40&&t.indexOf('{')>=0){var "
-                             "k0=t.indexOf('{');if(k0>0)t=t.substring(k0);return "
-                             "t;}LOG.push('u'+i+':'+t.length+(t.indexOf('403')>=0?':403':''));}return '';}function "
+                             "Safari/537.36';var UAL=['okhttp/3.15.0',UAB,''];var LOG=[];var LB='';function "
+                             "ISJ(t){t=String(t||'');if(t.length<40)return false;var "
+                             "k=t.indexOf('{');if(k<0||k>200)return false;var "
+                             'hh=t.substring(0,200).toLowerCase();return '
+                             "hh.indexOf('<html')<0&&hh.indexOf('<!doctype')<0&&hh.indexOf('<head')<0;}function "
+                             "TXT(t){var k=t.indexOf('{');return k>0?t.substring(k):t;}function TK(t){var "
+                             "m=String(t||'').match(/btwaf=([A-Za-z0-9%_.\\\\-]{6,})/);return m?m[1]:'';}function "
+                             "TI(t){var m=String(t||'').match(/<title>([^<]{0,40})/i);return m?m[1]:'';}function "
+                             'ONE(u,ua){var '
+                             "t='';try{t=ua?request(u,{headers:{'User-Agent':ua,'Accept':'*/*'}}):request(u);}catch(e){LOG.push('x:'+String(e&&e.message?e.message:e).substring(0,12));return "
+                             "'';}return String(t||'');}function R(u){for(var i=0;i<UAL.length;i++){var "
+                             't=ONE(u,UAL[i]);if(t.length>20)LB=t;if(ISJ(t))return TXT(t);var '
+                             "tk=TK(t);LOG.push('u'+i+':'+t.length+(tk?':waf':''));if(tk){var "
+                             "u2=u+(u.indexOf('?')>=0?'&':'?')+'btwaf='+tk;var "
+                             't2=ONE(u2,UAL[i]);if(t2.length>20)LB=t2;if(ISJ(t2))return '
+                             "TXT(t2);LOG.push('w'+i+':'+t2.length+':'+TK(t2?t2:''));}}return '';}function "
                              "F(p){p=String(p||'');if(p.indexOf('//')===0)return "
                              "'https:'+p;if(p.charAt(0)==='/')return H+p;return p;}function SET(o){try{if(typeof "
                              "setResult2==='function'){setResult2(o);return;}}catch(e){}try{VODS=o.list;}catch(e){}}function "
                              "DIAG(msg){var s=String(msg||'unknown').replace(/[\\\\r\\\\n\\\\t]+/g,' ');var "
-                             "arr=[],c;for(c=0;c<s.length&&arr.length<6;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
+                             "arr=[],c;for(c=0;c<s.length&&arr.length<8;c+=26){arr.push(s.substring(c,c+26));}if(!arr.length)arr.push('unknown');var "
                              'L2=[];for(var '
                              "i=0;i<arr.length;i++){L2.push({vod_id:'dg'+i,vod_name:arr[i],vod_pic:'',vod_remarks:'自检'+(i+1)+'/'+arr.length});}return "
                              "L2;}var wd='';try{wd=String((typeof "
