@@ -94,6 +94,21 @@ KEEP_SITES = [
 # 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
 DROP_KEYS = {'22', '18'}
 
+# ---------------------------------------------------------------- 本地优先合并
+# 同步规则（按用户口径）：
+#   1) 上游新出现的站 → 追加进配置，只加新的
+#   2) 本地已有的站（key 或名称相同）→ 原样保留，不吃上游配置，
+#      哪怕上游那份"看起来更新"也不覆盖
+#   3) 本地手动删掉的站 → 记进 sync_state.json 的 muted，以后永不同步回来
+# 想永久禁某个站也可以直接写进下面两个集合（按 key 或按名称）
+MUTED_KEYS = set()
+MUTED_NAMES = set()
+STATE_FILE = os.path.join(REPO, 'sync_state.json')
+
+# 本次运行解析出来的禁用名单（merge 时填充，锁定/回压时也要绕开）
+_MUTED_K = set()
+_MUTED_N = set()
+
 ASSET_DIR = os.path.join(REPO, 'rose')
 JAR = os.path.join(REPO, 'jar', 'qist_spider.jar')
 SPIDER_BASE = ('https://raw.githubusercontent.com/'
@@ -341,6 +356,8 @@ def apply_lock_fields(cfg, stage=''):
     by_key = {str(s.get('key') or ''): s for s in sites}
     hit = 0
     for key, spec in LOCK_FIELDS.items():
+        if key in _MUTED_K:
+            continue          # 已被用户手动剔除的站，不再往配置里塞字段
         s = by_key.get(key)
         if not s:
             continue
@@ -386,8 +403,10 @@ def enforce_keep_sites(cfg):
         return k
 
     sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
-    keep_by_key = {str(k['key']): _resolve(k) for k in KEEP_SITES}
-    order = [str(k['key']) for k in KEEP_SITES]
+    # 用户手动删掉的站，即使写在这张锁定表里也不再补回
+    keep_list = [k for k in KEEP_SITES if str(k.get('key')) not in _MUTED_K]
+    keep_by_key = {str(k['key']): _resolve(k) for k in keep_list}
+    order = [str(k['key']) for k in keep_list]
 
     used = set()
     out = []
@@ -486,6 +505,100 @@ def rebuild_merged(dry=False):
         log('已写入 %s' % merged_path)
 
 
+def load_state():
+    try:
+        st = json.load(open(STATE_FILE, encoding='utf-8'))
+        return st if isinstance(st, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_state(cfg):
+    """把「永不同步名单」+ 本次最终站表落盘，供下次判断手动剔除"""
+    try:
+        sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
+        st = {
+            'muted_keys': sorted(k for k in _MUTED_K if k),
+            'muted_names': sorted(n for n in _MUTED_N if n),
+            'last_keys': {str(s.get('key')): str(s.get('name') or '')
+                          for s in sites if s.get('key')},
+        }
+        with open(STATE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(st, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        log('同步状态已记录：永不同步 %d 个 / 站表 %d 条'
+            % (len(st['muted_keys']) + len(st['muted_names']), len(st['last_keys'])))
+    except Exception as e:
+        log('同步状态写入失败：%s' % str(e)[:80])
+
+
+def merge_local_first(cfg, dry=False):
+    """本地优先合并：只增、不改、不删
+
+    - 本地已有（key 相同 或 名称相同）→ 保留本地版本，上游同站配置一律不覆盖
+    - 上次同步时本地还有、这次本地没有了 → 认定用户手动删了，记进永不同步名单
+    - 上游新站（key 和名称都新）→ 追加到末尾
+    """
+    global _MUTED_K, _MUTED_N
+    up_sites = [s for s in (cfg.get('sites') or []) if isinstance(s, dict)]
+
+    local_cfg = None
+    if os.path.exists(OUT):
+        try:
+            local_cfg = json.load(open(OUT, encoding='utf-8'))
+        except Exception as e:
+            log('本地 rose.json 读取失败（%s），本次按上游原样写' % str(e)[:60])
+    if not local_cfg:
+        log('本地还没有 rose.json，首次同步按上游原样落盘')
+        return cfg
+
+    local_sites = [s for s in (local_cfg.get('sites') or []) if isinstance(s, dict)]
+    st = load_state()
+    _MUTED_K = set(MUTED_KEYS) | {str(x) for x in (st.get('muted_keys') or [])}
+    _MUTED_N = set(MUTED_NAMES) | {str(x) for x in (st.get('muted_names') or [])}
+
+    # 手动删除检测：上次同步终点还在、现在本地没有 → 用户手删
+    last = st.get('last_keys') or {}
+    cur_keys = {str(s.get('key') or '') for s in local_sites}
+    gone = [k for k in last if k and k not in cur_keys]
+    for k in gone:
+        _MUTED_K.add(str(k))
+        nm = str(last.get(k) or '')
+        if nm:
+            _MUTED_N.add(nm)
+    if gone:
+        log('检测到手动剔除 %d 个站，已记入永不同步名单：%s'
+            % (len(gone), '、'.join(gone)))
+
+    out = [dict(s) for s in local_sites]
+    have_k = {str(s.get('key') or '') for s in out}
+    have_n = {str(s.get('name') or '') for s in out}
+
+    added, kept, banned = [], 0, 0
+    for s in up_sites:
+        k = str(s.get('key') or '')
+        nm = str(s.get('name') or '')
+        if (k and k in _MUTED_K) or (nm and nm in _MUTED_N):
+            banned += 1
+            continue
+        if (k and k in have_k) or (nm and nm in have_n):
+            kept += 1          # 本地已有：名称/key 一样就不动，配置不同也不覆盖
+            continue
+        out.append(dict(s))
+        if k:
+            have_k.add(k)
+        if nm:
+            have_n.add(nm)
+        added.append(nm or k or '(无名)')
+
+    cfg['sites'] = out
+    log('本地优先合并：保留本地 %d 站（吃掉上游同站 %d 个）/ 新增 %d 站 / 禁用跳过 %d 个'
+        % (len(local_sites), kept, len(added), banned))
+    if added:
+        log('  新增站点：%s' % '、'.join(added))
+    return cfg
+
+
 def main(args=None):
     args = list(sys.argv[1:] if args is None else args)
     dry = '--dry-run' in args
@@ -517,6 +630,10 @@ def main(args=None):
         return 1
 
     log('拿到配置：%d 个站点 / %d 条直播' % (len(sites), len(cfg.get('lives') or [])))
+
+    # 本地优先：只加新站、不覆盖本地同站、手动删掉的永不回来
+    cfg = merge_local_first(cfg, dry=dry)
+    sites = cfg.get('sites') or []
 
     # 1) 收集并镜像对方域名下的资源
     assets = []
@@ -618,13 +735,21 @@ def main(args=None):
     except Exception as e:
         log('锁定回压失败：%s' % str(e)[:100])
 
+    # 记录本次最终站表 + 永不同步名单，下次据此判断「用户手动删了哪个站」
+    if not dry:
+        try:
+            final = json.load(open(OUT, encoding='utf-8'))
+            save_state(final)
+        except Exception as e:
+            log('同步状态记录跳过：%s' % str(e)[:80])
+
     # 同步重建「hl13 + rose」的合并配置
     rebuild_merged()
 
     if commit and (changed or downloaded):
         try:
             subprocess.run(['git', 'add', '-f', 'rose.json', 'rose', 'hlrose.json',
-                            'domain_health.json'],
+                            'domain_health.json', 'sync_state.json', 'rose_sync.py'],
                            cwd=REPO, check=True)
             diff = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=REPO)
             if diff.returncode == 0:
