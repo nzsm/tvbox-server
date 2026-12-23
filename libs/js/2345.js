@@ -10,10 +10,15 @@ var rule = {
     },
     timeout: 20000,
     limit: 60,
-    play_parse: false,
+    play_parse: true,
     searchable: 0,
     quickSearch: 0,
     filterable: 0,
+
+    // 喜福网的 mp4 有防盗链：不带 Referer 直接 403，这里统一补上
+    lazy: 'js:' +
+        'var s=String(typeof input==="undefined"?"":input).trim();' +
+        'if(/^https?:/.test(s)){input={parse:0,url:s,header:{"Referer":"https://v.contentchina.com/","User-Agent":"Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"}};}',
 
     // 分类来自 index 的 categories_list；id 用序号，0 是推荐
     class_parse: 'js:' +
