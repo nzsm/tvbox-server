@@ -72,14 +72,17 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 0,
     },
+    # 2345：官方影视已停服（kan.2345.com 只剩跳 video.contentchina.com），
+    # 改为喜福网短剧 JSON 接口：sp-api.contentchina.com/website/v1/index + /detail
     {
         "key": "csp_SP2345",
         "name": "🧿2345┃影视",
         "type": 3,
-        "api": "csp_SP2345",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "api": "./js/drpy2.min.js",
+        "ext": "./libs/js/2345.js",
+        "searchable": 0,
+        "quickSearch": 0,
+        "filterable": 0,
     },
     {
         "key": "csp_YQKan",
