@@ -98,6 +98,8 @@ KEEP_SITES = [
     ]
 # 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
 DROP_KEYS = {'22', '18'}
+# 明文 http 直播源：链路上会被替换成 Telegram 广告图，剔除且不再从上游同步回来
+DROP_LIVES = {'47.120.41.246'}
 
 # ---------------------------------------------------------------- 本地优先合并
 # 同步规则（按用户口径）：
@@ -693,6 +695,12 @@ def main(args=None):
             name = str(live.get('name') or '')
             if 'rose' in name.lower() or 'tvdog' in name.lower():
                 live['name'] = '直播源 %s' % 'ABC'[i] if i < 3 else '直播源 %d' % (i + 1)
+
+    # 3.1) 剔除明文 http 广告源（DROP_LIVES）
+    cfg['lives'] = [
+        l for l in (cfg.get('lives') or [])
+        if not any(h in str((l or {}).get('url', '')) for h in DROP_LIVES)
+    ]
 
     cfg = enforce_keep_sites(cfg)
     cfg = apply_lock_fields(cfg, '同步')
