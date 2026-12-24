@@ -858,30 +858,35 @@ def build_multi_dex(full_jar):
 
 
 def sync_config_md5(md5):
-    """把新产物的 md5 回写进 69.json 的 spider 行。
+    """把新产物的 md5 回写进所有带 spider 的配置。
 
-    宿主 JarLoader 对「带 ;md5; 的 jar」做缓存校验：缓存文件 md5 与配置不符才重新下载。
-    自动编译每天可能产出新 md5，若不回写，配置里那串就会过期，
-    导致 TVBox 每次启动都重下一次。回写后两边始终一致。
+    宿主 JarLoader 对「带 ;md5; 的 jar」做缓存校验：缓存文件 md5 与配置不符就重下，
+    配置里那串过期就直接判 jar err。以前只回写 69.json（现在不存在），等于没回写，
+    rose.json / hlrose.json / demo.json 全靠手工，迟早漂移，所以这里逐个文件对齐。
     """
-    cfg = os.path.join(REPO, '69.json')
-    if not os.path.exists(cfg):
-        log('    未找到 69.json，跳过 md5 回写')
-        return
-    try:
-        raw = open(cfg, encoding='utf-8').read()
-        m = re.search(r'("spider"\s*:\s*"[^"]*?qist_spider\.jar)(;md5;[0-9a-fA-F]{32})?(")', raw)
-        if not m:
-            log('    spider 行未匹配，跳过 md5 回写')
-            return
-        if (m.group(2) or '').lower() == ';md5;' + md5.lower():
-            log('    md5 与配置一致，无需回写')
-            return
-        new = m.group(1) + ';md5;' + md5 + m.group(3)
-        open(cfg, 'w', encoding='utf-8').write(raw[:m.start()] + new + raw[m.end():])
-        log('    已把新 md5 回写进 69.json')
-    except Exception as e:
-        log('    md5 回写失败（忽略）: %s' % str(e)[:80])
+    targets = ['69.json', 'rose.json', 'hlrose.json', 'demo.json']
+    hit = 0
+    for name in targets:
+        cfg = os.path.join(REPO, name)
+        if not os.path.exists(cfg):
+            continue
+        try:
+            raw = open(cfg, encoding='utf-8').read()
+            m = re.search(r'("spider"\s*:\s*"[^"]*?qist_spider\.jar)(;md5;[0-9a-fA-F]{32})?(")', raw)
+            if not m:
+                continue
+            if (m.group(2) or '').lower() == ';md5;' + md5.lower():
+                log('    %s：md5 已一致' % name)
+                hit += 1
+                continue
+            new = m.group(1) + ';md5;' + md5 + m.group(3)
+            open(cfg, 'w', encoding='utf-8').write(raw[:m.start()] + new + raw[m.end():])
+            log('    %s：md5 已回写 %s' % (name, md5[:12]))
+            hit += 1
+        except Exception as e:
+            log('    %s：md5 回写失败（忽略）%s' % (name, str(e)[:60]))
+    if not hit:
+        log('    没有任何配置带 qist_spider.jar 的 spider 行，跳过')
 
 
 def _dex_class_names(blob):

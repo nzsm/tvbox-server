@@ -1,5 +1,5 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;434c87f2605c65a245e8593585894285",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;b63caade2f384730a2642df69bd74b3e",
  "sites": [
   {
    "key": "py2js_demo",
