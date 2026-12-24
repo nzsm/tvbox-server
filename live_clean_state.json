@@ -1,0 +1,20 @@
+{
+  "http://47.120.41.246:8025/vip/jar/zb.php": {
+    "dropped": 0,
+    "file": "live/src_2.m3u",
+    "kept": 4,
+    "name": "直播源 B"
+  },
+  "https://zb.7778.uk": {
+    "dropped": 9,
+    "file": "live/src_1.m3u",
+    "kept": 464,
+    "name": "直播源 A"
+  },
+  "https://zb.7778.uk/starlink.m3u": {
+    "dropped": 5,
+    "file": "live/src_3.m3u",
+    "kept": 468,
+    "name": "直播源 C"
+  }
+}

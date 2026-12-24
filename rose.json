@@ -3,15 +3,15 @@
   "lives": [
     {
       "name": "直播源 A",
-      "url": "https://zb.7778.uk"
+      "url": "./live/src_1.m3u"
     },
     {
       "name": "直播源 B",
-      "url": "http://47.120.41.246:8025/vip/jar/zb.php"
+      "url": "./live/src_2.m3u"
     },
     {
       "name": "直播源 C",
-      "url": "https://zb.7778.uk/starlink.m3u",
+      "url": "./live/src_3.m3u",
       "playerType": 1
     }
   ],

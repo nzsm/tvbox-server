@@ -100,6 +100,8 @@ KEEP_SITES = [
 DROP_KEYS = {'22', '18'}
 # 直播源不剔除任何条目（A 已按用户要求恢复）
 DROP_LIVES = set()
+# 直播源以本地清洗版为准（live_clean.py 生成 ./live/src_N.m3u），上游不做覆盖
+KEEP_LIVES_LOCAL = True
 
 # ---------------------------------------------------------------- 本地优先合并
 # 同步规则（按用户口径）：
@@ -701,6 +703,17 @@ def main(args=None):
         l for l in (cfg.get('lives') or [])
         if str((l or {}).get('url', '')).strip().rstrip('/') not in DROP_LIVES
     ]
+
+    # 3.2) 直播源一律以本地为准（live_clean.py 清洗后的 ./live/src_N.m3u），不让上游改回去
+    if KEEP_LIVES_LOCAL and os.path.exists(OUT):
+        try:
+            prev = json.load(open(OUT, encoding='utf-8'))
+            prev_lives = [l for l in (prev.get('lives') or []) if isinstance(l, dict)]
+            if prev_lives:
+                cfg['lives'] = prev_lives
+                log('直播源沿用本地清洗版 %d 条' % len(prev_lives))
+        except Exception as e:
+            log('保留本地直播源失败：%s' % e)
 
     cfg = enforce_keep_sites(cfg)
     cfg = apply_lock_fields(cfg, '同步')

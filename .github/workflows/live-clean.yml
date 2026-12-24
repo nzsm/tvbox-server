@@ -1,0 +1,46 @@
+name: Live Clean
+
+# 直播源自动清洗：每天拉上游 m3u/txt，摘掉网页中转页等坏条目，保留源本身
+on:
+  schedule:
+    - cron: '43 3 * * *'      # 每天 03:43 UTC（北京时间 11:43）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 清洗直播源
+        run: python3 live_clean.py
+
+      - name: 重建 hlrose.json
+        run: |
+          python3 - <<'EOF'
+          import importlib.util
+          spec = importlib.util.spec_from_file_location('rs', 'rose_sync.py')
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          m.rebuild_merged()
+          EOF
+
+      - name: 有变更则提交
+        run: |
+          git config user.name "nzsm-live-bot"
+          git config user.email "nzsm-live-bot@users.noreply.github.com"
+          git add rose.json hlrose.json live/ live_clean_state.json
+          if git diff --cached --quiet; then
+            echo "✅ 直播列表无变化"
+          else
+            git commit -m "auto: 直播源清洗 $(date +%Y%m%d-%H%M)"
+            git push
+            echo "✅ 已推送清洗结果"
+          fi
