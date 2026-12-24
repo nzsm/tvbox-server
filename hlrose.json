@@ -20,10 +20,9 @@
    "timeout": 10
   },
   {
-   "name": "直播源 A",
+   "name": "直播源 B",
    "type": 0,
-   "url": "https://zb.7778.uk",
-   "playerType": 1
+   "url": "http://47.120.41.246:8025/vip/jar/zb.php"
   },
   {
    "name": "直播源 C",

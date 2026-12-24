@@ -2,10 +2,9 @@
   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar;md5;b63caade2f384730a2642df69bd74b3e",
   "lives": [
     {
-      "name": "直播源 A",
+      "name": "直播源 B",
       "type": 0,
-      "url": "https://zb.7778.uk",
-      "playerType": 1
+      "url": "http://47.120.41.246:8025/vip/jar/zb.php"
     },
     {
       "name": "直播源 C",
