@@ -24,6 +24,8 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 OUT_CFG = os.path.join(REPO, 'rose.json')
 STATE = os.path.join(REPO, 'live_clean_state.json')
 LIVE_DIR = os.path.join(REPO, 'live')
+# 频道关键词黑名单：一行一个关键词/频道名，# 开头是注释。命中即摘（源本身保留）
+BLACKLIST = os.path.join(REPO, 'live_blacklist.txt')
 UA = 'okhttp/3.15.0'
 
 # 判定：这算不算「能直接播的视频流地址」
@@ -33,6 +35,21 @@ STREAM_EXT = ('.m3u8', '.m3u', '.flv', '.mp4', '.ts', '.mkv', '.mpd', '.f4v', '.
 WEBISH = ('.php', '.html', '.htm', '.asp', '.aspx', '.jsp', '.do', '.cgi')
 
 dry = '--dry-run' in sys.argv
+
+
+def load_blacklist():
+    if not os.path.exists(BLACKLIST):
+        return []
+    out = []
+    for l in open(BLACKLIST, encoding='utf-8'):
+        t = l.strip()
+        if t and not t.startswith('#'):
+            out.append(t)
+    return out
+
+
+BLACK = load_blacklist()
+hit_black = lambda name: next((k for k in BLACK if k and k in (name or '')), None)
 log = lambda m: print('[live] %s' % m, flush=True)
 
 
@@ -122,7 +139,7 @@ def clean_txt(text):
             continue
         if ',' in t:
             name, url = t.split(',', 1)
-            why = is_bad(url)
+            why = is_bad(url) or (('黑名单(%s)' % hit_black(name)) if hit_black(name) else None)
             if why:
                 drop.append((name.strip(), url.strip(), why))
                 continue
@@ -135,9 +152,9 @@ def clean_text(text):
     keep, drop = [], []
     for it in items:
         url = it[-1].strip()
-        why = is_bad(url)
+        name = it[0].split(',', 1)[1].strip() if ',' in it[0] else ''
+        why = is_bad(url) or (('黑名单(%s)' % hit_black(name)) if hit_black(name) else None)
         if why:
-            name = it[0].split(',', 1)[1].strip() if ',' in it[0] else ''
             drop.append((name, url, why))
         else:
             keep.append(it)
