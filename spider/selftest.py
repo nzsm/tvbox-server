@@ -69,6 +69,30 @@ def config_csp_names():
     return None
 
 
+def loaded_csp_names():
+    """用户实际会加载的配置（rose.json / hlrose.json）里引用的 csp_ 假名。
+
+    覆盖率只看这些：jar 是给人用的，配置没引用的类缺了不影响任何站点。
+    """
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    used = set()
+    for f in ('rose.json', 'hlrose.json'):
+        p = os.path.join(repo, f)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.loads(open(p, 'rb').read().decode('utf-8-sig'))
+        except Exception:
+            continue
+        for st in (d.get('sites') or []):
+            if st.get('jar'):
+                continue
+            m = re.match(r'csp_([A-Za-z0-9_$]+)', (st.get('api') or '').strip())
+            if m:
+                used.add(m.group(1))
+    return used
+
+
 def ok(name, detail=''):
     global PASS
     PASS += 1
@@ -422,8 +446,14 @@ def main():
         miss_n = [n for n in normal if (SP + n) not in spider_cls]
         rate = (len(normal) - len(miss_n)) * 100.0 / max(1, len(normal))
         if rate < 95.0:
-            bad('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) 缺 %s' % (rate, len(normal) - len(miss_n),
-                                                          len(normal), miss_n[:6]))
+            used = loaded_csp_names()
+            hard = [n for n in miss_n if n in used]
+            if hard:
+                bad('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) 实际配置引用了缺类 %s'
+                    % (rate, len(normal) - len(miss_n), len(normal), hard[:6]))
+            else:
+                warn('D2 覆盖率 >= 95%', '%.1f%% (%d/%d)，缺的 %d 个类实际配置都没引用'
+                     % (rate, len(normal) - len(miss_n), len(normal), len(miss_n)))
         else:
             ok('D2 覆盖率 >= 95%', '%.1f%% (%d/%d) 实测' % (rate, len(normal) - len(miss_n), len(normal)))
     elif os.path.exists(sp):
