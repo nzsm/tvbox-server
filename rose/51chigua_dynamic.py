@@ -376,7 +376,8 @@ class Spider(Spider):
         """Get working host from known dynamic URLs"""
         # Known working URLs from the dynamic gateway
         dynamic_urls = [
-            'https://51cgf39.com',            # 永久域名，优先尝试
+            'https://fxvcdtqpvl.ncizyeed.cc', # 51cgf39 入口页当前公布的内容站（12-25 实测 200 / #index 46 条）
+            'https://51cgf39.com',            # 永久域名（现只返回跳转壳，留作入口）
             'https://chigua.com',             # 国内域名
             'https://wolcli.rqufbdgw.cc',     # 入口页公布的动态域名（实测 0.5s 可用）
             'https://byrtojl.ijobvgbou.cc',   # 同一份内容，实测 5s 较慢，作备份
