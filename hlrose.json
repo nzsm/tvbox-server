@@ -2055,8 +2055,16 @@
   {
    "key": "艾旦影视",
    "name": "🧿艾旦┃蓝光",
-   "type": 1,
-   "api": "https://lovedan.net/api.php/provide/vod/",
+   "type": 3,
+   "api": "./rose/poly_dynamic.py",
+   "ext": {
+    "candidates": [
+     "https://lovedan.net",
+     "https://www.lovedan.net"
+    ],
+    "api": "/api.php/provide/vod/",
+    "name": "艾旦"
+   },
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0
@@ -2093,8 +2101,16 @@
   {
    "key": "gay",
    "name": "🧿gay┃资源",
-   "type": 1,
-   "api": "https://slapibf.com/api.php/provide/vod/?ac=list",
+   "type": 3,
+   "api": "./rose/poly_dynamic.py",
+   "ext": {
+    "candidates": [
+     "https://slapibf.com",
+     "https://beiyong.slapibf.com"
+    ],
+    "api": "/api.php/provide/vod/",
+    "name": "森林"
+   },
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
