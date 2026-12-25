@@ -1,35 +1,20 @@
 {
- "ts": "2026-12-23T08:52:26",
+ "ts": "2026-12-25T09:06:29",
  "file": "rose.json",
  "dry_run": false,
- "total": 34,
+ "total": 33,
  "stat": {
-  "keep": 14,
+  "keep": 16,
   "to_http": 0,
   "to_host": 0,
-  "dead": 20
+  "dead": 17
  },
  "changes": [],
  "unreachable": [
   {
-   "name": "🧿艾旦┃蓝光",
-   "addr": "https://lovedan.net/api.php/provide/vod/",
-   "note": "HTTP 200，原样保留"
-  },
-  {
-   "name": "🧿追剧┃蓝光",
-   "addr": "https://www.zjuba4.com/index.php/vod/show/id/{cateId}/page/{catePg}.html",
-   "note": "HTTP 444，原样保留"
-  },
-  {
    "name": "🧿兔兔┃影视",
    "addr": "http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
    "note": "HTTP 403，原样保留"
-  },
-  {
-   "name": "🧿看影┃蓝光",
-   "addr": "https://www.kanying.app/menu/{cateId}/{catePg}/",
-   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿好剧┃蓝光",
@@ -72,11 +57,6 @@
    "note": "HTTP 200，原样保留"
   },
   {
-   "name": "🧿河马┃影视",
-   "addr": "https://www.hemabb.com/tags/{cateId}-{area}-------{catePg}---{year}.html",
-   "note": "HTTP 000，原样保留"
-  },
-  {
    "name": "🧿胖虎┃蓝光",
    "addr": "https://www.mgtv.fun/index.php/vod/show/id/{cateId}/area/{area}/by/{by}/class/{class}/page/{catePg}/year/{year}.html",
    "note": "HTTP 000，原样保留"
@@ -87,24 +67,29 @@
    "note": "HTTP 301，原样保留"
   },
   {
-   "name": "🧿流云┃影视",
-   "addr": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
-   "note": "HTTP 301，原样保留"
-  },
-  {
    "name": "🧿快活┃影视",
    "addr": "https://www.777mmx.com/{cateId}/{class}/index.html",
    "note": "HTTP 200，原样保留"
   },
   {
-   "name": "🧿秒播┃蓝光",
-   "addr": "https://www.sh-bridge.com/screen/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html",
+   "name": "🧿流云┃影视",
+   "addr": "https://www.1av.shop/vodtype/{cateId}-{catePg}.html;;z",
    "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿春堂┃资源",
    "addr": "https://jav.sb/javtype/{cateId}-{catePg}.html",
    "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿追剧┃蓝光",
+   "addr": "https://www.zjuba4.com/index.php/vod/show/id/{cateId}/page/{catePg}.html",
+   "note": "HTTP 000，原样保留"
+  },
+  {
+   "name": "🧿看影┃蓝光",
+   "addr": "https://www.kanying.app/menu/{cateId}/{catePg}/",
+   "note": "HTTP 301，原样保留"
   },
   {
    "name": "🧿真鹏┃影视",
