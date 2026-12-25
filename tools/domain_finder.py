@@ -18,6 +18,7 @@ api.php/provide/vod/?ac=list 能返回带 class 的 JSON，才收进候选池。
   python3 tools/domain_finder.py --config hl13.json --workers 6 --limit 60
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -121,6 +122,44 @@ def title_sim(a, b):
     return len(ga & gb) / min(len(ga), len(gb))
 
 
+SEARCH_JUNK = ('bing.com', 'baidu.com', 'baike.', 'zhihu.com', 'douban.com',
+                'wikipedia.org', 'so.com', 'sogou.com', '360.cn', 'google.',
+                'weibo.com', 'bilibili.com', 'iqiyi.com', 'youku.com', 'qq.com',
+                '163.com', 'sina.com', 'toutiao.com', 'csdn.net', 'github.com',
+                'miit.gov.cn', 'mps.gov.cn', 'beian.', 'fandom.com', 'apple.com',
+                'microsoft.com', 'amazon.', 'jd.com', 'taobao.com', 'tmall.com')
+
+
+def bing_hosts(keyword, limit=10):
+    """用必应搜「站名 官网 最新网址」，抽出结果域名。搜索引擎只给线索，是否同站仍要验明正身。"""
+    q = urllib.parse.quote(keyword)
+    res = http('https://www.bing.com/search?q=%s&setlang=zh-Hans&count=20' % q, timeout=16)
+    if res['code'] != 200:
+        return []
+    html = (res['body'] or b'').decode('utf-8', 'ignore')
+    raw_hosts = []
+    for m in re.finditer(r'u=a1([A-Za-z0-9_\-%]+)', html):
+        s64 = urllib.parse.unquote(m.group(1))
+        s64 += '=' * (-len(s64) % 4)
+        try:
+            u = base64.urlsafe_b64decode(s64).decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        raw_hosts.append(host_of(u))
+    for m in re.finditer(r'<cite[^>]*>(.*?)</cite>', html, re.S):
+        t = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+        raw_hosts.append(re.sub(r'^https?://', '', t).split('/')[0].lower())
+    out = []
+    for h in raw_hosts:
+        if not h or '.' not in h:
+            continue
+        if any(x in h for x in SEARCH_JUNK):
+            continue
+        if h not in out:
+            out.append(h)
+    return out[:limit]
+
+
 def san_domains(host):
     """拿证书 SAN 里的域名（兄弟域名常在这里）"""
     try:
@@ -217,6 +256,14 @@ def discover(site, search=False):
                 continue
             cands.setdefault(h, set()).add('link')
 
+    # 3.4) 搜索引擎线索（只对死站/出口被拦的站做，省时间）
+    if search and st in ('dead', 'egress'):
+        kw = re.sub(r'[^\u4e00-\u9fa5A-Za-z0-9]', ' ', name).strip()
+        kw = re.sub(r'\s+', ' ', kw)
+        for h in bing_hosts(kw + ' 官网 最新网址'):
+            if h != host:
+                cands.setdefault(h, set()).add('search')
+
     # 3.5) 全局剔除基础设施域名（无论来自跳转、证书还是外链）
     INFRA = ('github', 'gitlab', 'jsdelivr', 'unpkg', 'cloudfront', 'aliyuncs',
              'qcloud', 'myqcloud', 'cnzz', '51.la', 'umeng', 'google', 'gstatic',
@@ -240,7 +287,8 @@ def discover(site, search=False):
             continue
         html = (res['body'] or b'').decode('utf-8', 'ignore')
         t = title_of(html)
-        sim = title_sim(out.get('title', ''), t)
+        ref = out.get('title') or re.sub(r'[^\u4e00-\u9fa5A-Za-z0-9]', '', name)
+        sim = title_sim(ref, t)
         api_ok = maccms_ok(h) if is_mac else False
         good = sim >= 0.6 or api_ok
         out['candidates'].append({'host': h, 'state': 'verified' if good else 'mismatch',
@@ -265,6 +313,7 @@ def main():
     ap.add_argument('--only', default='')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--search', action='store_true', help='对死站用必应搜线索（慢）')
     a = ap.parse_args()
 
     sites = load_sites(a.config)
@@ -279,7 +328,7 @@ def main():
 
     def work(s):
         try:
-            r = discover(s)
+            r = discover(s, search=a.search)
         except Exception as e:
             r = {'key': s.get('key'), 'name': s.get('name'), 'status': 'error',
                  'candidates': [], 'note': str(e)[:80]}
