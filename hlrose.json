@@ -2055,11 +2055,19 @@
   {
    "key": "艾旦影视",
    "name": "🧿艾旦┃蓝光",
-   "type": 1,
-   "api": "https://lovedan.net/api.php/provide/vod/",
+   "type": 3,
+   "api": "./rose/poly_dynamic.py",
    "searchable": 1,
    "quickSearch": 1,
-   "filterable": 0
+   "filterable": 0,
+   "ext": {
+    "candidates": [
+     "https://lovedan.net",
+     "https://www.lovedan.net"
+    ],
+    "api": "/api.php/provide/vod/",
+    "name": "艾旦"
+   }
   },
   {
    "key": "csp_XBPQ_起看",
@@ -2077,7 +2085,7 @@
    "name": "🧿乐播┃资源",
    "type": 3,
    "api": "./rose/poly_dynamic.py",
-      "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"乐播\"}",
+   "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"乐播\"}",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -2576,7 +2584,7 @@
    "name": "🧿正品┃影视",
    "type": 3,
    "api": "./rose/poly_dynamic.py",
-      "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"正品\"}",
+   "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"正品\"}",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0

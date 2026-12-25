@@ -95,6 +95,56 @@ KEEP_SITES = [
         "quickSearch": 1,
         "filterable": 0,
     },
+    {
+        "key": "艾旦影视",
+        "name": "🧿艾旦┃蓝光",
+        "type": 3,
+        "api": "./rose/poly_dynamic.py",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 0,
+        "ext": {"candidates": ["https://lovedan.net", "https://www.lovedan.net"], "api": "/api.php/provide/vod/", "name": "艾旦"}
+    },
+    {
+        "key": "gay",
+        "name": "🧿gay┃资源",
+        "type": 3,
+        "api": "./rose/poly_dynamic.py",
+        "ext": {"candidates": ["https://slapibf.com", "https://beiyong.slapibf.com"], "api": "/api.php/provide/vod/", "name": "森林"},
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1
+    },
+    {
+        "key": "兔兔影院",
+        "name": "🧿兔兔┃影视",
+        "type": 3,
+        "api": "./rose/poly_html.py",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "ext": "{\"candidates\":[\"http://www.hairuiyy.com\",\"http://m.hairuiyy.com\"],\"base\":\"http://www.hairuiyy.com\",\"rule\":{\"请求头\":\"User-Agent$MOBILE_UA\",\"编码\":\"UTF-8\",\"主页url\":\"http://www.hairuiyy.com/\",\"二次截取\":\"\",\"数组\":\"lazyload\\\"&&</li>\",\"标题\":\"title=\\\"&&\\\"\",\"图片\":\"data-original=\\\"&&\\\"\",\"副标题\":\"text-right\\\">&&</span>\",\"链接\":\"href=\\\"&&\\\"\",\"简介\":\"none;\\\"&&<br>\",\"播放数组\":\"playlist clearfix column&&</ul>\",\"播放列表\":\"<a&&a>\",\"播放链接\":\"href=\\\"&&\\\"\",\"播放标题\":\">&&<\",\"线路数组\":\"#playlist&&</li>\",\"线路标题\":\"\\\">&&</a >\",\"搜索url\":\"http://www.hairuiyy.com/search/{wd}----------{pg}---.html\",\"搜索模式\":\"1\",\"搜索后缀\":\"\",\"搜索二次截取\":\"\",\"搜索数组\":\"active clearfix\\\"&&</li>\",\"搜索标题\":\"title=\\\"&&\\\"\",\"搜索图片\":\"data-original=\\\"&&\\\"\",\"搜索副标题\":\"text-right\\\">&&<\",\"搜索链接\":\"href=\\\"&&\\\"\",\"跳转播放链接\":\"var player_*\\\"url\\\":\\\"&&\\\"\",\"分类url\":\"http://www.hairuiyy.com/show/{cateId}-{area}-{by}-{class}-{lang}-{letter}---{catePg}---{year}.html\",\"分类\":\"电影$1#电视剧$2#综艺$3#动漫$4#短剧$36\"}}"
+    },
+    {
+        "key": "lebo",
+        "name": "🧿乐播┃资源",
+        "type": 3,
+        "api": "./rose/poly_dynamic.py",
+        "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"乐播\"}",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1
+    },
+    {
+        "key": "zp011",
+        "name": "🧿正品┃影视",
+        "type": 3,
+        "api": "./rose/poly_dynamic.py",
+        "ext": "{\"candidates\":[\"https://lbapi9.com\",\"https://lbapiby.com\"],\"api\":\"/api.php/provide/vod/at/json/\",\"name\":\"正品\"}",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 0
+    },
     ]
 # 上游配置末尾自带两条空接口公告位（key 22 / 18），用户要求去掉，同步时一并剔除
 DROP_KEYS = {'22', '18'}
@@ -278,7 +328,7 @@ LOCK_FIELDS = {
                    '嗅探词': '.m3u8#.mp4',
                    }},
 'dadi': {'api': 'https://lzizy1.com/api.php/provide/vod/'},
- 'zp011': {'api': 'https://lbapi9.com/api.php/provide/vod/at/json/'},
+ # zp011 已改为 poly_dynamic 多域名轮询，由 KEEP_SITES 整站锁定，不再单锁 api 字段
  'csp_XBPQ_韩片': {'ext': {'分类url': 'https://www.hanpian.pro/menu/{cateId}/{catePg}/',
                          '搜索url': 'https://www.hanpian.pro/search/{wd}-------------/'}},
  'csp_XBPQ_zhuijuba': {'ext': {'分类url': 'https://www.zjuba4.com/index.php/vod/show/id/{cateId}/page/{catePg}.html',
@@ -408,7 +458,8 @@ def enforce_keep_sites(cfg):
 
     def _resolve(k):
         k = dict(k)
-        f = _SENTINELS.get(k.get('ext'))
+        _ext = k.get('ext')
+        f = _SENTINELS.get(_ext) if isinstance(_ext, str) else None
         if f:
             try:
                 k['ext'] = open(f, encoding='utf-8').read()
