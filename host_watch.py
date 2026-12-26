@@ -107,12 +107,15 @@ def check(host):
 
 def main():
     hosts = set()
+    labels = {}          # 域名 -> [中文站名, 所在配置]，给人看的对照用
     for f in CFG:
         if os.path.exists(f):
             for s in load(f).get('sites', []):
                 h = site_host(s)
                 if h:
                     hosts.add(h.lower())
+                    labels.setdefault(h.lower(), []).append(
+                        '%s(%s)' % (s.get('name', '?'), f.replace('.json', '')))
     print('域名 %d 个' % len(hosts), flush=True)
 
     res = {}
@@ -148,6 +151,7 @@ def main():
     doc = {
         'ts': time.strftime('%Y-%m-%d %H:%M:%S'),
         'note': '老域名 -> 已确认迁移的新域名；只收 301 且新站内容验过是真影视站',
+        'labels': {k: labels.get(k, []) for k in list(mapping) + sorted(shield) + sorted(dead)},
         'map': mapping,
         'shield': sorted(shield),
         'blocked': sorted(blocked),
