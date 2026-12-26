@@ -1,0 +1,50 @@
+name: nz-up-sync
+# 三套上游 → 本地化 + 校正 + 编译。上游更新，接口自动跟着更新。
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pycryptodome
+
+      - name: 666tv / fish2018 同步
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 up_sync.py --pkg all
+          python3 hl_fix.py || true
+
+      - name: 纯福利 补缺文件并编译
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 fetch_refs.py || true
+          cp cf.json /tmp/cf.bak
+          python3 cf_build.py || echo "面板取不到，保留现有 cf.json"
+          python3 check_cf.py
+
+      - name: 外链规则本地化 + 搜索校正
+        run: |
+          python3 localize_ext.py || true
+          python3 fix_search.py
+
+      - name: 提交
+        run: |
+          git config user.name nzsm
+          git config user.email nzsm@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "无变化"; else
+            git commit -m "chore: 上游自动同步 $(date -u '+%F %H:%M')"
+            git push
+          fi
