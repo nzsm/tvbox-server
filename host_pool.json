@@ -1,0 +1,5734 @@
+{
+ "sites": [
+  {
+   "cfg": "cf.json",
+   "name": "🏰 豆瓣┃首页",
+   "key": "豆瓣首页",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/douban.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨水果派✨",
+   "key": "水果派",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/水果派.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|爱污传媒✨",
+   "key": "aries爱污传媒",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/爱污传媒.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|51短剧✨",
+   "key": "aries51短剧",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/51短剧.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|爱色吧✨",
+   "key": "aries爱色吧",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/爱色吧.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|91视频✨",
+   "key": "aries91视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/91视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨SAOO✨",
+   "key": "saoo",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/SAOO.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨果冻✨",
+   "key": "果冻",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/果冻.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨百草✨",
+   "key": "百草",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/百草.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨风流✨",
+   "key": "风流",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/风流.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|推特APP✨",
+   "key": "aries推特app",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/推特APP.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|精工厂✨",
+   "key": "aries精工厂",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/精工厂.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|国产麻豆✨",
+   "key": "aries国产麻豆",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/国产麻豆.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|文件夹✨",
+   "key": "aries文件夹",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/文件夹.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|四区✨",
+   "key": "aries四区",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/四区.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|三区✨",
+   "key": "aries三区",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/三区.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|一区✨",
+   "key": "aries一区",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/一区.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|自排偷拍✨",
+   "key": "aries自排偷拍",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/自排偷拍.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|一个纯粹的x站✨",
+   "key": "aries一个纯粹的x站",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/一个纯粹的x站.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|玫瑰TV✨",
+   "key": "aries玫瑰tv",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/玫瑰TV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|SOAV✨",
+   "key": "ariessoav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/SOAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|51短剧✨",
+   "key": "aries51短剧",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/51短剧.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|旺仔小乔✨",
+   "key": "aries旺仔小乔",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/旺仔小乔.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|高端外泄✨",
+   "key": "aries高端外泄",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/高端外泄.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|初の体验✨",
+   "key": "aries初体验",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/初の体验.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|溏心次元✨",
+   "key": "aries溏心次元",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/溏心次元.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|醉奶吧✨",
+   "key": "aries醉奶吧",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/醉奶吧.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|麻豆视频✨",
+   "key": "aries麻豆视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/麻豆视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|偷拍自拍✨",
+   "key": "aries偷拍自拍",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/偷拍自拍.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|美人吹箫✨",
+   "key": "aries美人吹箫",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/美人吹箫.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|55视频✨",
+   "key": "aries55视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/55视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|18XXX✨",
+   "key": "aries18xxx",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/18XXX.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|窜天猴✨",
+   "key": "aries窜天猴",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/窜天猴.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|GDD视频✨",
+   "key": "ariesgdd视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/GDD视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|桃花浪✨",
+   "key": "aries桃花浪",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/桃花浪.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|3Q✨",
+   "key": "aries3q",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/3Q.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|好色™ Tv.py✨",
+   "key": "aries好色tvpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/好色™ Tv.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|百灵鸟在线✨",
+   "key": "aries百灵鸟在线",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/百灵鸟在线.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|樱樱女子✨",
+   "key": "aries樱樱女子",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/樱樱女子.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|激动网✨",
+   "key": "aries激动网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/激动网.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "✨Aries|成鸡思汉✨",
+   "key": "aries成鸡思汉",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/成鸡思汉.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "👊【撸到出血為止！-麻豆】👊",
+   "key": "撸到出血為止麻豆",
+   "host": "gcmd.cc",
+   "addr": "http://gcmd.cc/index.php/vod/show/class/{class}/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞GGJAV",
+   "key": "ggjav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/ggjav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "lavAPP.py",
+   "key": "lavapppy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/plugin/adult/lavAPP.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Phb.py",
+   "key": "phbpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Phb.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "18.py",
+   "key": "18py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/18.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "fullhd.py",
+   "key": "fullhdpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/fullhd.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "DSYS.py",
+   "key": "dsyspy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/DSYS.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "今日看料.py",
+   "key": "今日看料py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/今日看料.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "葡萄五区.py",
+   "key": "葡萄五区py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/葡萄5区.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "乐哥欧美py",
+   "key": "乐哥欧美py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/乐哥欧美.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "肉视频.py",
+   "key": "肉视频py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/肉视频.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "有声小说.py",
+   "key": "有声小说py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/有声小说.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "51吸瓜动态版.py",
+   "key": "51吸瓜动态版py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/51吸瓜动态版.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "911.py",
+   "key": "911py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/911.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "91rb.py",
+   "key": "91rbpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/91rb.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "91RB1.py",
+   "key": "91rb1py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/91RB1.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Chaturbate.py",
+   "key": "chaturbatepy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Chaturbate.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "pornhub.py",
+   "key": "pornhubpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/pornhub.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "ThePorn.py",
+   "key": "thepornpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/ThePorn.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "boyfriend.show.py",
+   "key": "boyfriendshowpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/boyfriend.show.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "cam4.py",
+   "key": "cam4py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/cam4.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "epo.py",
+   "key": "epopy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/epo.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "uaa有声.py",
+   "key": "uaa有声py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/uaa有声.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Xvd.py",
+   "key": "xvdpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xvd.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Xhm.py",
+   "key": "xhmpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xhm.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "rou.py",
+   "key": "roupy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/rou.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "gay.py",
+   "key": "gaypy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/gay.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "stgay.py",
+   "key": "stgaypy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_stgay.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "mrav.py",
+   "key": "mravpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_mrav.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "onlyfans gv.py",
+   "key": "onlyfansgvpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/onlyfans gv.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Xvideos.py",
+   "key": "xvideospy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xvideos.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "Xhamster.py",
+   "key": "xhamsterpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xhamster.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "stripchat.py",
+   "key": "stripchatpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_stripchat.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "色播聚合.py",
+   "key": "色播聚合py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_色播聚合.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "数逼毛",
+   "key": "数逼毛",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/4k.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黑料",
+   "key": "黑料",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黑料不打烊.py",
+   "key": "黑料不打烊py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料不打烊.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黑料弹幕",
+   "key": "黑料弹幕",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料弹幕版.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黄色仓库",
+   "key": "黄色仓库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黄色仓库.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "四虎视频",
+   "key": "四虎视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/四虎视频.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "好色tv.py",
+   "key": "好色tvpy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/好色tv.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "一个区.py",
+   "key": "一个区py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/一个区.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "七区.py",
+   "key": "七区py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/七区.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "九个区.py",
+   "key": "九个区py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/九个区.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "中文X直播.py",
+   "key": "中文x直播py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/中文X直播.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "香蕉.py",
+   "key": "香蕉py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/香蕉.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "禁片天堂.py",
+   "key": "禁片天堂py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/禁片天堂.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "韩国色情电影.py",
+   "key": "韩国色情电影py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/韩国色情电影.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "妲己.py",
+   "key": "妲己py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/妲己.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "小红薯APP.py",
+   "key": "小红薯apppy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/小红薯APP.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "推特APP.py",
+   "key": "推特apppy",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/推特APP.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "y_139fm多分类.py",
+   "key": "y139fm多分类py",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/y_139fm多分类.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "MRJav",
+   "key": "mrjav",
+   "host": "py.doube.eu.org",
+   "addr": "https://py.doube.eu.org/spider?site=MrJav",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "MissAV",
+   "key": "missav",
+   "host": "py.doube.eu.org",
+   "addr": "https://py.doube.eu.org/spider?site=Miss",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "AiDou",
+   "key": "aidou",
+   "host": "py.doube.eu.org",
+   "addr": "https://py.doube.eu.org/spider?site=AiDou",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "BadNews🔞",
+   "key": "badnews",
+   "host": "py.doube.eu.org",
+   "addr": "https://py.doube.eu.org/spider?site=BadNews",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "91md",
+   "key": "91md",
+   "host": "91md.me",
+   "addr": "https://91md.me/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "松视1",
+   "key": "松视1",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "松视2",
+   "key": "松视2",
+   "host": "www.gdlsp.com",
+   "addr": "https://www.gdlsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "松视3",
+   "key": "松视3",
+   "host": "api.sexnguon.com",
+   "addr": "https://api.sexnguon.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "pornpinoy",
+   "key": "pornpinoy",
+   "host": "pornpinoy.com",
+   "addr": "https://pornpinoy.com/vod/list.html?page={catePg}&type_id={cateId}",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "测试",
+   "key": "测试",
+   "host": "996624.xyz",
+   "addr": "https://996624.xyz/{cateId}/page/{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🏆五马抖音",
+   "key": "五马抖音",
+   "host": "douyin.wmdy34.fun",
+   "addr": "https://douyin.wmdy34.fun/douyin/vodtype/{cateId}-{catePg}.html;;mrcd0",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "溏心女优二",
+   "key": "溏心女优二",
+   "host": "txcy-7oo1.txcy-pu.buzz",
+   "addr": "https://txcy-7oo1.txcy-pu.buzz/index.php/actordetail/{cateId}",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "小姨子",
+   "key": "小姨子",
+   "host": "thchp.top",
+   "addr": "https://thchp.top/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "痴迷视频",
+   "key": "痴迷视频",
+   "host": "www.chimi60.cc",
+   "addr": "https://www.chimi60.cc/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "领头羊",
+   "key": "领头羊",
+   "host": "t4vebhhjvwbig4vgkgghh3rv85.lingtouyang1.top",
+   "addr": "https://t4vebhhjvwbig4vgkgghh3rv85.lingtouyang1.top/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞红桃视频",
+   "key": "红桃视频",
+   "host": "apidanaizi.com",
+   "addr": "https://apidanaizi.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞妖娥娥资源",
+   "key": "妖娥娥资源",
+   "host": "155api.com",
+   "addr": "https://155api.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞51福利",
+   "key": "51福利",
+   "host": "hwhcz3.pwjllem.com",
+   "addr": "https://hwhcz3.pwjllem.com/category/{cateId}/{catePg}/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞色爽女老司机",
+   "key": "色爽女老司机",
+   "host": "www.wxjusen.com",
+   "addr": "https://www.wxjusen.com/index.php/vod/type/id/{cateId}/page/{catePg}.html[https://www.wxjusen.com/index.php/vod/type/id/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞福利短剧",
+   "key": "福利短剧",
+   "host": "duanjuhk.com",
+   "addr": "http://duanjuhk.com/vodshow/class/{cateId}/id/fuliduanju/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "快递🔞",
+   "key": "快递",
+   "host": "www.xjjkdfw.sbs",
+   "addr": "https://www.xjjkdfw.sbs/vodtype/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "夜魅",
+   "key": "夜魅",
+   "host": "ymyh9.cfd",
+   "addr": "https://ymyh9.cfd/frim/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Bad.news(XYQHiker)",
+   "key": "badnewsxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/bad.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Bad.news搜索AV(XYQHiker)",
+   "key": "badnews搜索avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/bad%E6%90%9C%E7%B4%A21.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞52av论坛(XYQHiker)",
+   "key": "52av论坛xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/52av2.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞JAVDAYTV(XYQHiker)",
+   "key": "javdaytvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/javday.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞18jtv(XYQHiker)",
+   "key": "18jtvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/18jtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞XNXX(XYQHiker)",
+   "key": "xnxxxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/xnxx.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Njavtv(XYQHiker)",
+   "key": "njavtvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/njavtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Njavtv.com(XYQHiker)",
+   "key": "njavtvcomxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E7%88%B1%E5%A6%BB%E8%89%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞MissAV.app",
+   "key": "missavapp",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/missav.app.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞NOWAVTV",
+   "key": "nowavtv",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/nowavtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞爱豆传媒",
+   "key": "爱豆传媒",
+   "host": "rourou.co",
+   "addr": "https://rourou.co/index.php/vod/type/id/{cateId}/page/{carePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞91porn_asia",
+   "key": "91pornasia",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/91porn_asia.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Jable④",
+   "key": "jable",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/jable.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞JAVDAY",
+   "key": "javday",
+   "host": "javday.tv",
+   "addr": "https://javday.tv/category/{cateId}/page/{catePg}/",
+   "cand": {
+    "6.hao2028.com": "同规则指纹",
+    "www.l0l.tv": "同规则指纹",
+    "www.haozzzz.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "911爆料网",
+   "key": "911爆料网",
+   "host": "argue.hbmkuelb.com",
+   "addr": "https://argue.hbmkuelb.com",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "幸福加油站",
+   "key": "幸福加油站",
+   "host": "887808.xyz",
+   "addr": "https://887808.xyz/{cateId}/page/{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞影片库🪜",
+   "key": "影片库",
+   "host": "you.lugiao12.top",
+   "addr": "https://you.lugiao12.top/27wt/index.php/vod/show/by/{by}/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黑炮视频",
+   "key": "黑炮视频",
+   "host": "heifengjingline.live",
+   "addr": "https://heifengjingline.live/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "爱 AV",
+   "key": "爱av",
+   "host": "xn--ieu270c.mnrj0z53.xyz",
+   "addr": "https://xn--ieu270c.mnrj0z53.xyz",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "[🈲]麻豆(js)",
+   "key": "麻豆js",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/madou.js",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "[🈲]porn[🈲]",
+   "key": "porn",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "[🈲]JAVXX[🈲]",
+   "key": "javxx",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "[🈲]xvideos[🈲]",
+   "key": "xvideos",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "[🈲]黄色仓库[🈲]",
+   "key": "黄色仓库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/hsck.py",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞色播直播",
+   "key": "色播直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/apiv2134色播.js",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️PornLuLu",
+   "key": "pornlulu",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/PornLuLu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️┃941c",
+   "key": "941c",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/941c.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️18j",
+   "key": "18j",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/18j.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️83视频",
+   "key": "83视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/83视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️免费影院",
+   "key": "免费影院",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/免费影院.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️魔法少女",
+   "key": "魔法少女",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/魔法少女.json",
+   "cand": {
+    "618970.xyz": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️奶妃",
+   "key": "奶妃",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/奶妃.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️七色谷",
+   "key": "七色谷",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/七色谷.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️桃花",
+   "key": "桃花",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/桃花.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️淘精岁月",
+   "key": "淘精岁月",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/淘精岁月.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️醉奶吧",
+   "key": "醉奶吧",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/醉奶吧.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️超级精品",
+   "key": "超级精品",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/超级精品.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️公子别走",
+   "key": "公子别走",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/公子别走.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️金陵撸铁汉",
+   "key": "金陵撸铁汉",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/金陵撸铁汉.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️路漫漫",
+   "key": "路漫漫",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/路漫漫动漫.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️麦田",
+   "key": "麦田",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/麦田.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️咪咪女孩",
+   "key": "咪咪女孩",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/咪咪女孩.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️PandaAV",
+   "key": "pandaav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/PandaAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️91速播",
+   "key": "91速播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/91速播.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️69超级影院",
+   "key": "69超级影院",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/69超级影院.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🈲🔞淫岛专场",
+   "key": "淫岛专场",
+   "host": "epy.sxbd2.yachts",
+   "addr": "https://epy.sxbd2.yachts/vodtype/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️404xsvc",
+   "key": "404xsvc",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/404xav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️Aress",
+   "key": "aress",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/Aress.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️淫妻录",
+   "key": "淫妻录",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/淫妻录.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️Aries",
+   "key": "aries",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/Aries.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "魔法少女",
+   "key": "魔法少女",
+   "host": "618970.xyz",
+   "addr": "https://618970.xyz/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "魔法少女1",
+   "key": "魔法少女1",
+   "host": "6181006.xyz",
+   "addr": "https://6181006.xyz/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "魔法少女2",
+   "key": "魔法少女2",
+   "host": "6180130.xyz",
+   "addr": "https://6180130.xyz/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "花都影视🔞",
+   "key": "花都影视",
+   "host": "cn.huaduys.org",
+   "addr": "https://cn.huaduys.org/;;!",
+   "cand": {
+    "rb.huaduys.org": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️色岛",
+   "key": "色岛",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/色岛.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "游击队",
+   "key": "游击队",
+   "host": "bledwh.qsyjd8.yachts",
+   "addr": "https://bledwh.qsyjd8.yachts/cn/home/web/index.php/vod/type/{area}/id/{cateId}/page/{catePg}/{year}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️四虎新网",
+   "key": "四虎新网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/四虎新网.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️┃农夫┃少妇",
+   "key": "农夫少妇",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/农夫与少妇.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️线上看女优",
+   "key": "线上看女优",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/线上看女优.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️AV帝国",
+   "key": "av帝国",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/AV帝国.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "午夜y院",
+   "key": "午夜y院",
+   "host": "www.btgfu1.sbs",
+   "addr": "https://www.btgfu1.sbs/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️|Free",
+   "key": "free",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/Free.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️|17AV",
+   "key": "17av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/17AV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "㊙️jav",
+   "key": "jav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/jav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "JAVSB",
+   "key": "javsb",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/JAVSB.json",
+   "cand": {
+    "jav.sb": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "比卡",
+   "key": "比卡",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/比卡.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "一根逼毛",
+   "key": "一根逼毛",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/一根逼毛.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "FC2官网",
+   "key": "fc2官网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/FC2官网.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "黑猫AV",
+   "key": "黑猫av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/黑猫AV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "leakAV",
+   "key": "leakav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/leakAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "NOWAV",
+   "key": "nowav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/NOWAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "肉视频",
+   "key": "肉视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/肉视频.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "insta直播",
+   "key": "insta直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/insta直播.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "KISSAV",
+   "key": "kissav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/KISSAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "222cou",
+   "key": "222cou",
+   "host": "224cuo.com",
+   "addr": "http://224cuo.com/{cateId}/list_{catePg}.html;;RC",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "榨汁姐",
+   "key": "榨汁姐",
+   "host": "u1v2w3x4.zhazhijie66.buzz",
+   "addr": "https://u1v2w3x4.zhazhijie66.buzz/vodtype/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "花都影视",
+   "key": "花都影视",
+   "host": "rb.huaduys.org",
+   "addr": "https://rb.huaduys.org",
+   "cand": {
+    "cn.huaduys.org": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "小黄书",
+   "key": "小黄书",
+   "host": "xchina.fit",
+   "addr": "https://xchina.fit/videos/series-{cateId}/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🍁辣味视频🍁",
+   "key": "辣味视频",
+   "host": "xsese.com",
+   "addr": "https://xsese.com/;;!",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "野鸡🐔TV",
+   "key": "野鸡tv",
+   "host": "4g.yejiav16.cc",
+   "addr": "https://4g.yejiav16.cc/yj/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞SOAV",
+   "key": "soav",
+   "host": "777080.xyz",
+   "addr": "https://777080.xyz/category/{cateId}/page/{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞JAV6K",
+   "key": "jav6k",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/av6k.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞JAVFFM",
+   "key": "javffm",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/javffm.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞javtsunami",
+   "key": "javtsunami",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/javtsunami.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞色花堂",
+   "key": "色花堂",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E8%89%B2%E8%8A%B1%E5%A0%821.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞苹果av",
+   "key": "苹果av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E8%8B%B9%E6%9E%9Cav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞13AV",
+   "key": "13av",
+   "host": "13av.com",
+   "addr": "https://13av.com/type/{cateId}/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞18j.tv",
+   "key": "18jtv",
+   "host": "18j.tv",
+   "addr": "https://18j.tv/show/{cateId}/nid/1/page/{catePg}/sid/1/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞18AV",
+   "key": "18av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/18av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞170av",
+   "key": "170av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/170av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞300分类",
+   "key": "300分类",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/300%E5%88%86%E7%B1%BB.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞444咖啡",
+   "key": "444咖啡",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/444%E5%92%96%E5%95%A1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞AirAV",
+   "key": "airav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/airav.json",
+   "cand": {
+    "airav.io": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞HOHOJ",
+   "key": "hohoj",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/hohoj.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞KANAV",
+   "key": "kanav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/kanav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞MOTV",
+   "key": "motv",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/motv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞OWOAV",
+   "key": "owoav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/owoav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞ppp",
+   "key": "ppp",
+   "host": "ppp.porn",
+   "addr": "https://ppp.porn/categories/{cateId}/{catePg}/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞pronlulu",
+   "key": "pronlulu",
+   "host": "www.pornlulu.com",
+   "addr": "https://www.pornlulu.com/cat/{cateId}?page={catePg}",
+   "cand": {
+    "www.ptt.sex": "同规则指纹",
+    "play.peizq.online": "同规则(300分类.json)",
+    "w1218.91p46.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞porn87",
+   "key": "porn87",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/porn87.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞pornhub",
+   "key": "pornhub",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/pornhub.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞PornLuLu",
+   "key": "pornlulu",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/pornlulu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Qinav",
+   "key": "qinav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/qinav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Sexnguon",
+   "key": "sexnguon",
+   "host": "api.sexnguon.com",
+   "addr": "http://api.sexnguon.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞xHamster",
+   "key": "xhamster",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/xHamster.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞Xvideos",
+   "key": "xvideos",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/xvideos.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞18JAV(XYQHiker)",
+   "key": "18javxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/18jav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞HOHOJ(XYQHiker)",
+   "key": "hohojxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/hohoj.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞伊人",
+   "key": "伊人",
+   "host": "yiren96.cc",
+   "addr": "https://yiren96.cc/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞癢癢",
+   "key": "癢癢",
+   "host": "guochan.yangyangtv13.top",
+   "addr": "https://guochan.yangyangtv13.top/index.php/vod/show/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞黄AV",
+   "key": "黄av",
+   "host": "www.pgxdy.com",
+   "addr": "https://www.pgxdy.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞看AV",
+   "key": "看av",
+   "host": "kanav.info",
+   "addr": "https://kanav.info/index.php/vod/type/id/{cateId}.html",
+   "cand": {
+    "hscangku.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞女优色库",
+   "key": "女优色库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E5%A5%B3%E4%BC%98.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞日日撸",
+   "key": "日日撸",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E6%97%A5%E6%97%A5%E6%92%B8.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞台湾kiss",
+   "key": "台湾kiss",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E5%8F%B0%E6%B9%BEkiss.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞正妹AV",
+   "key": "正妹av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E6%AD%A3%E5%A6%B9av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞亚色影库",
+   "key": "亚色影库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E4%BA%9A%E8%89%B2%E5%BD%B1%E5%BA%93.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞朱古力",
+   "key": "朱古力",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E6%9C%B1%E5%8F%A4%E5%8A%9B.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞杏吧视频",
+   "key": "杏吧视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E6%9D%8F%E5%90%A7%E8%A7%86%E9%A2%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞丽丽AV",
+   "key": "丽丽av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E4%B8%BD%E4%B8%BDav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞黄色仓库123✈️🔗",
+   "key": "黄色仓库123",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93123.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞黄色仓库啦✈️🔗",
+   "key": "黄色仓库啦",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93%E5%95%A6.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞想日屄视频",
+   "key": "想日屄视频",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞淫用宝",
+   "key": "淫用宝",
+   "host": "lifeow.yyb4.motorcycles",
+   "addr": "https://lifeow.yyb4.motorcycles/vodtype/{cateId}/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞高清xxxx黑料",
+   "key": "高清xxxx黑料",
+   "host": "www.51heiliaofulishe.com",
+   "addr": "https://www.51heiliaofulishe.com/t/{cateId}-{catePg}/;;z",
+   "cand": {
+    "xxxxxxav3.com": "同站名"
+   }
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞紫色成人",
+   "key": "紫色成人",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E7%B4%AB%E8%89%B2%E6%88%90%E4%BA%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞酷爱成人网✈️",
+   "key": "酷爱成人网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E9%85%B7%E7%88%B1%E6%88%90%E4%BA%BA%E7%BD%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "cf.json",
+   "name": "🔞鲨鱼av",
+   "key": "鲨鱼av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/%E9%B2%A8%E9%B1%BCav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞天天综合&1",
+   "key": "天天综合1",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/%E5%A4%A9%E5%A4%A9%E7%BB%BC%E5%90%88.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞天天综合&2",
+   "key": "天天综合2",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/%E5%A4%A9%E5%A4%A9%E7%BB%BC%E5%90%88%E7%A7%BB%E5%8A%A8.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞天天直播&1",
+   "key": "天天直播1",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/%E5%A4%A9%E5%A4%A9%E7%9B%B4%E6%92%AD.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞天天直播&2",
+   "key": "天天直播2",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/%E5%A4%A9%E5%A4%A9%E7%9B%B4%E6%92%AD%E7%A7%BB%E5%8A%A8.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞网黄爆料",
+   "key": "网黄爆料",
+   "host": "kdf21jq-79dei-bs.hwblgo15.buzz",
+   "addr": "https://kdf21jq-79dei-bs.hwblgo15.buzz/type/{cateId}/{catePg}",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞CK在线",
+   "key": "ck在线",
+   "host": "www.feifei67.com",
+   "addr": "http://www.feifei67.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞福利直播",
+   "key": "福利直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/js/lf_live_min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞聚优直播",
+   "key": "聚优直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/juyou.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞番号资源",
+   "key": "番号资源",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞乐鱼资源",
+   "key": "乐鱼资源",
+   "host": "api.apilyzy.com",
+   "addr": "https://api.apilyzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞天堂资源",
+   "key": "天堂资源",
+   "host": "apittzy.com",
+   "addr": "https://apittzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞花都资源",
+   "key": "花都资源",
+   "host": "hdys2.com",
+   "addr": "https://hdys2.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞想日屄",
+   "key": "想日屄",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞采王资源集",
+   "key": "采王资源集",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞爱爱影院",
+   "key": "爱爱影院",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞飞狗影院",
+   "key": "飞狗影院",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞草莓秒播",
+   "key": "草莓秒播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞29片库",
+   "key": "29片库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞地瓜视频",
+   "key": "地瓜视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞番号资源",
+   "key": "番号资源",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {
+    "fhapi9.com": "同站名"
+   }
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞黑料不打烊",
+   "key": "黑料不打烊",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞恒大影视",
+   "key": "恒大影视",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞九妖仓库",
+   "key": "九妖仓库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞老司视频",
+   "key": "老司视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞路视频",
+   "key": "路视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞绿色仓库",
+   "key": "绿色仓库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞千百视频",
+   "key": "千百视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞色库",
+   "key": "色库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞一点视频",
+   "key": "一点视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞Pornhub",
+   "key": "pornhub",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞UAA",
+   "key": "uaa",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞xvideos涩涩",
+   "key": "xvideos涩涩",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞大地资源",
+   "key": "大地资源",
+   "host": "dadiapi.com",
+   "addr": "https://dadiapi.com/api.php",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞玫瑰",
+   "key": "玫瑰",
+   "host": "jipinzyapi.com",
+   "addr": "https://jipinzyapi.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞星空福利",
+   "key": "星空福利",
+   "host": "www.nbhuiding.com",
+   "addr": "https://www.nbhuiding.com/show/{cateId}-{area}-{by}-{class}-----{catePg}---{year}.html[https://www.nbhuiding.com/list/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞777午夜精品",
+   "key": "777午夜精品",
+   "host": "www.777hub1.life",
+   "addr": "https://www.777hub1.life/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞51黑料福利社",
+   "key": "51黑料福利社",
+   "host": "xn--sew--d22d-or3qf22vs68d.koxueyuan7pk789.xyz",
+   "addr": "https://xn--sew--d22d-or3qf22vs68d.koxueyuan7pk789.xyz/t/{cateId}-{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞高清xxxx黑料",
+   "key": "高清xxxx黑料",
+   "host": "xxxxxxav3.com",
+   "addr": "https://xxxxxxav3.com/t/{cateId}-{catePg}/;;z",
+   "cand": {
+    "www.51heiliaofulishe.com": "同站名"
+   }
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞久久直播",
+   "key": "久久直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/jiujiu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞新香蕉中文",
+   "key": "新香蕉中文",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/%E6%96%B0%E9%A6%99%E8%95%89%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95.json",
+   "cand": {}
+  },
+  {
+   "cfg": "t6.json",
+   "name": "🔞91色",
+   "key": "91色",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/mov/json/91%E8%89%B2.json",
+   "cand": {
+    "gitdl.cn": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞导航|9m9m.top",
+   "key": "导航9m9mtop",
+   "host": "www.pgxdy.com",
+   "addr": "https://www.pgxdy.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞虎牙采集",
+   "key": "虎牙采集",
+   "host": "www.huyaapi.com",
+   "addr": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞非凡资源",
+   "key": "非凡资源",
+   "host": "cj.ffzyapi.com",
+   "addr": "http://cj.ffzyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色播直播",
+   "key": "色播直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E8%89%B2%E6%92%AD.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🤪 留守少妇(T4_Py)",
+   "key": "留守少妇t4py",
+   "host": "py.doube.eu.org",
+   "addr": "https://py.doube.eu.org/api?site=liushoushaofu",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "高清小黄片",
+   "key": "高清小黄片",
+   "host": "gqxhp.top",
+   "addr": "http://gqxhp.top/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞农夫与少妇",
+   "key": "农夫与少妇",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/nfsf.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞av影视|XBPQ",
+   "key": "av影视xbpq",
+   "host": "wyaslcwgroup.cfd",
+   "addr": "https://wyaslcwgroup.cfd/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "✨R撸吧✨",
+   "key": "r撸吧",
+   "host": "www.rluba-mod.sbs",
+   "addr": "https://www.rluba-mod.sbs/index.php/vodtype/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "✨🔞柠檬✨",
+   "key": "柠檬",
+   "host": "www.lsshaofu.xyz",
+   "addr": "https://www.lsshaofu.xyz/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞麻豆xx",
+   "key": "麻豆xx",
+   "host": "t4.doube.eu.org",
+   "addr": "https://t4.doube.eu.org/madou.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞JAVSB",
+   "key": "javsb",
+   "host": "jav.sb",
+   "addr": "https://jav.sb/javtype/{cateId}-{catePg}.html",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞SOAV",
+   "key": "soav",
+   "host": "777080.xyz",
+   "addr": "https://777080.xyz/category/{cateId}/page/{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞TaiAv",
+   "key": "taiav",
+   "host": "taiav.com",
+   "addr": "https://taiav.com/cn/category/{cateId}?page={catePg};;z",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔥NiceAv",
+   "key": "niceav",
+   "host": "www.nice106.xyz",
+   "addr": "https://www.nice106.xyz/index.php/vod/type/id/{cateId}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞RJAV",
+   "key": "rjav",
+   "host": "rjav.tv",
+   "addr": "https://rjav.tv/zh/videotype/{cateId}-{catePg}/",
+   "cand": {
+    "njavtv.com": "同规则指纹",
+    "www.l0l.tv": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "♥️300分类♥️",
+   "key": "300分类",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/300%E5%88%86%E7%B1%BB.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "玩偶妹妹",
+   "key": "玩偶妹妹",
+   "host": "urcccg.dbtav9.today",
+   "addr": "https://urcccg.dbtav9.today/vodtype/{cateId}/{catePg}/;;a",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💗┃💋18INSTA┃💠",
+   "key": "18insta",
+   "host": "zh.18insta.com",
+   "addr": "https://zh.18insta.com/api/front/models?primaryTag=girls&sortBy=viewersRating&userRole=guest&groupId=6&limit=20&filterGroupTags=[[\"{cateId}\"]]&offset=0;;m",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞今天gan少女",
+   "key": "今天gan少女",
+   "host": "www.gblw1.buzz",
+   "addr": "https://www.gblw1.buzz/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人重口",
+   "key": "成人重口",
+   "host": "www.crzk22.buzz",
+   "addr": "https://www.crzk22.buzz/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞三千免费AV",
+   "key": "三千免费av",
+   "host": "ru4.sqmfav-ebvq.buzz",
+   "addr": "https://ru4.sqmfav-ebvq.buzz/duoziyuan/laoya/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "51黑料福利社",
+   "key": "51黑料福利社",
+   "host": "xn--sew--d22d-or3qf22vs68d.koxueyuan7pk789.xyz",
+   "addr": "https://xn--sew--d22d-or3qf22vs68d.koxueyuan7pk789.xyz/t/{cateId}-{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "sb18",
+   "key": "sb18",
+   "host": "sexbjcam.com",
+   "addr": "https://sexbjcam.com/category/{cateId}/page/{catePg}/?filter=latest;;D",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天堂岛",
+   "key": "天堂岛",
+   "host": "www.ttdao666.buzz",
+   "addr": "https://www.ttdao666.buzz/vod/type/id/{cateId}/page/{catePg}/;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💗┃💋AVge┃💠",
+   "key": "avge",
+   "host": "avgle.to",
+   "addr": "http://avgle.to/zh/vtype/{cateId}-{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞BuzzAV",
+   "key": "buzzav",
+   "host": "www.buzzav.com",
+   "addr": "https://www.buzzav.com/category/{cateId}/page/{catePg}",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞女优色库",
+   "key": "女优色库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A5%B3%E4%BC%98.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞暗网",
+   "key": "暗网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E6%9A%97%E7%BD%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "❤XX┃合集",
+   "key": "xx合集",
+   "host": "xpdhj.fun",
+   "addr": "https://xpdhj.fun/xpdhj/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "吃瓜爆料网",
+   "key": "吃瓜爆料网",
+   "host": "www.cgcg7.net",
+   "addr": "https://www.cgcg7.net/category/{cateId}/{catePg}/;;zDt",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "❤️‍🔥〔PPT丨XP™〕",
+   "key": "ppt丨xp",
+   "host": "ptt.red",
+   "addr": "https://ptt.red/p/{cateId}?page={catePg}",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🍁黑料网",
+   "key": "黑料网",
+   "host": "g3o9.ycoowhtcj.com",
+   "addr": "https://g3o9.ycoowhtcj.com/category/{cateId}/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🍁高清xxxx黑料",
+   "key": "高清xxxx黑料",
+   "host": "xxxxxxav3.com",
+   "addr": "https://xxxxxxav3.com/t/{cateId}-{catePg}/;;z",
+   "cand": {
+    "www.51heiliaofulishe.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🍁传媒二区",
+   "key": "传媒二区",
+   "host": "www.34gaobk.com",
+   "addr": "https://www.34gaobk.com/gaotype/{cateId}_{catePg}.html[https://www.34gaobk.com/gaotype/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "天空影院┃H版",
+   "key": "天空影院h版",
+   "host": "tkyy.site",
+   "addr": "http://tkyy.site/index.php/vodshow/{cateId}--------{catePg}---{year}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞爱豆传媒",
+   "key": "爱豆传媒",
+   "host": "rourou.co",
+   "addr": "https://rourou.co/index.php/vod/type/id/{cateId}/page/{carePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞亚瑟影库",
+   "key": "亚瑟影库",
+   "host": "www.yasetube.com",
+   "addr": "https://www.yasetube.com/video/category/{cateId}/page/{catePg}",
+   "cand": {
+    "hscangku.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色最色",
+   "key": "色最色",
+   "host": "xn--zovv42dba.com",
+   "addr": "https://xn--zovv42dba.com/list-read-id-{cateId}-p-{catePg}",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞18j.tv",
+   "key": "18jtv",
+   "host": "18j.tv",
+   "addr": "https://18j.tv/show/{cateId}/nid/1/page/{catePg}/sid/1/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞JAVDAY",
+   "key": "javday",
+   "host": "javday.tv",
+   "addr": "https://javday.tv/category/{cateId}/page/{catePg}/",
+   "cand": {
+    "6.hao2028.com": "同规则指纹",
+    "www.l0l.tv": "同规则指纹",
+    "www.haozzzz.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💕AirAv",
+   "key": "airav",
+   "host": "airav.io",
+   "addr": "https://airav.io/{cateId}/{catePg}.html",
+   "cand": {
+    "raw.githubusercontent.com": "同站名",
+    "hscangku.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💕LiJav",
+   "key": "lijav",
+   "host": "lijav.com",
+   "addr": "https://lijav.com/{cateId}/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞AVTOP10",
+   "key": "avtop10",
+   "host": "avtop10.com",
+   "addr": "https://avtop10.com/api.php/provide/vod/?ac=list&ac=detail&t={cateId}&pg={catePg}",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞19麻豆",
+   "key": "19麻豆",
+   "host": "19q.cc",
+   "addr": "https://19q.cc/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "午夜TV┃⭕️",
+   "key": "午夜tv",
+   "host": "www.xjys11.com",
+   "addr": "https://www.xjys11.com/index.php/vod/show/class/{class}/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "好色TV🔞",
+   "key": "好色tv",
+   "host": "hsex.icu",
+   "addr": "https://hsex.icu/{cateId}_list-{catePg}.htm;;RC",
+   "cand": {
+    "hsex.tv": "同规则指纹",
+    "vpsdn.leuse.top": "同规则指纹",
+    "hsex1.icu": "同规则指纹",
+    "hscangku.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "大香蕉",
+   "key": "大香蕉",
+   "host": "utwp.10241.icu",
+   "addr": "https://utwp.10241.icu/cx/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "大师兄影视|H版",
+   "key": "大师兄影视h版",
+   "host": "www.dsxdy.shop",
+   "addr": "http://www.dsxdy.shop/index.php/vodshow/{cateId}--------{catePg}---.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞Theporn",
+   "key": "theporn",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞努可影院",
+   "key": "努可影院",
+   "host": "2n2.abcoob.one",
+   "addr": "https://2n2.abcoob.one/vodtype/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞沙咖影院",
+   "key": "沙咖影院",
+   "host": "sar.sarga.cc",
+   "addr": "https://sar.sarga.cc/vodtype/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞🧲JavDb",
+   "key": "javdb",
+   "host": "javdb523.com",
+   "addr": "http://javdb523.com",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💕滴滴(直连)",
+   "key": "滴滴直连",
+   "host": "api.ddapi.cc",
+   "addr": "https://api.ddapi.cc/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💕色虎(直连)",
+   "key": "色虎直连",
+   "host": "apisesehuzy.com",
+   "addr": "https://apisesehuzy.com/api.php/providedao/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞u9a9|磁力",
+   "key": "u9a9磁力",
+   "host": "u9a9b.cc",
+   "addr": "https://u9a9b.cc/?type={cateId}&p={catePg};;m",
+   "cand": {
+    "hscangku.com": "同规则指纹",
+    "u9a9a.cc": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞黄色仓库",
+   "key": "黄色仓库",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞比卡|比卡",
+   "key": "比卡比卡",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E6%AF%94%E5%8D%A1%E6%AF%94%E5%8D%A1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "纤纤影视",
+   "key": "纤纤影视",
+   "host": "m.xian372.top",
+   "addr": "https://m.xian372.top/L/{cateId}_{catePg}.html[https://m.xian372.top/L/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞91黑料",
+   "key": "91黑料",
+   "host": "kb17.oneoneno8cd345.xyz",
+   "addr": "https://kb17.oneoneno8cd345.xyz/t/{cateId}-{catePg}/;;z",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "狼友会",
+   "key": "狼友会",
+   "host": "api.lyhapi.com",
+   "addr": "https://api.lyhapi.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞撸网666",
+   "key": "撸网666",
+   "host": "luw666.ink",
+   "addr": "https://luw666.ink/index.php/vodtype/{cateId}-{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞2028天天看",
+   "key": "2028天天看",
+   "host": "2028p.com",
+   "addr": "http://2028p.com/vodtype/{cateId}-{catePg}/[http://2028p.com/vodtype/{cateId}/]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞777影院",
+   "key": "777影院",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/777%E5%BD%B1%E9%99%A2.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞花心小妞",
+   "key": "花心小妞",
+   "host": "hxxn3a.top",
+   "addr": "https://hxxn3a.top/vodshow/{cateId}--------{catePg}---.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞小幺女",
+   "key": "小幺女",
+   "host": "xxynhkaa1.buzz",
+   "addr": "https://xxynhkaa1.buzz/type/id/{cateId}/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💖 | 桃花族",
+   "key": "桃花族",
+   "host": "thzj.cc",
+   "addr": "http://thzj.cc/forum.php",
+   "cand": {
+    "thzl.cc": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞top888",
+   "key": "top888",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/top888.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞纤纤影视H版",
+   "key": "纤纤影视h版",
+   "host": "m.xian372.top",
+   "addr": "https://m.xian372.top/L/{cateId}_{catePg}.html[https://m.xian372.top/L/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞糖心次元",
+   "key": "糖心次元",
+   "host": "www.txcyeat.buzz",
+   "addr": "http://www.txcyeat.buzz/index.php/vodtype/{cateId}-{catePg}.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞顶级网曝",
+   "key": "顶级网曝",
+   "host": "www.djwb3.top",
+   "addr": "https://www.djwb3.top/index.php/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞麻豆",
+   "key": "麻豆",
+   "host": "gcmd.cc",
+   "addr": "http://gcmd.cc/index.php/vod/show/class/{class}/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞花影视",
+   "key": "花影视",
+   "host": "11gaokk.com",
+   "addr": "https://11gaokk.com/typegaokk/{cateId}_{catePg}.html[https://11gaokk.com/typegaokk/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞零太视频",
+   "key": "零太视频",
+   "host": "ln.lntai.cc",
+   "addr": "https://ln.lntai.cc/vodshow/{cateId}--------{catePg}---.html;;z",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞疯猫av",
+   "key": "疯猫av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E7%96%AF%E7%8C%ABav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞夜夜新郎",
+   "key": "夜夜新郎",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%9C%E5%A4%9C%E6%96%B0%E9%83%8E.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞x合集",
+   "key": "x合集",
+   "host": "xpdhj.fun",
+   "addr": "https://xpdhj.fun/xpdhj/vod/type/id/{cateId}/page/{catePg}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色花堂|网盘",
+   "key": "色花堂网盘",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/tokenm.json$$$null$$$proxy",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色花堂 | XBPQ",
+   "key": "色花堂xbpq",
+   "host": "11gaokk.com",
+   "addr": "https://11gaokk.com/typegaokk/{cateId}_{catePg}.html[https://11gaokk.com/typegaokk/{cateId}.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天天视频福利版",
+   "key": "天天视频福利版",
+   "host": "www.ttsp.tv",
+   "addr": "https://www.ttsp.tv/vodshow/{cateId}-{area}--{class}-{lang}-{by}---{catePg}---{year}.html[https://www.ttsp.tv/vodtype/{cateId}.html]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞大师兄影视|H版",
+   "key": "大师兄影视h版",
+   "host": "www.dsxdy.shop",
+   "addr": "http://www.dsxdy.shop/index.php/vodshow/{cateId}--------{catePg}---.html",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞乐草TV",
+   "key": "乐草tv",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E4%B9%90%E8%8D%89tv.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞奶很大",
+   "key": "奶很大",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A5%B6%E5%BE%88%E5%A4%A7.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞虎牙采集",
+   "key": "虎牙采集",
+   "host": "www.huyaapi.com",
+   "addr": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞非凡资源",
+   "key": "非凡资源",
+   "host": "cj.ffzyapi.com",
+   "addr": "http://cj.ffzyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞快云资源",
+   "key": "快云资源",
+   "host": "kuaiyun-api.com",
+   "addr": "https://kuaiyun-api.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞久久直播",
+   "key": "久久直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E7%9B%B4%E6%92%AD.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞聚优直播",
+   "key": "聚优直播",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E8%81%9A%E4%BC%98%E7%9B%B4%E6%92%AD0.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天天综合",
+   "key": "天天综合",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E7%BB%BC%E5%90%88.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天天中文字幕",
+   "key": "天天中文字幕",
+   "host": "gitdl.cn",
+   "addr": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/h/天天中文字幕.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天天国产传媒",
+   "key": "天天国产传媒",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E5%9B%BD%E4%BA%A7%E4%BC%A0%E5%AA%92.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞千百撸",
+   "key": "千百撸",
+   "host": "041920.222av.me",
+   "addr": "http://041920.222av.me",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "影视18",
+   "key": "影视18",
+   "host": "155api.com",
+   "addr": "https://155api.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "💃jable| XBPQ",
+   "key": "jablexbpq",
+   "host": "jable.tv",
+   "addr": "https://jable.tv/{cateId}/{catePg}/",
+   "cand": {
+    "alldayj.com": "同规则指纹",
+    "tktube.com": "同规则指纹",
+    "www.l0l.tv": "同规则指纹",
+    "fs1.app": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞四虎影院",
+   "key": "四虎影院",
+   "host": "www.4hu.tv",
+   "addr": "https://www.4hu.tv/{cateId}/{class}/index_{catePg}.html[firstPage=https://www.4hu.tv/{cateId}/{class}/]",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色迷TV",
+   "key": "色迷tv",
+   "host": "hsex.icu",
+   "addr": "https://hsex.icu/{cateId}_list-{catePg}.htm;;RC",
+   "cand": {
+    "hsex.tv": "同规则指纹",
+    "vpsdn.leuse.top": "同规则指纹",
+    "hsex1.icu": "同规则指纹",
+    "hscangku.com": "同规则指纹"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞njav",
+   "key": "njav",
+   "host": "njav.xyz",
+   "addr": "https://njav.xyz/zh/{cateId}?page={catePg}",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞女优",
+   "key": "女优",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/ny.json",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞桃花族",
+   "key": "桃花族",
+   "host": "thzl.cc",
+   "addr": "http://thzl.cc/forum.php",
+   "cand": {
+    "thzj.cc": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞91色",
+   "key": "91色",
+   "host": "gitdl.cn",
+   "addr": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/h/91s.json",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠老鸭采集",
+   "key": "老鸭采集",
+   "host": "api.apilyzy.com",
+   "addr": "https://api.apilyzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠天美AV",
+   "key": "天美av",
+   "host": "tmav.art",
+   "addr": "https://tmav.art/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠KOK资源",
+   "key": "kok资源",
+   "host": "api.vodkok2.com",
+   "addr": "https://api.vodkok2.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠QQ传媒",
+   "key": "qq传媒",
+   "host": "qqcm.sbs",
+   "addr": "https://qqcm.sbs/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠鸡坤资源",
+   "key": "鸡坤资源",
+   "host": "jkunzyapi.com",
+   "addr": "https://jkunzyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠泡芙资源",
+   "key": "泡芙资源",
+   "host": "zmcj88.com",
+   "addr": "http://zmcj88.com/api?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠9号资源",
+   "key": "9号资源",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/at/xml/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠宝塔资源",
+   "key": "宝塔资源",
+   "host": "baotazy.com",
+   "addr": "https://baotazy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠滴滴资源",
+   "key": "滴滴资源",
+   "host": "api.ddapi.cc",
+   "addr": "https://api.ddapi.cc/api.php/provide/vod/at/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠蛋蛋视频",
+   "key": "蛋蛋视频",
+   "host": "156.249.29.8",
+   "addr": "https://156.249.29.8/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠草榴资源",
+   "key": "草榴资源",
+   "host": "www.caoliuzy.com",
+   "addr": "https://www.caoliuzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠玉兔资源",
+   "key": "玉兔资源",
+   "host": "yutuzy3.com",
+   "addr": "https://yutuzy3.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.博明资源",
+   "key": "采集博明资源",
+   "host": "www.bominzy.com",
+   "addr": "https://www.bominzy.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.草榴资源",
+   "key": "采集草榴资源",
+   "host": "api.seyavod.com",
+   "addr": "https://api.seyavod.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.色鸭资源",
+   "key": "采集色鸭资源",
+   "host": "api.seyavod.com",
+   "addr": "https://api.seyavod.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.葡萄资源",
+   "key": "采集葡萄资源",
+   "host": "caiji.putaozyw.net",
+   "addr": "https://caiji.putaozyw.net/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.伊人资源",
+   "key": "采集伊人资源",
+   "host": "api.yrzyapi.com",
+   "addr": "https://api.yrzyapi.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.森林资源",
+   "key": "采集森林资源",
+   "host": "beiyong.slapibf.com",
+   "addr": "https://beiyong.slapibf.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.奥斯卡",
+   "key": "采集奥斯卡",
+   "host": "aosikazy.com",
+   "addr": "https://aosikazy.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.奶香香",
+   "key": "采集奶香香",
+   "host": "Naixxzy.com",
+   "addr": "https://Naixxzy.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞采集.美阅阁",
+   "key": "采集美阅阁",
+   "host": "cjmygzy.com",
+   "addr": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞美少女 ",
+   "key": "美少女",
+   "host": "www.msnii.com",
+   "addr": "https://www.msnii.com/api/xml.php ",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞饮水机 ",
+   "key": "饮水机",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php ",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞香奶儿 ",
+   "key": "香奶儿",
+   "host": "www.gdlsp.com",
+   "addr": "https://www.gdlsp.com/api/xml.php ",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞白嫖 ",
+   "key": "白嫖",
+   "host": "www.kxgav.com",
+   "addr": "https://www.kxgav.com/api/xml.php ",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞黄艾薇 ",
+   "key": "黄艾薇",
+   "host": "www.pgxdy.com",
+   "addr": "https://www.pgxdy.com/api/xml.php ",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞玉兔采集",
+   "key": "玉兔采集",
+   "host": "apiyutu.com",
+   "addr": "https://apiyutu.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞森林采集",
+   "key": "森林采集",
+   "host": "slapibf.com",
+   "addr": "https://slapibf.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "Pornhub_密_.js",
+   "key": "pornhub密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "R18撸_密_.js",
+   "key": "r18撸密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "一点视频_密_.js",
+   "key": "一点视频密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "乐草TV_密_.js",
+   "key": "乐草tv密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "九妖仓库_密_.js",
+   "key": "九妖仓库密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "千百视频_密_.js",
+   "key": "千百视频密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "人人影视[js]|搜",
+   "key": "人人影视js搜",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "地瓜视频_密_.js",
+   "key": "地瓜视频密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "恒大影视_密_新.js",
+   "key": "恒大影视密新js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "113影视_密",
+   "key": "113影视密",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "188视频_密_.js",
+   "key": "188视频密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "29片库_密_.js",
+   "key": "29片库密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "开心每一天.js",
+   "key": "开心每一天js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "火车36小时.js",
+   "key": "火车36小时js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "爱爱影院_密_.js",
+   "key": "爱爱影院密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "玉兔资源_密_.js",
+   "key": "玉兔资源密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "绿色仓库_密_.js",
+   "key": "绿色仓库密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "老司视频_密_.js",
+   "key": "老司视频密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "茅十八_密_.js",
+   "key": "茅十八密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "草榴社区.js",
+   "key": "草榴社区js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "草莓秒播_密_.js",
+   "key": "草莓秒播密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "黑料不打烊_密_.js",
+   "key": "黑料不打烊密js",
+   "host": "www.71rzsy.com",
+   "addr": "http://www.71rzsy.com/caches/caches_template/block/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞大地采集",
+   "key": "大地采集",
+   "host": "dadiapi.com",
+   "addr": "https://dadiapi.com/api.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞芒果采集",
+   "key": "芒果采集",
+   "host": "mgzyz1.com",
+   "addr": "https://mgzyz1.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "️🔞乐播采集",
+   "key": "乐播采集",
+   "host": "lbapi9.com",
+   "addr": "https://lbapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞探探采集",
+   "key": "探探采集",
+   "host": "apittzy.com",
+   "addr": "https://apittzy.com/api.php/provide/vod/at/xml/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞丝袜采集",
+   "key": "丝袜采集",
+   "host": "siwazyw.cc",
+   "addr": "https://siwazyw.cc/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞老鸭采集",
+   "key": "老鸭采集",
+   "host": "api.apilyzy.com",
+   "addr": "https://api.apilyzy.com/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞155采集",
+   "key": "155采集",
+   "host": "155api.com",
+   "addr": "https://155api.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色猫采集",
+   "key": "色猫采集",
+   "host": "caiji.semaozy.net",
+   "addr": "https://caiji.semaozy.net/inc/apijson_vod.php/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞番外采集",
+   "key": "番外采集",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞色窝资源",
+   "key": "色窝资源",
+   "host": "sewozyapi.com",
+   "addr": "https://sewozyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞甜蜜资源 ",
+   "key": "甜蜜资源",
+   "host": "timizy10.cc",
+   "addr": "https://timizy10.cc/api.php/provide/vod/?ac=list",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞花魅采集",
+   "key": "花魅采集",
+   "host": "caiji.huakuiapi.com",
+   "addr": "https://caiji.huakuiapi.com/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠爱爱影视",
+   "key": "爱爱影视",
+   "host": "22.shaozeyk.top",
+   "addr": "http://22.shaozeyk.top/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠番外采集",
+   "key": "番外采集",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "👠色窝资源",
+   "key": "色窝资源",
+   "host": "sewozyapi.com",
+   "addr": "https://sewozyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "️👠乐播采集",
+   "key": "乐播采集",
+   "host": "lbapi9.com",
+   "addr": "https://lbapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞色南国资源",
+   "key": "色南国资源",
+   "host": "api.sexnguon.com",
+   "addr": "https://api.sexnguon.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞皇冠资源",
+   "key": "皇冠资源",
+   "host": "hghhh.com",
+   "addr": "https://hghhh.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞AIvin",
+   "key": "aivin",
+   "host": "lbapiby.com",
+   "addr": "http://lbapiby.com/api.php/provide/vod/at/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞SS资源",
+   "key": "ss资源",
+   "host": "secj8.com",
+   "addr": "http://secj8.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞精工厂",
+   "key": "精工厂",
+   "host": "jgczyapi.com",
+   "addr": "https://jgczyapi.com/home/cjapi/kld2/mc/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞美少女",
+   "key": "美少女",
+   "host": "www.msnii.com",
+   "addr": "https://www.msnii.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞有哥妹",
+   "key": "有哥妹",
+   "host": "www.ggmmzy.com:9999",
+   "addr": "http://www.ggmmzy.com:9999/inc/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞纯在线",
+   "key": "纯在线",
+   "host": "www.feifei67.com",
+   "addr": "http://www.feifei67.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞博天堂",
+   "key": "博天堂",
+   "host": "bttcj.com",
+   "addr": "http://bttcj.com/inc/sapi.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞色猫资源",
+   "key": "色猫资源",
+   "host": "api.maozyapi.com",
+   "addr": "https://api.maozyapi.com/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞小姐姐资源",
+   "key": "小姐姐资源",
+   "host": "xjjzyapi.com",
+   "addr": "https://xjjzyapi.com/home/cjapi/askl/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞精工厂资源",
+   "key": "精工厂资源",
+   "host": "jgczyapi.com",
+   "addr": "https://jgczyapi.com/home/cjapi/kld2/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞大MM资源",
+   "key": "大mm资源",
+   "host": "www.dmmapi.com",
+   "addr": "https://www.dmmapi.com/home/cjapi/asd2c7/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞美少女资源",
+   "key": "美少女资源",
+   "host": "www.msnii.com",
+   "addr": "https://www.msnii.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞淫水机资源",
+   "key": "淫水机资源",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞香奶儿资源",
+   "key": "香奶儿资源",
+   "host": "www.gdlsp.com",
+   "addr": "https://www.gdlsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞白嫖资源",
+   "key": "白嫖资源",
+   "host": "www.kxgav.com",
+   "addr": "https://www.kxgav.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞大地资源",
+   "key": "大地资源",
+   "host": "dadiapi.com",
+   "addr": "https://dadiapi.com/api.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞CK资源",
+   "key": "ck资源",
+   "host": "www.feifei67.com",
+   "addr": "http://www.feifei67.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞老鸭资源",
+   "key": "老鸭资源",
+   "host": "api.apilyzy.com",
+   "addr": "https://api.apilyzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞老鸭2",
+   "key": "老鸭2",
+   "host": "lbapi9.com",
+   "addr": "https://lbapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人04",
+   "key": "成人04",
+   "host": "cjmygzy.com",
+   "addr": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人06",
+   "key": "成人06",
+   "host": "dadiapi.com",
+   "addr": "http://dadiapi.com/api.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人07",
+   "key": "成人07",
+   "host": "secj8.com",
+   "addr": "http://secj8.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人08",
+   "key": "成人08",
+   "host": "api.putaozy.net",
+   "addr": "http://api.putaozy.net/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人13",
+   "key": "成人13",
+   "host": "www.ggmmzy.com:9999",
+   "addr": "http://www.ggmmzy.com:9999/inc/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人14",
+   "key": "成人14",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人15",
+   "key": "成人15",
+   "host": "www.feifei67.com",
+   "addr": "http://www.feifei67.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人16",
+   "key": "成人16",
+   "host": "sdszyapi.com",
+   "addr": "http://sdszyapi.com/home/cjapi/asbb/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人18",
+   "key": "成人18",
+   "host": "xjjzyapi.com",
+   "addr": "http://xjjzyapi.com/home/cjapi/askl/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人20",
+   "key": "成人20",
+   "host": "www.caiji21.com",
+   "addr": "http://www.caiji21.com/home/cjapi/klkl/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人21",
+   "key": "成人21",
+   "host": "www.caiji25.com",
+   "addr": "http://www.caiji25.com/home/cjapi/p0as/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人22",
+   "key": "成人22",
+   "host": "caiji26.com",
+   "addr": "http://caiji26.com/home/cjapi/p0g8/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人23",
+   "key": "成人23",
+   "host": "www.caiji24.com",
+   "addr": "http://www.caiji24.com/home/cjapi/p0d2/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人24",
+   "key": "成人24",
+   "host": "lbapiby.com",
+   "addr": "http://lbapiby.com/api.php/provide/vod/at/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人25",
+   "key": "成人25",
+   "host": "api.maozyapi.com",
+   "addr": "https://api.maozyapi.com/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人26",
+   "key": "成人26",
+   "host": "www.888dav.com",
+   "addr": "https://www.888dav.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人29",
+   "key": "成人29",
+   "host": "www.msnii.com",
+   "addr": "https://www.msnii.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人30",
+   "key": "成人30",
+   "host": "kkzy.me",
+   "addr": "https://kkzy.me/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人31",
+   "key": "成人31",
+   "host": "caiji.huakuiapi.com",
+   "addr": "https://caiji.huakuiapi.com/inc/apijson_vod.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人33",
+   "key": "成人33",
+   "host": "www.pgxdy.com",
+   "addr": "https://www.pgxdy.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人35",
+   "key": "成人35",
+   "host": "www.dmmapi.com",
+   "addr": "https://www.dmmapi.com/home/cjapi/asd2c7/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人36",
+   "key": "成人36",
+   "host": "xx55zyapi.com",
+   "addr": "https://xx55zyapi.com/home/cjapi/ascf/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人37",
+   "key": "成人37",
+   "host": "www.kxgav.com",
+   "addr": "https://www.kxgav.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人38",
+   "key": "成人38",
+   "host": "www.caiji02.com",
+   "addr": "https://www.caiji02.com/home/cjapi/cfas/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人39",
+   "key": "成人39",
+   "host": "www.xrbsp.com",
+   "addr": "https://www.xrbsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人40",
+   "key": "成人40",
+   "host": "www.caiji07.com",
+   "addr": "https://www.caiji07.com/home/cjapi/cfcf/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人41",
+   "key": "成人41",
+   "host": "lbapi9.com",
+   "addr": "https://lbapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人42",
+   "key": "成人42",
+   "host": "www.caiji03.com",
+   "addr": "https://www.caiji03.com/home/cjapi/cfg8/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人43",
+   "key": "成人43",
+   "host": "www.caiji08.com",
+   "addr": "https://www.caiji08.com/home/cjapi/cfkl/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人44",
+   "key": "成人44",
+   "host": "www.caiji10.com",
+   "addr": "https://www.caiji10.com/home/cjapi/cfs6/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人45",
+   "key": "成人45",
+   "host": "52zyapi.com",
+   "addr": "https://52zyapi.com/home/cjapi/asda/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人46",
+   "key": "成人46",
+   "host": "apittzy.com",
+   "addr": "https://apittzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人48",
+   "key": "成人48",
+   "host": "www.caiji01.com",
+   "addr": "https://www.caiji01.com/home/cjapi/cfd2/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人49",
+   "key": "成人49",
+   "host": "www.caiji22.com",
+   "addr": "https://www.caiji22.com/home/cjapi/klp0/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人50",
+   "key": "成人50",
+   "host": "www.caiji23.com",
+   "addr": "https://www.caiji23.com/home/cjapi/kls6/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人52",
+   "key": "成人52",
+   "host": "hghhh.com",
+   "addr": "https://hghhh.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人53",
+   "key": "成人53",
+   "host": "sewozyapi.com",
+   "addr": "https://sewozyapi.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人54",
+   "key": "成人54",
+   "host": "www.gdlsp.com",
+   "addr": "https://www.gdlsp.com/api/xml.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人55",
+   "key": "成人55",
+   "host": "www.caiji04.com",
+   "addr": "https://www.caiji04.com/home/cjapi/cfc7/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人57",
+   "key": "成人57",
+   "host": "www.caiji05.com",
+   "addr": "https://www.caiji05.com/home/cjapi/cfda/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人58",
+   "key": "成人58",
+   "host": "jgczyapi.com",
+   "addr": "https://jgczyapi.com/home/cjapi/kld2/mc10/vod/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞成人62",
+   "key": "成人62",
+   "host": "api.apilyzy.com",
+   "addr": "https://api.apilyzy.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞乐播资源",
+   "key": "乐播资源",
+   "host": "lbapi9.com",
+   "addr": "https://lbapi9.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞博天堂",
+   "key": "博天堂",
+   "host": "bttcj.com",
+   "addr": "http://bttcj.com/inc/sapi.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞天堂福利",
+   "key": "天堂福利",
+   "host": "bttcj.com",
+   "addr": "https://bttcj.com/inc/sapi.php",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "🔞橘猫资源",
+   "key": "橘猫资源",
+   "host": "to.to-long.com",
+   "addr": "https://to.to-long.com/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞色色资源",
+   "key": "色色资源",
+   "host": "secj8.com",
+   "addr": "http://secj8.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞狼少年",
+   "key": "狼少年",
+   "host": "cjmygzy.com",
+   "addr": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞番号资源",
+   "key": "番号资源",
+   "host": "fhapi9.com",
+   "addr": "http://fhapi9.com/api.php/provide/vod/",
+   "cand": {
+    "raw.githubusercontent.com": "同站名"
+   }
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*🔞速度资源",
+   "key": "速度资源",
+   "host": "www.ggmmzy.com:9999",
+   "addr": "http://www.ggmmzy.com:9999/inc/xml",
+   "cand": {}
+  },
+  {
+   "cfg": "hl6.json",
+   "name": "*导航|1338.hk",
+   "key": "导航1338hk",
+   "host": "kkzy.me",
+   "addr": "https://kkzy.me/api.php/provide/vod/",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 00title05151",
+   "key": "00title05151",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/00title05151.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 00title05153",
+   "key": "00title05153",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/00title05153.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 170AV",
+   "key": "170av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/170av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 18AV-XYQHiker",
+   "key": "18avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 18jav-XYQHiker",
+   "key": "18javxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18jav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 18jtv-XYQHiker",
+   "key": "18jtvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18jtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 234av-XYQHiker",
+   "key": "234avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/234av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 PPT",
+   "key": "ppt",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/300%E5%88%86%E7%B1%BB.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 444咖啡-XYQHiker",
+   "key": "444咖啡xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/444%E5%92%96%E5%95%A1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 4huAV-XYQHiker",
+   "key": "4huavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/4hu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 52av手机看片王-XYQHiker",
+   "key": "52av手机看片王xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/52av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 52av论坛2-XYQHiker",
+   "key": "52av论坛2xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/52av2.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 5x社区-XYQHiker",
+   "key": "5x社区xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/5x%E7%A4%BE%E5%8C%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91porn",
+   "key": "91porn",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91porn_asia-XYQHiker",
+   "key": "91pornasiaxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn_asia.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 九色",
+   "key": "九色",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porny.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91porn",
+   "key": "91porn",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn%E6%B0%B8%E4%B9%85.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91在线视频-XYQHiker",
+   "key": "91在线视频xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E5%9C%A8%E7%BA%BF%E8%A7%86%E9%A2%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91shiuji-XYQHiker",
+   "key": "91shiujixyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E6%89%8B%E6%9C%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 91黑料",
+   "key": "91黑料",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E9%BB%91%E6%96%99.json",
+   "cand": {
+    "kb17.oneoneno8cd345.xyz": "同站名"
+   }
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 airAV-XYQHiker",
+   "key": "airavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/airav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 anyav.me-XYQHiker",
+   "key": "anyavmexyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/anyavme.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 asianssex-XYQHiker",
+   "key": "asianssexxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/asianssex.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 av6k-XYQHiker",
+   "key": "av6kxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av6k.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 AVbebe-XYQHiker",
+   "key": "avbebexyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/avbebe.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 avple-XYQHiker",
+   "key": "avplexyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/avple.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 AV兄弟-XYQHiker",
+   "key": "av兄弟xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av%E5%85%84%E5%BC%9F.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 av淘宝-XYQHiker",
+   "key": "av淘宝xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av%E6%B7%98%E5%AE%9D.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 BAD-XYQHiker",
+   "key": "badxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 BAD.news搜索1-XYQHiker",
+   "key": "badnews搜索1xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad%E6%90%9C%E7%B4%A21.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 BAD.news搜索2-XYQHiker",
+   "key": "badnews搜索2xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad%E6%90%9C%E7%B4%A22.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 nanantv-XYQHiker",
+   "key": "nanantvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/banantv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 B影院-XYQHiker",
+   "key": "b影院xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/b%E5%BD%B1%E9%99%A2.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 en",
+   "key": "en",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/en.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 ggjav-XYQHiker",
+   "key": "ggjavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/ggjav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 hohoj-XYQHiker",
+   "key": "hohojxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/hohoj.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 jable-XYQHiker",
+   "key": "jablexyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jable.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 JAV233-XYQHiker",
+   "key": "jav233xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jav233.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 JAVBUS-XYQHiker",
+   "key": "javbusxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javbus.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 好看视频-XYQHiker",
+   "key": "好看视频xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javday%20%281%29.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 好看视频-XYQHiker",
+   "key": "好看视频xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javday.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 JAVDB-XYQHiker",
+   "key": "javdbxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javdb.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 javffm-XYQHiker",
+   "key": "javffmxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javffm.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 javmenu",
+   "key": "javmenu",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javmenu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 javmunu-XYQHiker",
+   "key": "javmunuxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javmunu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 javp1-XYQHiker",
+   "key": "javp1xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javp.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 javtsunami.com-XYQHiker",
+   "key": "javtsunamicomxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javtsunami.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 tw-av-XYQHiker",
+   "key": "twavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jieav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 kanav-XYQHiker",
+   "key": "kanavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/kanav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 MissAV.app-XYQHiker",
+   "key": "missavappxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/missav.app.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 missAV.com-XYQHiker",
+   "key": "missavcomxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/missav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 moav-XYQHiker",
+   "key": "moavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/moav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 MOTV-XYQHiker",
+   "key": "motvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/motv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 奈飞av-XYQHiker",
+   "key": "奈飞avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/netflav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 njav-XYQHiker",
+   "key": "njavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njav.com.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 123av-XYQHiker",
+   "key": "123avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njav123.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 njav-XYQHiker",
+   "key": "njavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njavtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 NOWAV.TV-XYQHiker",
+   "key": "nowavtvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/nowavtv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 owoAV-XYQHiker",
+   "key": "owoavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/owoav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 苹果AV-XYQHiker",
+   "key": "苹果avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/playav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 porn87-XYQHiker",
+   "key": "porn87xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/porn87.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 pornhub-XYQHiker",
+   "key": "pornhubxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/pornhub.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 pornlulu",
+   "key": "pornlulu",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/pornlulu.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 P影院-XYQHiker",
+   "key": "p影院xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/p%E5%BD%B1%E9%99%A2.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 Qinav-XYQHiker",
+   "key": "qinavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/qinav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 rjav-XYQHiker",
+   "key": "rjavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/rjav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 sexsex-XYQHiker",
+   "key": "sexsexxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/sexsex.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 soporn-XYQHiker",
+   "key": "sopornxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/soporn.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 spankbang-XYQHiker",
+   "key": "spankbangxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/spankbang.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 supjav-XYQHiker",
+   "key": "supjavxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/supjav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 taiav",
+   "key": "taiav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/taiav.json",
+   "cand": {
+    "taiav.com": "同站名"
+   }
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 thisAV.com-XYQHiker",
+   "key": "thisavcomxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/thisav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 tktube-XYQHiker",
+   "key": "tktubexyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/tktube.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 u9a9-XYQHiker",
+   "key": "u9a9xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/u9a9.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 Ujizzcn-XYQHiker",
+   "key": "ujizzcnxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/ujizzcn.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xHamster-XYQHiker",
+   "key": "xhamsterxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xHamster.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xgroovy-XYQHiker",
+   "key": "xgroovyxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xgroovy.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xnxx-XYQHiker",
+   "key": "xnxxxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xnxx.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xtoons-XYQHiker",
+   "key": "xtoonsxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xtoons.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xvideos 67",
+   "key": "xvideos67",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xvideos%2067.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xvideos-XYQHiker",
+   "key": "xvideosxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xvideos.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 youjizzcn-XYQHiker",
+   "key": "youjizzcnxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/youjizz.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 一起草-XYQHiker",
+   "key": "一起草xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%80%E8%B5%B7%E8%8D%89.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 中国性味-XYQHiker",
+   "key": "中国性味xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%AD%E5%9B%BD%E6%80%A7%E5%91%B3.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 丽丽AV-XYQHiker",
+   "key": "丽丽avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%BD%E4%B8%BDav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 久久热-XYQHiker",
+   "key": "久久热xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B9%85%E4%B9%85%E7%83%AD.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 亚洲色吧-XYQHiker",
+   "key": "亚洲色吧xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%BA%9A%E6%B4%B2%E8%89%B2%E5%90%A7.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 亚色影库-XYQHiker",
+   "key": "亚色影库xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%BA%9A%E8%89%B2%E5%BD%B1%E5%BA%93.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 台湾kiss-XYQHiker",
+   "key": "台湾kissxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%8F%B0%E6%B9%BEkiss.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 国产视频",
+   "key": "国产视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%9B%BD%E4%BA%A7%E8%A7%86%E9%A2%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 夜夜新郎",
+   "key": "夜夜新郎",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A4%9C%E5%A4%9C%E6%96%B0%E9%83%8E.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 女优",
+   "key": "女优",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%B3%E4%BC%98.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 奶很大",
+   "key": "奶很大",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%B6%E5%BE%88%E5%A4%A7.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 好看视频-XYQHiker",
+   "key": "好看视频xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%BD%E7%9C%8B%E8%A7%86%E9%A2%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 好色tv-XYQHiker",
+   "key": "好色tvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%BD%E8%89%B2tv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 小丑撸av-XYQHiker",
+   "key": "小丑撸avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E4%B8%91%E6%92%B8.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 xszAV",
+   "key": "xszav",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E5%AB%82%E5%AD%90av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 小黄书-XYQHiker",
+   "key": "小黄书xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E9%BB%84%E4%B9%A6.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 少女社-XYQHiker",
+   "key": "少女社xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%91%E5%A5%B3%E7%A4%BE.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 御姐诱惑-XYQHiker",
+   "key": "御姐诱惑xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%BE%A1%E5%A7%90%E8%AF%B1%E6%83%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 我爱AV",
+   "key": "我爱av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%88%91%E7%88%B1AV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉",
+   "key": "新香蕉",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉2",
+   "key": "新香蕉2",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%892.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉AV解说",
+   "key": "新香蕉av解说",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89AV%E8%A7%A3%E8%AF%B4.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉中文字幕",
+   "key": "新香蕉中文字幕",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉久久热",
+   "key": "新香蕉久久热",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E4%B9%85%E4%B9%85%E7%83%AD.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉全站资源",
+   "key": "新香蕉全站资源",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%85%A8%E7%AB%99%E8%B5%84%E6%BA%90.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉国产传媒",
+   "key": "新香蕉国产传媒",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%9B%BD%E4%BA%A7%E4%BC%A0%E5%AA%92.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉废柴网",
+   "key": "新香蕉废柴网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%BA%9F%E6%9F%B4%E7%BD%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉超清资源",
+   "key": "新香蕉超清资源",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E8%B6%85%E6%B8%85%E8%B5%84%E6%BA%90.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 新香蕉麻豆女优",
+   "key": "新香蕉麻豆女优",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E9%BA%BB%E8%B1%86%E5%A5%B3%E4%BC%98.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 日日撸-XYQHiker",
+   "key": "日日撸xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%97%A5%E6%97%A5%E6%92%B8.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 暗网",
+   "key": "暗网",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9A%97%E7%BD%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 有爱爱uaa-XYQHiker",
+   "key": "有爱爱uaaxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9C%89%E7%88%B1%E7%88%B1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 朱古力-XYQHiker",
+   "key": "朱古力xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9C%B1%E5%8F%A4%E5%8A%9B.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 杏吧视频-XYQHiker",
+   "key": "杏吧视频xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9D%8F%E5%90%A7%E8%A7%86%E9%A2%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 榴莲视频①",
+   "key": "榴莲视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%A6%B4%E8%8E%B2%E8%A7%86%E9%A2%91%E2%91%A0.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 榴莲视频②",
+   "key": "榴莲视频",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%A6%B4%E8%8E%B2%E8%A7%86%E9%A2%91%E2%91%A1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 正妹AV-XYQHiker",
+   "key": "正妹avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%AD%A3%E5%A6%B9av.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 比卡比卡",
+   "key": "比卡比卡",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%AF%94%E5%8D%A1%E6%AF%94%E5%8D%A1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 爱上AV",
+   "key": "爱上av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%88%B1%E4%B8%8AAV.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 BAD-XYQHiker",
+   "key": "badxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%88%B1%E5%A6%BB%E8%89%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 玩偶姐姐-XYQHiker",
+   "key": "玩偶姐姐xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%8E%A9%E5%81%B6%E5%A7%90%E5%A7%90.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 玩偶姐姐1",
+   "key": "玩偶姐姐1",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%8E%A9%E5%81%B6%E5%A7%90%E5%A7%901.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 疯猫av",
+   "key": "疯猫av",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%96%AF%E7%8C%ABav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 紫色成人-XYQHiker",
+   "key": "紫色成人xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%B4%AB%E8%89%B2%E6%88%90%E4%BA%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 肉铺",
+   "key": "肉铺",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%82%89%E9%93%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色库tv-XYQHiker",
+   "key": "色库tvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E5%BA%93tv.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色库tv-XYQHiker",
+   "key": "色库tvxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E5%BA%93tv1.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色最色",
+   "key": "色最色",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E6%9C%80%E8%89%B2.json",
+   "cand": {
+    "xn--zovv42dba.com": "同站名"
+   }
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色最色11-XYQHiker",
+   "key": "色最色11xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E6%9C%80%E8%89%B2111.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色花堂",
+   "key": "色花堂",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E8%8A%B1%E5%A0%82.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 色花堂1",
+   "key": "色花堂1",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E8%8A%B1%E5%A0%821.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 苹果AV-XYQHiker",
+   "key": "苹果avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%8B%B9%E6%9E%9Cav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 苹果AV-XYQHiker",
+   "key": "苹果avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%85%B7%E7%88%B1%E6%88%90%E4%BA%BA%E7%BD%91.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 鉴黄师-XYQHiker",
+   "key": "鉴黄师xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%89%B4%E9%BB%84%E5%B8%88.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 鲨鱼av-XYQHiker",
+   "key": "鲨鱼avxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%B2%A8%E9%B1%BCav.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆区-XYQHiker",
+   "key": "麻豆区xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E5%8C%BA.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆影视-XYQHiker",
+   "key": "麻豆影视xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E5%BD%B1%E8%A7%86.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆映画-XYQHiker",
+   "key": "麻豆映画xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E6%98%A0%E7%94%BB.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆社-XYQHiker",
+   "key": "麻豆社xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E7%A4%BE.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆视频91md-XYQHiker",
+   "key": "麻豆视频91mdxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E8%A7%86%E9%A2%9191md.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆视频mao-XYQHiker",
+   "key": "麻豆视频maoxyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E8%A7%86%E9%A2%91mao.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 麻豆集-XYQHiker",
+   "key": "麻豆集xyqhiker",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E9%9B%86.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黄色仓库xyqh",
+   "key": "黄色仓库xyqh",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黄色仓库11",
+   "key": "黄色仓库11",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%9311.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黄色仓库123-xyqh",
+   "key": "黄色仓库123xyqh",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93123.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黄色仓库la-xyqh",
+   "key": "黄色仓库laxyqh",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93%E5%95%A6.json",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 29片库[密]",
+   "key": "29片库密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 UAA[密]",
+   "key": "uaa密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 一点视频[密]",
+   "key": "一点视频密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 九妖仓库[密]",
+   "key": "九妖仓库密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 地瓜视频[密]",
+   "key": "地瓜视频密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 小女18[密]",
+   "key": "小女18密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 爱爱影院[密]",
+   "key": "爱爱影院密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 绿色仓库[密]",
+   "key": "绿色仓库密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黑料不打烊-z",
+   "key": "黑料不打烊z",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  },
+  {
+   "cfg": "xq.json",
+   "name": "🧿 黑料不打烊[密]",
+   "key": "黑料不打烊密",
+   "host": "raw.githubusercontent.com",
+   "addr": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "cand": {}
+  }
+ ],
+ "pool": {
+  "6.hao2028.com": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞JAVDAY",
+    "🔞JAVDAY"
+   ]
+  },
+  "www.l0l.tv": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞JAVDAY",
+    "🔞RJAV",
+    "🔞JAVDAY",
+    "💃jable| XBPQ"
+   ]
+  },
+  "www.haozzzz.com": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞JAVDAY",
+    "🔞JAVDAY"
+   ]
+  },
+  "618970.xyz": {
+   "why": "同站名",
+   "for": [
+    "㊙️魔法少女"
+   ]
+  },
+  "raw.githubusercontent.com": {
+   "why": "同站名",
+   "for": [
+    "魔法少女",
+    "🔞番号资源",
+    "🔞JAVSB",
+    "🔞TaiAv",
+    "🔞色最色",
+    "💕AirAv",
+    "🔞91黑料",
+    "🔞91色",
+    "*🔞番号资源"
+   ]
+  },
+  "rb.huaduys.org": {
+   "why": "同站名",
+   "for": [
+    "花都影视🔞"
+   ]
+  },
+  "jav.sb": {
+   "why": "同站名",
+   "for": [
+    "JAVSB"
+   ]
+  },
+  "cn.huaduys.org": {
+   "why": "同站名",
+   "for": [
+    "花都影视"
+   ]
+  },
+  "airav.io": {
+   "why": "同站名",
+   "for": [
+    "🔞AirAV"
+   ]
+  },
+  "www.ptt.sex": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞pronlulu"
+   ]
+  },
+  "play.peizq.online": {
+   "why": "同规则(300分类.json)",
+   "for": [
+    "🔞pronlulu"
+   ]
+  },
+  "w1218.91p46.com": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞pronlulu"
+   ]
+  },
+  "hscangku.com": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞看AV",
+    "🔞亚瑟影库",
+    "💕AirAv",
+    "好色TV🔞",
+    "🔞u9a9|磁力",
+    "🔞色迷TV"
+   ]
+  },
+  "xxxxxxav3.com": {
+   "why": "同站名",
+   "for": [
+    "🔞高清xxxx黑料"
+   ]
+  },
+  "fhapi9.com": {
+   "why": "同站名",
+   "for": [
+    "🔞番号资源"
+   ]
+  },
+  "www.51heiliaofulishe.com": {
+   "why": "同站名",
+   "for": [
+    "🔞高清xxxx黑料",
+    "🍁高清xxxx黑料"
+   ]
+  },
+  "gitdl.cn": {
+   "why": "同站名",
+   "for": [
+    "🔞91色"
+   ]
+  },
+  "njavtv.com": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞RJAV"
+   ]
+  },
+  "hsex.tv": {
+   "why": "同规则指纹",
+   "for": [
+    "好色TV🔞",
+    "🔞色迷TV"
+   ]
+  },
+  "vpsdn.leuse.top": {
+   "why": "同规则指纹",
+   "for": [
+    "好色TV🔞",
+    "🔞色迷TV"
+   ]
+  },
+  "hsex1.icu": {
+   "why": "同规则指纹",
+   "for": [
+    "好色TV🔞",
+    "🔞色迷TV"
+   ]
+  },
+  "u9a9a.cc": {
+   "why": "同规则指纹",
+   "for": [
+    "🔞u9a9|磁力"
+   ]
+  },
+  "thzl.cc": {
+   "why": "同站名",
+   "for": [
+    "💖 | 桃花族"
+   ]
+  },
+  "alldayj.com": {
+   "why": "同规则指纹",
+   "for": [
+    "💃jable| XBPQ"
+   ]
+  },
+  "tktube.com": {
+   "why": "同规则指纹",
+   "for": [
+    "💃jable| XBPQ"
+   ]
+  },
+  "fs1.app": {
+   "why": "同规则指纹",
+   "for": [
+    "💃jable| XBPQ"
+   ]
+  },
+  "thzj.cc": {
+   "why": "同站名",
+   "for": [
+    "🔞桃花族"
+   ]
+  },
+  "kb17.oneoneno8cd345.xyz": {
+   "why": "同站名",
+   "for": [
+    "🧿 91黑料"
+   ]
+  },
+  "taiav.com": {
+   "why": "同站名",
+   "for": [
+    "🧿 taiav"
+   ]
+  },
+  "xn--zovv42dba.com": {
+   "why": "同站名",
+   "for": [
+    "🧿 色最色"
+   ]
+  }
+ }
+}

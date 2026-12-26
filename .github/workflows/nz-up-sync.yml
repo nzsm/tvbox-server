@@ -43,6 +43,10 @@ jobs:
         run: |
           python3 proxy_build.py || true
 
+      - name: 域名哨兵（老域名搬到新域名就自动跟上，产出 worker/hosts.json）
+        run: |
+          python3 host_watch.py || true
+
       - name: 守卫（站数骤降就回滚，不让一次下载失败把仓库搞瘦）
         run: python3 guard.py
 
