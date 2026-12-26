@@ -1,6 +1,10 @@
 {
  "urls": [
   {
+   "name": "⚡ 精选采集站（先试这个）",
+   "url": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jx.json"
+  },
+  {
    "name": "🧿 全部（655 站）",
    "url": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/all.json"
   },
