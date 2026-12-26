@@ -43,6 +43,9 @@ jobs:
         run: |
           python3 proxy_build.py || true
 
+      - name: 守卫（站数骤降就回滚，不让一次下载失败把仓库搞瘦）
+        run: python3 guard.py
+
       - name: 提交
         run: |
           git config user.name nzsm
