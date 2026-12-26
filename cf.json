@@ -1385,7 +1385,7 @@
    "name": "🔞51福利",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/3ce3b1f862df84bf339cd4b4c93e122f.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -1420,7 +1420,7 @@
    "name": "🔞福利短剧",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/7b43f2d5375a7912a5ab1c154869f837.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
    "ext": {
     "主页url": "http://duanjuhk.com/vodshow/id/fuliduanju.html",
     "副标题": "公子专属",

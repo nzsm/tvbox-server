@@ -51,6 +51,14 @@ def fetch_text(url):
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
 
 
+# 上游这两个 lib 下的哈希名 jar 全网都搜不到本体，对应站本身就是 csp_XBPQ，
+# 用 cf/jar/xbpq.jar 顶壳；这是唯一一处壳替换，其余一律沿用上游原 jar。
+JAR_FALLBACK = {
+    "lib/3ce3b1f862df84bf339cd4b4c93e122f.jar": "cf/jar/xbpq.jar",
+    "lib/7b43f2d5375a7912a5ab1c154869f837.jar": "cf/jar/xbpq.jar",
+}
+
+
 def local_of(rel):
     """上游 ./xxx 在本仓库里的落地路径。"""
     return os.path.join("cf", rel[2:] if rel.startswith("./") else rel)
@@ -83,6 +91,12 @@ def main():
             need.append(s["ext"][len(CF):])
         if isinstance(s.get("api"), str) and s["api"].startswith(CF):
             need.append(s["api"][len(CF):])
+        jar = s.get("jar")
+        if isinstance(jar, str) and jar.startswith(CF):
+            jrel = jar[len(CF):]
+            if not os.path.isfile(os.path.join("cf", jrel)) and jrel in JAR_FALLBACK:
+                s["jar"] = CF + JAR_FALLBACK[jrel][3:]
+                need = [n for n in need if n != jrel]
         miss = [n for n in need if not (os.path.isfile(os.path.join("cf", n))
                                         and os.path.getsize(os.path.join("cf", n)) > 0)]
         if miss:

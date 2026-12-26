@@ -704,6 +704,17 @@
    "ext": ""
   },
   {
+   "key": "pornhub.py",
+   "name": "pornhub.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/pornhub.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
    "key": "ThePorn.py",
    "name": "ThePorn.py",
    "type": 3,
@@ -843,6 +854,17 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xvideos.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Xhamster.py",
+   "name": "Xhamster.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xhamster.py",
    "order_num": 5,
    "ext": ""
   },
@@ -1348,6 +1370,30 @@
    "changeable": 1
   },
   {
+   "key": "51福利",
+   "name": "🔞51福利",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "直接播放": "1",
+    "免嗅": "1",
+    "主页url": "https://hwhcz3.pwjllem.com/",
+    "数组": "<article itemscope&&</article>",
+    "图片": "loadBannerDirect('&&'",
+    "标题": "headline\">&&</h2>",
+    "链接": "href=\"&&\"",
+    "副标题": "公子专属+<span>&&</span>",
+    "播放列表": "",
+    "播放链接": "",
+    "分类url": "https://hwhcz3.pwjllem.com/category/{cateId}/{catePg}/",
+    "分类": "今日吃瓜$wpcz#擦边短剧$cbdj#热门大瓜$rdsj#必看大瓜$bkdg#网红黑料$whhl#学生校园$xsxy#明星黑料$whmx#领导干部$ldcg#海外吃瓜$hwcg#内涵段子$qubk#人人吃瓜$rrcg#吃瓜新闻$cgxw#看片娱乐$ysyl#每日大瓜$mrdg"
+   }
+  },
+  {
    "key": "ssnlsj",
    "name": "🔞色爽女老司机",
    "type": 3,
@@ -1356,6 +1402,27 @@
     "副标题": "公子专属",
     "分类url": "https://www.wxjusen.com/index.php/vod/type/id/{cateId}/page/{catePg}.html[https://www.wxjusen.com/index.php/vod/type/id/{cateId}.html]",
     "分类": "网红$1#主播$6#传媒$7#黑料$8#强奸乱伦$9#日本$10#欧美$11#诱惑$12"
+   }
+  },
+  {
+   "key": "福利短剧",
+   "name": "🔞福利短剧",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "ext": {
+    "主页url": "http://duanjuhk.com/vodshow/id/fuliduanju.html",
+    "副标题": "公子专属",
+    "分类url": "http://duanjuhk.com/vodshow/class/{cateId}/id/fuliduanju/page/{catePg}.html",
+    "分类": "日本伦理&韩国伦理&港台三级&西方伦理",
+    "分类值": "*",
+    "简介": "简介：&&</li>",
+    "线路二次截取": "tabs-swiper&&</div>",
+    "线路数组": "<a&&/a>",
+    "线路标题": "</i>&&<",
+    "跳转播放链接": "var player_*\"url\":\"&&\"",
+    "搜索url": "http://duanjuhk.com/vodsearch/page/{pg}/wd/{wd}.html",
+    "搜索模式": "1"
    }
   },
   {
