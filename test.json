@@ -1,0 +1,55 @@
+{
+ "sites": [
+  {
+   "key": "t1",
+   "name": "✅测试1",
+   "type": 1,
+   "api": "https://apidanaizi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "t2",
+   "name": "✅测试2",
+   "type": 1,
+   "api": "https://155api.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "t3",
+   "name": "✅测试3",
+   "type": 1,
+   "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "t4",
+   "name": "✅测试4",
+   "type": 1,
+   "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "t5",
+   "name": "✅测试5",
+   "type": 1,
+   "api": "https://155api.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  }
+ ],
+ "spider": "",
+ "lives": [],
+ "parses": [],
+ "flags": [],
+ "rules": [],
+ "ads": []
+}
