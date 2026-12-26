@@ -39,6 +39,10 @@ jobs:
           python3 localize_ext.py || true
           python3 fix_search.py
 
+      - name: 重新生成中转版
+        run: |
+          python3 proxy_build.py || true
+
       - name: 提交
         run: |
           git config user.name nzsm
