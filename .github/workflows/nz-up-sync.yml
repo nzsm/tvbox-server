@@ -55,9 +55,17 @@ jobs:
         run: |
           python3 fix_ext_url.py || true
 
+      - name: 统一搜索开关/剥中转前缀/补齐引擎壳（不删站）
+        run: |
+          python3 normalize.py || true
+
       - name: 合成一个总配置 all.json
         run: |
           python3 merge_all.py || true
+
+      - name: 生成国内可直连版本（jsDelivr + 多仓入口）
+        run: |
+          python3 cdn_build.py || true
 
       - name: 守卫（站数骤降就回滚，不让一次下载失败把仓库搞瘦）
         run: python3 guard.py

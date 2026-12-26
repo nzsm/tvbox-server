@@ -1,0 +1,24 @@
+{
+ "urls": [
+  {
+   "name": "🧿 全部（655 站，推荐）",
+   "url": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/all_cdn.json"
+  },
+  {
+   "name": "纯福利 · 253 站",
+   "url": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/cf_cdn.json"
+  },
+  {
+   "name": "hailiantian · 252 站",
+   "url": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/hl6_cdn.json"
+  },
+  {
+   "name": "XYQHike · 158 站",
+   "url": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/xq_cdn.json"
+  },
+  {
+   "name": "666tv · 46 站",
+   "url": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/t6_cdn.json"
+  }
+ ]
+}

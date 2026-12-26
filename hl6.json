@@ -1,5 +1,5 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/jar/%E6%9C%80%E6%96%B0.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
  "warningText": "月光宝盒完全免费，切勿付费购买。",
  "lives": [
   {
@@ -30,7 +30,8 @@
    "api": "csp_XMVideo",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "KpgxdyE",
@@ -68,19 +69,25 @@
    "key": "1",
    "name": "🔞🈲未成年人禁止访问，请止步！！",
    "type": 0,
-   "api": ""
+   "api": "",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "17",
    "name": "🔞🈲分割线——————",
    "type": 0,
-   "api": ""
+   "api": "",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "14",
    "name": "🔞分割线——————",
    "type": 0,
-   "api": ""
+   "api": "",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "色播",
@@ -88,15 +95,16 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E8%89%B2%E6%92%AD.js",
    "searchable": 1,
-   "changeable": 0
+   "changeable": 0,
+   "quickSearch": 1
   },
   {
    "key": "py_liushoushaofu",
    "name": "🤪 留守少妇(T4_Py)",
    "type": 4,
    "api": "https://py.doube.eu.org/api?site=liushoushaofu",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "style": {
     "type": "rect",
@@ -113,16 +121,16 @@
     "分类": "高清一区$1#高清二区$2#高清三区$3#高清福利$33",
     "分类url": "http://gqxhp.top/index.php/vod/type/id/{cateId}/page/{catePg}.html"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "农夫与少妇",
    "name": "🔞农夫与少妇",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/nfsf.json"
   },
@@ -141,17 +149,17 @@
     "分类url": "https://wyaslcwgroup.cfd/index.php/vod/type/id/{cateId}/page/{catePg}.html",
     "分类": "国产视频$1#主播$2#黑料$3#中文$6#国产传媒$7#制服$12#抖音$15#三级$17#AV解说$18#日本有码$8#日本无码$9#强奸乱轮$11#动漫$13#明星换脸$14#女优明星$16"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "✨R撸巴✨",
    "name": "✨R撸吧✨",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "filterable": 1,
    "ext": {
     "数组": "img-box cover-md\"&&<p class=\"sub-title\">",
@@ -168,9 +176,9 @@
    "name": "✨🔞柠檬✨",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "filterable": 1,
    "ext": {
     "数组": "<a&&</a>",
@@ -187,7 +195,7 @@
    "type": 4,
    "api": "https://t4.doube.eu.org/madou.php",
    "searchable": 1,
-   "quickSearch": 0,
+   "quickSearch": 1,
    "filterable": 0,
    "style": {
     "type": "rect",
@@ -209,8 +217,8 @@
     "分类url": "https://jav.sb/javtype/{cateId}-{catePg}.html",
     "分类": "日本有碼$Censored#日本無碼$Uncensored#FC2-PPV$FC2-PPV#無碼破解$Mosaic_Removed#中文字幕$CHN_SUB#MGS動画$MGS#寫真$Adult_IDOL#國產$Asian_Amateur"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "SOAV",
@@ -233,8 +241,8 @@
     "分类url": "https://777080.xyz/category/{cateId}/page/{catePg}/;;z",
     "分类": "國產精選$國產精選#探花約炮$探花約炮#日韓影片$日韓影片#無碼素人$無碼素人#歐美專區$歐美專區#中字動漫$中字動漫"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "TaiAv",
@@ -257,8 +265,8 @@
     "分类url": "https://taiav.com/cn/category/{cateId}?page={catePg};;z",
     "分类": "国产AV$国产AV#网红主播$网红主播#有码$有码#无码$无码"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "NiceAv",
@@ -276,8 +284,8 @@
     "分类url": "https://www.3beesonline.asia/index.php/vod/type/id/{cateId}.html",
     "分类": "中文字幕$1#日本有码$2#日本无码$3#AV解说$4#cosplay$5#黑丝诱惑$6#SWAG$7#自拍偷拍$8#激情动漫$9#网红主播$10#探花系列$11#三级伦理$12#VR视角$13#国产传媒$14#素人搭讪$15#门事件$16"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "RJAV",
@@ -294,17 +302,17 @@
     "分类url": "https://rjav.tv/zh/videotype/{cateId}-{catePg}/",
     "分类": "FC2-PPV$FC2-PPV#日本無碼$JAV_Uncensored#馬賽克破壞$Mosaic_Removed#國產$Asian_Amateur#日本有碼$JAV_Censored#MGS動画$MGS#中文字幕$JAV+CHN.SUBs#動畫$Anime#歐美成人$Western_Porn#Korean BJ Dance$Korean_BJ_Dance#寫真$Adult_IDOL"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "csp_XYQHiker_300分类",
    "name": "♥️300分类♥️",
    "type": 3,
    "api": "csp_XYQHiker",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/lib/Aoki.jar",
-   "searchable": 0,
-   "quickSearch": 0,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/lib/Aoki.jar",
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/300%E5%88%86%E7%B1%BB.json"
   },
@@ -313,8 +321,8 @@
    "name": "玩偶妹妹",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://urcccg.dbtav9.today/cn/home/web/",
@@ -344,16 +352,16 @@
     "播放请求头": "手机",
     "分类": "中国$tagLanguageChinese#乌克兰$tagLanguageUkrainian#日本$tagLanguageJapanese#韩国$tagLanguageKorean#越南$tagLanguageVietnamese#哥伦比亚$tagLanguageColombian"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "今天gan少女",
    "name": "🔞今天gan少女",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "www.gblw1.buzz",
@@ -378,8 +386,8 @@
    "name": "🔞成人重口",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "1:https://www.crzk11.buzz/,2:www.crzk3.top",
@@ -406,15 +414,16 @@
    "api": "csp_J91",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "三千免费AV",
    "name": "🔞三千免费AV",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "1:www.sqmfav.cc,2:www.sqmfav.xyz,3:www.sqmfav.top",
@@ -442,15 +451,16 @@
    "api": "csp_Cg51",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "51黑料福利社",
    "name": "51黑料福利社",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "https://51heiliaofulishe.com",
@@ -484,16 +494,16 @@
     "分类url": "https://sexbjcam.com/category/{cateId}/page/{catePg}/?filter=latest;;D",
     "分类": "chinese-gril$chinese-gril#korean-bj$korean-bj#chaturbate$chaturbate"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "天堂岛",
    "name": "🔞天堂岛",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://www.ttdao666.buzz",
@@ -531,8 +541,8 @@
     "分类url": "http://avgle.to/zh/vtype/{cateId}-{catePg}.html",
     "分类": "日本有碼$Censored#日本無碼$Uncensored#FC2-PPV$FC2-PPV#中文字幕$JAV_CHN.SUBs#有碼破壞$Mosaic_Removed#MGS動画$MGS#國產成人$Asian_Amateur#歐美成人$Western_Porn#寫真特級$Adult_IDOL#動畫$Anime"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "BuzzAV",
@@ -550,8 +560,8 @@
     "分类url": "https://www.buzzav.com/category/{cateId}/page/{catePg}",
     "分类": "业余$amateur#肛门$anal#亚洲$asian#Asmr$asmr#宝贝$babe#大屁股$big-ass#大鸡巴$big-dick#大奶$big-tits#金发女郎$blonde#口交$blowjob#束缚$bondage#名人$celebrity#中文$chinese-中文#大学$college#汇编$compilation#角色扮演$cosplay#中出$creampie#绿帽$cuckold#射精$cumshot#脚$feet#恋物癖$fetish#群交$gangbang#手淫$handjob#硬核$hardcore#成人动漫$hentai#跨种族$interracial#日本人$japanese#女同性恋$lesbian#按摩$massage#手淫$masturbation#成熟$mature#熟女$milf#观点$pov#民众$public#喷出$squirt#18+青少年$teen-18#三人行$threesome#未分类$uncategorized#优质的$vintage#摄像头$webcam"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "女优色库",
@@ -562,8 +572,8 @@
     "ratio": 1.7
    },
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A5%B3%E4%BC%98.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "暗网色库",
@@ -574,16 +584,16 @@
     "ratio": 1.7
    },
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E6%9A%97%E7%BD%91.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "x",
    "name": "❤XX┃合集",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "style": {
@@ -601,8 +611,8 @@
    "name": "吃瓜爆料网",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "https://cgblw.com/",
@@ -645,16 +655,16 @@
     "分类": "电影$1#电视剧$3#综艺$2#动漫$4#短剧$66#体育$53",
     "分类url": "https://ptt.red/p/{cateId}?page={catePg}"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "黑料",
    "name": "🍁黑料网",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "https://155.fun/(T)",
@@ -677,8 +687,8 @@
    "name": "🍁高清xxxx黑料",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "https://xxxxxxav3.com",
@@ -703,8 +713,8 @@
    "name": "🍁传媒二区",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://3ypde3.76gaoac.com/index.html",
@@ -720,7 +730,7 @@
     "分类ID": "/gaotype/&&.html",
     "分类url": "https://3ypde3.76gaoac.com/gaotype/{cateId}_{catePg}.html[https://3ypde3.76gaoac.com/gaotype/{cateId}.html]"
    },
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar"
   },
   {
    "key": "天空影院H",
@@ -751,8 +761,8 @@
     "分类标题": ">&&</a",
     "分类ID": "href=\"/index.php/vodshow/&&-----------.html\""
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "爱豆传媒",
@@ -770,8 +780,8 @@
     "分类url": "https://rourou.co/index.php/vod/type/id/{cateId}/page/{carePg}.html",
     "分类": "麻豆视频$1#中文字幕$2#日本无码$3#日本有码$4#童颜巨乳$5#校园萝莉$6#女优明星$7#角色扮演$8#制服诱惑$9#强奸乱伦$31#AI换脸$32#黑料泄密$33#主播直播$34#国产精品$35#探花视频$36#女同性恋$37#SM调教$38#人妻熟女$40"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "亚色影库",
@@ -785,8 +795,8 @@
     "分类url": "https://www.yasetube.com/video/category/{cateId}/page/{catePg}",
     "分类": "女厕偷拍$nvce#海角系列$hj#FC2 PPV$fc2-ppv#Mesubuta系列$me#MILF人妻无码$milf#偷拍自拍$dalu#品牌传媒$madou"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "色最色",
@@ -800,8 +810,8 @@
     "分类url": "https://xn--zovv42dba.com/list-read-id-{cateId}-p-{catePg}",
     "分类": "国产精品$19#偷拍自拍$20#欧美成人$26#中文无码$23#中文字幕$22#亚洲情色$21#卡通动漫$24#成人伦理$25"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "18j.tv",
@@ -818,8 +828,8 @@
     "分类url": "https://18j.tv/show/{cateId}/nid/1/page/{catePg}/sid/1/",
     "分类": "国产$1#日韩$2#欧美$3#伦理$4#动漫$16"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "JAVDAY",
@@ -838,8 +848,8 @@
     "分类url": "https://javday.tv/category/{cateId}/page/{catePg}/",
     "分类": "新作上市$new-release#有碼$censored#國產AV$chinese-av#無碼流出$uncensored-leaked#糖心VLOG$txvlog#蘿莉社$luolisheus#HongKongDoll$hongkongdoll"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "airav",
@@ -863,8 +873,8 @@
     "分类url": "https://airav.io/{cateId}/{catePg}.html",
     "分类": "最新發行$recent/1#最熱門$popular/2#最多觀看$mostviewed/3#最新影片$newest/4#女優專區$actress/5#類型一覽$type/6#AV影評$review/7#遊戲專區$game/8"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "lijav",
@@ -889,8 +899,8 @@
     "分类url": "https://lijav.com/{cateId}/{catePg}.html",
     "分类": "主頁$home/1#最受歡迎$popular/2#搜尋$search/3#全部$all/4#有碼影片$coded/5#無碼影片$uncoded/6#中文字幕$subtitles/7#類別$categories/8#女優$actresses/9#我的片單$mylist/10"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "AVTOP10",
@@ -933,8 +943,8 @@
     "播放请求头": "User-Agent$Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36#Referer$https://avtop10.com/#Cookie$PHPSESSID=t9a0fl2ngh4t175j3995v2669d",
     "嗅探词": ".m3u8#.mp4#video_mp4#feiyunNB.mp4#.mp4#cdn.123pan.cn#huoshanvod.com"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "19麻豆",
@@ -955,8 +965,8 @@
     "链接": "href=\"&&\"",
     "副标题": "<strong>&&</strong>"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "午夜专享",
@@ -974,15 +984,15 @@
     "分类": "视频一区&视频二区&视频三区&视频四区&特色专区&三级伦理&国产乱伦&美女主播&明星淫梦&TS人妖&中文字幕&日本有码&高清无码&精品素人&AV解说&VR专区",
     "分类值": "29&30&28&27&31&25&26&27&28&29&30&31&32&49&50&51"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "好色TV",
    "name": "好色TV🔞",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
+   "searchable": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "ext": {
@@ -995,7 +1005,7 @@
     "分类": "周榜$top7#月榜$top#5分钟$5min#10分钟$long",
     "分类url": "https://hsex.icu/{cateId}_list-{catePg}.htm;;RC"
    },
-   "quickSearch": 0
+   "quickSearch": 1
   },
   {
    "key": "天美",
@@ -1015,16 +1025,16 @@
     "分类链接": "http://www.xbyc.cc/index.php/vod/type/id/{cateld}/page/{catePg}.html;;mz",
     "页面代理": "127.0.0.1:10072"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "大香蕉",
    "name": "大香蕉",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "https://www.cc59.xyz/",
@@ -1069,17 +1079,18 @@
     "分类ID": "href=\"/index.php/vodshow/&&-----------.html\"",
     "分类url": "http://www.dsxdy.shop/index.php/vodshow/{cateId}--------{catePg}---.html"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "ROU223",
    "name": "🔞223ROU | 视频",
    "type": 3,
    "api": "csp_ROU223",
-   "searchable": 0,
+   "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "Theporn",
@@ -1093,7 +1104,8 @@
     "type": "rect",
     "ratio": 1.5
    },
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/theporn.js"
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/theporn.js",
+   "quickSearch": 1
   },
   {
    "key": "HiPianZhiBo",
@@ -1102,16 +1114,17 @@
    "api": "csp_HiPianZhiBo",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "努可影院",
    "name": "🔞努可影院",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
-   "searchable": 0,
-   "quickSearch": 0,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "数组": "stui-vodlist__thumb lazyload&&</a",
@@ -1135,16 +1148,17 @@
    "api": "csp_JJAiPian",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "quickSearch": 1
   },
   {
    "key": "沙咖影院",
    "name": "🔞沙咖影院",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
-   "searchable": 0,
-   "quickSearch": 0,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "数组": "stui-vodlist__thumb lazyload&&</a",
@@ -1172,7 +1186,7 @@
    "changeable": 0,
    "timeout": 1801,
    "ext": "http://javdb523.com",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/p.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/p.jar"
   },
   {
    "key": "didizy.com",
@@ -1180,7 +1194,8 @@
    "type": 1,
    "api": "https://api.ddapi.cc/api.php/provide/vod/?ac=list",
    "searchable": 1,
-   "filterable": 1
+   "filterable": 1,
+   "quickSearch": 1
   },
   {
    "key": "Zuise",
@@ -1191,7 +1206,8 @@
    "changeable": 1,
    "filterable": 1,
    "timeout": 60,
-   "ext": "null$$$null$$$1$$$socks5://127.0.0.1:10073"
+   "ext": "null$$$null$$$1$$$socks5://127.0.0.1:10073",
+   "searchable": 1
   },
   {
    "key": "sesehuzy.com",
@@ -1199,14 +1215,15 @@
    "type": 1,
    "api": "https://apisesehuzy.com/api.php/providedao/vod/?ac=list",
    "searchable": 1,
-   "filterable": 1
+   "filterable": 1,
+   "quickSearch": 1
   },
   {
    "key": "u9a9",
    "name": "🔞u9a9|磁力",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/lib/XBPQ.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/lib/XBPQ.jar",
    "style": {
     "type": "list"
    },
@@ -1220,29 +1237,29 @@
     "分类": "DHT网络$1",
     "分类url": "https://u9a9b.cc/?type={cateId}&p={catePg};;m"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "黄色仓库",
    "name": "🔞黄色仓库",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "style": {
     "ratio": 1.7
    },
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "csp_XYBQ",
    "name": "🔞比卡|比卡",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E6%AF%94%E5%8D%A1%E6%AF%94%E5%8D%A1.json"
   },
@@ -1252,8 +1269,8 @@
    "type": 3,
    "api": "csp_XBPQ",
    "playerType": 2,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://m.xian372.top/",
@@ -1287,8 +1304,8 @@
    "name": "🔞91黑料",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://kb17.oneoneno8cd345.xyz/one",
@@ -1307,7 +1324,7 @@
     "分类标题": ">&&</a>",
     "分类ID": "/t/&&/"
    },
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar"
   },
   {
    "key": "lyhzyw.com",
@@ -1315,15 +1332,16 @@
    "type": 1,
    "api": "https://api.lyhapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
-   "filterable": 1
+   "filterable": 1,
+   "quickSearch": 1
   },
   {
    "key": "666",
    "name": "🔞撸网666",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "ext": {
@@ -1340,8 +1358,8 @@
    "type": 3,
    "playerType": 2,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "简介": "class=\"active\" style=\"width:70%;\">&&</li>",
@@ -1357,19 +1375,19 @@
    "name": "🔞777影院",
    "type": 3,
    "api": "csp_XYQHiker",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/777%E5%BD%B1%E9%99%A2.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar"
   },
   {
    "key": "csp_XBPQ_花心小妞",
    "name": "🔞花心小妞",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "发布地址": "hxxn3a.top",
@@ -1398,9 +1416,9 @@
    "type": 3,
    "playerType": 2,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
-   "searchable": 0,
-   "quickSearch": 0,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "站名": "小幺女",
@@ -1435,8 +1453,8 @@
    "name": "🔞top888",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/top888.json"
   },
@@ -1445,10 +1463,10 @@
    "name": "🔞纤纤影视H版",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "playerType": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://m.xian372.top/L/26.html",
@@ -1483,7 +1501,7 @@
    "name": "🔞糖心次元",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "style": {
     "ratio": 1.7
    },
@@ -1494,18 +1512,18 @@
     "分类url": "http://www.txcyeat.buzz/index.php/vodtype/{cateId}-{catePg}.html;;z",
     "分类": "国产片商$32#节目企划$3#代理节目$2#麻豆原创$1#导演系列$5#MDS系列$6#MDX系列$7#MD系列$4#MDXS系列$8#兔子先生$10#大鸟十八$17#疯拍系列$18#KISS糖果屋$19#小鹏奇啪行$20#30天解密麻豆$22#突袭女优计划$23#女神羞羞研究所$24#小哥哥艾理$27#情趣K歌房$31#淫欲游戏王$40#麻豆不回家$41#叮叮映画$71#涩会$72#豚豚创媒$75#MDL系列$46#MMZ系列$50#MAD系列$53#MDWP系列$58#MSD系列$64#MDM恋爱咖啡$74#MDUS系列$78#MXJ系列$79#MKY系列$87#MAN系列$89#MCY系列$96#MDAG系列$100#MDHT系列$101#BLX系列$115#MPG系列$116#果冻传媒$11#皇家华人$12#吴梦梦无套系列$13#PsychoPorn色控$14#蜜桃影像传媒$15#天美传媒$45#乌鸦传媒$33#精东影业$34#SWAG$36#91制片厂$52#MSM性梦者$65#爱妃传媒$76#辣椒原创$80#O-STAR$81#肉肉传媒$91#渡边传媒$95#葵心娱乐$97#红斯灯影像$103#麻麻传媒$104#蝌蚪传媒$105#Pussy Hunter$106#桃花源$108#女优淫娃培训营$42#狼人插$54#女优擂台摔角狂热$55#恋爱巴士$61#男女优生死斗$66#情人劫密室逃脱$67#换妻$68#你好同学$69#禁欲小屋$77#鲍鱼的胜利$84#性爱自修室$88#春游记$92#心动的性号$93#情趣大富翁$94#寻宝吧女神$99#男优练习生$102#女神体育祭$110#麻豆高校$111#野外露初$112#星空无限传媒$47#乐播传媒$48#大象传媒$59#MINI传媒$62#糖心$73#葫芦影业$82#天马传媒$83#CCAV成人头条$90#性视界传媒$109#SA国际传媒$113#起点传媒$114#91茄子$117#草莓猛料$118"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "csp_顶级网曝",
    "name": "🔞顶级网曝",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
    "playerType": 2,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": {
     "请求头": "手机",
@@ -1531,11 +1549,11 @@
    "name": "🔞麻豆",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
    "style": {
     "ratio": 1.7
    },
@@ -1560,8 +1578,8 @@
     "分类url": "https://2gg774.18gkka.com/typegaokk/{cateId}_{catePg}.html[https://2gg774.18gkka.com/typegaokk/{cateId}.html]",
     "分类": "日韩$2#巨乳$7#中文$4#口交$8#制服$9#无码$11#女优$18#人妻$19#独家$22#潮吹$24#三级$12"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "我爱AV",
@@ -1569,8 +1587,8 @@
    "type": 3,
    "api": "csp_XBPQ",
    "playerType": 2,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "数组": "class=\"stui-vodlist__thumb lazyload\"&&</a",
@@ -1591,8 +1609,8 @@
    "name": "🔞零太视频",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "数组": "<div class=\"v-pic&&</a >",
@@ -1615,8 +1633,8 @@
    "name": "🔞疯猫av",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E7%96%AF%E7%8C%ABav.json"
   },
@@ -1625,8 +1643,8 @@
    "name": "🔞夜夜新郎",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%9C%E5%A4%9C%E6%96%B0%E9%83%8E.json"
   },
@@ -1635,8 +1653,8 @@
    "name": "🔞x合集",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "style": {
@@ -1687,8 +1705,8 @@
     "分类url": "https://2gg774.18gkka.com/typegaokk/{cateId}_{catePg}.html[https://2gg774.18gkka.com/typegaokk/{cateId}.html",
     "搜索url": "https://2gg774.18gkka.com/vodsearch/{wd}----------{pg}---.html"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "天天视频福利版",
@@ -1696,8 +1714,8 @@
    "type": 3,
    "playerType": 2,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "主页url": "https://www.ttsp.tv/vodtype/vipfuli.html",
@@ -1736,8 +1754,8 @@
     "分类ID": "href=\"/index.php/vodshow/&&-----------.html\"",
     "分类url": "http://www.dsxdy.shop/index.php/vodshow/{cateId}--------{catePg}---.html"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "drpy_js_lecao",
@@ -1746,15 +1764,16 @@
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E4%B9%90%E8%8D%89tv.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "csp_XBPQ_奶很大",
    "name": "🔞奶很大",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A5%B6%E5%BE%88%E5%A4%A7.json"
   },
@@ -1802,55 +1821,55 @@
    "name": "🔞久久直播",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E7%9B%B4%E6%92%AD.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
   },
   {
    "key": "csp_jy",
    "name": "🔞聚优直播",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E8%81%9A%E4%BC%98%E7%9B%B4%E6%92%AD0.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
   },
   {
    "key": "csp_xBPQ_香蕉AV",
    "name": "🔞天天综合",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E7%BB%BC%E5%90%88.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
   },
   {
    "key": "csp_xBPQ_香蕉资",
    "name": "🔞天天中文字幕",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
-   "ext": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/h/天天中文字幕.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
+   "ext": "https://raw.githubusercontent.com/guot55/yg/main/h/天天中文字幕.json",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
   },
   {
    "key": "csp_xBPQ_香蕉超",
    "name": "🔞天天国产传媒",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/%E5%A4%A9%E5%A4%A9%E5%9B%BD%E4%BA%A7%E4%BC%A0%E5%AA%92.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/Yoursmile2.jar"
   },
   {
    "key": "m2v",
@@ -1868,23 +1887,25 @@
     "分类": "全部&3D&素人&日本女优&自拍&金发洋物",
     "分类值": "/&3d&amateur&japanese&selfie&western"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "影视",
    "name": "影视18",
    "type": 1,
-   "api": "https://155api.com/api.php/provide/vod/"
+   "api": "https://155api.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "jable",
    "name": "💃jable| XBPQ",
    "type": 3,
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "ext": {
@@ -1913,10 +1934,10 @@
    "name": "🔞四虎影院",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/hl.jar",
    "playerType": 2,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "站名": "四虎影院",
@@ -1947,8 +1968,8 @@
    "name": "🔞色迷TV",
    "type": 3,
    "changeable": 1,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
    "ext": {
@@ -1968,8 +1989,8 @@
    "name": "🔞njav",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": {
     "数组": "class=\"col-6 col-sm-4 col-lg-3\">&&</div>",
@@ -1990,11 +2011,11 @@
    "name": "🔞女优",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/json/ny.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/ny.jar"
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/ny.jar"
   },
   {
    "key": "SeHuaTang",
@@ -2024,11 +2045,11 @@
    "name": "🔞91色",
    "type": 3,
    "api": "csp_xBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
-   "ext": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/h/91s.json",
-   "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
+   "ext": "https://raw.githubusercontent.com/guot55/yg/main/h/91s.json",
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xb.jar"
   },
   {
    "key": "老鸭",
@@ -2036,8 +2057,8 @@
    "type": 1,
    "api": "https://api.apilyzy.com/api.php/provide/vod/",
    "playUrl": "",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "categories": [
     "日本有码",
@@ -2057,8 +2078,8 @@
    "name": "👠天美AV",
    "type": 1,
    "api": "https://tmav.art/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2066,8 +2087,8 @@
    "name": "👠KOK资源",
    "type": 1,
    "api": "https://api.vodkok2.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2075,16 +2096,16 @@
    "name": "👠QQ传媒",
    "type": 1,
    "api": "https://qqcm.sbs/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "鸡坤资源",
    "name": "👠鸡坤资源",
    "type": 1,
    "api": "https://jkunzyapi.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2093,7 +2114,7 @@
    "type": 0,
    "api": "http://zmcj88.com/api?ac=list",
    "searchable": 1,
-   "quickSearch": 0,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2101,16 +2122,16 @@
    "name": "👠9号资源",
    "type": 0,
    "api": "http://fhapi9.com/api.php/provide/vod/at/xml/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "宝塔资源",
    "name": "👠宝塔资源",
    "type": 1,
    "api": "https://baotazy.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2118,8 +2139,8 @@
    "name": "👠滴滴资源",
    "type": 0,
    "api": "https://api.ddapi.cc/api.php/provide/vod/at/xml",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2127,8 +2148,8 @@
    "name": "👠蛋蛋视频",
    "type": 1,
    "api": "https://156.249.29.8/inc/apijson_vod.php",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2136,8 +2157,8 @@
    "name": "👠草榴资源",
    "type": 1,
    "api": "https://www.caoliuzy.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2145,8 +2166,8 @@
    "name": "👠玉兔资源",
    "type": 1,
    "api": "https://yutuzy3.com/api.php/provide/vod/?ac=list",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -2154,63 +2175,72 @@
    "name": "🔞采集.博明资源",
    "type": 1,
    "api": "https://www.bominzy.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "草柳",
    "name": "🔞采集.草榴资源",
    "type": 1,
    "api": "https://api.seyavod.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "色鸭",
    "name": "🔞采集.色鸭资源",
    "type": 1,
    "api": "https://api.seyavod.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "葡萄",
    "name": "🔞采集.葡萄资源",
    "type": 1,
    "api": "https://caiji.putaozyw.net/inc/apijson_vod.php",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "伊人网",
    "name": "🔞采集.伊人资源",
    "type": 1,
    "api": "https://api.yrzyapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "森林",
    "name": "🔞采集.森林资源",
    "type": 1,
    "api": "https://beiyong.slapibf.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "奥斯卡",
    "name": "🔞采集.奥斯卡",
    "type": 1,
    "api": "https://aosikazy.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "奶香m",
    "name": "🔞采集.奶香香",
    "type": 1,
    "api": "https://Naixxzy.com/api.php/provide/vod/?ac=list",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "cjmygzy.com",
    "name": "🔞采集.美阅阁",
    "type": 0,
    "api": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "msv ",
@@ -2218,7 +2248,8 @@
    "type": 0,
    "api": "https://www.msnii.com/api/xml.php ",
    "searchable": 1,
-   "changeable": 1
+   "changeable": 1,
+   "quickSearch": 1
   },
   {
    "key": "ysj ",
@@ -2226,7 +2257,8 @@
    "type": 0,
    "api": "https://www.xrbsp.com/api/xml.php ",
    "searchable": 1,
-   "changeable": 1
+   "changeable": 1,
+   "quickSearch": 1
   },
   {
    "key": "xne ",
@@ -2234,7 +2266,8 @@
    "type": 0,
    "api": "https://www.gdlsp.com/api/xml.php ",
    "searchable": 1,
-   "changeable": 1
+   "changeable": 1,
+   "quickSearch": 1
   },
   {
    "key": "bp ",
@@ -2242,7 +2275,8 @@
    "type": 0,
    "api": "https://www.kxgav.com/api/xml.php ",
    "searchable": 1,
-   "changeable": 1
+   "changeable": 1,
+   "quickSearch": 1
   },
   {
    "key": "hav ",
@@ -2250,7 +2284,8 @@
    "type": 0,
    "api": "https://www.pgxdy.com/api/xml.php ",
    "searchable": 1,
-   "changeable": 1
+   "changeable": 1,
+   "quickSearch": 1
   },
   {
    "key": "玉兔专场",
@@ -2366,7 +2401,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/Pornhub_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_R18撸_密_.js",
@@ -2376,7 +2412,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/R18%E6%92%B8_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_一点视频_密_.js",
@@ -2386,7 +2423,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E4%B8%80%E7%82%B9%E8%A7%86%E9%A2%91_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_乐草TV_密_.js",
@@ -2396,7 +2434,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E4%B9%90%E8%8D%89TV_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_九妖仓库_密_.js",
@@ -2406,7 +2445,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E4%B9%9D%E5%A6%96%E4%BB%93%E5%BA%93_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_千百视频_密_.js",
@@ -2416,7 +2456,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E5%8D%83%E7%99%BE%E8%A7%86%E9%A2%91_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_人人影视",
@@ -2426,7 +2467,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/yyets.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_地瓜视频_密_.js",
@@ -2436,7 +2478,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E5%9C%B0%E7%93%9C%E8%A7%86%E9%A2%91_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_恒大影视_密_新.js",
@@ -2446,7 +2489,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/恒大影视_密_新.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_113影视_密_.js",
@@ -2456,7 +2500,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/113影视_密_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_188视频_密_.js",
@@ -2466,7 +2511,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/188%E8%A7%86%E9%A2%91_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_29片库_密_.js",
@@ -2476,7 +2522,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/29%E7%89%87%E5%BA%93_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_开心每一天.js",
@@ -2486,7 +2533,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/开心每一天.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_火车36小时.js",
@@ -2496,7 +2544,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/火车36小时.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_爱爱影院_密_.js",
@@ -2506,7 +2555,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E7%88%B1%E7%88%B1%E5%BD%B1%E9%99%A2_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_玉兔资源_密_.js",
@@ -2516,7 +2566,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E7%8E%89%E5%85%94%E8%B5%84%E6%BA%90_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_绿色仓库_密_.js",
@@ -2526,7 +2577,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E7%BB%BF%E8%89%B2%E4%BB%93%E5%BA%93_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_老司视频_密_.js",
@@ -2536,7 +2588,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E8%80%81%E5%8F%B8%E8%A7%86%E9%A2%91_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_茅十八_密_.js",
@@ -2546,7 +2599,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/茅十八_密_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_草榴社区.js",
@@ -2556,7 +2610,8 @@
    "ext": "https://gitlab.com/guot55/bh/-/raw/main/js/草榴社区.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_草莓秒播_密_.js",
@@ -2566,7 +2621,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E8%8D%89%E8%8E%93%E7%A7%92%E6%92%AD_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "drpy_js_黑料不打烊_密_.js",
@@ -2576,7 +2632,8 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl/js/%E9%BB%91%E6%96%99%E4%B8%8D%E6%89%93%E7%83%8A_%E5%AF%86_.js",
    "quickSearch": 1,
    "changeable": 1,
-   "timeout": 60
+   "timeout": 60,
+   "searchable": 1
   },
   {
    "key": "大地专场",
@@ -2711,8 +2768,8 @@
     "分类ID": "id/&&.",
     "分类链接": "http://www.xbyc.cc/index.php/vod/type/id/{cateId}/page/{catePg}.html;;mz"
    },
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "丝袜",
@@ -2872,7 +2929,7 @@
    "api": "https://sewozyapi.com/api.php/provide/vod/",
    "playUrl": "",
    "searchable": 1,
-   "quickSearch": 0,
+   "quickSearch": 1,
    "filterable": 1,
    "categories": [
     "制服黑丝",
@@ -2949,8 +3006,8 @@
    "name": "👠爱爱影视",
    "type": 1,
    "api": "http://22.shaozeyk.top/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1
   },
   {
@@ -2959,8 +3016,8 @@
    "type": 1,
    "api": "http://fhapi9.com/api.php/provide/vod/",
    "playUrl": "",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "categories": [
     "群交淫乱",
@@ -2987,8 +3044,8 @@
    "type": 1,
    "api": "https://sewozyapi.com/api.php/provide/vod/",
    "playUrl": "",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "categories": [
     "制服黑丝",
@@ -3020,8 +3077,8 @@
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/",
    "playUrl": "",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "categories": [
     "亚洲情色",
@@ -3047,22 +3104,24 @@
    "name": "*🔞色南国资源",
    "type": 1,
    "api": "https://api.sexnguon.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*皇冠资源",
    "name": "*🔞皇冠资源",
    "type": 1,
    "api": "https://hghhh.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*AIvin",
    "name": "*🔞AIvin",
    "type": 0,
-   "api": "http://lbapiby.com/api.php/provide/vod/at/xml"
+   "api": "http://lbapiby.com/api.php/provide/vod/at/xml",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "(18+)SS资源",
@@ -3078,8 +3137,8 @@
    "name": "*🔞精工厂",
    "type": 0,
    "api": "https://jgczyapi.com/home/cjapi/kld2/mc/vod/xml",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
@@ -3088,8 +3147,8 @@
    "name": "*🔞美少女",
    "type": 0,
    "api": "https://www.msnii.com/api/xml.php",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
@@ -3098,8 +3157,8 @@
    "name": "*🔞有哥妹",
    "type": 0,
    "api": "http://www.ggmmzy.com:9999/inc/xml",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
@@ -3108,8 +3167,8 @@
    "name": "*🔞纯在线",
    "type": 1,
    "api": "http://www.feifei67.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
@@ -3118,8 +3177,8 @@
    "name": "*🔞博天堂",
    "type": 0,
    "api": "http://bttcj.com/inc/sapi.php",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
@@ -3128,8 +3187,8 @@
    "name": "*🔞色猫资源",
    "type": 1,
    "api": "https://api.maozyapi.com/inc/apijson_vod.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "小姐姐资源",
@@ -3144,72 +3203,72 @@
    "name": "*🔞精工厂资源",
    "type": 0,
    "api": "https://jgczyapi.com/home/cjapi/kld2/mc10/vod/xml",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*大MM资源",
    "name": "*🔞大MM资源",
    "type": 0,
    "api": "https://www.dmmapi.com/home/cjapi/asd2c7/mc10/vod/xml",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*美少女资源",
    "name": "*🔞美少女资源",
    "type": 0,
    "api": "https://www.msnii.com/api/xml.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*淫水机资源",
    "name": "*🔞淫水机资源",
    "type": 0,
    "api": "https://www.xrbsp.com/api/xml.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*香奶儿资源",
    "name": "*🔞香奶儿资源",
    "type": 0,
    "api": "https://www.gdlsp.com/api/xml.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*白嫖资源",
    "name": "*🔞白嫖资源",
    "type": 0,
    "api": "https://www.kxgav.com/api/xml.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*大地资源",
    "name": "*🔞大地资源",
    "type": 0,
    "api": "https://dadiapi.com/api.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*CK资源",
    "name": "*🔞CK资源",
    "type": 1,
    "api": "http://www.feifei67.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*老鸭资源",
    "name": "*🔞老鸭资源",
    "type": 1,
    "api": "https://api.apilyzy.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "老鸭2",
@@ -3217,8 +3276,8 @@
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/",
    "playUrl": "json:https://player.77lehuo.com/aliplayer/?url=",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0
   },
   {
@@ -3226,310 +3285,352 @@
    "name": "🔞成人04",
    "type": 0,
    "api": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "dadiapi.com",
    "name": "🔞成人06",
    "type": 0,
    "api": "http://dadiapi.com/api.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "secj8.com",
    "name": "🔞成人07",
    "type": 0,
    "api": "http://secj8.com/inc/sapi.php?ac=videolist",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "api.putaozy.net",
    "name": "🔞成人08",
    "type": 1,
    "api": "http://api.putaozy.net/inc/apijson_vod.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "ggmmzy.com",
    "name": "🔞成人13",
    "type": 0,
    "api": "http://www.ggmmzy.com:9999/inc/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "fhapi9.com",
    "name": "🔞成人14",
    "type": 1,
    "api": "http://fhapi9.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "feifei67.com",
    "name": "🔞成人15",
    "type": 1,
    "api": "http://www.feifei67.com/api.php/provide/vod/",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "sdszyapi.com",
    "name": "🔞成人16",
    "type": 0,
    "api": "http://sdszyapi.com/home/cjapi/asbb/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "xjjzyapi.com",
    "name": "🔞成人18",
    "type": 0,
    "api": "http://xjjzyapi.com/home/cjapi/askl/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji21.com",
    "name": "🔞成人20",
    "type": 0,
    "api": "http://www.caiji21.com/home/cjapi/klkl/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji25.com",
    "name": "🔞成人21",
    "type": 0,
    "api": "http://www.caiji25.com/home/cjapi/p0as/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji26.com",
    "name": "🔞成人22",
    "type": 0,
    "api": "http://caiji26.com/home/cjapi/p0g8/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji24.com",
    "name": "🔞成人23",
    "type": 0,
    "api": "http://www.caiji24.com/home/cjapi/p0d2/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "lbapiby.com",
    "name": "🔞成人24",
    "type": 0,
    "api": "http://lbapiby.com/api.php/provide/vod/at/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "api.maozyapi.com",
    "name": "🔞成人25",
    "type": 1,
    "api": "https://api.maozyapi.com/inc/apijson_vod.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "888dav.com",
    "name": "🔞成人26",
    "type": 1,
    "api": "https://www.888dav.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "msnii.com",
    "name": "🔞成人29",
    "type": 0,
    "api": "https://www.msnii.com/api/xml.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "kkzy.me",
    "name": "🔞成人30",
    "type": 1,
    "api": "https://kkzy.me/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji.huakuiapi.com",
    "name": "🔞成人31",
    "type": 1,
    "api": "https://caiji.huakuiapi.com/inc/apijson_vod.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "pgxdy.com",
    "name": "🔞成人33",
    "type": 0,
    "api": "https://www.pgxdy.com/api/xml.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "dmmapi.com",
    "name": "🔞成人35",
    "type": 0,
    "api": "https://www.dmmapi.com/home/cjapi/asd2c7/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "xx55zyapi.com",
    "name": "🔞成人36",
    "type": 0,
    "api": "https://xx55zyapi.com/home/cjapi/ascf/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "kxgav.com",
    "name": "🔞成人37",
    "type": 0,
    "api": "https://www.kxgav.com/api/xml.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji02.com",
    "name": "🔞成人38",
    "type": 0,
    "api": "https://www.caiji02.com/home/cjapi/cfas/mc10/vod/xml",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "xrbsp.com",
    "name": "🔞成人39",
    "type": 0,
    "api": "https://www.xrbsp.com/api/xml.php",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji07.com",
    "name": "🔞成人40",
    "type": 0,
    "api": "https://www.caiji07.com/home/cjapi/cfcf/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "lbapi9.com",
    "name": "🔞成人41",
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji03.com",
    "name": "🔞成人42",
    "type": 0,
    "api": "https://www.caiji03.com/home/cjapi/cfg8/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji08.com",
    "name": "🔞成人43",
    "type": 0,
    "api": "https://www.caiji08.com/home/cjapi/cfkl/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji10.com",
    "name": "🔞成人44",
    "type": 0,
    "api": "https://www.caiji10.com/home/cjapi/cfs6/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "52zyapi.com",
    "name": "🔞成人45",
    "type": 0,
    "api": "https://52zyapi.com/home/cjapi/asda/mc10/vod/xml",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "apittzy.com",
    "name": "🔞成人46",
    "type": 1,
    "api": "https://apittzy.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji01.com",
    "name": "🔞成人48",
    "type": 0,
    "api": "https://www.caiji01.com/home/cjapi/cfd2/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji22.com",
    "name": "🔞成人49",
    "type": 0,
    "api": "https://www.caiji22.com/home/cjapi/klp0/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji23.com",
    "name": "🔞成人50",
    "type": 0,
    "api": "https://www.caiji23.com/home/cjapi/kls6/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "hghhh.com",
    "name": "🔞成人52",
    "type": 1,
    "api": "https://hghhh.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "sewozyapi.com",
    "name": "🔞成人53",
    "type": 1,
    "api": "https://sewozyapi.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "gdlsp.com",
    "name": "🔞成人54",
    "type": 0,
    "api": "https://www.gdlsp.com/api/xml.php",
-   "searchable": 1
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji04.com",
    "name": "🔞成人55",
    "type": 0,
    "api": "https://www.caiji04.com/home/cjapi/cfc7/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "caiji05.com",
    "name": "🔞成人57",
    "type": 0,
    "api": "https://www.caiji05.com/home/cjapi/cfda/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "jgczyapi.com",
    "name": "🔞成人58",
    "type": 0,
    "api": "https://jgczyapi.com/home/cjapi/kld2/mc10/vod/xml",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "api.apilyzy.com",
    "name": "🔞成人62",
    "type": 1,
    "api": "https://api.apilyzy.com/api.php/provide/vod/",
-   "searchable": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*乐播资源",
    "name": "*🔞乐播资源",
    "type": 1,
    "api": "https://lbapi9.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*博天堂",
    "name": "*🔞博天堂",
    "type": 0,
    "api": "http://bttcj.com/inc/sapi.php",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "(18+)天堂福利",
@@ -3554,40 +3655,40 @@
    "name": "*🔞色色资源",
    "type": 0,
    "api": "http://secj8.com/inc/sapi.php?ac=videolist",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*狼少年",
    "name": "*🔞狼少年",
    "type": 0,
    "api": "http://cjmygzy.com/inc/sapi.php?ac=videolist",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*番号资源",
    "name": "*🔞番号资源",
    "type": 1,
    "api": "http://fhapi9.com/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*速度资源",
    "name": "*🔞速度资源",
    "type": 0,
    "api": "http://www.ggmmzy.com:9999/inc/xml",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "*KK写真资源",
    "name": "*导航|1338.hk",
    "type": 1,
    "api": "https://kkzy.me/api.php/provide/vod/",
-   "searchable": 0,
-   "quickSearch": 0
+   "searchable": 1,
+   "quickSearch": 1
   }
  ],
  "parses": [

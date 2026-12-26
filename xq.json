@@ -1,28 +1,28 @@
 {
  "name": "纯福利·增量包（XYQHike 163 规则）",
  "wallpaper": "",
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
  "sites": [
   {
    "key": "00title05151",
    "name": "🧿 00title05151",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/00title05151.json"
   },
   {
    "key": "00title05153",
    "name": "🧿 00title05153",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/00title05153.json"
   },
   {
@@ -33,7 +33,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/170av.json"
   },
   {
@@ -44,7 +44,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18av.json"
   },
   {
@@ -55,7 +55,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18jav.json"
   },
   {
@@ -66,7 +66,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/18jtv.json"
   },
   {
@@ -77,7 +77,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/234av.json"
   },
   {
@@ -88,7 +88,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/300%E5%88%86%E7%B1%BB.json"
   },
   {
@@ -99,7 +99,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/444%E5%92%96%E5%95%A1.json"
   },
   {
@@ -110,7 +110,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/4hu.json"
   },
   {
@@ -121,7 +121,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/52av.json"
   },
   {
@@ -132,7 +132,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/52av2.json"
   },
   {
@@ -143,7 +143,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/5x%E7%A4%BE%E5%8C%BA.json"
   },
   {
@@ -154,7 +154,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn.json"
   },
   {
@@ -165,7 +165,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn_asia.json"
   },
   {
@@ -176,7 +176,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porny.json"
   },
   {
@@ -187,7 +187,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91porn%E6%B0%B8%E4%B9%85.json"
   },
   {
@@ -198,7 +198,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E5%9C%A8%E7%BA%BF%E8%A7%86%E9%A2%91.json"
   },
   {
@@ -209,7 +209,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E6%89%8B%E6%9C%BA.json"
   },
   {
@@ -220,7 +220,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/91%E9%BB%91%E6%96%99.json"
   },
   {
@@ -231,7 +231,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/airav.json"
   },
   {
@@ -242,7 +242,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/anyavme.json"
   },
   {
@@ -253,7 +253,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/asianssex.json"
   },
   {
@@ -264,7 +264,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av6k.json"
   },
   {
@@ -275,7 +275,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/avbebe.json"
   },
   {
@@ -286,7 +286,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/avple.json"
   },
   {
@@ -297,7 +297,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av%E5%85%84%E5%BC%9F.json"
   },
   {
@@ -308,7 +308,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/av%E6%B7%98%E5%AE%9D.json"
   },
   {
@@ -319,7 +319,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad.json"
   },
   {
@@ -330,7 +330,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad%E6%90%9C%E7%B4%A21.json"
   },
   {
@@ -341,7 +341,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/bad%E6%90%9C%E7%B4%A22.json"
   },
   {
@@ -352,7 +352,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/banantv.json"
   },
   {
@@ -363,7 +363,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/b%E5%BD%B1%E9%99%A2.json"
   },
   {
@@ -374,7 +374,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/en.json"
   },
   {
@@ -385,7 +385,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/ggjav.json"
   },
   {
@@ -396,7 +396,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/hohoj.json"
   },
   {
@@ -407,7 +407,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jable.json"
   },
   {
@@ -418,7 +418,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jav233.json"
   },
   {
@@ -429,7 +429,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javbus.json"
   },
   {
@@ -440,7 +440,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javday%20%281%29.json"
   },
   {
@@ -451,7 +451,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javday.json"
   },
   {
@@ -462,7 +462,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javdb.json"
   },
   {
@@ -473,7 +473,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javffm.json"
   },
   {
@@ -484,7 +484,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javmenu.json"
   },
   {
@@ -495,7 +495,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javmunu.json"
   },
   {
@@ -506,7 +506,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javp.json"
   },
   {
@@ -517,7 +517,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/javtsunami.json"
   },
   {
@@ -528,7 +528,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/jieav.json"
   },
   {
@@ -539,7 +539,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/kanav.json"
   },
   {
@@ -550,7 +550,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/missav.app.json"
   },
   {
@@ -561,7 +561,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/missav.json"
   },
   {
@@ -572,7 +572,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/moav.json"
   },
   {
@@ -583,7 +583,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/motv.json"
   },
   {
@@ -594,7 +594,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/netflav.json"
   },
   {
@@ -605,7 +605,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njav.com.json"
   },
   {
@@ -616,7 +616,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njav123.json"
   },
   {
@@ -627,7 +627,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/njavtv.json"
   },
   {
@@ -638,7 +638,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/nowavtv.json"
   },
   {
@@ -649,7 +649,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/owoav.json"
   },
   {
@@ -660,7 +660,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/playav.json"
   },
   {
@@ -671,7 +671,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/porn87.json"
   },
   {
@@ -682,7 +682,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/pornhub.json"
   },
   {
@@ -693,7 +693,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/pornlulu.json"
   },
   {
@@ -704,7 +704,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/p%E5%BD%B1%E9%99%A2.json"
   },
   {
@@ -715,7 +715,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/qinav.json"
   },
   {
@@ -726,7 +726,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/rjav.json"
   },
   {
@@ -737,7 +737,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/sexsex.json"
   },
   {
@@ -748,7 +748,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/soporn.json"
   },
   {
@@ -759,7 +759,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/spankbang.json"
   },
   {
@@ -770,7 +770,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/supjav.json"
   },
   {
@@ -781,7 +781,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/taiav.json"
   },
   {
@@ -792,7 +792,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/thisav.json"
   },
   {
@@ -803,7 +803,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/tktube.json"
   },
   {
@@ -814,7 +814,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/u9a9.json"
   },
   {
@@ -825,7 +825,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/ujizzcn.json"
   },
   {
@@ -836,7 +836,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xHamster.json"
   },
   {
@@ -847,7 +847,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xgroovy.json"
   },
   {
@@ -858,7 +858,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xnxx.json"
   },
   {
@@ -869,7 +869,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xtoons.json"
   },
   {
@@ -880,7 +880,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xvideos%2067.json"
   },
   {
@@ -891,7 +891,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/xvideos.json"
   },
   {
@@ -902,7 +902,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/youjizz.json"
   },
   {
@@ -913,7 +913,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%80%E8%B5%B7%E8%8D%89.json"
   },
   {
@@ -924,7 +924,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%AD%E5%9B%BD%E6%80%A7%E5%91%B3.json"
   },
   {
@@ -935,7 +935,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B8%BD%E4%B8%BDav.json"
   },
   {
@@ -946,7 +946,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%B9%85%E4%B9%85%E7%83%AD.json"
   },
   {
@@ -957,7 +957,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%BA%9A%E6%B4%B2%E8%89%B2%E5%90%A7.json"
   },
   {
@@ -968,7 +968,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E4%BA%9A%E8%89%B2%E5%BD%B1%E5%BA%93.json"
   },
   {
@@ -979,7 +979,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%8F%B0%E6%B9%BEkiss.json"
   },
   {
@@ -990,7 +990,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%9B%BD%E4%BA%A7%E8%A7%86%E9%A2%91.json"
   },
   {
@@ -1001,7 +1001,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A4%9C%E5%A4%9C%E6%96%B0%E9%83%8E.json"
   },
   {
@@ -1012,7 +1012,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%B3%E4%BC%98.json"
   },
   {
@@ -1023,7 +1023,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%B6%E5%BE%88%E5%A4%A7.json"
   },
   {
@@ -1034,7 +1034,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%BD%E7%9C%8B%E8%A7%86%E9%A2%91.json"
   },
   {
@@ -1045,7 +1045,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%A5%BD%E8%89%B2tv.json"
   },
   {
@@ -1056,7 +1056,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E4%B8%91%E6%92%B8.json"
   },
   {
@@ -1067,7 +1067,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E5%AB%82%E5%AD%90av.json"
   },
   {
@@ -1078,7 +1078,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%8F%E9%BB%84%E4%B9%A6.json"
   },
   {
@@ -1089,7 +1089,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%B0%91%E5%A5%B3%E7%A4%BE.json"
   },
   {
@@ -1100,7 +1100,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E5%BE%A1%E5%A7%90%E8%AF%B1%E6%83%91.json"
   },
   {
@@ -1111,29 +1111,29 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%88%91%E7%88%B1AV.json"
   },
   {
    "key": "新香蕉",
    "name": "🧿 新香蕉",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89.json"
   },
   {
    "key": "新香蕉2",
    "name": "🧿 新香蕉2",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%892.json"
   },
   {
@@ -1144,7 +1144,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89AV%E8%A7%A3%E8%AF%B4.json"
   },
   {
@@ -1155,7 +1155,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95.json"
   },
   {
@@ -1166,18 +1166,18 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E4%B9%85%E4%B9%85%E7%83%AD.json"
   },
   {
    "key": "新香蕉全站资源",
    "name": "🧿 新香蕉全站资源",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%85%A8%E7%AB%99%E8%B5%84%E6%BA%90.json"
   },
   {
@@ -1188,7 +1188,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%9B%BD%E4%BA%A7%E4%BC%A0%E5%AA%92.json"
   },
   {
@@ -1199,7 +1199,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E5%BA%9F%E6%9F%B4%E7%BD%91.json"
   },
   {
@@ -1210,7 +1210,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E8%B6%85%E6%B8%85%E8%B5%84%E6%BA%90.json"
   },
   {
@@ -1221,7 +1221,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%96%B0%E9%A6%99%E8%95%89%E9%BA%BB%E8%B1%86%E5%A5%B3%E4%BC%98.json"
   },
   {
@@ -1232,7 +1232,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%97%A5%E6%97%A5%E6%92%B8.json"
   },
   {
@@ -1243,7 +1243,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9A%97%E7%BD%91.json"
   },
   {
@@ -1254,7 +1254,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9C%89%E7%88%B1%E7%88%B1.json"
   },
   {
@@ -1265,7 +1265,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9C%B1%E5%8F%A4%E5%8A%9B.json"
   },
   {
@@ -1276,29 +1276,29 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%9D%8F%E5%90%A7%E8%A7%86%E9%A2%91.json"
   },
   {
    "key": "榴莲视频①",
    "name": "🧿 榴莲视频①",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%A6%B4%E8%8E%B2%E8%A7%86%E9%A2%91%E2%91%A0.json"
   },
   {
    "key": "榴莲视频②",
    "name": "🧿 榴莲视频②",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%A6%B4%E8%8E%B2%E8%A7%86%E9%A2%91%E2%91%A1.json"
   },
   {
@@ -1309,7 +1309,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%AD%A3%E5%A6%B9av.json"
   },
   {
@@ -1320,7 +1320,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E6%AF%94%E5%8D%A1%E6%AF%94%E5%8D%A1.json"
   },
   {
@@ -1331,7 +1331,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%88%B1%E4%B8%8AAV.json"
   },
   {
@@ -1342,7 +1342,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%88%B1%E5%A6%BB%E8%89%BA.json"
   },
   {
@@ -1353,7 +1353,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%8E%A9%E5%81%B6%E5%A7%90%E5%A7%90.json"
   },
   {
@@ -1364,7 +1364,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%8E%A9%E5%81%B6%E5%A7%90%E5%A7%901.json"
   },
   {
@@ -1375,7 +1375,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%96%AF%E7%8C%ABav.json"
   },
   {
@@ -1386,7 +1386,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E7%B4%AB%E8%89%B2%E6%88%90%E4%BA%BA.json"
   },
   {
@@ -1397,7 +1397,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%82%89%E9%93%BA.json"
   },
   {
@@ -1408,7 +1408,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E5%BA%93tv.json"
   },
   {
@@ -1419,7 +1419,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E5%BA%93tv1.json"
   },
   {
@@ -1430,7 +1430,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E6%9C%80%E8%89%B2.json"
   },
   {
@@ -1441,7 +1441,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E6%9C%80%E8%89%B2111.json"
   },
   {
@@ -1452,18 +1452,18 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E8%8A%B1%E5%A0%82.json"
   },
   {
    "key": "色花堂1",
    "name": "🧿 色花堂1",
    "type": 3,
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%89%B2%E8%8A%B1%E5%A0%821.json"
   },
   {
@@ -1474,7 +1474,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E8%8B%B9%E6%9E%9Cav.json"
   },
   {
@@ -1485,7 +1485,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%85%B7%E7%88%B1%E6%88%90%E4%BA%BA%E7%BD%91.json"
   },
   {
@@ -1496,7 +1496,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%89%B4%E9%BB%84%E5%B8%88.json"
   },
   {
@@ -1507,7 +1507,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%B2%A8%E9%B1%BCav.json"
   },
   {
@@ -1518,7 +1518,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E5%8C%BA.json"
   },
   {
@@ -1529,7 +1529,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E5%BD%B1%E8%A7%86.json"
   },
   {
@@ -1540,7 +1540,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E6%98%A0%E7%94%BB.json"
   },
   {
@@ -1551,7 +1551,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E7%A4%BE.json"
   },
   {
@@ -1562,7 +1562,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E8%A7%86%E9%A2%9191md.json"
   },
   {
@@ -1573,7 +1573,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E8%A7%86%E9%A2%91mao.json"
   },
   {
@@ -1584,7 +1584,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BA%BB%E8%B1%86%E9%9B%86.json"
   },
   {
@@ -1595,7 +1595,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json"
   },
   {
@@ -1606,7 +1606,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%9311.json"
   },
   {
@@ -1617,7 +1617,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93123.json"
   },
   {
@@ -1628,7 +1628,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/XYQHike/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93%E5%95%A6.json"
   },
   {
@@ -1639,7 +1639,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/29%E7%89%87%E5%BA%93%5B%E5%AF%86%5D.js"
   },
   {
@@ -1650,7 +1650,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/UAA%5B%E5%AF%86%5D.js"
   },
   {
@@ -1661,7 +1661,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E4%B8%80%E7%82%B9%E8%A7%86%E9%A2%91%5B%E5%AF%86%5D.js"
   },
   {
@@ -1672,7 +1672,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E4%B9%9D%E5%A6%96%E4%BB%93%E5%BA%93%5B%E5%AF%86%5D.js"
   },
   {
@@ -1683,7 +1683,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E5%9C%B0%E7%93%9C%E8%A7%86%E9%A2%91%5B%E5%AF%86%5D.js"
   },
   {
@@ -1694,7 +1694,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E5%B0%8F%E5%A5%B318%5B%E5%AF%86%5D.js"
   },
   {
@@ -1705,7 +1705,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E7%88%B1%E7%88%B1%E5%BD%B1%E9%99%A2%5B%E5%AF%86%5D.js"
   },
   {
@@ -1716,7 +1716,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E7%BB%BF%E8%89%B2%E4%BB%93%E5%BA%93%5B%E5%AF%86%5D.js"
   },
   {
@@ -1727,7 +1727,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E9%BB%91%E6%96%99%E4%B8%8D%E6%89%93%E7%83%8A-z.js"
   },
   {
@@ -1738,7 +1738,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/js/%E9%BB%91%E6%96%99%E4%B8%8D%E6%89%93%E7%83%8A%5B%E5%AF%86%5D.js"
   }
  ],

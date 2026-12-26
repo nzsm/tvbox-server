@@ -1,0 +1,42 @@
+[
+ {
+  "file": "cf.json",
+  "sites": 253,
+  "search_on": 266,
+  "proxy_stripped": 0,
+  "jar_to_qist": 1,
+  "jar_ok": 181,
+  "jar_missing": 0,
+  "root_spider": "cf/jar/xyq.jar（可用）"
+ },
+ {
+  "file": "t6.json",
+  "sites": 46,
+  "search_on": 40,
+  "proxy_stripped": 0,
+  "jar_to_qist": 1,
+  "jar_ok": 17,
+  "jar_missing": 1,
+  "root_spider": "t6/jar/xyqxbpq → t6/jar/xyqxbpq.jar（补后缀）"
+ },
+ {
+  "file": "hl6.json",
+  "sites": 252,
+  "search_on": 393,
+  "proxy_stripped": 33,
+  "jar_to_qist": 0,
+  "jar_ok": 96,
+  "jar_missing": 0,
+  "root_spider": "hl/jar/%E6%9C%80%E6%96%B0.jar → 换成 qist（原壳读不到类）"
+ },
+ {
+  "file": "xq.json",
+  "sites": 158,
+  "search_on": 16,
+  "proxy_stripped": 0,
+  "jar_to_qist": 0,
+  "jar_ok": 148,
+  "jar_missing": 0,
+  "root_spider": "jar/qist_spider.jar（可用）"
+ }
+]
