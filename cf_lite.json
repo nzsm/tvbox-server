@@ -458,6 +458,17 @@
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/3Q.json"
   },
   {
+   "key": "好色™ Tv",
+   "name": "✨Aries|好色™ Tv.py✨",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/好色™ Tv.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
    "key": "百灵鸟在线",
    "name": "✨Aries|百灵鸟在线✨",
    "type": 3,
@@ -1837,6 +1848,14 @@
    "type": 3,
    "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/xvideos.js"
+  },
+  {
+   "key": "🈲hs仓库修复[🈲]",
+   "name": "[🈲]黄色仓库[🈲]",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/hsck.py",
+   "ext": "",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar"
   },
   {
    "key": "色播",

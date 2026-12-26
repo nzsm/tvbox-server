@@ -59,6 +59,14 @@ JAR_FALLBACK = {
 }
 
 
+# 上游这个站要的 drpy2 脚本（🈲hs仓库修复[🈲].js）全网翻遍都没有本体：
+# 同源 94 个仓库、整套「纯福利」镜像里 js/ 都没有它。改为同站（黄色仓库 / hsck）
+# 的 py 蜘蛛实现——站点、站名、顺序都不动，只换掉拿不到的那个脚本。
+SITE_FIX = {
+    "hs仓库修复": {"api": CF + "py/hsck.py", "jar": CF + "jar/pg.jar", "ext": ""},
+}
+
+
 def local_of(rel):
     """上游 ./xxx 在本仓库里的落地路径。"""
     return os.path.join("cf", rel[2:] if rel.startswith("./") else rel)
@@ -84,6 +92,10 @@ def main():
     dead = {}
     alive_idx = []
     for i, s in enumerate(cfg["sites"]):
+        for key, fix in SITE_FIX.items():
+            if key in (str(s.get("ext") or "") + str(s.get("api") or "") + str(s.get("name") or "")):
+                s.update(fix)
+                break
         need = []
         if isinstance(s.get("jar"), str) and s["jar"].startswith(CF):
             need.append(s["jar"][len(CF):])

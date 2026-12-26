@@ -1853,8 +1853,9 @@
    "key": "🈲hs仓库修复[🈲]",
    "name": "[🈲]黄色仓库[🈲]",
    "type": 3,
-   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/🈲hs仓库修复[🈲].js"
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/hsck.py",
+   "ext": "",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar"
   },
   {
    "key": "色播",
