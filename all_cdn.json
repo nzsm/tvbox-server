@@ -3891,7 +3891,7 @@
    "api": "csp_J91",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar",
    "quickSearch": 1
   },
   {
@@ -3928,7 +3928,7 @@
    "api": "csp_Cg51",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar",
    "quickSearch": 1
   },
   {
@@ -4497,7 +4497,7 @@
    "api": "csp_ROU223",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar",
    "quickSearch": 1
   },
   {
@@ -4522,7 +4522,7 @@
    "api": "csp_HiPianZhiBo",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar",
    "quickSearch": 1
   },
   {
@@ -4556,7 +4556,7 @@
    "api": "csp_JJAiPian",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar",
    "quickSearch": 1
   },
   {
@@ -4631,7 +4631,7 @@
    "name": "🔞u9a9|磁力",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/lib/XBPQ.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "style": {
     "type": "list"
    },
@@ -4774,7 +4774,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "ext": "https://cdn.jsdelivr.net/gh/nzsm/tvbox-server@main/hl/json/777%E5%BD%B1%E9%99%A2.json",
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar"
   },
   {
    "key": "csp_XBPQ_花心小妞",
@@ -4811,7 +4811,7 @@
    "type": 3,
    "playerType": 2,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -4915,7 +4915,7 @@
    "name": "🔞顶级网曝",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "playerType": 2,
    "searchable": 1,
    "quickSearch": 1,
@@ -4948,7 +4948,7 @@
    "quickSearch": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/xyqxbpq.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "style": {
     "ratio": 1.7
    },
