@@ -61,6 +61,12 @@ def main():
             if api.endswith((".py", ".js")) or "/cf/js/" in api:
                 skipped += 1
                 continue
+            # 接口型站：api 本身就是一个 http 地址（maccms 之类），也让它走中转
+            if api.startswith("http") and SELF not in api:
+                s["api"] = WORKER + "/" + api
+                urls += 1
+                touched += 1
+                continue
             if not ext:
                 continue
             head, _, tail = ext.partition("$$$")

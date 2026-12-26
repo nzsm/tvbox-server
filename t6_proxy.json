@@ -75,7 +75,7 @@
    "key": "*菲菲资源",
    "name": "🔞CK在线",
    "type": 1,
-   "api": "http://www.feifei67.com/api.php/provide/vod/",
+   "api": "https://YOUR-WORKER.workers.dev/http://www.feifei67.com/api.php/provide/vod/",
    "searchable": 0,
    "quickSearch": 0,
    "filterable": 0,
@@ -121,7 +121,7 @@
    "key": "番号",
    "name": "🔞番号资源",
    "type": 1,
-   "api": "http://fhapi9.com/api.php/provide/vod/",
+   "api": "https://YOUR-WORKER.workers.dev/http://fhapi9.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -130,7 +130,7 @@
    "key": "乐鱼-公子",
    "name": "🔞乐鱼资源",
    "type": 1,
-   "api": "https://api.apilyzy.com/api.php/provide/vod/",
+   "api": "https://YOUR-WORKER.workers.dev/https://api.apilyzy.com/api.php/provide/vod/",
    "searchable": 1,
    "recordable": 0,
    "style": {
@@ -150,14 +150,14 @@
     "type": "rect",
     "ratio": 1.485
    },
-   "api": "https://apittzy.com/api.php/provide/vod/",
+   "api": "https://YOUR-WORKER.workers.dev/https://apittzy.com/api.php/provide/vod/",
    "searchable": 1
   },
   {
    "key": "花都影视",
    "name": "🔞花都资源",
    "type": 1,
-   "api": "https://hdys2.com/api.php/provide/vod/",
+   "api": "https://YOUR-WORKER.workers.dev/https://hdys2.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -165,7 +165,7 @@
    "key": "xrbsp-公子",
    "name": "🔞想日屄",
    "type": 0,
-   "api": "https://www.xrbsp.com/api/xml.php",
+   "api": "https://YOUR-WORKER.workers.dev/https://www.xrbsp.com/api/xml.php",
    "quickSearch": 1,
    "searchable": 1,
    "filterable": 1
@@ -383,7 +383,7 @@
    "key": "大地资源",
    "name": "🔞大地资源",
    "type": 0,
-   "api": "https://dadiapi.com/api.php",
+   "api": "https://YOUR-WORKER.workers.dev/https://dadiapi.com/api.php",
    "searchable": 0,
    "quickSearch": 0
   },
@@ -391,7 +391,7 @@
    "key": "didiz-公子",
    "name": "🔞玫瑰",
    "type": 1,
-   "api": "https://jipinzyapi.com/api.php/provide/vod/?ac=list",
+   "api": "https://YOUR-WORKER.workers.dev/https://jipinzyapi.com/api.php/provide/vod/?ac=list",
    "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/jar/CFlLnSbJ",
    "searchable": 1,
    "filterable": 1
