@@ -1,5 +1,5 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
  "wallpaper": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/by/66tv.png",
  "warningText": "勿信视频中任何广告！专人维护•定期更新！",
  "logo": "https://gitee.com/lltv/by/raw/main/logo.png",
