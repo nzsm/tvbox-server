@@ -1,5 +1,5 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar",
  "warningText": "月光宝盒完全免费，切勿付费购买。",
  "lives": [
   {
@@ -2755,7 +2755,7 @@
    "name": "🔞天美|doll",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "http://www.71rzsy.com/caches/caches_template/block/lib/XBPQ.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar",
    "style": {
     "ratio": 1.7
    },
@@ -3140,7 +3140,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
   },
   {
    "key": "美少女",
@@ -3150,7 +3150,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
-   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
   },
   {
    "key": "哥哥妹妹",
@@ -3160,7 +3160,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
   },
   {
    "key": "*CK资源",
@@ -3170,7 +3170,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
   },
   {
    "key": "*博天堂",
@@ -3180,7 +3180,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
   },
   {
    "key": "*色猫资源",

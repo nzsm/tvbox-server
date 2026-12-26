@@ -1,7 +1,7 @@
 {
  "name": "纯福利·增量包（XYQHike 163 规则）",
  "wallpaper": "",
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar",
  "sites": [
   {
    "key": "00title05151",
