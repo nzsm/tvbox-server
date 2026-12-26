@@ -1,5 +1,5 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/jar/xyqxbpq.jar",
  "wallpaper": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/t6/by/66tv.png",
  "warningText": "勿信视频中任何广告！专人维护•定期更新！",
  "logo": "https://gitee.com/lltv/by/raw/main/logo.png",
@@ -96,7 +96,7 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/all_qist_spider.jar"
+   "jar": "https://share.nite07.com/api/v3/file/source/18178/18.jar?sign=4snwZEDuzr88tmVvCLDre0Jjbt5hOKh7zrtE37bQV30%3D%3A0"
   },
   {
    "key": "csp_xBPQ_日日夜夜",
@@ -541,7 +541,7 @@
    "api": "csp_Eighteen",
    "searchable": 1,
    "filterable": 1,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
    "quickSearch": 1
   },
   {

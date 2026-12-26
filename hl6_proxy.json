@@ -117,8 +117,8 @@
    "name": "🔞农夫与少妇",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/nfsf.json"
   },
@@ -233,8 +233,8 @@
    "type": 3,
    "api": "csp_XYQHiker",
    "jar": "https://gitdl.cn/https://raw.githubusercontent.com/guot55/yg/main/lib/Aoki.jar",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/300%E5%88%86%E7%B1%BB.json"
   },
@@ -372,9 +372,7 @@
    "style": {
     "ratio": 1.7
    },
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E5%A5%B3%E4%BC%98.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E5%A5%B3%E4%BC%98.json"
   },
   {
    "key": "暗网色库",
@@ -384,9 +382,7 @@
    "style": {
     "ratio": 1.7
    },
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E6%9A%97%E7%BD%91.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E6%9A%97%E7%BD%91.json"
   },
   {
    "key": "x",
@@ -733,17 +729,15 @@
    "style": {
     "ratio": 1.7
    },
-   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json",
-   "searchable": 0,
-   "quickSearch": 0
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E9%BB%84%E8%89%B2%E4%BB%93%E5%BA%93.json"
   },
   {
    "key": "csp_XYBQ",
    "name": "🔞比卡|比卡",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E6%AF%94%E5%8D%A1%E6%AF%94%E5%8D%A1.json"
   },
@@ -941,8 +935,8 @@
    "name": "🔞疯猫av",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E7%96%AF%E7%8C%ABav.json"
   },
@@ -951,8 +945,8 @@
    "name": "🔞夜夜新郎",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E5%A4%9C%E5%A4%9C%E6%96%B0%E9%83%8E.json"
   },
@@ -1030,8 +1024,8 @@
    "name": "🔞奶很大",
    "type": 3,
    "api": "csp_XBPQ",
-   "searchable": 0,
-   "quickSearch": 0,
+   "searchable": 1,
+   "quickSearch": 1,
    "filterable": 0,
    "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/hl_p/json/%E5%A5%B6%E5%BE%88%E5%A4%A7.json"
   },

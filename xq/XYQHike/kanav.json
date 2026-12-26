@@ -1,5 +1,5 @@
 {
-//回家地址 → https://kanav.info/数字改
+//回家地址 → https://kanav.ad/数字改
 
 "规则名": "kanav-XYQHiker",
 "规则作者": "飞鱼",
@@ -7,7 +7,7 @@
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
-"首页推荐链接": "https://kanav.info/index.php/label/hot.html",
+"首页推荐链接": "https://kanav.ad/index.php/label/hot.html",
 "首页列表数组规则": "#ajax-fax",
 "首页片单列表数组规则": ".col-xs-6",
 "首页片单是否Jsoup写法": "1",
@@ -15,11 +15,11 @@
 "首页片单链接": "a&&href",
 "首页片单图片": "img&&src",
 "首页片单副标题": ".model-view-left&&Text+.model-view&&Text",
-"首页片单链接加前缀": "https://kanav.info",
+"首页片单链接加前缀": "https://kanav.ad",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
 //"分类链接": "https://hscangku.com/vodtype/{cateId}-{catePg}/",
-"分类链接": "https://kanav.info/index.php/vod/show/by/{by}/id/{cateId}/page/{catePg}.html",
+"分类链接": "https://kanav.ad/index.php/vod/show/by/{by}/id/{cateId}/page/{catePg}.html",
 "分类名称": "中文字幕&日韩有码&日韩无码&国产AV&流出自拍&动漫番剧",
 "分类名称替换词": "1&2&3&4&22&20",
 "分类截取模式": "1",
@@ -30,10 +30,10 @@
 "分类片单图片": "img&&src",
 "分类片单副标题": ".model-view-left&&Text+.model-view&&Text",
 
-"分类片单链接加前缀": "https://kanav.info",
+"分类片单链接加前缀": "https://kanav.ad",
 "分类片单链接加后缀": "",
 "搜索请求头参数": "User-Agent$PC_UA",
-"搜索链接": "https://kanav.info/index.php/ajax/suggest?mid=1&wd={wd}",
+"搜索链接": "https://kanav.ad/index.php/ajax/suggest?mid=1&wd={wd}",
 "POST请求数据": "",
 "搜索截取模式": "0",
 "搜索列表数组规则": "list",
@@ -42,7 +42,7 @@
 "搜索片单标题": "name",
 "搜索片单链接": "id",
 "搜索片单副标题": "",
-"搜索片单链接加前缀": "https://kanav.info/index.php/vod/play/id/",
+"搜索片单链接加前缀": "https://kanav.ad/index.php/vod/play/id/",
 "搜索片单链接加后缀": "/sid/1/nid/1.html",
 "链接是否直接播放": "1",
 "直接播放链接加前缀": "",
@@ -62,7 +62,7 @@
     "选集标题": "a&&Text",
     "选集链接": "a&&href",
     "是否反转选集序列": "0",
-    "选集链接加前缀": "https://kanav.info",
+    "选集链接加前缀": "https://kanav.ad",
     "选集链接加后缀": "",
    
 "筛选数据":{

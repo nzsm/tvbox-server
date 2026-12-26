@@ -3,7 +3,7 @@
   "file": "cf.json",
   "sites": 253,
   "search_on": 266,
-  "proxy_stripped": 0,
+  "proxy_stripped": 11,
   "jar_to_qist": 1,
   "jar_ok": 181,
   "jar_missing": 0,
@@ -12,7 +12,7 @@
  {
   "file": "t6.json",
   "sites": 46,
-  "search_on": 40,
+  "search_on": 32,
   "proxy_stripped": 0,
   "jar_to_qist": 1,
   "jar_ok": 17,
@@ -22,7 +22,7 @@
  {
   "file": "hl6.json",
   "sites": 252,
-  "search_on": 393,
+  "search_on": 381,
   "proxy_stripped": 33,
   "jar_to_qist": 0,
   "jar_ok": 96,
