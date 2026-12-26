@@ -51,6 +51,10 @@ jobs:
         run: |
           python3 apply_hosts.py || true
 
+      - name: 合成一个总配置 all.json
+        run: |
+          python3 merge_all.py || true
+
       - name: 守卫（站数骤降就回滚，不让一次下载失败把仓库搞瘦）
         run: python3 guard.py
 
