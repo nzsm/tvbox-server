@@ -14,7 +14,7 @@ import json, os, re, urllib.parse
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 SRC = ['cf.json', 'hl6.json', 't6.json', 'xq.json']   # 顺序即优先级：先出现的留下
-SPIDER = 'https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar'
+SPIDER = 'https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider_lite.jar'
 
 
 def load(p):
