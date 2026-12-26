@@ -1,0 +1,2 @@
+日本频道,#genre#,#genre#
+1,https://video.hybfq.com/decry/vd/20231223/NjgxNWE2NWE3/085014/1280_720/libx/hls/encrypt/index.m3u8
