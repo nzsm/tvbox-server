@@ -47,6 +47,10 @@ jobs:
         run: |
           python3 host_watch.py || true
 
+      - name: 把确认迁移的新域名写进配置
+        run: |
+          python3 apply_hosts.py || true
+
       - name: 守卫（站数骤降就回滚，不让一次下载失败把仓库搞瘦）
         run: python3 guard.py
 
