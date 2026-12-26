@@ -1,14 +1,61 @@
 {
- "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+ "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyq.jar",
  "logo": "https://d.kstore.dev/download/11759/base.jpg?from=2956013662",
  "wallpaper": "https://picsum.photos/1080/",
  "sites": [
+  {
+   "key": "豆瓣",
+   "name": "🏰 豆瓣┃首页",
+   "type": 3,
+   "api": "csp_Douban",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar",
+   "searchable": 0,
+   "changeable": 1,
+   "indexs": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/douban.json"
+  },
+  {
+   "key": "✨水果派✨",
+   "name": "✨水果派✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/水果派.json"
+  },
+  {
+   "key": "✨爱污传媒✨",
+   "name": "✨Aries|爱污传媒✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/爱污传媒.json"
+  },
+  {
+   "key": "✨51短剧✨",
+   "name": "✨Aries|51短剧✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/51短剧.json"
+  },
   {
    "key": "csp_JavBus",
    "name": "JavBus",
    "type": 3,
    "api": "csp_JavBus",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -20,7 +67,7 @@
    "name": "JavDb",
    "type": 3,
    "api": "csp_JavDb",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -32,13 +79,440 @@
    "ext": "null$$$https://www.javdb.com$$$noproxy"
   },
   {
+   "key": "✨爱色吧✨",
+   "name": "✨Aries|爱色吧✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/爱色吧.json"
+  },
+  {
+   "key": "✨91视频✨",
+   "name": "✨Aries|91视频✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/91视频.json"
+  },
+  {
+   "key": "✨SAOO✨",
+   "name": "✨SAOO✨",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/SAOO.json",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar"
+  },
+  {
+   "key": "✨果冻破解版✨",
+   "name": "✨果冻✨",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/果冻.json",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar"
+  },
+  {
+   "key": "✨百草香✨\n",
+   "name": "✨百草✨",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/百草.json",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar"
+  },
+  {
+   "key": "✨风流视频✨\n",
+   "name": "✨风流✨",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/风流.json",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar"
+  },
+  {
+   "key": "推特APP",
+   "name": "✨Aries|推特APP✨",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/py/推特APP.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "精工厂",
+   "name": "✨Aries|精工厂✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/精工厂.json"
+  },
+  {
+   "key": "国产麻豆",
+   "name": "✨Aries|国产麻豆✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/国产麻豆.json"
+  },
+  {
+   "key": "文件夹",
+   "name": "✨Aries|文件夹✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/文件夹.json"
+  },
+  {
+   "key": "四区",
+   "name": "✨Aries|四区✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/四区.json"
+  },
+  {
+   "key": "三区",
+   "name": "✨Aries|三区✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/三区.json"
+  },
+  {
+   "key": "一区",
+   "name": "✨Aries|一区✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/一区.json"
+  },
+  {
+   "key": "自排偷拍",
+   "name": "✨Aries|自排偷拍✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/自排偷拍.json"
+  },
+  {
+   "key": "一个纯粹的x站",
+   "name": "✨Aries|一个纯粹的x站✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/一个纯粹的x站.json"
+  },
+  {
+   "key": "玫瑰TV",
+   "name": "✨Aries|玫瑰TV✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/玫瑰TV.json"
+  },
+  {
+   "key": "SOAV",
+   "name": "✨Aries|SOAV✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/SOAV.json"
+  },
+  {
+   "key": "51短剧",
+   "name": "✨Aries|51短剧✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/51短剧.json"
+  },
+  {
+   "key": "旺仔小乔",
+   "name": "✨Aries|旺仔小乔✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/旺仔小乔.json"
+  },
+  {
+   "key": "高端外泄",
+   "name": "✨Aries|高端外泄✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/高端外泄.json"
+  },
+  {
+   "key": "初の体验",
+   "name": "✨Aries|初の体验✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/初の体验.json"
+  },
+  {
+   "key": "溏心次元",
+   "name": "✨Aries|溏心次元✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/溏心次元.json"
+  },
+  {
+   "key": "醉奶吧",
+   "name": "✨Aries|醉奶吧✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/醉奶吧.json"
+  },
+  {
+   "key": "麻豆视频",
+   "name": "✨Aries|麻豆视频✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/麻豆视频.json"
+  },
+  {
+   "key": "偷拍自拍",
+   "name": "✨Aries|偷拍自拍✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/偷拍自拍.json"
+  },
+  {
+   "key": "美人吹箫",
+   "name": "✨Aries|美人吹箫✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/美人吹箫.json"
+  },
+  {
+   "key": "55视频",
+   "name": "✨Aries|55视频✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/55视频.json"
+  },
+  {
+   "key": "18XXX",
+   "name": "✨Aries|18XXX✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/18XXX.json"
+  },
+  {
+   "key": "窜天猴",
+   "name": "✨Aries|窜天猴✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/窜天猴.json"
+  },
+  {
+   "key": "GDD视频",
+   "name": "✨Aries|GDD视频✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/GDD视频.json"
+  },
+  {
+   "key": "桃花浪",
+   "name": "✨Aries|桃花浪✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/桃花浪.json"
+  },
+  {
+   "key": "3Q",
+   "name": "✨Aries|3Q✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/3Q.json"
+  },
+  {
+   "key": "百灵鸟在线",
+   "name": "✨Aries|百灵鸟在线✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/百灵鸟在线.json"
+  },
+  {
+   "key": "樱樱女子",
+   "name": "✨Aries|樱樱女子✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/樱樱女子.json"
+  },
+  {
+   "key": "激动网",
+   "name": "✨Aries|激动网✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/激动网.json"
+  },
+  {
+   "key": "成鸡思汉",
+   "name": "✨Aries|成鸡思汉✨",
+   "type": 3,
+   "playerType": 2,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/成鸡思汉.json"
+  },
+  {
    "key": "麻豆",
    "name": "👊【撸到出血為止！-麻豆】👊",
    "type": 3,
    "changeable": 1,
    "filterable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "style": {
     "ratio": 1.7
    },
@@ -63,6 +537,605 @@
     "type": "rect",
     "ratio": 1.6
    }
+  },
+  {
+   "key": "lavAPP.py",
+   "name": "lavAPP.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/plugin/adult/lavAPP.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Phb.py",
+   "name": "Phb.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Phb.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "18.py",
+   "name": "18.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/18.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "fullhd.py",
+   "name": "fullhd.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/fullhd.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "DSYS",
+   "name": "DSYS.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/DSYS.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "今日看料.py",
+   "name": "今日看料.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/今日看料.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "葡萄五区.py",
+   "name": "葡萄五区.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/葡萄5区.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "乐哥欧美.py",
+   "name": "乐哥欧美py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/乐哥欧美.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "肉视频.py",
+   "name": "肉视频.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/肉视频.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "有声小说.py",
+   "name": "有声小说.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/有声小说.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "51吸瓜动态版.py",
+   "name": "51吸瓜动态版.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/51吸瓜动态版.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "911.py",
+   "name": "911.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/911.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "91rb.py",
+   "name": "91rb.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/91rb.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "91RB1.py",
+   "name": "91RB1.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/91RB1.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Chaturbate.py",
+   "name": "Chaturbate.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Chaturbate.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "ThePorn.py",
+   "name": "ThePorn.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/ThePorn.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "boyfriend.show.py",
+   "name": "boyfriend.show.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/boyfriend.show.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "cam4.py",
+   "name": "cam4.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/cam4.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "epo.py",
+   "name": "epo.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/epo.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "uaa有声.py",
+   "name": "uaa有声.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/uaa有声.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Xvd.py",
+   "name": "Xvd.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xvd.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Xhm.py",
+   "name": "Xhm.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xhm.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "rou.py",
+   "name": "rou.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/rou.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "gay.py",
+   "name": "gay.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/gay.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "py_stgay.py",
+   "name": "stgay.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_stgay.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "py_mrav.py",
+   "name": "mrav.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_mrav.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "onlyfans gv.py",
+   "name": "onlyfans gv.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/onlyfans gv.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "Xvideos.py",
+   "name": "Xvideos.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/Xvideos.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "py_stripchat.py",
+   "name": "stripchat.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_stripchat.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "色播聚合",
+   "name": "色播聚合.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/py_色播聚合.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "4Kpy",
+   "name": "数逼毛",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/4k.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "黑料",
+   "name": "黑料",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "黑料不打烊",
+   "name": "黑料不打烊.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料不打烊.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "黑料弹幕",
+   "name": "黑料弹幕",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黑料弹幕版.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "黄色仓库",
+   "name": "黄色仓库",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/黄色仓库.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "四虎视频",
+   "name": "四虎视频",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/四虎视频.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "好色tv",
+   "name": "好色tv.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/好色tv.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "一个区.py",
+   "name": "一个区.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/一个区.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "七区.py",
+   "name": "七区.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/七区.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "九个区.py",
+   "name": "九个区.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/九个区.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "中文X直播.py",
+   "name": "中文X直播.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/中文X直播.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "香蕉",
+   "name": "香蕉.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/香蕉.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "禁片天堂",
+   "name": "禁片天堂.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/禁片天堂.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "韩国色情",
+   "name": "韩国色情电影.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/韩国色情电影.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "妲己py",
+   "name": "妲己.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/妲己.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "小红薯APP.py",
+   "name": "小红薯APP.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/小红薯APP.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "推特APP.py",
+   "name": "推特APP.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/推特APP.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "y_139fm多分类.py",
+   "name": "y_139fm多分类.py",
+   "type": 3,
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/PY1/y_139fm多分类.py",
+   "order_num": 5,
+   "ext": ""
+  },
+  {
+   "key": "py_MrJav",
+   "name": "MRJav",
+   "type": 4,
+   "api": "https://py.doube.eu.org/spider?site=MrJav",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 0,
+   "style": {
+    "type": "rect",
+    "ratio": 1.5
+   }
+  },
+  {
+   "key": "py_Miss",
+   "name": "MissAV",
+   "type": 4,
+   "api": "https://py.doube.eu.org/spider?site=Miss",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 0
+  },
+  {
+   "key": "py_AiDou",
+   "name": "AiDou",
+   "type": 4,
+   "api": "https://py.doube.eu.org/spider?site=AiDou",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 0,
+   "style": {
+    "type": "rect",
+    "ratio": 1.5
+   }
+  },
+  {
+   "key": "18AV",
+   "name": "🔞18AV(翻）",
+   "playUrl": "json:http://127.0.0.1:7891/parse/?thread=0&proxy=&url=",
+   "type": 3,
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar",
+   "api": "csp_Eighteen",
+   "searchable": 0
+  },
+  {
+   "key": "BadNews",
+   "name": "BadNews🔞",
+   "type": 4,
+   "api": "https://py.doube.eu.org/spider?site=BadNews",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 0,
+   "style": {
+    "type": "rect",
+    "ratio": 1.5
+   }
+  },
+  {
+   "key": "Jable",
+   "name": "🔞Jable（翻）",
+   "playUrl": "json:http://127.0.0.1:7891/parse/?thread=0&proxy=&url=",
+   "type": 3,
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/pg.jar",
+   "api": "csp_Jable",
+   "searchable": 0,
+   "recordable": 0
   },
   {
    "key": "91md",
@@ -102,7 +1175,7 @@
    "key": "pornpinoy",
    "name": "pornpinoy",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "ext": {
     "请求头": "User-Agent$MOBILE_UA",
@@ -132,7 +1205,7 @@
    "key": "测试9",
    "name": "测试",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "ext": {
     "分类url": "https://996624.xyz/{cateId}/page/{catePg}/;;z",
@@ -148,7 +1221,7 @@
    "filterable": 1,
    "changeable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "作者": "",
     "站名": "",
@@ -201,7 +1274,7 @@
    "name": "溏心女优二",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "分类url": "https://txcy-7oo1.txcy-pu.buzz/index.php/actordetail/{cateId}",
     "直接播放": 1,
@@ -217,7 +1290,7 @@
    "name": "小姨子",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -248,7 +1321,7 @@
   {
    "key": "领头羊",
    "name": "领头羊",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -275,30 +1348,6 @@
    "changeable": 1
   },
   {
-   "key": "51福利",
-   "name": "🔞51福利",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": {
-    "直接播放": "1",
-    "免嗅": "1",
-    "主页url": "https://hwhcz3.pwjllem.com/",
-    "数组": "<article itemscope&&</article>",
-    "图片": "loadBannerDirect('&&'",
-    "标题": "headline\">&&</h2>",
-    "链接": "href=\"&&\"",
-    "副标题": "公子专属+<span>&&</span>",
-    "播放列表": "",
-    "播放链接": "",
-    "分类url": "https://hwhcz3.pwjllem.com/category/{cateId}/{catePg}/",
-    "分类": "今日吃瓜$wpcz#擦边短剧$cbdj#热门大瓜$rdsj#必看大瓜$bkdg#网红黑料$whhl#学生校园$xsxy#明星黑料$whmx#领导干部$ldcg#海外吃瓜$hwcg#内涵段子$qubk#人人吃瓜$rrcg#吃瓜新闻$cgxw#看片娱乐$ysyl#每日大瓜$mrdg"
-   }
-  },
-  {
    "key": "ssnlsj",
    "name": "🔞色爽女老司机",
    "type": 3,
@@ -310,32 +1359,11 @@
    }
   },
   {
-   "key": "福利短剧",
-   "name": "🔞福利短剧",
-   "type": 3,
-   "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "ext": {
-    "主页url": "http://duanjuhk.com/vodshow/id/fuliduanju.html",
-    "副标题": "公子专属",
-    "分类url": "http://duanjuhk.com/vodshow/class/{cateId}/id/fuliduanju/page/{catePg}.html",
-    "分类": "日本伦理&韩国伦理&港台三级&西方伦理",
-    "分类值": "*",
-    "简介": "简介：&&</li>",
-    "线路二次截取": "tabs-swiper&&</div>",
-    "线路数组": "<a&&/a>",
-    "线路标题": "</i>&&<",
-    "跳转播放链接": "var player_*\"url\":\"&&\"",
-    "搜索url": "http://duanjuhk.com/vodsearch/page/{pg}/wd/{wd}.html",
-    "搜索模式": "1"
-   }
-  },
-  {
    "key": "快递🔞",
    "name": "快递🔞",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -358,7 +1386,7 @@
    "key": "夜魅",
    "name": "夜魅",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 1,
@@ -512,8 +1540,8 @@
    "name": "🔞爱豆传媒",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "主页url": "https://rourou.co/",
     "直接播放": "1",
@@ -559,8 +1587,8 @@
    "name": "🔞JAVDAY",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "主页url": "https://javday.tv/",
     "直接播放": "1",
@@ -578,7 +1606,7 @@
    "key": "911爆料网",
    "name": "911爆料网",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "api": "csp_XBPQ",
    "ext": {
     "作者": "✨集✨",
@@ -609,6 +1637,15 @@
    }
   },
   {
+   "key": "XMVideo",
+   "name": "熊猫视频",
+   "type": 3,
+   "api": "csp_XMVideo",
+   "searchable": 1,
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/guot55/yg/main/jar/182.jar"
+  },
+  {
    "key": "幸福加油站",
    "name": "幸福加油站",
    "type": 3,
@@ -617,7 +1654,7 @@
    "filterable": 1,
    "changeable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://12345.kstore.space/6.jar",
    "ext": {
     "发布地址": "557888.XYZ",
     "请求头": "User-Agent$MOBILE_UA",
@@ -644,7 +1681,7 @@
    "name": "🔞影片库🪜",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "站名": "影片库lugiao.top",
     "主页url": "https://you.lugiao12.top/",
@@ -653,10 +1690,22 @@
    }
   },
   {
+   "key": "csp_Netflav",
+   "name": "㊙️┃Netflav(墙)",
+   "type": 3,
+   "api": "csp_Netflav",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "filterable": 0,
+   "timeout": 60,
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/moyu.jar"
+  },
+  {
    "key": "黑炮视频",
    "name": "黑炮视频",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 1,
@@ -670,7 +1719,7 @@
    "name": "爱 AV",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -692,11 +1741,330 @@
    }
   },
   {
+   "key": "js_madou",
+   "name": "[🈲]麻豆(js)",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/madou.js",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "changeable": 0
+  },
+  {
+   "key": "[🈲]porn[🈲]",
+   "name": "[🈲]porn[🈲]",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/porn.js"
+  },
+  {
+   "key": "🈲JAVXX[🈲]",
+   "name": "[🈲]JAVXX[🈲]",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/JAVXX.js"
+  },
+  {
+   "key": "🈲xvideos[🈲]",
+   "name": "[🈲]xvideos[🈲]",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/drpy2.min.js",
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/js/xvideos.js"
+  },
+  {
+   "key": "色播",
+   "name": "🔞色播直播",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/apiv2134色播.js",
+   "searchable": 1,
+   "changeable": 0
+  },
+  {
+   "key": "PornLuLu",
+   "name": "㊙️PornLuLu",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/PornLuLu.json"
+  },
+  {
+   "key": "941",
+   "name": "㊙️┃941c",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/941c.json"
+  },
+  {
+   "key": "18",
+   "name": "㊙️18j",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/18j.json"
+  },
+  {
+   "key": "83视频",
+   "name": "㊙️83视频",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/83视频.json"
+  },
+  {
+   "key": "免费影院",
+   "name": "㊙️免费影院",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/免费影院.json"
+  },
+  {
+   "key": "魔法少女",
+   "name": "㊙️魔法少女",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/魔法少女.json"
+  },
+  {
+   "key": "奶妃",
+   "name": "㊙️奶妃",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/奶妃.json"
+  },
+  {
+   "key": "七色谷",
+   "name": "㊙️七色谷",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/七色谷.json"
+  },
+  {
+   "key": "桃花",
+   "name": "㊙️桃花",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/桃花.json"
+  },
+  {
+   "key": "淘精岁月",
+   "name": "㊙️淘精岁月",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/淘精岁月.json"
+  },
+  {
+   "key": "醉奶吧",
+   "name": "㊙️醉奶吧",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/醉奶吧.json"
+  },
+  {
+   "key": "超级精品",
+   "name": "㊙️超级精品",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/超级精品.json"
+  },
+  {
+   "key": "公子别走",
+   "name": "㊙️公子别走",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/公子别走.json"
+  },
+  {
+   "key": "撸铁汉",
+   "name": "㊙️金陵撸铁汉",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/金陵撸铁汉.json"
+  },
+  {
+   "key": "路漫漫",
+   "name": "㊙️路漫漫",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/路漫漫动漫.json"
+  },
+  {
+   "key": "麦田",
+   "name": "㊙️麦田",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/麦田.json"
+  },
+  {
+   "key": "咪咪女孩",
+   "name": "㊙️咪咪女孩",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/咪咪女孩.json"
+  },
+  {
+   "key": "PandaAV",
+   "name": "㊙️PandaAV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/PandaAV.json"
+  },
+  {
+   "key": "91速播",
+   "name": "㊙️91速播",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/91速播.json"
+  },
+  {
+   "key": "69超级影院",
+   "name": "㊙️69超级影院",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/69超级影院.json"
+  },
+  {
    "key": "🈲🔞淫岛专场",
    "name": "🈲🔞淫岛专场",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -723,11 +2091,67 @@
    }
   },
   {
+   "key": "404",
+   "name": "㊙️404xsvc",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/404xav.json"
+  },
+  {
+   "key": "Aress",
+   "name": "㊙️Aress",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/Aress.json"
+  },
+  {
+   "key": "淫妻录",
+   "name": "㊙️淫妻录",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/淫妻录.json"
+  },
+  {
+   "key": "Aries",
+   "name": "㊙️Aries",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/Aries.json"
+  },
+  {
    "key": "魔法少女",
    "name": "魔法少女",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -752,7 +2176,7 @@
    "name": "魔法少女1",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -777,7 +2201,7 @@
    "name": "魔法少女2",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -802,7 +2226,7 @@
    "key": "花都影视",
    "name": "花都影视🔞",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "ext": {
     "请求头": "User-Agent$MOBILE_UA",
@@ -812,10 +2236,24 @@
    }
   },
   {
+   "key": "色岛",
+   "name": "㊙️色岛",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/色岛.json"
+  },
+  {
    "key": "游击队",
    "name": "游击队",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "ext": {
     "分类url": "https://bledwh.qsyjd8.yachts/cn/home/web/index.php/vod/type/{area}/id/{cateId}/page/{catePg}/{year}.html",
@@ -823,10 +2261,66 @@
    }
   },
   {
+   "key": "四虎新网",
+   "name": "㊙️四虎新网",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/四虎新网.json"
+  },
+  {
+   "key": "农夫与少妇",
+   "name": "㊙️┃农夫┃少妇",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/农夫与少妇.json"
+  },
+  {
+   "key": "线上看女优",
+   "name": "㊙️线上看女优",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/线上看女优.json"
+  },
+  {
+   "key": "AV帝国",
+   "name": "㊙️AV帝国",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/AV帝国.json"
+  },
+  {
    "key": "午夜y院",
    "name": "午夜y院",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 1,
@@ -847,11 +2341,193 @@
    }
   },
   {
+   "key": "Free",
+   "name": "㊙️|Free",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/Free.json"
+  },
+  {
+   "key": "17AV",
+   "name": "㊙️|17AV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/json/17AV.json"
+  },
+  {
+   "key": "jav",
+   "name": "㊙️jav",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/jav.json"
+  },
+  {
+   "key": "JAVSB",
+   "name": "JAVSB",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/JAVSB.json"
+  },
+  {
+   "key": "比卡",
+   "name": "比卡",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/比卡.json"
+  },
+  {
+   "key": "一根逼毛",
+   "name": "一根逼毛",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/一根逼毛.json"
+  },
+  {
+   "key": "FC2",
+   "name": "FC2官网",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/FC2官网.json"
+  },
+  {
+   "key": "黑猫AV",
+   "name": "黑猫AV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/黑猫AV.json"
+  },
+  {
+   "key": "leakAV",
+   "name": "leakAV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/leakAV.json"
+  },
+  {
+   "key": "NOWAV",
+   "name": "NOWAV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/NOWAV.json"
+  },
+  {
+   "key": "肉视频",
+   "name": "肉视频",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/肉视频.json"
+  },
+  {
+   "key": "insta直播",
+   "name": "insta直播",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/insta直播.json"
+  },
+  {
+   "key": "KISSAV",
+   "name": "KISSAV",
+   "type": 3,
+   "api": "csp_XBPQ",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
+   "searchable": 1,
+   "style": {
+    "ratio": 1.43
+   },
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/KISSAV.json"
+  },
+  {
    "key": "222cou",
    "name": "222cou",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "主页url": "http://224cuo.com/",
     "直接播放": "1",
@@ -867,7 +2543,7 @@
   {
    "key": "榨汁",
    "name": "榨汁姐",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "type": 3,
    "api": "csp_XBPQ",
    "searchable": 1,
@@ -892,7 +2568,7 @@
    "type": 3,
    "playerType": 2,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -915,7 +2591,7 @@
    "key": "小黄书",
    "name": "小黄书",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 1,
@@ -941,7 +2617,7 @@
    "key": "辣味视频",
    "name": "🍁辣味视频🍁",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/X_XBPQ.jar",
    "api": "csp_XBPQ",
    "ext": {
     "分类url": "https://xsese.com/;;!",
@@ -958,7 +2634,7 @@
    "filterable": 1,
    "timeout": 60,
    "ext": "null$$$null$$$1",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/moyu.jar"
   },
   {
    "key": "Xojav",
@@ -975,13 +2651,13 @@
     "type": "rect",
     "ratio": 1.5
    },
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/moyu.jar"
   },
   {
    "key": "野鸡🐔TV",
    "name": "野鸡🐔TV",
    "type": 3,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/xyqxbpq.jar",
    "api": "csp_XBPQ",
    "searchable": 1,
    "quickSearch": 1,
@@ -1010,8 +2686,8 @@
    "name": "🔞SOAV",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "style": {
     "type": "rect",
     "ratio": 1.5
@@ -1077,7 +2753,7 @@
    "api": "csp_XBPQ",
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/xwyjc/lwang/main/XYQHike/色花堂1.json",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar"
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar"
   },
   {
    "key": "csp_XYQHiker_苹果av",
@@ -1098,7 +2774,7 @@
    "name": "🔞13AV",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "style": {
     "type": "rect",
     "ratio": 1.5
@@ -1121,8 +2797,8 @@
    "name": "🔞18j.tv",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "主页url": "https://18j.tv/",
     "直接播放": "1",
@@ -1167,7 +2843,7 @@
    "name": "🔞300分类",
    "type": 3,
    "api": "csp_XYQHiker",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/Aoki.jar",
    "filterable": 1,
    "ext": "https://raw.githubusercontent.com/xwyjc/lwang/main/XYQHike/300分类.json"
   },
@@ -1260,7 +2936,7 @@
    "name": "🔞ppp",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "style": {
     "type": "rect",
     "ratio": 1.6
@@ -1278,7 +2954,7 @@
    "type": 3,
    "api": "csp_XBPQ",
    "recordable": 0,
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "直接播放": "1",
     "嗅探词": ".m3u8#.mp4",
@@ -1415,7 +3091,7 @@
    "name": "🔞伊人",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "filterable": 1,
    "ext": {
     "分类url": "https://yiren96.cc/index.php/vod/type/id/{cateId}/page/{catePg}.html;;z",
@@ -1429,7 +3105,7 @@
    "name": "🔞癢癢",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "filterable": 1,
    "ext": {
     "分类url": "https://guochan.yangyangtv13.top/index.php/vod/show/id/{cateId}/page/{catePg}.html",
@@ -1451,24 +3127,40 @@
    }
   },
   {
+   "key": "HiPianZhiBo",
+   "name": "🔞嗨片",
+   "type": 3,
+   "api": "csp_HiPianZhiBo",
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar"
+  },
+  {
    "key": "kanav",
    "name": "🔞看AV",
    "type": 3,
    "filterable": 1,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "ext": {
     "分类url": "https://kanav.info/index.php/vod/type/id/{cateId}.html",
     "分类": "中文字幕$1#日韩有码$2#日韩无码$3#国产AV$4#流出自拍$22#动漫番剧$20"
    }
   },
   {
+   "key": "XMVideo",
+   "name": "🔞熊猫视频",
+   "type": 3,
+   "api": "csp_XMVideo",
+   "filterable": 1,
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/182.jar"
+  },
+  {
    "key": "女优色库",
    "name": "🔞女优色库",
    "type": 3,
    "api": "csp_XBPQ",
-   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
-   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/jar/qist_spider.jar",
+   "jar": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
+   "spider": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/jar/XBPQ.jar",
    "style": {
     "ratio": 1.7
    },

@@ -3,24 +3,22 @@
 """
 cf_build.py — 以 hxq.xo.je 的「纯福利」配置为上游，编译成本仓库可直接加载的标准写法。
 
-上游现状（实测）：
-  · 只托管了那一个 JSON，面板公共目录只允许平铺 TXT/JSON，没有子目录
-  · 它引用的 157 个 ./jar ./json ./lib ./PY1 ./py ./plugin 文件在上游一律 404
-  · 每个出口 IP 约放行 20 个文件就 429 封约 1 小时，GitHub runner 的共享 IP 直接判死
+两个事实（都实测过）：
+  · 上游只托管那一个 JSON。面板公共目录只允许平铺 TXT/JSON、无子目录，
+    它引用的 157 个 ./jar ./json ./lib ./js ./PY1 ./py ./plugin 本体在那里一律 404。
+  · 上游对 IP 限流很硬：约 20 个文件后 429 并封一小时；GitHub runner 的共享 IP 直接被判死。
+    所以不要指望在 Actions 里定时抓这个上游。
 
-所以编译策略是「用本仓库已有的壳和脚本顶掉上游缺失的本体」：
-  jar  → 全换 jar/qist_spider.jar（含 XBPQ / XYQHiker / Douban / JavBus / JavDb /
-         AppYs / Zuise / Netflav / Jable / Eighteen / XMVideo / HiPianZhiBo 等）
-  js   → ./js/drpy2.min.js、./lib/drpy2.min.js 换 lib/drpy2.min.js
-  其它 → 统一改成本仓库 cf/ 下的绝对地址（上游本就没有，占位不删站）
-  顺带 → 剥掉 ghfast.top / gh-proxy.com 等中转前缀，播放器解析不了带前缀的链接
+编译策略：保持上游原有目录结构，把 157 个本体从公开的完整副本里一次性搬进本仓库 cf/，
+再把配置里所有 ./ 引用换成 cf/ 下的绝对地址。每个站用它自己那套 jar，不做壳替换。
 
 输出：
-  cf.json       全量版，253 站，站名与顺序原样不动
-  cf_lite.json  可用版，只留编译后确实跑得起来的站
+  cf.json       全量版，站名与顺序与上游逐条一致
+  cf_lite.json  可用版，只留本体齐全、确实能跑的站
 """
 
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -30,19 +28,14 @@ from Crypto.Cipher import AES
 
 MAIN_URL = "https://hxq.xo.je/files/public/" + urllib.parse.quote("纯福利.json.txt")
 RAW = "https://raw.githubusercontent.com/nzsm/tvbox-server/main/"
-SPIDER_JAR = RAW + "jar/qist_spider.jar"
-DRPY = RAW + "lib/drpy2.min.js"
+CF = RAW + "cf/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
-
-# 中转前缀（按用户既定规矩：一律剥成真实地址）
 PROXY = re.compile(
     r"https?://(?:ghfast\.top|gh-proxy\.com|gh-proxy\.net|ghproxy\.net|ghproxy\.cc|"
     r"ghproxy\.com|gh\.llkk\.cc|gh-proxy\.top|ghps\.cc|mirror\.ghproxy\.com|"
     r"ghproxy\.homeboyc\.cn|hubs\.la|ghp\.ci)/"
 )
-
-DRPY_SRC = ("js/drpy2.min.js", "lib/drpy2.min.js")
 
 
 def fetch_text(url):
@@ -58,94 +51,62 @@ def fetch_text(url):
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
 
 
-def resolve(rel):
-    """把上游的 ./xxx 换成本仓库的绝对地址。"""
-    p = rel[2:] if rel.startswith("./") else rel
-    if p.startswith("jar/"):
-        return SPIDER_JAR
-    if p in DRPY_SRC:
-        return DRPY
-    return RAW + "cf/" + p
+def local_of(rel):
+    """上游 ./xxx 在本仓库里的落地路径。"""
+    return os.path.join("cf", rel[2:] if rel.startswith("./") else rel)
 
 
-def classify(s, spider_classes):
-    """按原始字段判断这个站编译后有没有可能出数据。"""
-    api = str(s.get("api", "")).strip()
-    ext = s.get("ext")
-    if api.endswith(".py") or "py.doube" in api or "/spider?site=" in api:
-        return False, "python 源：引擎与脚本上游都没有"
-    if api.endswith(".js"):
-        return False, "drpy2 脚本：上游只有 drpy2.min.js 本体，站点 js 缺失"
-    if api.startswith("csp_"):
-        cls = api[4:].split(".")[0]
-        if cls not in spider_classes:
-            return False, "壳类不在 qist_spider.jar 内：" + cls
-        if isinstance(ext, str) and ext.startswith("./"):
-            return False, "ext 配置文件上游不存在"
-        if ext is None:
-            return False, "无 ext"
-        return True, "OK"
-    if api.startswith("http"):
-        return True, "OK"
-    return False, "未知 api"
+def exists(rel):
+    p = local_of(rel)
+    return os.path.isfile(p) and os.path.getsize(p) > 0
 
 
 def main():
     text = fetch_text(MAIN_URL)
     cfg = json.loads(text)
 
-    try:
-        spider_classes = {
-            line.strip().split(".")[-1]
-            for line in open("/tmp/qist_classes.txt", encoding="utf-8")
-            if line.strip().startswith("com.github.catvod.spider.")
-        }
-    except OSError:
-        spider_classes = set()
-        print("警告：未读到 jar 类清单，可用版将退化为全量", file=sys.stderr)
-
-    killed = {}
-    lite = []
-    alive_idx = []
-    for idx, s in enumerate(cfg.get("sites", [])):
-        ok, why = classify(s, spider_classes)
-        # jar 统一顶成本仓库的（python 站留着也没用，一并顶掉，避免再出现 ./）
-        if isinstance(s.get("jar"), str):
-            s["jar"] = SPIDER_JAR
-        for k in ("api", "ext"):
-            if isinstance(s.get(k), str) and s[k].startswith("./"):
-                s[k] = resolve(s[k])
-        if ok:
-            lite.append(s)
-            alive_idx.append(idx)
-        else:
-            killed[why] = killed.get(why, 0) + 1
-
-    cfg["spider"] = SPIDER_JAR
-
-    # 其余段落（lives/parses/flags/rules/ads/doh）里残留的 ./ 一并绝对化
-    body = json.dumps(cfg, ensure_ascii=False, indent=1)
-    for rel in sorted(set(re.findall(r'"\./([^"]+)"', body)), key=len, reverse=True):
-        body = body.replace('"./' + rel, '"' + resolve("./" + rel))
+    refs = sorted(set(re.findall(r'"\./([^"]+)"', text)), key=len, reverse=True)
+    body = text
+    for rel in refs:
+        body = body.replace('"./' + rel, '"' + CF + rel)
     body = PROXY.sub("", body)
     cfg = json.loads(body)
+    cfg["spider"] = CF + "jar/xyq.jar"
 
-    out_full = json.dumps(cfg, ensure_ascii=False, indent=1)
-    open("cf.json", "w", encoding="utf-8").write(out_full)
+    dead = {}
+    alive_idx = []
+    for i, s in enumerate(cfg["sites"]):
+        need = []
+        if isinstance(s.get("jar"), str) and s["jar"].startswith(CF):
+            need.append(s["jar"][len(CF):])
+        if isinstance(s.get("ext"), str) and s["ext"].startswith(CF):
+            need.append(s["ext"][len(CF):])
+        if isinstance(s.get("api"), str) and s["api"].startswith(CF):
+            need.append(s["api"][len(CF):])
+        miss = [n for n in need if not (os.path.isfile(os.path.join("cf", n))
+                                        and os.path.getsize(os.path.join("cf", n)) > 0)]
+        if miss:
+            dead["本体缺失: " + miss[0]] = dead.get("本体缺失: " + miss[0], 0) + 1
+        else:
+            alive_idx.append(i)
 
-    lite_cfg = dict(cfg)
-    # body 往返一趟后站点顺序不变，直接按序号取可用站
-    lite_cfg["sites"] = [cfg["sites"][i] for i in alive_idx]
+    out = json.dumps(cfg, ensure_ascii=False, indent=1)
+    open("cf.json", "w", encoding="utf-8").write(out)
+
+    lite = dict(cfg)
+    lite["sites"] = [cfg["sites"][i] for i in alive_idx]
     open("cf_lite.json", "w", encoding="utf-8").write(
-        json.dumps(lite_cfg, ensure_ascii=False, indent=1))
+        json.dumps(lite, ensure_ascii=False, indent=1))
 
+    missing_refs = [r for r in refs if not exists("./" + r)]
     print(json.dumps({
         "sites_total": len(cfg["sites"]),
-        "sites_usable": len(lite_cfg["sites"]),
-        "killed": killed,
-        "relative_left": len(re.findall(r'"\./', out_full)),
-        "lives": len(cfg.get("lives", [])),
-        "proxy_prefix_left": len(PROXY.findall(out_full)),
+        "sites_usable": len(lite["sites"]),
+        "refs_total": len(refs),
+        "refs_missing_local": missing_refs,
+        "relative_left": len(re.findall(r'"\./', out)),
+        "proxy_prefix_left": len(PROXY.findall(out)),
+        "dead": dead,
     }, ensure_ascii=False, indent=1))
 
 
