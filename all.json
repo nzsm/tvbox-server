@@ -8755,7 +8755,7 @@
   {
    "name": "天美传媒816",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/天美传媒816.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E5%A4%A9%E7%BE%8E%E4%BC%A0%E5%AA%92816.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8771,7 +8771,7 @@
   {
    "name": "果冻传媒816",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/果冻传媒816.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E6%9E%9C%E5%86%BB%E4%BC%A0%E5%AA%92816.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8779,7 +8779,7 @@
   {
    "name": "麻豆传媒816",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/麻豆传媒816.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E9%BA%BB%E8%B1%86%E4%BC%A0%E5%AA%92816.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8787,7 +8787,7 @@
   {
    "name": "星空传媒816",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/星空传媒816.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E6%98%9F%E7%A9%BA%E4%BC%A0%E5%AA%92816.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8795,7 +8795,7 @@
   {
    "name": "精东影业816",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/精东影业816.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E7%B2%BE%E4%B8%9C%E5%BD%B1%E4%B8%9A816.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8803,7 +8803,7 @@
   {
    "name": "国产传媒",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/国产传媒.m3u",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E5%9B%BD%E4%BA%A7%E4%BC%A0%E5%AA%92.m3u",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8819,7 +8819,7 @@
   {
    "name": "几个传媒",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/几个传媒.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E5%87%A0%E4%B8%AA%E4%BC%A0%E5%AA%92.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8827,7 +8827,7 @@
   {
    "name": "成人传媒",
    "type": 0,
-   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/成人传媒.txt",
+   "url": "https://raw.githubusercontent.com/fish2018/lib/refs/heads/main/txt/%E6%88%90%E4%BA%BA%E4%BC%A0%E5%AA%92.txt",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -8882,6 +8882,12 @@
    "name": "国外福利",
    "type": 0,
    "url": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/cf/lib/%E5%9B%BD%E5%A4%96%E7%A6%8F%E5%88%A9.txt"
+  },
+  {
+   "name": "🧿聚合直播",
+   "url": "https://raw.githubusercontent.com/nzsm/tvbox-server/main/xq/live.txt",
+   "type": 0,
+   "playerType": 1
   },
   {
    "name": "live",
