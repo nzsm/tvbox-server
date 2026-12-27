@@ -1,8 +1,8 @@
 {
   "http://47.120.41.246:8025/vip/jar/zb.php": {
-    "dropped": 0,
+    "dropped": 62,
     "file": "live/src_2.m3u",
-    "kept": 4,
+    "kept": 1557,
     "name": "直播源 B"
   },
   "https://zb.7778.uk": {
