@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-27 13:36:28",
+ "ts": "2026-12-27 22:28:30",
  "note": "老域名 -> 已确认迁移的新域名；只收 301 且新站内容验过是真影视站",
  "labels": {
   "11gaokk.com": [
@@ -434,10 +434,6 @@
   "xn--zovv42dba.com": [
    "🔞色最色(hl6)"
   ],
-  "xpdhj.fun": [
-   "❤XX┃合集(hl6)",
-   "🔞x合集(hl6)"
-  ],
   "xsese.com": [
    "🍁辣味视频🍁(cf)"
   ],
@@ -462,6 +458,9 @@
   ],
   "zh.18insta.com": [
    "💗┃💋18INSTA┃💠(hl6)"
+  ],
+  "zmcj88.com": [
+   "👠泡芙资源(hl6)"
   ]
  },
  "map": {
@@ -599,7 +598,6 @@
   "xjjzyapi.com",
   "xn--ieu270c.mnrj0z53.xyz",
   "xn--zovv42dba.com",
-  "xpdhj.fun",
   "xsese.com",
   "xx55zyapi.com",
   "xxxxxxav3.com",
@@ -607,11 +605,12 @@
   "yiren96.cc",
   "ymyh9.cfd",
   "you.lugiao12.top",
-  "zh.18insta.com"
+  "zh.18insta.com",
+  "zmcj88.com"
  ],
  "stat": {
   "total": 182,
-  "ok": 29,
+  "ok": 30,
   "moved": 4,
   "shield": 10,
   "blocked": 0,
