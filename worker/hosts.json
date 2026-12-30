@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-29 20:09:27",
+ "ts": "2026-12-30 06:48:07",
  "note": "老域名 -> 已确认迁移的新域名；只收 301 且新站内容验过是真影视站",
  "labels": {
   "11gaokk.com": [
@@ -458,6 +458,9 @@
   ],
   "zh.18insta.com": [
    "💗┃💋18INSTA┃💠(hl6)"
+  ],
+  "zmcj88.com": [
+   "👠泡芙资源(hl6)"
   ]
  },
  "map": {
@@ -602,7 +605,8 @@
   "yiren96.cc",
   "ymyh9.cfd",
   "you.lugiao12.top",
-  "zh.18insta.com"
+  "zh.18insta.com",
+  "zmcj88.com"
  ],
  "stat": {
   "total": 182,
@@ -610,6 +614,6 @@
   "moved": 4,
   "shield": 10,
   "blocked": 0,
-  "dead": 122
+  "dead": 123
  }
 }
