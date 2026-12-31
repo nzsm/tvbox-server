@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-31 06:46:25",
+ "ts": "2026-12-31 20:00:03",
  "note": "老域名 -> 已确认迁移的新域名；只收 301 且新站内容验过是真影视站",
  "labels": {
   "11gaokk.com": [
@@ -45,6 +45,9 @@
   "www.huyaapi.com": [
    "🔞虎牙采集(hl6)",
    "🔞虎牙采集(hl6)"
+  ],
+  "www.lsshaofu.xyz": [
+   "✨🔞柠檬✨(hl6)"
   ],
   "041920.222av.me": [
    "🔞千百撸(hl6)"
@@ -207,9 +210,6 @@
    "纤纤影视(hl6)",
    "🔞纤纤影视H版(hl6)"
   ],
-  "mgzyz1.com": [
-   "🔞芒果采集(hl6)"
-  ],
   "njav.xyz": [
    "🔞njav(hl6)"
   ],
@@ -271,9 +271,6 @@
   ],
   "u1v2w3x4.zhazhijie66.buzz": [
    "榨汁姐(cf)"
-  ],
-  "u9a9b.cc": [
-   "🔞u9a9|磁力(hl6)"
   ],
   "urcccg.dbtav9.today": [
    "玩偶妹妹(hl6)"
@@ -380,9 +377,6 @@
    "*🔞白嫖资源(hl6)",
    "🔞成人37(hl6)"
   ],
-  "www.lsshaofu.xyz": [
-   "✨🔞柠檬✨(hl6)"
-  ],
   "www.msnii.com": [
    "🔞美少女 (hl6)",
    "*🔞美少女(hl6)",
@@ -440,10 +434,6 @@
   "xn--zovv42dba.com": [
    "🔞色最色(hl6)"
   ],
-  "xpdhj.fun": [
-   "❤XX┃合集(hl6)",
-   "🔞x合集(hl6)"
-  ],
   "xsese.com": [
    "🍁辣味视频🍁(cf)"
   ],
@@ -488,7 +478,7 @@
   "rb.huaduys.org",
   "www.34gaobk.com",
   "www.huyaapi.com",
-  "www.nice106.xyz"
+  "www.lsshaofu.xyz"
  ],
  "blocked": [],
  "dead": [
@@ -540,7 +530,6 @@
   "ln.lntai.cc",
   "luw666.ink",
   "m.xian372.top",
-  "mgzyz1.com",
   "njav.xyz",
   "pornpinoy.com",
   "ppp.porn",
@@ -559,7 +548,6 @@
   "to.to-long.com",
   "txcy-7oo1.txcy-pu.buzz",
   "u1v2w3x4.zhazhijie66.buzz",
-  "u9a9b.cc",
   "urcccg.dbtav9.today",
   "utwp.10241.icu",
   "www.4hu.tv",
@@ -592,7 +580,6 @@
   "www.gdlsp.com",
   "www.ggmmzy.com:9999",
   "www.kxgav.com",
-  "www.lsshaofu.xyz",
   "www.msnii.com",
   "www.nbhuiding.com",
   "www.pgxdy.com",
@@ -608,7 +595,6 @@
   "xjjzyapi.com",
   "xn--ieu270c.mnrj0z53.xyz",
   "xn--zovv42dba.com",
-  "xpdhj.fun",
   "xsese.com",
   "xx55zyapi.com",
   "xxxxxxav3.com",
@@ -620,10 +606,10 @@
  ],
  "stat": {
   "total": 182,
-  "ok": 29,
-  "moved": 3,
+  "ok": 30,
+  "moved": 4,
   "shield": 11,
   "blocked": 0,
-  "dead": 125
+  "dead": 121
  }
 }
