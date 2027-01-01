@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-31 20:00:03",
+ "ts": "2027-01-01 07:12:47",
  "note": "老域名 -> 已确认迁移的新域名；只收 301 且新站内容验过是真影视站",
  "labels": {
   "11gaokk.com": [
@@ -22,9 +22,6 @@
    "💕滴滴(直连)(hl6)",
    "👠滴滴资源(hl6)"
   ],
-  "cn.huaduys.org": [
-   "花都影视🔞(cf)"
-  ],
   "jable.tv": [
    "💃jable| XBPQ(hl6)"
   ],
@@ -38,9 +35,6 @@
   ],
   "ptt.red": [
    "❤️‍🔥〔PPT丨XP™〕(hl6)"
-  ],
-  "rb.huaduys.org": [
-   "花都影视(cf)"
   ],
   "www.huyaapi.com": [
    "🔞虎牙采集(hl6)",
@@ -458,6 +452,9 @@
   ],
   "zh.18insta.com": [
    "💗┃💋18INSTA┃💠(hl6)"
+  ],
+  "zmcj88.com": [
+   "👠泡芙资源(hl6)"
   ]
  },
  "map": {
@@ -470,12 +467,10 @@
  "shield": [
   "11gaokk.com",
   "api.ddapi.cc",
-  "cn.huaduys.org",
   "jable.tv",
   "javday.tv",
   "lbapiby.com",
   "ptt.red",
-  "rb.huaduys.org",
   "www.34gaobk.com",
   "www.huyaapi.com",
   "www.lsshaofu.xyz"
@@ -602,14 +597,15 @@
   "yiren96.cc",
   "ymyh9.cfd",
   "you.lugiao12.top",
-  "zh.18insta.com"
+  "zh.18insta.com",
+  "zmcj88.com"
  ],
  "stat": {
   "total": 182,
-  "ok": 30,
+  "ok": 32,
   "moved": 4,
-  "shield": 11,
+  "shield": 9,
   "blocked": 0,
-  "dead": 121
+  "dead": 122
  }
 }
